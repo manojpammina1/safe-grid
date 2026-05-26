@@ -1,0 +1,3 @@
+Approach,R2,MAE,RMSE,Comms (KB total),Comms saved by pruning (%),Privacy
+Centralized (Ensemble),0.6200094734258514,6375.786088511047,8526.328021927939,,,Low (raw data)
+Federated (FedAvg + Client-Pruning),0.37179140301247693,8513.890625,10962.9541015625,5453.9453125,-79.99123383738768,High (model params only)
