@@ -1,0 +1,54 @@
+{
+  "frontier": [
+    {
+      "label": "eps_8p0",
+      "target_epsilon": 8.0,
+      "realized_epsilon": 7.999470272746166,
+      "noise_multiplier": 2.0166015625,
+      "pooled_mae": 5696.072775406988,
+      "mia_pooled_auc": null
+    },
+    {
+      "label": "eps_4p0",
+      "target_epsilon": 4.0,
+      "realized_epsilon": 3.998066544065582,
+      "noise_multiplier": 3.662109375,
+      "pooled_mae": 97638.33755911251,
+      "mia_pooled_auc": null
+    },
+    {
+      "label": "eps_2p0",
+      "target_epsilon": 2.0,
+      "realized_epsilon": 1.9997428661544214,
+      "noise_multiplier": 6.796875,
+      "pooled_mae": 883664.4710322445,
+      "mia_pooled_auc": null
+    },
+    {
+      "label": "eps_1p0",
+      "target_epsilon": 1.0,
+      "realized_epsilon": 0.998295719959663,
+      "noise_multiplier": 12.8125,
+      "pooled_mae": 7165773.847675253,
+      "mia_pooled_auc": null
+    },
+    {
+      "label": "eps_0p5",
+      "target_epsilon": 0.5,
+      "realized_epsilon": 0.49713457720579757,
+      "noise_multiplier": 24.375,
+      "pooled_mae": 54352964.60015099,
+      "mia_pooled_auc": null
+    },
+    {
+      "label": "no_dp",
+      "target_epsilon": null,
+      "realized_epsilon": null,
+      "noise_multiplier": 0.0,
+      "pooled_mae": 910.6277723110707,
+      "mia_pooled_auc": null
+    }
+  ],
+  "n_points": 6,
+  "config_note": "20-BA FedAvg 10 rounds; see docs/PHASE4_CHECKLIST.md"
+}

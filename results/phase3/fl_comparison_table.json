@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "method": "LightGBM (centralized champion)",
+      "regime": "centralized",
+      "participation": "n/a",
+      "pooled_mae_mwh": 269.72387504410017,
+      "source": "baseline_comparison.json"
+    },
+    {
+      "method": "FL ditto",
+      "regime": "federated",
+      "participation": "20/20",
+      "pooled_mae_mwh": 523.9575533905352,
+      "worst_ba_id": "PJM",
+      "worst_ba_mae": 1595.1531387305781,
+      "frac_beat_local": null,
+      "param_bytes": 30216,
+      "fl_rounds": 10,
+      "source": "eia930_fl_mlp_ditto"
+    },
+    {
+      "method": "Local MLP",
+      "regime": "local",
+      "participation": "20/20",
+      "pooled_mae_mwh": 527.1423967279906,
+      "worst_ba_mae": null,
+      "frac_beat_local": null,
+      "param_bytes": 30216,
+      "source": "eia930_fl_mlp_fedavg"
+    },
+    {
+      "method": "EIA day-ahead",
+      "regime": "centralized",
+      "participation": "n/a",
+      "pooled_mae_mwh": 764.9247127918456,
+      "source": "baseline_comparison.json"
+    },
+    {
+      "method": "Centralized MLP",
+      "regime": "centralized",
+      "participation": "pooled",
+      "pooled_mae_mwh": 824.5061746943628,
+      "source": "eia930_fl_mlp_fedavg"
+    },
+    {
+      "method": "FL fedadam",
+      "regime": "federated",
+      "participation": "20/20",
+      "pooled_mae_mwh": 910.6277723110707,
+      "worst_ba_id": "SWPP",
+      "worst_ba_mae": 7056.5844495052515,
+      "frac_beat_local": null,
+      "param_bytes": 30216,
+      "fl_rounds": 10,
+      "source": "eia930_fl_mlp_fedadam"
+    },
+    {
+      "method": "FL fedavg",
+      "regime": "federated",
+      "participation": "20/20",
+      "pooled_mae_mwh": 910.6277723110707,
+      "worst_ba_id": "SWPP",
+      "worst_ba_mae": 7056.5844495052515,
+      "frac_beat_local": 0.4,
+      "param_bytes": 30216,
+      "fl_rounds": 10,
+      "source": "eia930_fl_mlp_fedavg"
+    },
+    {
+      "method": "FL fedavg (50% participation)",
+      "regime": "federated",
+      "participation": "10/20",
+      "pooled_mae_mwh": 950.9977366314818,
+      "worst_ba_id": "SWPP",
+      "worst_ba_mae": 7466.403742119971,
+      "frac_beat_local": null,
+      "param_bytes": 30216,
+      "fl_rounds": 10,
+      "source": "eia930_fl_mlp_fedavg_half"
+    },
+    {
+      "method": "FL fedprox",
+      "regime": "federated",
+      "participation": "20/20",
+      "pooled_mae_mwh": 994.5983019217958,
+      "worst_ba_id": "SWPP",
+      "worst_ba_mae": 8647.926884925759,
+      "frac_beat_local": null,
+      "param_bytes": 30216,
+      "fl_rounds": 10,
+      "source": "eia930_fl_mlp_fedprox"
+    },
+    {
+      "method": "Same-hour yesterday",
+      "regime": "centralized",
+      "participation": "n/a",
+      "pooled_mae_mwh": 1083.400249008055,
+      "source": "baseline_comparison.json"
+    },
+    {
+      "method": "Seasonal naive 168h",
+      "regime": "centralized",
+      "participation": "n/a",
+      "pooled_mae_mwh": 1936.738541542215,
+      "source": "baseline_comparison.json"
+    }
+  ],
+  "n_fl_experiments": 5,
+  "generated_from": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID"
+}

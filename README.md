@@ -127,6 +127,8 @@ python legacy/v1_code/_post_run_patch.py
 
 20-week plan targeting **IEEE Transactions on Smart Grid**. Current phase: **1–2 (data + baselines)**.
 
+**Professor review:** curated experiment metrics → [docs/RESULTS_FOR_REVIEW.md](docs/RESULTS_FOR_REVIEW.md) · [results/REVIEW_SUMMARY.md](results/REVIEW_SUMMARY.md)
+
 Deferred ideas → [legacy/v1_results/paper2_ideas.md](legacy/v1_results/paper2_ideas.md)
 
 ---

@@ -1,0 +1,76 @@
+{
+  "candidates": [
+    {
+      "lr": 0.001,
+      "local_epochs": 2,
+      "num_rounds": 10,
+      "label": "baseline",
+      "local_mae": 541.1527762808183,
+      "centralized_mae": 881.6946928535206,
+      "fedavg_mae": 948.0418100429077,
+      "frac_beat_local": 0.3,
+      "score": 2442.903710712491,
+      "gates_ok": false
+    },
+    {
+      "lr": 0.01,
+      "local_epochs": 3,
+      "num_rounds": 10,
+      "label": "lr1e-2_e3_r10",
+      "local_mae": 527.1423967279906,
+      "centralized_mae": 824.5061746943628,
+      "fedavg_mae": 910.6277723110707,
+      "frac_beat_local": 0.4,
+      "score": 2272.326079409975,
+      "gates_ok": false
+    },
+    {
+      "lr": 0.003,
+      "local_epochs": 5,
+      "num_rounds": 10,
+      "label": "lr3e-3_e5_r10",
+      "local_mae": 541.3295405657656,
+      "centralized_mae": 801.2052074461421,
+      "fedavg_mae": 1177.8004559717806,
+      "frac_beat_local": 0.25,
+      "score": 2995.493620544564,
+      "gates_ok": false
+    },
+    {
+      "lr": 0.01,
+      "local_epochs": 5,
+      "num_rounds": 15,
+      "label": "lr1e-2_e5_r15",
+      "local_mae": 519.2453219081074,
+      "centralized_mae": 875.780191633591,
+      "fedavg_mae": 1112.8965455272614,
+      "frac_beat_local": 0.35,
+      "score": 3013.2687322165366,
+      "gates_ok": false
+    },
+    {
+      "lr": 0.005,
+      "local_epochs": 4,
+      "num_rounds": 12,
+      "label": "lr5e-3_e4_r12",
+      "local_mae": 553.8816817802993,
+      "centralized_mae": 821.5792201814962,
+      "fedavg_mae": 1060.3713446892493,
+      "frac_beat_local": 0.2,
+      "score": 2658.745747309543,
+      "gates_ok": false
+    }
+  ],
+  "best": {
+    "lr": 0.01,
+    "local_epochs": 3,
+    "num_rounds": 10,
+    "label": "lr1e-2_e3_r10",
+    "local_mae": 527.1423967279906,
+    "centralized_mae": 824.5061746943628,
+    "fedavg_mae": 910.6277723110707,
+    "frac_beat_local": 0.4,
+    "score": 2272.326079409975,
+    "gates_ok": false
+  }
+}

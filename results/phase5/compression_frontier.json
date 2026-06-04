@@ -1,0 +1,54 @@
+{
+  "frontier": [
+    {
+      "label": "topk_0p1",
+      "method": "topk",
+      "spec": "topk:0.1",
+      "pooled_mae": 773.6605089178039,
+      "bytes_up_per_round": 60480,
+      "comm_savings_pct": 89.99
+    },
+    {
+      "label": "quantize_8",
+      "method": "quantize",
+      "spec": "quantize:8",
+      "pooled_mae": 947.0401344793692,
+      "bytes_up_per_round": 76500,
+      "comm_savings_pct": 87.34
+    },
+    {
+      "label": "topk_0p25",
+      "method": "topk",
+      "spec": "topk:0.25",
+      "pooled_mae": 827.170423693075,
+      "bytes_up_per_round": 151200,
+      "comm_savings_pct": 74.98
+    },
+    {
+      "label": "magnitude_0p5",
+      "method": "magnitude",
+      "spec": "magnitude:0.5",
+      "pooled_mae": 878.5598253160326,
+      "bytes_up_per_round": 302240,
+      "comm_savings_pct": 49.99
+    },
+    {
+      "label": "magnitude_0p1",
+      "method": "magnitude",
+      "spec": "magnitude:0.1",
+      "pooled_mae": 936.8495565200308,
+      "bytes_up_per_round": 543840,
+      "comm_savings_pct": 10.01
+    },
+    {
+      "label": "none",
+      "method": "none",
+      "spec": "none",
+      "pooled_mae": 910.6277723110707,
+      "bytes_up_per_round": 604320,
+      "comm_savings_pct": 0.0
+    }
+  ],
+  "n_points": 6,
+  "config_note": "20-BA FedAvg 10 rounds; see docs/PHASE5_CHECKLIST.md"
+}

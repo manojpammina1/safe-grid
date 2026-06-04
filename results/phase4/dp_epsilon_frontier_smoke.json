@@ -1,0 +1,108 @@
+{
+  "frontier": [
+    {
+      "label": "no_dp",
+      "target_epsilon": null,
+      "realized_epsilon": null,
+      "noise_multiplier": 0.0,
+      "pooled_mae": 139.21601624048057,
+      "pooled_rmse": 177.81452483997612,
+      "pooled_r2": 0.9768295019879336,
+      "mia_pooled_auc": 0.51125
+    },
+    {
+      "label": "eps_2p0",
+      "target_epsilon": 2.0,
+      "realized_epsilon": 1.995209751652661,
+      "noise_multiplier": 3.73046875,
+      "pooled_mae": 759754.4476974872,
+      "pooled_rmse": 916094.5838581725,
+      "pooled_r2": -615008.0863143997,
+      "mia_pooled_auc": 0.516375
+    },
+    {
+      "label": "eps_1p0",
+      "target_epsilon": 1.0,
+      "realized_epsilon": 0.9961839610859767,
+      "noise_multiplier": 7.03125,
+      "pooled_mae": 6126642.239962538,
+      "pooled_rmse": 7199664.542402784,
+      "pooled_r2": -37986161.72973908,
+      "mia_pooled_auc": 0.522
+    }
+  ],
+  "config": {
+    "logging": {
+      "level": "INFO",
+      "to_file": true,
+      "dir": "logs",
+      "run_name": "eia930_dp_fedavg_smoke"
+    },
+    "data": {
+      "output_path": "data/processed/sample_1mo.parquet",
+      "featured": true
+    },
+    "splits": {
+      "train_end": "2024-01-20",
+      "val_end": "2024-01-27"
+    },
+    "tracking": {
+      "project": "safegrid-research",
+      "enabled": false
+    },
+    "experiment": {
+      "seed": 0,
+      "seeds": null,
+      "quantiles": [
+        0.05,
+        0.5,
+        0.95
+      ],
+      "name": "eia930_dp_fedavg_smoke"
+    },
+    "output_dir": "outputs/eia930_dp_fedavg_smoke",
+    "model": {
+      "hidden": [
+        32,
+        16
+      ],
+      "device": "cpu",
+      "feature_cols": null,
+      "include_nowcast": false
+    },
+    "fl": {
+      "strategy": "fedavg",
+      "num_rounds": 3,
+      "local_epochs": 1,
+      "batch_size": 128,
+      "lr": 0.001,
+      "fraction_fit": 1.0,
+      "fraction_evaluate": 1.0,
+      "min_fit_clients": 2,
+      "min_evaluate_clients": 2,
+      "min_available_clients": 2,
+      "proximal_mu": 0.01,
+      "max_train_rows": 800,
+      "max_eval_rows": 400,
+      "bas": null,
+      "max_clients": 2,
+      "regimes": null
+    },
+    "privacy": {
+      "enabled": true,
+      "clip_norm": 1.0,
+      "target_delta": 1e-05,
+      "noise_multiplier": 0.0,
+      "target_epsilon": 1.0,
+      "run_sweep": true,
+      "epsilon_sweep": [
+        null,
+        2.0,
+        1.0
+      ],
+      "run_mia": true,
+      "mia_max_samples_per_ba": 200,
+      "run_dp_sgd": false
+    }
+  }
+}

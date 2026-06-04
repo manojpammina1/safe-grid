@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "method": "topk:0.1",
+      "pooled_mae_mwh": 773.6605089178039,
+      "bytes_up_per_round": 60480,
+      "comm_savings_pct": 89.99,
+      "source": "compression_frontier.json"
+    },
+    {
+      "method": "quantize:8",
+      "pooled_mae_mwh": 947.0401344793692,
+      "bytes_up_per_round": 76500,
+      "comm_savings_pct": 87.34,
+      "source": "compression_frontier.json"
+    },
+    {
+      "method": "topk:0.25",
+      "pooled_mae_mwh": 827.170423693075,
+      "bytes_up_per_round": 151200,
+      "comm_savings_pct": 74.98,
+      "source": "compression_frontier.json"
+    },
+    {
+      "method": "magnitude:0.5",
+      "pooled_mae_mwh": 878.5598253160326,
+      "bytes_up_per_round": 302240,
+      "comm_savings_pct": 49.99,
+      "source": "compression_frontier.json"
+    },
+    {
+      "method": "magnitude:0.1",
+      "pooled_mae_mwh": 936.8495565200308,
+      "bytes_up_per_round": 543840,
+      "comm_savings_pct": 10.01,
+      "source": "compression_frontier.json"
+    },
+    {
+      "method": "dense_fedavg_phase3",
+      "pooled_mae_mwh": 910.6277723110707,
+      "bytes_up_per_round": 604320,
+      "comm_savings_pct": 0.0,
+      "source": "eia930_fl_mlp_fedavg"
+    },
+    {
+      "method": "none",
+      "pooled_mae_mwh": 910.6277723110707,
+      "bytes_up_per_round": 604320,
+      "comm_savings_pct": 0.0,
+      "source": "compression_frontier.json"
+    }
+  ],
+  "n_methods": 7
+}
