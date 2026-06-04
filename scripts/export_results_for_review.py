@@ -58,8 +58,30 @@ def main() -> int:
 
     summary = _build_summary()
     (RES / "REVIEW_SUMMARY.md").write_text(summary, encoding="utf-8")
+    (RES / "README.md").write_text(_readme_text(), encoding="utf-8")
     print("Wrote results/REVIEW_SUMMARY.md")
     return 0
+
+
+def _readme_text() -> str:
+    return """# Results bundle (tracked for review)
+
+This folder holds **curated experiment outputs** copied from `outputs/` (which stays gitignored).
+
+| Path | Description |
+|------|-------------|
+| `REVIEW_SUMMARY.md` | One-page headline metrics for professor review |
+| `phase2/` | LightGBM baseline (Phase 2 champion) |
+| `phase3/` | FL comparison table, FedAvg metrics, hyperparameter grid |
+| `phase4/` | DP-FedAvg ε frontier |
+| `phase5/` | Communication compression frontier and comparison |
+
+Regenerate after new runs:
+
+```powershell
+python scripts/export_results_for_review.py
+```
+"""
 
 
 def _build_summary() -> str:
