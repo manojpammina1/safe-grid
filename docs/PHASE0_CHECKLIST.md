@@ -26,12 +26,12 @@ Complete each step in order. Do not start Phase 1 until every box is checked.
 ## Step 4 — Single-seed reproduce
 
 - [ ] `.\make.ps1 reproduce -Seed 0` completes
-- [ ] Outputs: `data/processed/sample_1mo.parquet`, `outputs/reproduce/metrics_seed0.json`
+- [ ] Outputs: `data/processed/sample_1mo.parquet`, `outputs/phase0_sample_1mo_reproduce/metrics_seed0.json`
 
 ## Step 5 — Multi-seed smoke (5 seeds)
 
 - [ ] `.\make.ps1 multiseed` completes
-- [ ] Output: `outputs/multiseed_smoke/metrics_multiseed.json` with mean±std per metric
+- [ ] Output: `outputs/phase0_sample_1mo_multiseed/metrics_multiseed.json` with mean±std per metric
 
 ## Step 6 — W&B wiring
 

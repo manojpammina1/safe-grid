@@ -17,7 +17,7 @@ def main() -> int:
     os.chdir(root)
     sys.path.insert(0, str(root))
     os.environ.setdefault("WANDB_MODE", "disabled")
-    setup_logging(run_name=f"reproduce_seed{seed}")
+    setup_logging(run_name=f"phase0_sample_1mo_reproduce_seed{seed}")
 
     from hydra import compose, initialize_config_dir
     from hydra.core.global_hydra import GlobalHydra
@@ -38,7 +38,7 @@ def main() -> int:
     exp_cfg_dir = str(root / "configs" / "experiments")
     with initialize_config_dir(config_dir=exp_cfg_dir, version_base=None):
         exp_cfg = compose(
-            config_name="reproduce",
+            config_name="phase0_sample_1mo_reproduce",
             overrides=[
                 f"data.seed={seed}",
                 f"experiment.seed={seed}",

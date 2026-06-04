@@ -1,5 +1,10 @@
+# Seasonal naive (168h), 5 seeds (deterministic — identical metrics expected).
 defaults:
   - eia930_naive
+  - _self_
+
+logging:
+  run_name: eia930_naive_multiseed
 
 experiment:
   name: eia930_naive_multiseed

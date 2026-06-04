@@ -41,7 +41,7 @@ if ($LASTEXITCODE -ne 0) { Log "eia930_naive FAILED"; exit 1 }
 Log "eia930_naive OK"
 
 Log "[5/5] EIA day-ahead baseline"
-& $Py scripts/run_experiment.py --config-name eia930_naive experiment.model=eia_day_ahead output_dir=outputs/eia930_day_ahead 2>&1 | Tee-Object -FilePath (Join-Path $LogDir "eia930_day_ahead.log")
+& $Py scripts/run_experiment.py --config-name eia930_day_ahead 2>&1 | Tee-Object -FilePath (Join-Path $LogDir "eia930_day_ahead.log")
 if ($LASTEXITCODE -ne 0) { Log "eia930_day_ahead FAILED"; exit 1 }
 Log "eia930_day_ahead OK"
 

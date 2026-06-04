@@ -1,0 +1,13 @@
+# EIA published demand_forecast baseline, single seed.
+defaults:
+  - eia930_featured_base
+  - _self_
+
+logging:
+  run_name: eia930_day_ahead
+
+experiment:
+  name: eia930_day_ahead
+  model: eia_day_ahead
+
+output_dir: outputs/eia930_day_ahead

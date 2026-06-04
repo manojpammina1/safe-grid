@@ -41,10 +41,44 @@ more reliable than the JSON API.
 `type` (D, DF, NG, TI). Resilient fetch splits date ranges on failure and aborts
 after 8 consecutive failures (EIA outage), recommending `source: bulk_csv`.
 
+## Weather (featured dataset)
+
+Hourly dry-bulb temperature (`temp_f`, °F) from **NCEI LCD v2** yearly CSVs
+(one anchor airport per BA). Source code: `safegrid/data/noaa.py` (`BA_STATION_WBAN`).
+
+| BA | WBAN | GHCN (LCD file id) |
+|----|------|---------------------|
+| PJM | 13739 | USW00013739 |
+| ERCO | 12960 | USW00012960 |
+| MISO | 94846 | USW00094846 |
+| CISO | 23234 | USW00023234 |
+| NYIS | 94728 | USW00094728 |
+| ISNE | 14739 | USW00014739 |
+| SWPP | 13985 | USW00013985 |
+| TVA | 13897 | USW00013897 |
+| DUK | 13724 | USW00013724 |
+| SOCO | 13874 | USW00013874 |
+| AECI | 13985 | USW00013985 |
+| PACE | 24157 | USW00024157 |
+| PACW | 24233 | USW00024233 |
+| FPL | 12839 | USW00012839 |
+| FPC | 12842 | USW00012842 |
+| AZPS | 23183 | USW00023183 |
+| LDWP | 23174 | USW00023174 |
+| BANC | 23230 | USW00023230 |
+| PSEI | 24233 | USW00024233 |
+| SC | 13721 | USW00013721 |
+
+**v1 limitation:** single station per BA (no 1–3 station distance weighting).
+
+**Verification (2026-06-04):** `eia930_featured.parquet` — 499,138 rows;
+`temp_f` 100% non-null for all 20 BAs; range −9.9–118.9 °F (consistent with LCD,
+not seasonal proxy).
+
 ## Gap handling
 
 - Missing hours flagged in validation report when >1% of expected hours absent
-- Linear interpolation for weather gaps (Phase 1 Week 4 — NOAA join)
+- Small weather gaps: linear interpolation after LCD join (see `noaa.py`)
 
 ## Validation
 

@@ -136,7 +136,11 @@ def run_experiment(cfg: DictConfig) -> dict:
     return payload
 
 
-@hydra.main(version_base=None, config_path="../configs/experiments", config_name="reproduce")
+@hydra.main(
+    version_base=None,
+    config_path="../configs/experiments",
+    config_name="phase0_sample_1mo_reproduce",
+)
 def main(cfg: DictConfig) -> None:
     setup_logging_from_cfg(cfg)
     logger.info("Experiment config:\n%s", OmegaConf.to_yaml(cfg))

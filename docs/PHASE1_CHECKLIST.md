@@ -1,5 +1,5 @@
 # Phase 1 — Data pipeline acceptance checklist
-# Last updated: 2026-06-04
+# Last updated: 2026-06-04 · **Phase 1 signed off** (move to Phase 2)
 
 ## 1.1 EIA-930
 
@@ -16,12 +16,12 @@
 
 - [x] NOAA client + BA station map skeleton (`safegrid/data/noaa.py`)
 - [x] Cache under `data/raw/noaa/`
-- [ ] Full LCD station weighting (1–3 stations per BA) — Week 4 refinement
-- [ ] Verify real NOAA temps (many stations returned empty; seasonal proxy used)
+- [ ] Full LCD station weighting (1–3 stations per BA) — **deferred** (v1: one anchor station per BA)
+- [x] Verify real NOAA temps — LCD v2 `HourlyDryBulbTemperature` (2026-06-04: 499,138 rows, 100% non-null per BA, range −9.9–118.9 °F)
 
 ## 1.3 ERCOT zonal
 
-- [ ] `safegrid/data/ercot.py` ETL — deferred (cross-silo appendix)
+- [ ] `safegrid/data/ercot.py` ETL — **deferred** (cross-silo appendix; not required for Phase 1 gate)
 
 ## 1.4 Feature pipeline
 
@@ -33,13 +33,25 @@
 
 - [x] Train ≤ 2023-06-30, val ≤ 2023-12-31, test ≥ 2024-01-01
 - [x] Metadata: `data/processed/eia930_featured_meta.json`
-- [ ] Rolling-origin CV wired to EIA featured data (eval harness exists; experiment TBD)
+- [ ] Rolling-origin CV wired to EIA featured data — **Phase 2** (harness in `safegrid/evaluation/cv.py`)
 
 ## Phase 1 acceptance gate
 
 - [x] CLI `safegrid data build` path works end-to-end (via `make.ps1 build-data`)
 - [x] Validation report committed path documented
 - [x] Dataset card committed
-- [ ] Weather-station mapping table in dataset card (partial — hardcoded map in code)
+- [x] Weather-station mapping table in dataset card (`docs/DATASET_CARD_eia930_v1.md` § Weather)
 
-**Sign-off:** Phase 1 core ETL + features **DONE**; NOAA/ERCOT polish remains before Phase 2 deep models.
+---
+
+## Phase 1 sign-off (2026-06-04)
+
+**Status: COMPLETE** — proceed to **Phase 2** (baselines, multiseed, evaluation).
+
+| Criterion | Evidence |
+|-----------|----------|
+| EIA-930 v1 + featured parquet | 511k / 499k rows, 20 BAs, locked splits |
+| Real weather (`temp_f`) | 100% coverage all BAs; −9.9–118.9 °F (LCD, not proxy) |
+| Reproducible build | `bulk_csv` + LCD v2; see `docs/DATA_CONNECTIONS.md` |
+
+**Out of scope for Phase 1 (document as limitations):** ERCOT ETL, multi-station NOAA weighting, Dec 2024 bulk gap, rolling CV experiments.

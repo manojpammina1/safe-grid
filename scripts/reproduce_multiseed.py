@@ -16,7 +16,7 @@ def main() -> int:
     os.chdir(root)
     sys.path.insert(0, str(root))
     os.environ.setdefault("WANDB_MODE", "disabled")
-    setup_logging(run_name="multiseed_smoke")
+    setup_logging(run_name="phase0_sample_1mo_multiseed")
 
     from hydra import compose, initialize_config_dir
     from hydra.core.global_hydra import GlobalHydra
@@ -37,7 +37,7 @@ def main() -> int:
     exp_cfg_dir = str(root / "configs" / "experiments")
     with initialize_config_dir(config_dir=exp_cfg_dir, version_base=None):
         exp_cfg = compose(
-            config_name="multiseed_smoke",
+            config_name="phase0_sample_1mo_multiseed",
             overrides=["tracking.enabled=false"],
         )
     with log_step(logger, "multiseed_experiment"):

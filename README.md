@@ -75,7 +75,8 @@ Experiments are driven by Hydra configs under `configs/`:
 
 ```bash
 python scripts/build_data.py --config-name sample_1mo
-python scripts/run_experiment.py --config-name reproduce experiment.seed=42
+python scripts/run_experiment.py --config-name eia930_naive
+python scripts/run_experiment.py --config-name phase0_sample_1mo_reproduce experiment.seed=42
 ```
 
 **Logging:** All flows log progress to stdout. See [docs/LOGGING.md](docs/LOGGING.md).
@@ -90,8 +91,10 @@ Or via CLI:
 
 ```bash
 safegrid data --config sample_1mo
-safegrid experiment --config reproduce
+safegrid experiment --config eia930_naive
 ```
+
+See [docs/EXPERIMENT_NAMING.md](docs/EXPERIMENT_NAMING.md) for all config names.
 
 ---
 

@@ -1,0 +1,28 @@
+# Phase 0: 5-seed smoke on synthetic sample_1mo.parquet.
+defaults:
+  - _self_
+
+logging:
+  level: INFO
+  run_name: phase0_sample_1mo_multiseed
+
+data:
+  output_path: data/processed/sample_1mo.parquet
+  n_days: 31
+  seed: 0
+
+experiment:
+  name: phase0_sample_1mo_multiseed
+  model: seasonal_naive_168
+  seeds: [0, 1, 2, 3, 4]
+  quantiles: [0.05, 0.5, 0.95]
+
+splits:
+  train_end: "2024-01-20"
+  val_end: "2024-01-27"
+
+tracking:
+  project: safegrid-research
+  enabled: false
+
+output_dir: outputs/phase0_sample_1mo_multiseed

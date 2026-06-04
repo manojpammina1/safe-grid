@@ -1,0 +1,13 @@
+# LightGBM quantile forecaster on full featured data, single seed.
+defaults:
+  - eia930_featured_base
+  - _self_
+
+logging:
+  run_name: eia930_lightgbm
+
+experiment:
+  name: eia930_lightgbm
+  model: lightgbm_quantile
+
+output_dir: outputs/eia930_lightgbm

@@ -1,27 +1,3 @@
+# Alias for Phase 0 smoke (prefer --config-name phase0_sample_1mo_reproduce).
 defaults:
-  - _self_
-
-logging:
-  level: INFO
-  run_name: reproduce
-
-data:
-  output_path: data/processed/sample_1mo.parquet
-  n_days: 31
-  seed: 0
-
-experiment:
-  name: reproduce_smoke
-  seed: 0
-  model: seasonal_naive_168
-  quantiles: [0.05, 0.5, 0.95]
-
-splits:
-  train_end: "2024-01-20"
-  val_end: "2024-01-27"
-
-tracking:
-  project: safegrid-research
-  enabled: true
-
-output_dir: outputs/reproduce
+  - phase0_sample_1mo_reproduce

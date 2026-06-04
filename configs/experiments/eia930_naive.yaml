@@ -1,28 +1,13 @@
+# Seasonal naive (168h) on full EIA-930 featured data, single seed.
 defaults:
+  - eia930_featured_base
   - _self_
 
 logging:
-  level: INFO
   run_name: eia930_naive
 
-data:
-  output_path: data/processed/eia930_featured.parquet
-  featured: true
-
 experiment:
-  name: eia930_naive_smoke
-  seed: 0
-  seeds: null
+  name: eia930_naive
   model: seasonal_naive_168
-  quantiles: [0.05, 0.5, 0.95]
-
-# Locked Phase 1 splits (bulk archive test ends 2024-11-30)
-splits:
-  train_end: "2023-06-30"
-  val_end: "2023-12-31"
-
-tracking:
-  project: safegrid-research
-  enabled: false
 
 output_dir: outputs/eia930_naive
