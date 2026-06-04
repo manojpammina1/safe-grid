@@ -1,40 +1,5 @@
-# Main pipeline requirements for the Safe-Grid federated load-forecasting
-# notebook (final_update_feder.ipynb).
-# Pinned to ranges that have well-tested wheels on Python 3.11.
-#
-# Install via the one-click setup script:
-#     Windows:        .\setup.ps1
-#     Linux / macOS:  ./setup.sh
-#
-# Or manually inside an active venv:
-#     pip install -r requirements.txt
+# Safe-Grid v2 — core dependencies (Phase 0)
+# Install: pip install -e ".[dev,tracking]"
+# Full ML stack: pip install -e ".[all]"
 
-# Core numerics
-numpy>=1.26,<2.4
-pandas>=2.1,<2.4
-scipy>=1.11
-scikit-learn>=1.4,<1.8
-
-# Deep learning (CNN-GRU-Attention + federated training)
-tensorflow>=2.15,<2.17
-tensorflow-privacy>=0.9          # DP-SGD optimisers + RDP accountant
-
-# Time-series baselines
-statsmodels>=0.14                # ARIMA
-
-# Hyperparameter optimisation
-pyswarms>=1.3                    # Particle Swarm Optimisation
-
-# Explainability
-shap>=0.45
-
-# Plotting
-matplotlib>=3.8
-seaborn>=0.13
-
-# Manuscript automation (used by _post_run_patch.py)
-python-docx>=1.1
-
-# Jupyter kernel (so the venv powers final_update_feder.ipynb in VS Code / JupyterLab)
-jupyter>=1.0
-ipykernel>=6.29
+-e ".[dev,tracking]"

@@ -1,0 +1,4 @@
+# Default model hyperparameters — filled in Phase 2
+_target_: safegrid.models.naive.SeasonalNaive168
+
+name: seasonal_naive_168
