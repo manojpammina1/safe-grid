@@ -1,6 +1,6 @@
 param(
     [Parameter(Position = 0, Mandatory = $true)]
-    [ValidateSet("install", "test", "reproduce", "multiseed", "build-data", "autonomous", "connections", "env-check", "lint", "phase2-local", "check-cuda", "phase2-eval", "phase2-complete", "rolling-cv", "fl-smoke", "fl", "fl-all", "fl-compare", "phase3-complete", "dp-smoke", "dp-sweep", "phase4-complete", "compression-smoke", "compression-sweep", "phase5-complete")]
+    [ValidateSet("install", "test", "reproduce", "multiseed", "build-data", "autonomous", "connections", "env-check", "lint", "phase2-local", "check-cuda", "phase2-eval", "phase2-complete", "rolling-cv", "fl-smoke", "fl", "fl-all", "fl-compare", "phase3-complete", "dp-smoke", "dp-sweep", "phase4-complete", "compression-smoke", "compression-sweep", "phase5-complete", "tune-fl")]
     [string]$Target,
     [string]$Python = "",
     [int]$Seed = 0,
@@ -122,5 +122,10 @@ switch ($Target) {
         $env:WANDB_MODE = "disabled"
         $env:CUDA_VISIBLE_DEVICES = ""
         & $Python scripts/run_phase5_complete.py
+    }
+    "tune-fl" {
+        $env:WANDB_MODE = "disabled"
+        $env:CUDA_VISIBLE_DEVICES = ""
+        & $Python scripts/tune_fl_hparams.py
     }
 }

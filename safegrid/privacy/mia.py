@@ -15,8 +15,10 @@ def _per_sample_loss(
     x: np.ndarray,
     y: np.ndarray,
     base: np.ndarray,
+    *,
+    scaler=None,
 ) -> np.ndarray:
-    pred = model.predict_arrays(x, base)
+    pred = model.predict_arrays(x, base, scaler=scaler)
     return np.abs(y - pred)
 
 
@@ -31,6 +33,7 @@ def loss_based_mia(
     *,
     max_samples: int = 2000,
     seed: int = 0,
+    scaler=None,
 ) -> dict[str, Any]:
     """Score = negative loss (members should have lower loss). Returns AUC and summaries."""
     rng = np.random.default_rng(seed)
@@ -45,8 +48,8 @@ def loss_based_mia(
     mx, my, mb = _subsample(member_x, member_y, member_base)
     nx, ny, nb = _subsample(nonmember_x, nonmember_y, nonmember_base)
 
-    member_scores = -_per_sample_loss(model, mx, my, mb)
-    nonmember_scores = -_per_sample_loss(model, nx, ny, nb)
+    member_scores = -_per_sample_loss(model, mx, my, mb, scaler=scaler)
+    nonmember_scores = -_per_sample_loss(model, nx, ny, nb, scaler=scaler)
 
     y_true = np.concatenate([np.ones(len(member_scores)), np.zeros(len(nonmember_scores))])
     scores = np.concatenate([member_scores, nonmember_scores])
@@ -54,8 +57,8 @@ def loss_based_mia(
     auc = _roc_auc(y_true, scores)
     return {
         "auc": auc,
-        "member_loss_mae": float(mae(my, model.predict_arrays(mx, mb))),
-        "nonmember_loss_mae": float(mae(ny, model.predict_arrays(nx, nb))),
+        "member_loss_mae": float(mae(my, model.predict_arrays(mx, mb, scaler=scaler))),
+        "nonmember_loss_mae": float(mae(ny, model.predict_arrays(nx, nb, scaler=scaler))),
         "n_member": int(len(member_scores)),
         "n_nonmember": int(len(nonmember_scores)),
         "attack": "loss_based",
@@ -80,6 +83,7 @@ def mia_for_client(
         arrays.base_val,
         max_samples=max_samples,
         seed=seed,
+        scaler=arrays.scaler,
     )
 
 
@@ -110,8 +114,8 @@ def pooled_mia(
 
         mx, my, mb = _take(arrays.x_train, arrays.y_train, arrays.base_train)
         nx, ny, nb = _take(arrays.x_val, arrays.y_val, arrays.base_val)
-        ms = -_per_sample_loss(m, mx, my, mb)
-        ns = -_per_sample_loss(m, nx, ny, nb)
+        ms = -_per_sample_loss(m, mx, my, mb, scaler=arrays.scaler)
+        ns = -_per_sample_loss(m, nx, ny, nb, scaler=arrays.scaler)
         all_true.extend([1.0] * len(ms) + [0.0] * len(ns))
         all_scores.extend(ms.tolist() + ns.tolist())
 

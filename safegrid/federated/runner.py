@@ -45,7 +45,13 @@ def run_local_baselines(
     models: dict[str, FedResidualMLP] = {}
     for ba, arrays in clients.items():
         m = FedResidualMLP(len(arrays.feature_cols), hidden=hidden, device=device)
-        m.fit_arrays(arrays.x_train, arrays.y_train, arrays.base_train, config=train_cfg)
+        m.fit_arrays(
+            arrays.x_train,
+            arrays.y_train,
+            arrays.base_train,
+            config=train_cfg,
+            scaler=arrays.scaler,
+        )
         models[ba] = m
     return models
 
@@ -58,16 +64,15 @@ def run_centralized_mlp(
     train_cfg: TrainConfig,
     seed: int,
 ) -> dict[str, FedResidualMLP]:
-    """Train one global MLP on pooled train data; evaluate per BA."""
+    """Train one global MLP on per-BA-normalized pooled residuals; evaluate per BA."""
     import numpy as np
 
     set_seed(seed)
-    x = np.concatenate([c.x_train for c in clients.values()])
-    y = np.concatenate([c.y_train for c in clients.values()])
-    base = np.concatenate([c.base_train for c in clients.values()])
-    n_feat = next(iter(clients.values())).feature_cols
-    model = FedResidualMLP(len(n_feat), hidden=hidden, device=device)
-    model.fit_arrays(x, y, base, config=train_cfg)
+    x_norm = np.concatenate([c.scaler.norm_x(c.x_train) for c in clients.values()])
+    r_norm = np.concatenate([c.scaler.norm_r(c.y_train, c.base_train) for c in clients.values()])
+    n_feat = len(next(iter(clients.values())).feature_cols)
+    model = FedResidualMLP(n_feat, hidden=hidden, device=device)
+    model.fit_normalized_arrays(x_norm, r_norm, config=train_cfg)
     return {ba: model for ba in clients}
 
 

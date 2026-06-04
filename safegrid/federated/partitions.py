@@ -9,6 +9,7 @@ import pandas as pd
 
 from safegrid.data.builder import chronological_splits
 from safegrid.federated.features import resolve_feature_cols
+from safegrid.federated.scaling import ResidualScaler
 
 
 def ensure_demand_forecast(df: pd.DataFrame) -> pd.DataFrame:
@@ -52,6 +53,7 @@ class ClientArrays:
     base_test: np.ndarray
     feature_cols: list[str]
     n_train: int
+    scaler: ResidualScaler
 
 
 def _to_arrays(
@@ -100,6 +102,7 @@ def build_client_arrays(
     )
     x_val, y_val, base_val = _to_arrays(val_df, feats, max_rows=max_eval_rows, seed=seed + 1)
     x_test, y_test, base_test = _to_arrays(test_df, feats, max_rows=max_eval_rows, seed=seed + 2)
+    scaler = ResidualScaler.fit(x_train, y_train, base_train)
 
     return ClientArrays(
         ba_id=ba_id,
@@ -114,6 +117,7 @@ def build_client_arrays(
         base_test=base_test,
         feature_cols=feats,
         n_train=len(x_train),
+        scaler=scaler,
     )
 
 

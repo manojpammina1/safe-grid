@@ -23,7 +23,7 @@ fl:
 
 privacy:
   enabled: true
-  clip_norm: 1.0
+  clip_norm: 2.0
   target_delta: 1.0e-5
   noise_multiplier: 0.0
   run_sweep: true

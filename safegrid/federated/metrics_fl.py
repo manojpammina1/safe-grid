@@ -29,7 +29,7 @@ def evaluate_clients(
             x, y, base = arrays.x_val, arrays.y_val, arrays.base_val
         else:
             x, y, base = arrays.x_test, arrays.y_test, arrays.base_test
-        pred = model.predict_arrays(x, base)
+        pred = model.predict_arrays(x, base, scaler=arrays.scaler)
         per_ba[ba] = compute_all_point_metrics(y, pred)
         y_all.append(y)
         p_all.append(pred)

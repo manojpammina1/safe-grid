@@ -43,7 +43,7 @@ python scripts/run_phase2_complete.py   # all of the above + optional NHITS
 
 ## Phase 2 sign-off
 
-**Status: COMPLETE** (core baselines + full eval protocol on EIA featured data).
+**Status: PARTIAL** — core tree baselines + eval protocol complete; **Week-8 deep baseline decision pending** (see [WEEK8_DECISION.md](WEEK8_DECISION.md)).
 
 | Gate | Evidence |
 |------|----------|

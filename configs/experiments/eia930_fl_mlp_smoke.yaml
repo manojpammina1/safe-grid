@@ -30,7 +30,7 @@ fl:
   num_rounds: 2
   local_epochs: 1
   batch_size: 128
-  lr: 0.001
+  lr: 0.01
   fraction_fit: 1.0
   fraction_evaluate: 1.0
   min_fit_clients: 2

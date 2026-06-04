@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
@@ -10,6 +11,9 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 
 from safegrid.evaluation.metrics import compute_all_point_metrics, mae
+
+if TYPE_CHECKING:
+    from safegrid.federated.scaling import ResidualScaler
 
 
 def parameter_bytes(arrays: list[np.ndarray]) -> int:
@@ -56,7 +60,7 @@ class TrainConfig:
 
 
 class FedResidualMLP:
-    """PyTorch residual forecaster: y_hat = demand_forecast + MLP(x)."""
+    """PyTorch residual forecaster: y_hat = demand_forecast + MLP(norm_x) in scaled residual space."""
 
     name = "fed_residual_mlp"
 
@@ -86,14 +90,23 @@ class FedResidualMLP:
         *,
         global_params: list[np.ndarray] | None = None,
         config: TrainConfig | None = None,
+        scaler: ResidualScaler | None = None,
     ) -> float:
         cfg = config or TrainConfig()
         self.model.train()
-        ds = TensorDataset(
-            torch.tensor(x, dtype=torch.float32),
-            torch.tensor(y, dtype=torch.float32),
-            torch.tensor(base, dtype=torch.float32),
-        )
+        if scaler is not None:
+            x_in = scaler.norm_x(x)
+            r_tgt = scaler.norm_r(y, base)
+            ds = TensorDataset(
+                torch.tensor(x_in, dtype=torch.float32),
+                torch.tensor(r_tgt, dtype=torch.float32),
+            )
+        else:
+            ds = TensorDataset(
+                torch.tensor(x, dtype=torch.float32),
+                torch.tensor(y, dtype=torch.float32),
+                torch.tensor(base, dtype=torch.float32),
+            )
         loader = DataLoader(ds, batch_size=cfg.batch_size, shuffle=True)
         opt = torch.optim.Adam(self.model.parameters(), lr=cfg.lr)
         global_tensors = None
@@ -104,14 +117,21 @@ class FedResidualMLP:
 
         last_loss = 0.0
         for _ in range(cfg.local_epochs):
-            for xb, yb, bb in loader:
-                xb = xb.to(self.device)
-                yb = yb.to(self.device)
-                bb = bb.to(self.device)
+            for batch in loader:
                 opt.zero_grad()
-                residual = self.model(xb)
-                pred = bb + residual
-                loss = nn.functional.mse_loss(pred, yb)
+                if scaler is not None:
+                    xb, rb = batch
+                    xb = xb.to(self.device)
+                    rb = rb.to(self.device)
+                    pred_r = self.model(xb)
+                    loss = nn.functional.mse_loss(pred_r, rb)
+                else:
+                    xb, yb, bb = batch
+                    xb = xb.to(self.device)
+                    yb = yb.to(self.device)
+                    bb = bb.to(self.device)
+                    pred = bb + self.model(xb)
+                    loss = nn.functional.mse_loss(pred, yb)
                 if global_tensors is not None:
                     prox = 0.0
                     for local_w, global_w in zip(self.model.parameters(), global_tensors):
@@ -122,23 +142,72 @@ class FedResidualMLP:
                 last_loss = float(loss.detach().cpu())
         return last_loss
 
+    def fit_normalized_arrays(
+        self,
+        x_norm: np.ndarray,
+        r_norm: np.ndarray,
+        *,
+        global_params: list[np.ndarray] | None = None,
+        config: TrainConfig | None = None,
+    ) -> float:
+        """Train on pre-normalized pooled data (centralized multi-BA)."""
+        cfg = config or TrainConfig()
+        self.model.train()
+        ds = TensorDataset(
+            torch.tensor(x_norm, dtype=torch.float32),
+            torch.tensor(r_norm, dtype=torch.float32),
+        )
+        loader = DataLoader(ds, batch_size=cfg.batch_size, shuffle=True)
+        opt = torch.optim.Adam(self.model.parameters(), lr=cfg.lr)
+        global_tensors = None
+        if global_params is not None and cfg.proximal_mu > 0:
+            global_tensors = [
+                torch.tensor(p, dtype=torch.float32, device=self.device) for p in global_params
+            ]
+        last_loss = 0.0
+        for _ in range(cfg.local_epochs):
+            for xb, rb in loader:
+                xb = xb.to(self.device)
+                rb = rb.to(self.device)
+                opt.zero_grad()
+                loss = nn.functional.mse_loss(self.model(xb), rb)
+                if global_tensors is not None:
+                    prox = sum(
+                        torch.sum((lw - gw) ** 2)
+                        for lw, gw in zip(self.model.parameters(), global_tensors, strict=True)
+                    )
+                    loss = loss + (cfg.proximal_mu / 2.0) * prox
+                loss.backward()
+                opt.step()
+                last_loss = float(loss.detach().cpu())
+        return last_loss
+
     def predict_arrays(
         self,
         x: np.ndarray,
         base: np.ndarray,
+        *,
+        scaler: ResidualScaler | None = None,
     ) -> np.ndarray:
         self.model.eval()
         with torch.no_grad():
-            xt = torch.tensor(x, dtype=torch.float32, device=self.device)
-            residual = self.model(xt).cpu().numpy()
-        return base + residual
+            if scaler is not None:
+                x_n = torch.tensor(scaler.norm_x(x), dtype=torch.float32, device=self.device)
+                r_norm = self.model(x_n).cpu().numpy()
+                residual = scaler.denorm_r(r_norm)
+            else:
+                xt = torch.tensor(x, dtype=torch.float32, device=self.device)
+                residual = self.model(xt).cpu().numpy()
+            return base + residual
 
     def evaluate_arrays(
         self,
         x: np.ndarray,
         y: np.ndarray,
         base: np.ndarray,
+        *,
+        scaler: ResidualScaler | None = None,
     ) -> tuple[float, dict[str, float]]:
-        pred = self.predict_arrays(x, base)
+        pred = self.predict_arrays(x, base, scaler=scaler)
         metrics = compute_all_point_metrics(y, pred)
         return mae(y, pred), metrics

@@ -66,6 +66,7 @@ class LoadForecastClient(NumPyClient):
             self.arrays.base_train,
             global_params=self._global_params,
             config=train_cfg,
+            scaler=self.arrays.scaler,
         )
         out_params = self.model.get_parameters()
         if self.mode == "ditto":
@@ -85,6 +86,7 @@ class LoadForecastClient(NumPyClient):
                 self.arrays.base_train,
                 global_params=self._global_params,
                 config=personal_cfg,
+                scaler=self.arrays.scaler,
             )
             out_params = self.model.get_parameters()
             self._local_params = [p.copy() for p in out_params]
@@ -111,6 +113,7 @@ class LoadForecastClient(NumPyClient):
             self.arrays.x_test,
             self.arrays.y_test,
             self.arrays.base_test,
+            scaler=self.arrays.scaler,
         )
         metrics["ba_id"] = self.ba_id
         metrics["mae"] = metrics["mae"]

@@ -30,6 +30,7 @@ def test_build_all_clients_two_bas():
     assert len(ba.feature_cols) == len(default_forecast_safe_features(df.columns))
     assert ba.x_train.shape[1] == len(ba.feature_cols)
     assert ba.x_test.shape[0] > 0
+    assert ba.scaler.feat_mean.shape[0] == len(ba.feature_cols)
 
 
 def test_list_bas_subset():

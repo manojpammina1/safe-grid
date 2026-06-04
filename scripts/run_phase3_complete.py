@@ -33,11 +33,8 @@ def _run_multiseed() -> None:
 
 def main() -> int:
     fedavg_metrics = ROOT / "outputs" / "eia930_fl_mlp_fedavg" / "fl_metrics.json"
-    if not fedavg_metrics.exists():
-        print("Running full FedAvg (local + centralized + federated)...")
-        _run_fl(["--config-name", "eia930_fl_mlp_fedavg"])
-    else:
-        print(f"Skip FedAvg full run (exists): {fedavg_metrics}")
+    print("Running full FedAvg (tuned lr=0.01, local_epochs=3)...")
+    _run_fl(["--config-name", "eia930_fl_mlp_fedavg"])
 
     for label, args in RUNS:
         if label == "fedavg_multiseed":
