@@ -1,6 +1,10 @@
 defaults:
   - _self_
 
+logging:
+  level: INFO
+  run_name: reproduce
+
 data:
   output_path: data/processed/sample_1mo.parquet
   n_days: 31

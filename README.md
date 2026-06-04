@@ -46,10 +46,10 @@ scripts/                   # build_data, run_experiment, reproduce
 tests/                     # unit tests (CI)
 docs/PHASE0_VENUE_SCAN.md  # Week 1 venue + toolchain scan
 
-# v1 reference (preserved)
-final_update_feder.ipynb   # Original TensorFlow notebook
-dataset_alignment.py       # Victoria / Household / Panama loaders
-data/aligned/              # Pre-aligned daily CSVs
+# v1 reference (archived under legacy/)
+legacy/v1_notebook/        # Original TensorFlow notebook
+legacy/v1_code/            # dataset_alignment.py, _post_run_patch.py
+legacy/v1_data/aligned/    # Victoria / Household / Panama daily CSVs
 ```
 
 ---
@@ -78,6 +78,14 @@ python scripts/build_data.py --config-name sample_1mo
 python scripts/run_experiment.py --config-name reproduce experiment.seed=42
 ```
 
+**Logging:** All flows log progress to stdout. See [docs/LOGGING.md](docs/LOGGING.md).
+
+```powershell
+$env:LOG_LEVEL = "DEBUG"
+$env:LOG_TO_FILE = "1"
+.\make.ps1 build-data -DataConfig eia930_smoke
+```
+
 Or via CLI:
 
 ```bash
@@ -89,21 +97,34 @@ safegrid experiment --config reproduce
 
 ## v1 reproduction (legacy notebook)
 
-The original federated framework (TensorFlow, Victoria/Household/Panama daily data) remains at the repo root. See the notebook section in git history or run:
+The original federated framework (TensorFlow, Victoria/Household/Panama daily data) lives under `legacy/`. See [legacy/README.md](legacy/README.md).
 
 ```powershell
 .\setup.ps1
-jupyter notebook final_update_feder.ipynb
-python _post_run_patch.py
+jupyter notebook legacy/v1_notebook/final_update_feder.ipynb
+python legacy/v1_code/_post_run_patch.py
 ```
+
+---
+
+## Data connections (EIA / NOAA)
+
+```powershell
+.\make.ps1 connections
+```
+
+| Key | Required for default build? | Role |
+|-----|---------------------------|------|
+| `EIA_API_KEY` | **No** (`source: bulk_csv`) | EIA Open Data API v2 when `source: api` |
+| `NOAA_API_TOKEN` | **No** (LCD v2 CSV is primary) | CDO v2 token check; optional for hourly JSON fallback |
 
 ---
 
 ## Timeline
 
-20-week plan targeting **IEEE Transactions on Smart Grid**. Current phase: **0 (Infrastructure)**.
+20-week plan targeting **IEEE Transactions on Smart Grid**. Current phase: **1–2 (data + baselines)**.
 
-Deferred ideas → [paper2_ideas.md](paper2_ideas.md)
+Deferred ideas → [legacy/v1_results/paper2_ideas.md](legacy/v1_results/paper2_ideas.md)
 
 ---
 

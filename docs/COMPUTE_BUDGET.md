@@ -46,7 +46,6 @@ CPU-only paths (EIA ETL, metrics, conformal) run locally without GPU budget.
 
 - [ ] I confirm compute capacity is available or pre-purchased for ≥300 GPU-hours before Phase 2 baseline training begins.
 
-**Signed off by:** _______________  
-**Date:** _______________
-
+**Signed off by:** ___Sai Kalyani____________  
+**Date:** ___6/4/2026____________
 > Phase 0 code work can finish before this box is checked, but **Phase 1 ETL should not start until Steps 1–7 in [PHASE0_CHECKLIST.md](PHASE0_CHECKLIST.md) are done**, and Phase 2 should not start until compute is confirmed here.

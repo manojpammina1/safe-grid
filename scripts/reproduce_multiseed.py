@@ -6,12 +6,17 @@ import os
 import sys
 from pathlib import Path
 
+from safegrid.config.logging_config import get_logger, log_step, setup_logging
+
+logger = get_logger("scripts.reproduce_multiseed")
+
 
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     os.chdir(root)
     sys.path.insert(0, str(root))
     os.environ.setdefault("WANDB_MODE", "disabled")
+    setup_logging(run_name="multiseed_smoke")
 
     from hydra import compose, initialize_config_dir
     from hydra.core.global_hydra import GlobalHydra
@@ -19,11 +24,14 @@ def main() -> int:
     from scripts.build_data import main_with_cfg as build_with_cfg
     from scripts.run_experiment import run_experiment
 
+    logger.info("Multi-seed smoke pipeline started")
+
     GlobalHydra.instance().clear()
     data_cfg_dir = str(root / "configs" / "data")
     with initialize_config_dir(config_dir=data_cfg_dir, version_base=None):
         data_cfg = compose(config_name="sample_1mo")
-    build_with_cfg(data_cfg)
+    with log_step(logger, "build_data"):
+        build_with_cfg(data_cfg)
 
     GlobalHydra.instance().clear()
     exp_cfg_dir = str(root / "configs" / "experiments")
@@ -32,8 +40,10 @@ def main() -> int:
             config_name="multiseed_smoke",
             overrides=["tracking.enabled=false"],
         )
-    run_experiment(exp_cfg)
-    print("Multi-seed smoke complete (5 seeds)")
+    with log_step(logger, "multiseed_experiment"):
+        run_experiment(exp_cfg)
+
+    logger.info("Multi-seed smoke complete (5 seeds)")
     return 0
 
 

@@ -1,0 +1,8 @@
+defaults:
+  - eia930_naive
+
+experiment:
+  name: eia930_naive_multiseed
+  seeds: [0, 1, 2, 3, 4]
+
+output_dir: outputs/eia930_naive_multiseed

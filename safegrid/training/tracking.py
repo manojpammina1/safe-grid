@@ -6,6 +6,9 @@ from contextlib import contextmanager
 from typing import Any, Iterator
 
 from safegrid.config.env import load_dotenv, wandb_settings
+from safegrid.config.logging_config import get_logger
+
+logger = get_logger("training.tracking")
 
 
 @contextmanager
@@ -24,12 +27,14 @@ def wandb_run(
         enabled = settings["mode"] != "disabled"
 
     if not enabled:
+        logger.debug("W&B disabled for run %s", name)
         yield _NoOpRun(config or {})
         return
 
     try:
         import wandb
     except ImportError:
+        logger.warning("wandb not installed; using no-op run")
         yield _NoOpRun(config or {})
         return
 
@@ -48,10 +53,18 @@ def wandb_run(
         init_kwargs["entity"] = entity
 
     run = wandb.init(**init_kwargs)
+    logger.info(
+        "W&B run started: project=%s entity=%s name=%s mode=%s",
+        project,
+        entity,
+        name,
+        mode,
+    )
     try:
         yield run
     finally:
         run.finish()
+        logger.debug("W&B run finished: %s", name)
 
 
 class _NoOpRun:

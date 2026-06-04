@@ -4,8 +4,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from safegrid.config.logging_config import get_logger, log_progress
 from safegrid.evaluation.stats import mean_std_across_seeds
 from safegrid.training.trainer import TrainResult, run_single_experiment
+
+logger = get_logger("evaluation.multiseed")
 
 
 @dataclass
@@ -59,8 +62,10 @@ def run_multiseed_experiment(
     **kwargs,
 ) -> MultiSeedResult:
     """Run the same experiment across multiple seeds and aggregate."""
+    logger.info("Multi-seed run: %s seeds", len(seeds))
     per_seed: list[TrainResult] = []
-    for seed in seeds:
+    for i, seed in enumerate(seeds, start=1):
+        log_progress(logger, i, len(seeds), f"seed={seed}")
         model = model_factory()
         result = run_single_experiment(
             model=model,
@@ -72,6 +77,8 @@ def run_multiseed_experiment(
         )
         per_seed.append(result)
 
+    summary = aggregate_metrics(per_seed)
+    logger.info("Multi-seed aggregate: %s", summary)
     return MultiSeedResult(
         seeds=list(seeds),
         per_seed=per_seed,

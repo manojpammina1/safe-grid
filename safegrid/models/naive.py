@@ -42,6 +42,23 @@ class SameHourYesterday(BaseForecaster):
         return X[self.demand_col].to_numpy(dtype=float)
 
 
+class EIADayAheadForecast(BaseForecaster):
+    """Operational anchor: EIA published day-ahead demand forecast."""
+
+    name = "eia_day_ahead"
+
+    def __init__(self, forecast_col: str = "demand_forecast"):
+        self.forecast_col = forecast_col
+
+    def fit(self, X: pd.DataFrame, y: pd.Series) -> "EIADayAheadForecast":
+        return self
+
+    def predict(self, X: pd.DataFrame) -> np.ndarray:
+        if self.forecast_col not in X.columns:
+            raise KeyError(f"Missing column {self.forecast_col}")
+        return X[self.forecast_col].to_numpy(dtype=float)
+
+
 class EmpiricalResidualQuantileWrapper(BaseForecaster):
     """Wrap a point forecaster with empirical residual quantiles from training."""
 

@@ -3,6 +3,10 @@ data:
   n_days: 31
   seed: 0
 
+logging:
+  level: INFO
+  run_name: multiseed_smoke
+
 experiment:
   name: multiseed_smoke
   model: seasonal_naive_168

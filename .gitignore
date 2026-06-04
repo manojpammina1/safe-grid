@@ -24,6 +24,9 @@ data/processed/
 outputs/
 wandb/
 
+# Run logs (optional file logging via LOG_TO_FILE=1)
+logs/
+
 # Secrets — never commit
 .env
 
@@ -31,7 +34,7 @@ wandb/
 *.h5
 *.keras
 
-# Local manuscript build artefacts (regenerate via _post_run_patch.py)
+# Local manuscript build artefacts (regenerate via legacy/v1_code/_post_run_patch.py)
 manuscript_v5_final.docx.tmp
 ~$manuscript_v4.docx
 ~$manuscript_v5_final.docx
@@ -40,3 +43,7 @@ manuscript_v5_final.docx.tmp
 .vscode/
 .idea/
 *.swp
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,5 @@
+# Shared logging defaults — override via env (LOG_LEVEL, LOG_TO_FILE) or Hydra overrides
+level: INFO
+dir: logs
+file: null
+run_name: safegrid

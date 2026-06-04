@@ -7,11 +7,14 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
+from safegrid.config.logging_config import get_logger
 from safegrid.evaluation.conformal import SplitConformalPredictor
 from safegrid.evaluation.metrics import compute_all_point_metrics, coverage, pinball_loss_multi
 from safegrid.models.base import BaseForecaster
 from safegrid.training.seeds import set_seed
 from safegrid.training.tracking import wandb_run
+
+logger = get_logger("training.trainer")
 
 
 @dataclass
@@ -35,6 +38,14 @@ def run_single_experiment(
 ) -> TrainResult:
     set_seed(seed)
     quantiles = quantiles or [0.1, 0.5, 0.9]
+    logger.info(
+        "Training %s seed=%s (train=%s val=%s test=%s rows)",
+        model.name,
+        seed,
+        len(train_df),
+        len(val_df),
+        len(test_df),
+    )
 
     if feature_cols is None:
         feature_cols = [c for c in train_df.columns if c not in (target_col, "timestamp", "ba_id")]
@@ -69,4 +80,13 @@ def run_single_experiment(
     ) as run:
         run.log({**metrics, "conformal_coverage": cov})
 
+    logger.info(
+        "%s seed=%s: mae=%.2f rmse=%.2f r2=%.3f coverage=%.3f",
+        model.name,
+        seed,
+        metrics["mae"],
+        metrics["rmse"],
+        metrics["r2"],
+        cov,
+    )
     return TrainResult(metrics=metrics, conformal_coverage=cov, seed=seed)

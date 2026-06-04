@@ -1,0 +1,9 @@
+defaults:
+  - eia930_naive
+
+experiment:
+  name: eia930_day_ahead_multiseed
+  model: eia_day_ahead
+  seeds: [0, 1, 2, 3, 4]
+
+output_dir: outputs/eia930_day_ahead_multiseed

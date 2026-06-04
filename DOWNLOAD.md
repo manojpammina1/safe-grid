@@ -4,9 +4,9 @@ The three smart-grid datasets used in this project are hosted by Kaggle, UCI,
 and Mendeley respectively. They are **not** included in this repository
 because (a) the Kaggle datasets have redistribution restrictions and (b)
 the UCI Household file alone is 133 MB. The notebook reads the
-**pre-aligned daily CSVs** in `data/aligned/` (bundled, ~1.2 MB total) and
+**pre-aligned daily CSVs** in `legacy/v1_data/aligned/` (bundled, ~1.2 MB total) and
 does not need the raw files for routine reproduction. Raw files are only
-required if you want to regenerate `data/aligned/*.csv` via
+required if you want to regenerate `legacy/v1_data/aligned/*.csv` via
 `align_all(overwrite=True)`.
 
 If you do want the raw sources, follow the steps below.
@@ -32,7 +32,7 @@ After placing the files, regenerate the aligned daily CSVs:
 python -c "from dataset_alignment import align_all; align_all(overwrite=True)"
 ```
 
-This rewrites `data/aligned/{victoria,household,panama}_daily.csv`.
+This rewrites `legacy/v1_data/aligned/{victoria,household,panama}_daily.csv`.
 
 ---
 
@@ -187,7 +187,7 @@ respective licenses:
 | Panama short-term load (Mendeley DOI: 10.17632/byx7sztj59.1) | Madrigal et al. (2021); cite the Mendeley DOI when used. |
 
 This repository redistributes only the **derived daily aggregates** in
-`data/aligned/`, which are transformations of the raw sources and not the
+`legacy/v1_data/aligned/`, which are transformations of the raw sources and not the
 raw files themselves.
 
 ---
