@@ -1,0 +1,14 @@
+# N-HiTS GPU smoke (3 BAs, 50 steps). Requires: pip install -e ".[ml]"
+defaults:
+  - eia930_featured_base
+  - _self_
+
+logging:
+  run_name: eia930_nhits_smoke
+
+experiment:
+  name: eia930_nhits_smoke
+  model: nhits_smoke
+  seed: 0
+
+output_dir: outputs/eia930_nhits_smoke

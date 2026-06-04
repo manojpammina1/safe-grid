@@ -1,0 +1,18 @@
+defaults:
+  - eia930_fl_mlp_fedavg
+  - _self_
+
+logging:
+  run_name: eia930_fl_mlp_ditto
+
+experiment:
+  name: eia930_fl_mlp_ditto
+
+output_dir: outputs/eia930_fl_mlp_ditto
+
+fl:
+  strategy: ditto
+  ditto_lambda: 0.05
+  ditto_local_epochs: 1
+  regimes:
+    - federated

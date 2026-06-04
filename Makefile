@@ -1,7 +1,8 @@
-.PHONY: install test reproduce multiseed figures lint env-check clean
+.PHONY: install test reproduce multiseed build-data figures lint env-check clean
 
 PYTHON ?= python
 SEED ?= 0
+DATA_CONFIG ?= sample_1mo
 
 install:
 	$(PYTHON) -m pip install -e ".[dev,tracking]"
@@ -14,6 +15,9 @@ reproduce:
 
 multiseed:
 	WANDB_MODE=disabled $(PYTHON) scripts/reproduce_multiseed.py
+
+build-data:
+	$(PYTHON) scripts/build_data.py --config-name $(DATA_CONFIG)
 
 env-check:
 	@test -f .env || (echo "Copy .env.example to .env and fill in keys." && exit 1)

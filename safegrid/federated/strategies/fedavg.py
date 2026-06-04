@@ -1,1 +1,1 @@
-# Phase 3
+"""Use safegrid.federated.strategies.build_strategy('fedavg')."""

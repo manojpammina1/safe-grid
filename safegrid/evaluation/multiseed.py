@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 
-from safegrid.config.logging_config import get_logger, log_progress
+from safegrid.config.logging_config import get_logger, log_progress, log_step
 from safegrid.evaluation.stats import mean_std_across_seeds
 from safegrid.training.trainer import TrainResult, run_single_experiment
 
@@ -64,21 +65,24 @@ def run_multiseed_experiment(
     """Run the same experiment across multiple seeds and aggregate."""
     logger.info("Multi-seed run: %s seeds", len(seeds))
     per_seed: list[TrainResult] = []
+    t0 = time.perf_counter()
     for i, seed in enumerate(seeds, start=1):
         log_progress(logger, i, len(seeds), f"seed={seed}")
-        model = model_factory()
-        result = run_single_experiment(
-            model=model,
-            train_df=train_df,
-            val_df=val_df,
-            test_df=test_df,
-            seed=seed,
-            **kwargs,
-        )
-        per_seed.append(result)
+        with log_step(logger, "multiseed_seed", seed=seed, index=f"{i}/{len(seeds)}"):
+            model = model_factory(seed)
+            result = run_single_experiment(
+                model=model,
+                train_df=train_df,
+                val_df=val_df,
+                test_df=test_df,
+                seed=seed,
+                **kwargs,
+            )
+            per_seed.append(result)
 
+    elapsed = time.perf_counter() - t0
     summary = aggregate_metrics(per_seed)
-    logger.info("Multi-seed aggregate: %s", summary)
+    logger.info("Multi-seed aggregate (%.1fs total): %s", elapsed, summary)
     return MultiSeedResult(
         seeds=list(seeds),
         per_seed=per_seed,

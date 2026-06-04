@@ -77,21 +77,47 @@ def setup_logging(
     root.info("Safe-Grid logging initialized (level=%s)", level_name)
 
 
-def setup_logging_from_cfg(cfg: Any | None) -> None:
-    """Initialize logging from a Hydra DictConfig `logging` block (optional)."""
+def setup_logging_from_cfg(cfg: Any | None) -> str | None:
+    """Initialize logging from a Hydra DictConfig `logging` block (optional).
+
+    Returns path to log file if file logging is enabled, else None.
+    """
     if cfg is None:
         setup_logging()
-        return
+        return _active_log_file()
+
     block = cfg.get("logging") if hasattr(cfg, "get") else None
     if block is None:
         setup_logging()
-        return
+        return _active_log_file()
+
+    to_file = block.get("to_file", False)
+    if str(os.environ.get("LOG_TO_FILE", "")).lower() in ("1", "true", "yes"):
+        to_file = True
+
+    log_file = block.get("file")
+    if to_file and not log_file:
+        log_dir = Path(block.get("dir") or os.environ.get("LOG_DIR", "logs"))
+        log_dir.mkdir(parents=True, exist_ok=True)
+        stamp = time.strftime("%Y%m%d_%H%M%S")
+        run_name = block.get("run_name") or "safegrid"
+        log_file = str(log_dir / f"{run_name}_{stamp}.log")
+
     setup_logging(
         level=block.get("level"),
-        log_file=block.get("file"),
+        log_file=log_file,
         log_dir=block.get("dir"),
         run_name=block.get("run_name"),
     )
+    return _active_log_file()
+
+
+def _active_log_file() -> str | None:
+    root = logging.getLogger("safegrid")
+    for h in root.handlers:
+        if isinstance(h, logging.FileHandler):
+            return h.baseFilename
+    return None
 
 
 def get_logger(name: str) -> logging.Logger:

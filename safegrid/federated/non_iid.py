@@ -1,1 +1,1 @@
-# Phase 3 — Wasserstein + temporal pattern distance
+"""Non-IID summaries: see safegrid.federated.metrics_fl.non_iid_demand_stats."""

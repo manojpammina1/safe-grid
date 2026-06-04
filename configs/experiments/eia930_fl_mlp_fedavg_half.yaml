@@ -1,0 +1,20 @@
+# FedAvg with 50% client participation (10 of 20 BAs per round).
+defaults:
+  - eia930_fl_mlp_fedavg
+  - _self_
+
+logging:
+  run_name: eia930_fl_mlp_fedavg_half
+
+experiment:
+  name: eia930_fl_mlp_fedavg_half
+
+output_dir: outputs/eia930_fl_mlp_fedavg_half
+
+fl:
+  strategy: fedavg
+  fraction_fit: 0.5
+  min_fit_clients: 10
+  min_available_clients: 20
+  regimes:
+    - federated

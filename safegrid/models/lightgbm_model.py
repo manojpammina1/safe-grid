@@ -5,7 +5,10 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from safegrid.config.logging_config import get_logger, log_step
 from safegrid.models.base import BaseForecaster
+
+logger = get_logger("models.lightgbm")
 
 
 class LightGBMQuantileForecaster(BaseForecaster):
@@ -43,20 +46,31 @@ class LightGBMQuantileForecaster(BaseForecaster):
             ) from exc
 
         Xn = X.select_dtypes(include=["number"]).fillna(0.0)
-        for q in self.quantiles:
-            model = lgb.LGBMRegressor(
-                objective="quantile",
-                alpha=q,
-                n_estimators=self.n_estimators,
-                learning_rate=self.learning_rate,
-                num_leaves=self.num_leaves,
-                subsample=self.subsample,
-                colsample_bytree=self.colsample_bytree,
-                random_state=self.random_state,
-                verbose=-1,
-            )
-            model.fit(Xn, y)
-            self._models[q] = model
+        n_features = Xn.shape[1]
+        logger.info(
+            "LightGBM fit: rows=%s features=%s trees=%s quantiles=%s device=cpu",
+            len(Xn),
+            n_features,
+            self.n_estimators,
+            self.quantiles,
+        )
+        for i, q in enumerate(self.quantiles, start=1):
+            with log_step(logger, "lgbm_fit_quantile", quantile=q, index=f"{i}/{len(self.quantiles)}"):
+                model = lgb.LGBMRegressor(
+                    objective="quantile",
+                    alpha=q,
+                    n_estimators=self.n_estimators,
+                    learning_rate=self.learning_rate,
+                    num_leaves=self.num_leaves,
+                    subsample=self.subsample,
+                    colsample_bytree=self.colsample_bytree,
+                    random_state=self.random_state,
+                    n_jobs=-1,
+                    verbose=-1,
+                )
+                model.fit(Xn, y)
+                self._models[q] = model
+        logger.info("LightGBM fit complete (%s models)", len(self._models))
         return self
 
     def predict(self, X: pd.DataFrame) -> np.ndarray:

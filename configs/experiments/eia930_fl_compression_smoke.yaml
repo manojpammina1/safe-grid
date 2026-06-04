@@ -1,0 +1,28 @@
+# 2-BA compression smoke: dense + magnitude + top-k.
+defaults:
+  - eia930_fl_mlp_smoke
+  - _self_
+
+logging:
+  run_name: eia930_fl_compression_smoke
+  to_file: false
+
+experiment:
+  name: eia930_fl_compression_smoke
+  seed: 0
+
+output_dir: outputs/eia930_fl_compression_smoke
+
+fl:
+  strategy: fedavg
+  num_rounds: 2
+  regimes: null
+
+compression:
+  enabled: false
+  method: none
+  run_sweep: true
+  methods_sweep:
+    - none
+    - magnitude:0.1
+    - topk:0.1

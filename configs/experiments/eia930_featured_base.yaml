@@ -4,6 +4,8 @@ defaults:
 
 logging:
   level: INFO
+  to_file: true
+  dir: logs
 
 data:
   output_path: data/processed/eia930_featured.parquet

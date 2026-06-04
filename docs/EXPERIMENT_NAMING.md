@@ -35,6 +35,20 @@ Aliases (deprecated names): `reproduce` → `phase0_sample_1mo_reproduce`, `mult
 | `eia930_lightgbm` | `lightgbm_quantile` | `outputs/eia930_lightgbm/` |
 | `eia930_lightgbm_multiseed` | `lightgbm_quantile` | `outputs/eia930_lightgbm_multiseed/` |
 
+## Phase 3 (FL — FedResidualMLP)
+
+| Config | `fl.strategy` | Output |
+|--------|---------------|--------|
+| `eia930_fl_mlp_smoke` | `fedavg` (2 BAs, sample_1mo) | `outputs/eia930_fl_mlp_smoke/` |
+| `eia930_fl_mlp_fedavg` | `fedavg` | `outputs/eia930_fl_mlp_fedavg/` |
+| `eia930_fl_mlp_fedprox` | `fedprox` | `outputs/eia930_fl_mlp_fedprox/` |
+| `eia930_fl_mlp_fedadam` | `fedadam` | `outputs/eia930_fl_mlp_fedadam/` |
+| `eia930_fl_mlp_ditto` | `ditto` | `outputs/eia930_fl_mlp_ditto/` |
+| `eia930_fl_mlp_fedavg_half` | `fedavg` (50% clients) | `outputs/eia930_fl_mlp_fedavg_half/` |
+| `eia930_fl_mlp_fedavg_multiseed` | `fedavg` × 5 seeds | `outputs/eia930_fl_mlp_fedavg_multiseed/` |
+
+Comparison table: `outputs/eia930_fl_comparison/` via `.\make.ps1 fl-compare` or `phase3-complete`.
+
 Shared data/splits: `eia930_featured_base.yaml` (not run directly).
 
 ## Data builds (separate from experiments)

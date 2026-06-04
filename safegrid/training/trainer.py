@@ -7,7 +7,9 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from safegrid.config.logging_config import get_logger
+import time
+
+from safegrid.config.logging_config import get_logger, log_step
 from safegrid.evaluation.conformal import SplitConformalPredictor
 from safegrid.evaluation.metrics import compute_all_point_metrics, coverage, pinball_loss_multi
 from safegrid.models.base import BaseForecaster
@@ -50,24 +52,46 @@ def run_single_experiment(
     if feature_cols is None:
         feature_cols = [c for c in train_df.columns if c not in (target_col, "timestamp", "ba_id")]
 
-    X_train = train_df[feature_cols]
     y_train = train_df[target_col]
-    X_val = val_df[feature_cols]
     y_val = val_df[target_col]
-    X_test = test_df[feature_cols]
     y_test = test_df[target_col]
+    uses_frame = hasattr(model, "fit_frame")
 
-    model.fit(X_train, y_train)
-    y_pred = model.predict(X_test)
+    t_fit = time.perf_counter()
+    with log_step(logger, "fit", model=model.name, rows=len(train_df)):
+        if uses_frame:
+            model.fit_frame(train_df, target_col=target_col)
+        else:
+            model.fit(train_df[feature_cols], y_train)
+    fit_sec = time.perf_counter() - t_fit
+
+    t_pred = time.perf_counter()
+    with log_step(logger, "predict_test", rows=len(test_df)):
+        if uses_frame:
+            y_pred = model.predict_frame(test_df, target_col=target_col)
+        else:
+            y_pred = model.predict(test_df[feature_cols])
+    predict_sec = time.perf_counter() - t_pred
 
     metrics = compute_all_point_metrics(y_test.to_numpy(), y_pred)
+    metrics["fit_sec"] = round(fit_sec, 3)
+    metrics["predict_sec"] = round(predict_sec, 3)
 
-    q_preds = model.predict_quantiles(X_test, quantiles)
+    t_q = time.perf_counter()
+    with log_step(logger, "predict_quantiles", n_quantiles=len(quantiles)):
+        if uses_frame:
+            q_preds = model.predict_quantiles(test_df[feature_cols], quantiles)
+        else:
+            q_preds = model.predict_quantiles(test_df[feature_cols], quantiles)
+    metrics["quantile_predict_sec"] = round(time.perf_counter() - t_q, 3)
     q_matrix = np.column_stack([q_preds[q] for q in quantiles])
     metrics["pinball"] = pinball_loss_multi(y_test.to_numpy(), q_matrix, quantiles)
 
     conformal = SplitConformalPredictor(alpha=0.10)
-    y_val_pred = model.predict(X_val)
+    if uses_frame:
+        y_val_pred = model.predict_frame(val_df, target_col=target_col)
+    else:
+        y_val_pred = model.predict(val_df[feature_cols])
     conformal.fit(y_val.to_numpy(), y_val_pred)
     lower, upper = conformal.predict_interval(y_pred)
     cov = coverage(y_test.to_numpy(), lower, upper)
