@@ -22,7 +22,14 @@ class BaseForecaster(ABC):
         ...
 
     def predict_quantiles(
-        self, X: pd.DataFrame, quantiles: list[float]
+        self, X: pd.DataFrame, quantiles: list[float], target_col: str = "demand"
     ) -> dict[float, np.ndarray]:
-        point = self.predict(X)
+        if (
+            "ba_id" in X.columns
+            and "timestamp" in X.columns
+            and hasattr(self, "predict_frame")
+        ):
+            point = self.predict_frame(X, target_col=target_col)
+        else:
+            point = self.predict(X)
         return {q: point.copy() for q in quantiles}

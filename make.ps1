@@ -1,6 +1,6 @@
 param(
     [Parameter(Position = 0, Mandatory = $true)]
-    [ValidateSet("install", "test", "reproduce", "multiseed", "build-data", "autonomous", "connections", "env-check", "lint", "phase2-local", "check-cuda", "phase2-eval", "phase2-complete", "rolling-cv", "fl-smoke", "fl", "fl-all", "fl-compare", "phase3-complete", "dp-smoke", "dp-sweep", "phase4-complete", "compression-smoke", "compression-sweep", "phase5-complete", "tune-fl")]
+    [ValidateSet("install", "test", "reproduce", "multiseed", "build-data", "autonomous", "connections", "env-check", "lint", "phase2-local", "check-cuda", "phase2-eval", "phase2-complete", "rolling-cv", "week8-complete", "fl-smoke", "fl", "fl-all", "fl-compare", "phase3-complete", "dp-smoke", "dp-sweep", "phase4-complete", "compression-smoke", "compression-sweep", "phase5-complete", "tune-fl")]
     [string]$Target,
     [string]$Python = "",
     [int]$Seed = 0,
@@ -72,6 +72,10 @@ switch ($Target) {
     "rolling-cv" {
         $env:WANDB_MODE = "disabled"
         & $Python scripts/run_rolling_cv.py
+    }
+    "week8-complete" {
+        $env:WANDB_MODE = "disabled"
+        & $Python scripts/run_week8.py
     }
     "fl-smoke" {
         $env:WANDB_MODE = "disabled"

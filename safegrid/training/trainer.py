@@ -57,12 +57,17 @@ def run_single_experiment(
     y_test = test_df[target_col]
     uses_frame = hasattr(model, "fit_frame")
 
+    fit_df = train_df
+    if uses_frame and getattr(model, "fit_on_train_val", False):
+        fit_df = pd.concat([train_df, val_df], ignore_index=True)
+        logger.info("Fit context includes train+val (%s rows)", len(fit_df))
+
     t_fit = time.perf_counter()
-    with log_step(logger, "fit", model=model.name, rows=len(train_df)):
+    with log_step(logger, "fit", model=model.name, rows=len(fit_df)):
         if uses_frame:
-            model.fit_frame(train_df, target_col=target_col)
+            model.fit_frame(fit_df, target_col=target_col)
         else:
-            model.fit(train_df[feature_cols], y_train)
+            model.fit(fit_df[feature_cols], fit_df[target_col])
     fit_sec = time.perf_counter() - t_fit
 
     t_pred = time.perf_counter()
@@ -79,10 +84,11 @@ def run_single_experiment(
 
     t_q = time.perf_counter()
     with log_step(logger, "predict_quantiles", n_quantiles=len(quantiles)):
-        if uses_frame:
-            q_preds = model.predict_quantiles(test_df[feature_cols], quantiles)
+        if uses_frame and model.name in ("chronos_zero_shot",):
+            q_preds = {q: y_pred.copy() for q in quantiles}
         else:
-            q_preds = model.predict_quantiles(test_df[feature_cols], quantiles)
+            q_input = test_df if uses_frame else test_df[feature_cols]
+            q_preds = model.predict_quantiles(q_input, quantiles, target_col=target_col)
     metrics["quantile_predict_sec"] = round(time.perf_counter() - t_q, 3)
     q_matrix = np.column_stack([q_preds[q] for q in quantiles])
     metrics["pinball"] = pinball_loss_multi(y_test.to_numpy(), q_matrix, quantiles)

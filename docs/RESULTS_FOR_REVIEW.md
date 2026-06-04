@@ -10,12 +10,30 @@ Full artifacts live in [`results/`](../results/REVIEW_SUMMARY.md) (committed to 
 
 | Phase | Status | Headline result |
 |-------|--------|-----------------|
-| 2 — Baselines | Complete | **LightGBM MAE = 270 MWh** (best forecaster) |
+| 2 — Baselines | Complete | **LightGBM MAE = 270 MWh**; Week 8 deep models do not beat it |
 | 3 — Federated FL | Complete | **Ditto ≈ local MLP (~524 vs 527 MWh)**; FedAvg **911 MWh** |
 | 4 — DP-FedAvg | Complete | Client-level DP **not usable** at target ε (see frontier) |
 | 5 — Compression | Complete | **Top-k 10%** → ~90% comm savings, **774 MWh** (best FL in sweep) |
 
 **Critical fix:** Per-BA feature/residual normalization (`safegrid/federated/scaling.py`) — without it FL MLP training was dominated by large BAs and metrics were misleading.
+
+---
+
+## Phase 2 — Week 8 deep baselines
+
+Criterion: beat LightGBM only if pooled MAE improves **>3%** and DM+HLN **p_adj < 0.05** (Benjamini–Hochberg). DM+HLN skipped for sign-off (MAE gap is decisive).
+
+| Model | Pooled test MAE (MWh) | Verdict |
+|-------|----------------------:|---------|
+| **LightGBM** | **269.7** | champion |
+| N-HiTS (5-seed mean) | 2,853 | does not beat |
+| Chronos zero-shot (`chronos-t5-small`) | 5,561 | does not beat |
+
+See [`docs/WEEK8_DECISION.md`](WEEK8_DECISION.md) and [`results/phase2/week8_decision.json`](../results/phase2/week8_decision.json).
+
+```powershell
+.\make.ps1 week8-complete   # N-HiTS multiseed + Chronos + decision doc
+```
 
 ---
 
@@ -80,6 +98,8 @@ python scripts/export_results_for_review.py
 
 ## Related docs
 
+- [`docs/PHASE2_CHECKLIST.md`](PHASE2_CHECKLIST.md) — Phase 2 sign-off (incl. Week 8)
+- [`docs/WEEK8_DECISION.md`](WEEK8_DECISION.md) — deep baseline decision record
 - [`docs/PHASE3_CHECKLIST.md`](PHASE3_CHECKLIST.md) — Phase 3 sign-off
 - [`docs/PHASE4_CHECKLIST.md`](PHASE4_CHECKLIST.md) — Phase 4 sign-off
 - [`docs/PHASE5_CHECKLIST.md`](PHASE5_CHECKLIST.md) — Phase 5 sign-off

@@ -1,0 +1,13 @@
+# N-HiTS 5-seed multiseed (Week 8 sign-off).
+defaults:
+  - eia930_nhits
+  - _self_
+
+logging:
+  run_name: eia930_nhits_multiseed
+
+experiment:
+  name: eia930_nhits_multiseed
+  seeds: [0, 1, 2, 3, 4]
+
+output_dir: outputs/eia930_nhits_multiseed

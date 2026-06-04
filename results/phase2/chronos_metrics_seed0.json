@@ -1,0 +1,53 @@
+{
+  "config": {
+    "logging": {
+      "level": "INFO",
+      "to_file": true,
+      "dir": "logs",
+      "run_name": "eia930_chronos"
+    },
+    "data": {
+      "output_path": "data/processed/eia930_featured.parquet",
+      "featured": true
+    },
+    "splits": {
+      "train_end": "2023-06-30",
+      "val_end": "2023-12-31"
+    },
+    "tracking": {
+      "project": "safegrid-research",
+      "enabled": false
+    },
+    "experiment": {
+      "seed": 0,
+      "seeds": null,
+      "quantiles": [
+        0.05,
+        0.5,
+        0.95
+      ],
+      "name": "eia930_chronos",
+      "model": "chronos_zero_shot",
+      "chronos": {
+        "model_id": "amazon/chronos-t5-small",
+        "context_length": 512,
+        "num_samples": 10,
+        "max_pred_chunk": 256
+      }
+    },
+    "output_dir": "outputs/eia930_chronos"
+  },
+  "metrics": {
+    "mae": 5561.3798673156625,
+    "rmse": 12986.706691224615,
+    "r2": 0.7211958444360156,
+    "peak_mae": 28730.408295119127,
+    "top100_mape": 44.880334883777245,
+    "fit_sec": 0.164,
+    "predict_sec": 3470.532,
+    "quantile_predict_sec": 4846.181,
+    "pinball": 2348.1307171501253
+  },
+  "conformal_coverage": 0.8977746477101949,
+  "seed": 0
+}

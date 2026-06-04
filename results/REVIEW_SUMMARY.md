@@ -8,6 +8,10 @@ Regenerate: `python scripts/export_results_for_review.py`
 | Model | Pooled test MAE (MWh) | File |
 |-------|----------------------:|------|
 | **LightGBM (champion)** | **269.7** | `phase2/lightgbm_metrics_seed0.json` |
+| N-HiTS (5-seed mean) | 2853.3 | `phase2/nhits_metrics_multiseed.json` |
+| Chronos zero-shot | 5561.4 | `phase2/chronos_metrics_seed0.json` |
+
+**Week 8 champion:** lightgbm — criterion: >3% MAE improvement vs LightGBM AND DM+HLN p_adj<0.05 (BH)
 
 ## Phase 3 — Federated learning
 

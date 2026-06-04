@@ -40,6 +40,7 @@ ml = [
     "neuralforecast>=1.7",
     "pytorch-forecasting>=1.0",
     "transformers>=4.40",
+    "chronos-forecasting>=1.4",
 ]
 fl = ["flwr>=1.8"]
 privacy = ["opacus>=1.4"]

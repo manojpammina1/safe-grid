@@ -23,6 +23,9 @@ COPIES: list[tuple[str, str]] = [
     ("eia930_fl_compression_sweep/compression_frontier.json", "phase5/compression_frontier.json"),
     ("eia930_fl_compression_comparison/compression_comparison.json", "phase5/compression_comparison.json"),
     ("eia930_fl_compression_comparison/compression_comparison.md", "phase5/compression_comparison.md"),
+    ("eia930_nhits_multiseed/metrics_multiseed.json", "phase2/nhits_metrics_multiseed.json"),
+    ("eia930_chronos/metrics_seed0.json", "phase2/chronos_metrics_seed0.json"),
+    ("week8_decision/week8_decision.json", "phase2/week8_decision.json"),
 ]
 
 
@@ -71,7 +74,7 @@ This folder holds **curated experiment outputs** copied from `outputs/` (which s
 | Path | Description |
 |------|-------------|
 | `REVIEW_SUMMARY.md` | One-page headline metrics for professor review |
-| `phase2/` | LightGBM baseline (Phase 2 champion) |
+| `phase2/` | LightGBM baseline, N-HiTS, Chronos, Week 8 decision |
 | `phase3/` | FL comparison table, FedAvg metrics, hyperparameter grid |
 | `phase4/` | DP-FedAvg ε frontier |
 | `phase5/` | Communication compression frontier and comparison |
@@ -104,6 +107,28 @@ def _build_summary() -> str:
         mae = metrics.get("mae") or metrics.get("pooled", {}).get("mae")
         if mae is not None:
             lines.append(f"| **LightGBM (champion)** | **{mae:.1f}** | `phase2/lightgbm_metrics_seed0.json` |")
+
+    nhits = RES / "phase2/nhits_metrics_multiseed.json"
+    if nhits.exists():
+        s = json.loads(nhits.read_text(encoding="utf-8")).get("summary", {}).get("mae", {})
+        if s.get("mean") is not None:
+            lines.append(f"| N-HiTS (5-seed mean) | {s['mean']:.1f} | `phase2/nhits_metrics_multiseed.json` |")
+
+    chronos = RES / "phase2/chronos_metrics_seed0.json"
+    if chronos.exists():
+        m = json.loads(chronos.read_text(encoding="utf-8")).get("metrics", {})
+        if m.get("mae") is not None:
+            lines.append(f"| Chronos zero-shot | {m['mae']:.1f} | `phase2/chronos_metrics_seed0.json` |")
+
+    w8 = RES / "phase2/week8_decision.json"
+    if w8.exists():
+        d = json.loads(w8.read_text(encoding="utf-8"))
+        lines.extend(
+            [
+                "",
+                f"**Week 8 champion:** {d.get('champion', 'n/a')} — criterion: {d.get('criterion', '')}",
+            ]
+        )
 
     cmp_md = RES / "phase3/fl_comparison_table.md"
     if cmp_md.exists():

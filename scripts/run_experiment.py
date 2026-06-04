@@ -48,6 +48,20 @@ def _model_factory(name: str, seed: int = 0):
             return NHITSSmokeForecaster(random_state=seed)
 
         return factory
+    if name == "nhits":
+        from safegrid.models.nhits import NHITSForecaster
+
+        def factory():
+            return NHITSForecaster(random_state=seed)
+
+        return factory
+    if name == "chronos_zero_shot":
+        from safegrid.models.chronos import ChronosZeroShotForecaster
+
+        def factory():
+            return ChronosZeroShotForecaster()
+
+        return factory
     if name not in registry:
         raise ValueError(f"Unknown model: {name}. Available: {list(registry)}")
 

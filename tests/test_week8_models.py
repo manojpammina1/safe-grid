@@ -1,0 +1,79 @@
+"""Unit tests for N-HiTS and Chronos forecasters (mocked heavy deps)."""
+
+from __future__ import annotations
+
+from unittest.mock import MagicMock, patch
+
+import numpy as np
+import pandas as pd
+import pytest
+
+
+def _panel(n_bas: int = 2, n_hours: int = 200) -> pd.DataFrame:
+    rows = []
+    for ba in range(n_bas):
+        for h in range(n_hours):
+            rows.append(
+                {
+                    "ba_id": f"BA{ba}",
+                    "timestamp": pd.Timestamp("2023-01-01") + pd.Timedelta(hours=h),
+                    "demand": 1000.0 + ba * 100 + h,
+                    "demand_forecast": 990.0,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+@patch("neuralforecast.NeuralForecast")
+@patch("neuralforecast.models.NHITS")
+def test_nhits_fit_predict_smoke(_nhits_cls, nf_cls):
+    from safegrid.models.nhits import NHITSSmokeForecaster
+
+    nf = MagicMock()
+    nf_cls.return_value = nf
+    nf.predict.return_value = pd.DataFrame(
+        {
+            "unique_id": ["BA0", "BA0"],
+            "ds": pd.to_datetime(["2023-01-09 12:00:00", "2023-01-09 13:00:00"]),
+            "NHITS": [100.0, 101.0],
+        }
+    )
+
+    df = _panel(n_bas=2, n_hours=250)
+    train = df.iloc[:200]
+    test = df.iloc[200:202].copy()
+
+    model = NHITSSmokeForecaster(random_state=0)
+    model.fit_frame(train)
+    pred = model.predict_frame(test)
+    assert len(pred) == len(test)
+    assert nf.fit.called
+
+
+@patch("chronos.ChronosPipeline")
+def test_chronos_zero_shot_predict(pipeline_cls):
+    from safegrid.models.chronos import ChronosZeroShotForecaster
+
+    pipeline = MagicMock()
+    pipeline_cls.from_pretrained.return_value = pipeline
+
+    import torch
+
+    forecast = torch.ones(20, 5, 1) * 500.0
+    pipeline.predict.return_value = forecast
+
+    df = _panel(n_bas=1, n_hours=600)
+    train = df.iloc[:500]
+    test = df.iloc[500:505]
+
+    model = ChronosZeroShotForecaster(num_samples=5)
+    model.fit_frame(train)
+    pred = model.predict_frame(test)
+    assert len(pred) == len(test)
+    assert np.allclose(pred, 500.0)
+
+
+def test_chronos_fit_on_train_val_flag():
+    from safegrid.models.chronos import ChronosZeroShotForecaster
+
+    assert ChronosZeroShotForecaster.fit_on_train_val is True

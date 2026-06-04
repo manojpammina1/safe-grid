@@ -5,7 +5,7 @@ This folder holds **curated experiment outputs** copied from `outputs/` (which s
 | Path | Description |
 |------|-------------|
 | `REVIEW_SUMMARY.md` | One-page headline metrics for professor review |
-| `phase2/` | LightGBM baseline (Phase 2 champion) |
+| `phase2/` | LightGBM baseline, N-HiTS, Chronos, Week 8 decision |
 | `phase3/` | FL comparison table, FedAvg metrics, hyperparameter grid |
 | `phase4/` | DP-FedAvg ε frontier |
 | `phase5/` | Communication compression frontier and comparison |

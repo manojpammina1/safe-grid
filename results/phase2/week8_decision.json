@@ -1,0 +1,21 @@
+{
+  "criterion": ">3% MAE improvement vs LightGBM AND DM+HLN p_adj<0.05 (BH)",
+  "lightgbm_mae": 269.72387504410017,
+  "improvement_threshold_mae": 261.63215879277715,
+  "models": {
+    "nhits_multiseed": {
+      "mae_mean": 2853.2614072565843,
+      "verdict": "does_not_beat"
+    },
+    "chronos_zero_shot": {
+      "mae": 5561.3798673156625,
+      "verdict": "does_not_beat"
+    }
+  },
+  "dm_hln_h24": {
+    "note": "DM+HLN skipped (use saved MAE; re-run with --run-dm for full test)"
+  },
+  "benjamini_hochberg_0.05": {},
+  "champion": "lightgbm",
+  "signed_off": true
+}

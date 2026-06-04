@@ -12,8 +12,9 @@
 - [x] LightGBM quantile (500 trees) — `eia930_lightgbm` / multiseed
 - [ ] Per-BA ETS — `eia930_ets` (optional / experimental)
 - [ ] TFT — deferred (stub `safegrid/models/tft.py`)
-- [ ] Chronos zero-shot — deferred (stub)
-- [ ] N-HiTS smoke — `eia930_nhits_smoke` (optional: `pip install -e ".[ml]"`)
+- [x] Chronos zero-shot — `eia930_chronos` (`amazon/chronos-t5-small`, zero-shot)
+- [x] N-HiTS (20 BA, 5-seed) — `eia930_nhits_multiseed` (`pip install -e ".[ml]"`)
+- [x] N-HiTS smoke — `eia930_nhits_smoke` (CI / quick check)
 
 ## 2.2 Evaluation protocol
 
@@ -38,20 +39,24 @@
 .\make.ps1 phase2-eval
 .\make.ps1 rolling-cv
 python scripts/run_experiment.py --config-name eia930_lightgbm_multiseed
-python scripts/run_phase2_complete.py   # all of the above + optional NHITS
+python scripts/run_phase2_complete.py   # core baselines + eval
+.\make.ps1 week8-complete               # N-HiTS multiseed + Chronos + sign-off
 ```
 
 ## Phase 2 sign-off
 
-**Status: PARTIAL** — core tree baselines + eval protocol complete; **Week-8 deep baseline decision pending** (see [WEEK8_DECISION.md](WEEK8_DECISION.md)).
+**Status: COMPLETE** — core baselines, evaluation protocol, and **Week 8 deep baseline decision** signed off (see [WEEK8_DECISION.md](WEEK8_DECISION.md)).
 
 | Gate | Evidence |
 |------|----------|
-| Best tree baseline | LightGBM MAE **~270** MWh (pooled 2024 test) |
+| Best tree baseline | LightGBM MAE **269.7** MWh (pooled 2024 test) |
 | Same-hour yesterday | MAE **~1,083** MWh |
+| N-HiTS (5-seed) | MAE **2,853** MWh — does not beat LightGBM |
+| Chronos zero-shot | MAE **5,561** MWh — does not beat LightGBM |
 | Statistical tests | DM+HLN + BH in `baseline_comparison.json` |
 | CV stability | LightGBM pooled CV MAE **~293** — `rolling_cv_summary.json` |
+| Week 8 champion | **LightGBM** — `outputs/week8_decision/week8_decision.json` |
 
-**Deferred to later:** TFT, Chronos, ETS tuning, LightGBM HPO, NHITS full run.
+**Deferred to later:** TFT, ETS tuning, LightGBM HPO, N-HiTS hyperparameter tuning.
 
-**Next:** Phase 3 federated learning (Flower).
+**Next:** Phase 3 federated learning (Flower) — complete.
