@@ -1,0 +1,20 @@
+# 5-seed Ditto (federated personalized FL).
+defaults:
+  - eia930_fl_mlp_ditto
+  - _self_
+
+logging:
+  run_name: eia930_fl_mlp_ditto_multiseed
+
+experiment:
+  name: eia930_fl_mlp_ditto_multiseed
+  seed: 0
+  seeds: [0, 1, 2, 3, 4]
+
+output_dir: outputs/eia930_fl_mlp_ditto_multiseed
+
+fl:
+  strategy: ditto
+  multiseed_regime: federated
+  regimes:
+    - federated

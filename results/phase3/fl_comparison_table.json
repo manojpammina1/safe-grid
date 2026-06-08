@@ -4,23 +4,19 @@
       "method": "Local MLP",
       "regime": "local",
       "participation": "20/20",
-      "pooled_mae_mwh": 548.424591843663,
-      "worst_ba_mae": null,
-      "frac_beat_local": null,
-      "param_bytes": 25096,
-      "source": "eia930_fl_mlp_fedavg"
+      "pooled_mae_mwh": 557.6790934366702,
+      "pooled_mae_std": 11.470668631432702,
+      "n_seeds": 5,
+      "source": "eia930_fl_mlp_local_multiseed/fl_metrics_multiseed.json"
     },
     {
-      "method": "FL ditto",
+      "method": "FL ditto (5-seed)",
       "regime": "federated",
       "participation": "20/20",
-      "pooled_mae_mwh": 560.5141989688894,
-      "worst_ba_id": "PJM",
-      "worst_ba_mae": 1728.5663176977203,
-      "frac_beat_local": null,
-      "param_bytes": 25096,
-      "fl_rounds": 10,
-      "source": "eia930_fl_mlp_ditto"
+      "pooled_mae_mwh": 567.2171243680016,
+      "pooled_mae_std": 14.799443096942793,
+      "n_seeds": 5,
+      "source": "eia930_fl_mlp_ditto_multiseed/fl_metrics_multiseed.json"
     },
     {
       "method": "LightGBM (centralized champion)",
@@ -37,16 +33,13 @@
       "source": "baseline_comparison.json"
     },
     {
-      "method": "FL fedavg",
+      "method": "FL fedavg (5-seed)",
       "regime": "federated",
       "participation": "20/20",
-      "pooled_mae_mwh": 805.858337988829,
-      "worst_ba_id": "SWPP",
-      "worst_ba_mae": 4508.682678882118,
-      "frac_beat_local": 0.3,
-      "param_bytes": 25096,
-      "fl_rounds": 10,
-      "source": "eia930_fl_mlp_fedavg"
+      "pooled_mae_mwh": 808.8059343263078,
+      "pooled_mae_std": 35.34429043879116,
+      "n_seeds": 5,
+      "source": "eia930_fl_mlp_fedavg_multiseed/fl_metrics_multiseed.json"
     },
     {
       "method": "FL fedavg (50% participation)",

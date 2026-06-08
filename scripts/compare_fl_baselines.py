@@ -87,14 +87,34 @@ def build_comparison(root: Path = ROOT) -> dict:
             }
         )
 
-    skip_dirs = {"eia930_fl_mlp_smoke", "eia930_fl_mlp_fedavg_multiseed", "eia930_fl_mlp_fedadam"}
+    skip_dirs = {
+        "eia930_fl_mlp_smoke",
+        "eia930_fl_mlp_fedavg_multiseed",
+        "eia930_fl_mlp_local_multiseed",
+        "eia930_fl_mlp_ditto_multiseed",
+        "eia930_fl_mlp_fedadam",
+    }
     fl_dirs = sorted(
         p
         for p in (root / "outputs").glob("eia930_fl_mlp_*")
         if p.is_dir() and p.name not in skip_dirs
     )
     fedavg_full = _load_json(root / "outputs" / "eia930_fl_mlp_fedavg" / "fl_metrics.json")
-    if fedavg_full:
+    local_ms = _load_json(root / "outputs" / "eia930_fl_mlp_local_multiseed" / "fl_metrics_multiseed.json")
+    if local_ms and local_ms.get("summary", {}).get("mae"):
+        mae_s = local_ms["summary"]["mae"]
+        rows.append(
+            {
+                "method": "Local MLP",
+                "regime": "local",
+                "participation": "20/20",
+                "pooled_mae_mwh": mae_s.get("mean"),
+                "pooled_mae_std": mae_s.get("std"),
+                "n_seeds": mae_s.get("n_seeds"),
+                "source": "eia930_fl_mlp_local_multiseed/fl_metrics_multiseed.json",
+            }
+        )
+    elif fedavg_full:
         rows.append(
             {
                 "method": "Local MLP",
@@ -107,6 +127,7 @@ def build_comparison(root: Path = ROOT) -> dict:
                 "source": "eia930_fl_mlp_fedavg",
             }
         )
+    if fedavg_full:
         rows.append(
             {
                 "method": "Centralized MLP",
@@ -117,6 +138,36 @@ def build_comparison(root: Path = ROOT) -> dict:
             }
         )
 
+    ditto_ms = _load_json(root / "outputs" / "eia930_fl_mlp_ditto_multiseed" / "fl_metrics_multiseed.json")
+    if ditto_ms and ditto_ms.get("summary", {}).get("mae"):
+        mae_s = ditto_ms["summary"]["mae"]
+        rows.append(
+            {
+                "method": "FL ditto (5-seed)",
+                "regime": "federated",
+                "participation": "20/20",
+                "pooled_mae_mwh": mae_s.get("mean"),
+                "pooled_mae_std": mae_s.get("std"),
+                "n_seeds": mae_s.get("n_seeds"),
+                "source": "eia930_fl_mlp_ditto_multiseed/fl_metrics_multiseed.json",
+            }
+        )
+
+    fedavg_ms = _load_json(root / "outputs" / "eia930_fl_mlp_fedavg_multiseed" / "fl_metrics_multiseed.json")
+    if fedavg_ms and fedavg_ms.get("summary", {}).get("mae"):
+        mae_s = fedavg_ms["summary"]["mae"]
+        rows.append(
+            {
+                "method": "FL fedavg (5-seed)",
+                "regime": "federated",
+                "participation": "20/20",
+                "pooled_mae_mwh": mae_s.get("mean"),
+                "pooled_mae_std": mae_s.get("std"),
+                "n_seeds": mae_s.get("n_seeds"),
+                "source": "eia930_fl_mlp_fedavg_multiseed/fl_metrics_multiseed.json",
+            }
+        )
+
     for path in fl_dirs:
         metrics_path = path / "fl_metrics.json"
         multiseed_path = path / "fl_metrics_multiseed.json"
@@ -124,6 +175,10 @@ def build_comparison(root: Path = ROOT) -> dict:
         ms = _load_json(multiseed_path)
 
         name = path.name.replace("eia930_fl_mlp_", "")
+        if name == "ditto" and ditto_ms:
+            continue
+        if name == "fedavg" and fedavg_ms:
+            continue
         if payload and "federated" in payload.get("results", {}):
             frac_fit = payload.get("config", {}).get("fl", {}).get("fraction_fit", 1.0)
             n_clients = payload.get("n_clients", 20)
@@ -145,19 +200,6 @@ def build_comparison(root: Path = ROOT) -> dict:
                     "param_bytes": _comm_bytes(payload),
                     "fl_rounds": payload.get("config", {}).get("fl", {}).get("num_rounds"),
                     "source": path.name,
-                }
-            )
-        if ms and "summary" in ms:
-            mae_s = ms["summary"].get("mae", {})
-            rows.append(
-                {
-                    "method": "FL fedavg (5-seed)",
-                    "regime": "federated",
-                    "participation": "see per-seed runs",
-                    "pooled_mae_mwh": mae_s.get("mean"),
-                    "pooled_mae_std": mae_s.get("std"),
-                    "n_seeds": mae_s.get("n_seeds"),
-                    "source": f"{path.name}/fl_metrics_multiseed.json",
                 }
             )
 

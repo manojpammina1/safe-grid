@@ -285,20 +285,22 @@ def run_fl_experiment(cfg: DictConfig, root: Path | None = None) -> dict[str, An
 
 
 def run_fl_multiseed(cfg: DictConfig, root: Path | None = None) -> dict[str, Any]:
-    """Run FL experiment across seeds; aggregate federated pooled metrics."""
+    """Run FL experiment across seeds; aggregate pooled metrics for one regime."""
     from safegrid.federated.multiseed import FLMultiSeedResult, aggregate_fl_multiseed
 
     root = root or Path(__file__).resolve().parents[2]
     out_dir = root / cfg.output_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     seeds = [int(s) for s in cfg.experiment.seeds]
+    regimes = list(cfg.fl.get("regimes") or ["federated"])
+    regime = str(cfg.fl.get("multiseed_regime") or regimes[0])
 
     df, clients_template, bas_list = _prepare_fl_data(cfg, root)
     feat_cols = clients_template[next(iter(clients_template))].feature_cols
     per_seed: list[dict[str, Any]] = []
 
     for seed in seeds:
-        logger.info("FL multiseed: seed=%s", seed)
+        logger.info("FL multiseed: seed=%s regime=%s", seed, regime)
         cfg_seed = cfg.copy()
         cfg_seed.experiment.seed = seed
         clients = build_all_clients(
@@ -318,10 +320,13 @@ def run_fl_multiseed(cfg: DictConfig, root: Path | None = None) -> dict[str, Any
         seed_file = out_dir / f"fl_metrics_seed{seed}.json"
         seed_file.write_text(json.dumps(payload, indent=2, default=str))
 
-    summary = aggregate_fl_multiseed(per_seed)
+    summary = aggregate_fl_multiseed(per_seed, regime=regime)
     result = FLMultiSeedResult(seeds=seeds, per_seed=per_seed, summary=summary)
+    out_payload = result.to_dict()
+    out_payload["regime"] = regime
+    out_payload["strategy"] = str(cfg.fl.get("strategy", "fedavg"))
     out_file = out_dir / "fl_metrics_multiseed.json"
-    out_file.write_text(json.dumps(result.to_dict(), indent=2, default=str))
-    logger.info("Multi-seed summary: %s", summary)
+    out_file.write_text(json.dumps(out_payload, indent=2, default=str))
+    logger.info("Multi-seed summary (%s): %s", regime, summary)
     logger.info("Wrote %s", out_file)
-    return result.to_dict()
+    return out_payload

@@ -1,0 +1,3825 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "summary": {
+    "mae": {
+      "mean": 567.2171243680016,
+      "std": 14.799443096942793,
+      "n_seeds": 5
+    },
+    "peak_mae": {
+      "mean": 2007.915970377154,
+      "std": 88.22959025379758,
+      "n_seeds": 5
+    },
+    "r2": {
+      "mean": 0.9978037376177218,
+      "std": 0.0001877468128442041,
+      "n_seeds": 5
+    },
+    "rmse": {
+      "mean": 1151.7986891019618,
+      "std": 49.059982296509325,
+      "n_seeds": 5
+    },
+    "top100_mape": {
+      "mean": 2.456883755180428,
+      "std": 0.2189401172209398,
+      "n_seeds": 5
+    }
+  },
+  "per_seed": [
+    {
+      "config": {
+        "logging": {
+          "level": "INFO",
+          "to_file": true,
+          "dir": "logs",
+          "run_name": "eia930_fl_mlp_ditto_multiseed"
+        },
+        "data": {
+          "output_path": "data/processed/eia930_featured.parquet",
+          "featured": true
+        },
+        "splits": {
+          "train_end": "2023-06-30",
+          "val_end": "2023-12-31"
+        },
+        "tracking": {
+          "project": "safegrid-research",
+          "enabled": false
+        },
+        "experiment": {
+          "seed": 0,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "quantiles": [
+            0.05,
+            0.5,
+            0.95
+          ],
+          "name": "eia930_fl_mlp_ditto_multiseed"
+        },
+        "fl": {
+          "num_rounds": 10,
+          "local_epochs": 3,
+          "batch_size": 256,
+          "lr": 0.01,
+          "fraction_fit": 1.0,
+          "fraction_evaluate": 1.0,
+          "min_fit_clients": 2,
+          "min_evaluate_clients": 2,
+          "min_available_clients": 2,
+          "proximal_mu": 0.01,
+          "strategy": "ditto",
+          "regimes": [
+            "federated"
+          ],
+          "ditto_lambda": 0.05,
+          "ditto_local_epochs": 1,
+          "multiseed_regime": "federated"
+        },
+        "output_dir": "outputs/eia930_fl_mlp_ditto_multiseed",
+        "model": {
+          "hidden": [
+            64,
+            32
+          ],
+          "device": "cpu",
+          "feature_cols": null,
+          "include_nowcast": false
+        }
+      },
+      "n_clients": 20,
+      "client_bas": [
+        "AZPS",
+        "BPAT",
+        "CISO",
+        "CPLE",
+        "DUK",
+        "ERCO",
+        "FPC",
+        "FPL",
+        "ISNE",
+        "LGEE",
+        "MISO",
+        "NEVP",
+        "NYIS",
+        "PACE",
+        "PJM",
+        "PSCO",
+        "SOCO",
+        "SRP",
+        "SWPP",
+        "TVA"
+      ],
+      "feature_cols": [
+        "hour_sin",
+        "hour_cos",
+        "dow_sin",
+        "dow_cos",
+        "month_sin",
+        "month_cos",
+        "is_weekend",
+        "temp_f",
+        "hdh",
+        "cdh",
+        "temp_lag_24",
+        "demand_lag_24",
+        "demand_lag_48",
+        "demand_lag_168",
+        "demand_same_hour_last_week"
+      ],
+      "parameter_bytes": 12548,
+      "non_iid": [
+        {
+          "ba_id": "PJM",
+          "demand_mean_mw": 91538.45069633424,
+          "demand_std_mw": 15108.06634407037,
+          "n_hours": 24988
+        },
+        {
+          "ba_id": "MISO",
+          "demand_mean_mw": 73696.36796004915,
+          "demand_std_mw": 11181.45517459852,
+          "n_hours": 25231
+        },
+        {
+          "ba_id": "ERCO",
+          "demand_mean_mw": 51144.72075873492,
+          "demand_std_mw": 11173.410537077663,
+          "n_hours": 25358
+        },
+        {
+          "ba_id": "SWPP",
+          "demand_mean_mw": 32579.968841787726,
+          "demand_std_mw": 23369.087714341462,
+          "n_hours": 25194
+        },
+        {
+          "ba_id": "SOCO",
+          "demand_mean_mw": 26968.310385616278,
+          "demand_std_mw": 5690.731840544269,
+          "n_hours": 25362
+        },
+        {
+          "ba_id": "CISO",
+          "demand_mean_mw": 25388.328578336557,
+          "demand_std_mw": 4839.632766489419,
+          "n_hours": 24816
+        },
+        {
+          "ba_id": "TVA",
+          "demand_mean_mw": 18547.6369914368,
+          "demand_std_mw": 3884.7725808139926,
+          "n_hours": 25341
+        },
+        {
+          "ba_id": "NYIS",
+          "demand_mean_mw": 17103.000275970826,
+          "demand_std_mw": 3074.1537934740945,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "FPL",
+          "demand_mean_mw": 16424.874257011303,
+          "demand_std_mw": 4397.926519517262,
+          "n_hours": 23890
+        },
+        {
+          "ba_id": "ISNE",
+          "demand_mean_mw": 13011.207179487179,
+          "demand_std_mw": 2508.8078904531885,
+          "n_hours": 25350
+        },
+        {
+          "ba_id": "DUK",
+          "demand_mean_mw": 12171.745379714275,
+          "demand_std_mw": 2591.097548333054,
+          "n_hours": 25269
+        },
+        {
+          "ba_id": "CPLE",
+          "demand_mean_mw": 6927.544327931363,
+          "demand_std_mw": 1717.2807244522298,
+          "n_hours": 25176
+        },
+        {
+          "ba_id": "BPAT",
+          "demand_mean_mw": 6617.005717214731,
+          "demand_std_mw": 987.6665157500179,
+          "n_hours": 25362
+        },
+        {
+          "ba_id": "FPC",
+          "demand_mean_mw": 6559.334599707151,
+          "demand_std_mw": 1897.5913177405032,
+          "n_hours": 25269
+        },
+        {
+          "ba_id": "PACE",
+          "demand_mean_mw": 5857.764833431895,
+          "demand_std_mw": 948.3772603028928,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "PSCO",
+          "demand_mean_mw": 5122.278959810875,
+          "demand_std_mw": 965.2128920952671,
+          "n_hours": 24957
+        },
+        {
+          "ba_id": "NEVP",
+          "demand_mean_mw": 4551.477744924108,
+          "demand_std_mw": 1299.8753096504977,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "LGEE",
+          "demand_mean_mw": 4230.9212393566695,
+          "demand_std_mw": 843.5504611810995,
+          "n_hours": 25368
+        },
+        {
+          "ba_id": "SRP",
+          "demand_mean_mw": 3913.963314693405,
+          "demand_std_mw": 1664.110651802208,
+          "n_hours": 20744
+        },
+        {
+          "ba_id": "AZPS",
+          "demand_mean_mw": 3881.2134973194575,
+          "demand_std_mw": 1257.3329495422417,
+          "n_hours": 25368
+        }
+      ],
+      "results": {
+        "federated": {
+          "strategy": "ditto",
+          "num_rounds": 10,
+          "fl_total_sec": 125.213,
+          "rounds": [
+            {
+              "round": 1,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6227800000000001,
+              "train_sec_sum": 12.455600000000002,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 2,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.627355,
+              "train_sec_sum": 12.5471,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 3,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.633415,
+              "train_sec_sum": 12.668299999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 4,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.618875,
+              "train_sec_sum": 12.3775,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 5,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.626015,
+              "train_sec_sum": 12.520299999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 6,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62544,
+              "train_sec_sum": 12.5088,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 7,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6268100000000001,
+              "train_sec_sum": 12.536200000000001,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 8,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62053,
+              "train_sec_sum": 12.4106,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 9,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6283900000000002,
+              "train_sec_sum": 12.567800000000004,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 10,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6268649999999999,
+              "train_sec_sum": 12.537299999999998,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            }
+          ],
+          "communication": {
+            "parameter_bytes": 25096,
+            "bytes_down_per_round": 501920,
+            "bytes_up_per_round": 501920
+          },
+          "compression": {
+            "enabled": false,
+            "method": "none",
+            "prune_ratio": 0.1,
+            "topk_fraction": 0.1,
+            "quantize_bits": 8
+          },
+          "parameter_bytes": 25096,
+          "privacy": {
+            "dp_enabled": false,
+            "clip_norm": 1.0,
+            "noise_multiplier": 0.0,
+            "target_epsilon": null,
+            "target_delta": 1e-05,
+            "realized_epsilon": null,
+            "sample_rate": 1.0,
+            "num_rounds": 10.0
+          },
+          "test": {
+            "pooled": {
+              "mae": 560.5141989688894,
+              "rmse": 1126.8985108041934,
+              "r2": 0.997900717967974,
+              "peak_mae": 1916.922140296818,
+              "top100_mape": 2.3832036678745463
+            },
+            "per_ba": {
+              "AZPS": {
+                "mae": 170.29669645755263,
+                "rmse": 288.1253014878609,
+                "r2": 0.9545643521839438,
+                "peak_mae": 299.5432707294264,
+                "top100_mape": 6.016066262999249
+              },
+              "BPAT": {
+                "mae": 147.32176136540375,
+                "rmse": 191.39508153379586,
+                "r2": 0.9598475242624248,
+                "peak_mae": 256.45731983517766,
+                "top100_mape": 3.424842024688627
+              },
+              "CISO": {
+                "mae": 1155.714179440984,
+                "rmse": 1668.3746921323782,
+                "r2": 0.8944134582203991,
+                "peak_mae": 1207.0824372944078,
+                "top100_mape": 2.4181663873249017
+              },
+              "CPLE": {
+                "mae": 263.9737849777095,
+                "rmse": 372.21276910676056,
+                "r2": 0.9515609265423987,
+                "peak_mae": 387.11519747717256,
+                "top100_mape": 2.481335427997224
+              },
+              "DUK": {
+                "mae": 367.2795673294471,
+                "rmse": 532.6020849481208,
+                "r2": 0.9598731218649014,
+                "peak_mae": 601.2186885036209,
+                "top100_mape": 2.936353929595911
+              },
+              "ERCO": {
+                "mae": 1238.34569802165,
+                "rmse": 1718.85890605832,
+                "r2": 0.9746079893084398,
+                "peak_mae": 2151.835489401496,
+                "top100_mape": 2.4929751300963474
+              },
+              "FPC": {
+                "mae": 247.23430383586668,
+                "rmse": 354.409349314387,
+                "r2": 0.9666268762263049,
+                "peak_mae": 517.2360600007871,
+                "top100_mape": 4.807590885074928
+              },
+              "FPL": {
+                "mae": 486.97868066355625,
+                "rmse": 870.9718475573121,
+                "r2": 0.962484967092566,
+                "peak_mae": 837.7110186688311,
+                "top100_mape": 5.582397159075896
+              },
+              "ISNE": {
+                "mae": 249.1142457621837,
+                "rmse": 331.44638183469755,
+                "r2": 0.9829002203120225,
+                "peak_mae": 323.8840447708853,
+                "top100_mape": 1.7871357610200649
+              },
+              "LGEE": {
+                "mae": 133.5723680614135,
+                "rmse": 179.63284074797343,
+                "r2": 0.9582085315734864,
+                "peak_mae": 221.27115073644015,
+                "top100_mape": 3.187894213587198
+              },
+              "MISO": {
+                "mae": 1432.498554648023,
+                "rmse": 1907.0768478614284,
+                "r2": 0.9715807449898735,
+                "peak_mae": 2576.823655063291,
+                "top100_mape": 2.489985733245451
+              },
+              "NEVP": {
+                "mae": 254.5638907404793,
+                "rmse": 786.2933358285693,
+                "r2": 0.7410166938296151,
+                "peak_mae": 664.7662995830735,
+                "top100_mape": 8.02635843265815
+              },
+              "NYIS": {
+                "mae": 365.51507891835075,
+                "rmse": 1299.5758702644403,
+                "r2": 0.8296781010451784,
+                "peak_mae": 582.8895972958229,
+                "top100_mape": 2.94921030693787
+              },
+              "PACE": {
+                "mae": 202.46720351280635,
+                "rmse": 257.7918079365321,
+                "r2": 0.9169779995873706,
+                "peak_mae": 231.27866369233166,
+                "top100_mape": 2.2875901759771744
+              },
+              "PJM": {
+                "mae": 1728.5663176977203,
+                "rmse": 2327.1842691127226,
+                "r2": 0.97860006271512,
+                "peak_mae": 3042.055026307398,
+                "top100_mape": 1.679066902395575
+              },
+              "PSCO": {
+                "mae": 327.8205272985887,
+                "rmse": 431.29226881639335,
+                "r2": 0.7853913250401139,
+                "peak_mae": 719.2534204040679,
+                "top100_mape": 10.618338366820629
+              },
+              "SOCO": {
+                "mae": 353.68927110551203,
+                "rmse": 1348.6710184313977,
+                "r2": 0.9479370872687194,
+                "peak_mae": 636.0538010442643,
+                "top100_mape": 1.5361423861294987
+              },
+              "SRP": {
+                "mae": 124.18441375386294,
+                "rmse": 178.6963514670428,
+                "r2": 0.9839489204661257,
+                "peak_mae": 193.84950100645727,
+                "top100_mape": 2.60537013490847
+              },
+              "SWPP": {
+                "mae": 1630.2942632197787,
+                "rmse": 2123.6705444979543,
+                "r2": 0.8773553327286843,
+                "peak_mae": 1932.2200719624682,
+                "top100_mape": 3.226792470933557
+              },
+              "TVA": {
+                "mae": 402.4672301737278,
+                "rmse": 556.8883962314958,
+                "r2": 0.9809674389483828,
+                "peak_mae": 715.6884984803615,
+                "top100_mape": 3.2958758226667233
+              }
+            },
+            "worst_ba_mae": 1728.5663176977203,
+            "worst_ba_id": "PJM",
+            "n_clients": 20
+          }
+        }
+      },
+      "seed": 0
+    },
+    {
+      "config": {
+        "logging": {
+          "level": "INFO",
+          "to_file": true,
+          "dir": "logs",
+          "run_name": "eia930_fl_mlp_ditto_multiseed"
+        },
+        "data": {
+          "output_path": "data/processed/eia930_featured.parquet",
+          "featured": true
+        },
+        "splits": {
+          "train_end": "2023-06-30",
+          "val_end": "2023-12-31"
+        },
+        "tracking": {
+          "project": "safegrid-research",
+          "enabled": false
+        },
+        "experiment": {
+          "seed": 1,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "quantiles": [
+            0.05,
+            0.5,
+            0.95
+          ],
+          "name": "eia930_fl_mlp_ditto_multiseed"
+        },
+        "fl": {
+          "num_rounds": 10,
+          "local_epochs": 3,
+          "batch_size": 256,
+          "lr": 0.01,
+          "fraction_fit": 1.0,
+          "fraction_evaluate": 1.0,
+          "min_fit_clients": 2,
+          "min_evaluate_clients": 2,
+          "min_available_clients": 2,
+          "proximal_mu": 0.01,
+          "strategy": "ditto",
+          "regimes": [
+            "federated"
+          ],
+          "ditto_lambda": 0.05,
+          "ditto_local_epochs": 1,
+          "multiseed_regime": "federated"
+        },
+        "output_dir": "outputs/eia930_fl_mlp_ditto_multiseed",
+        "model": {
+          "hidden": [
+            64,
+            32
+          ],
+          "device": "cpu",
+          "feature_cols": null,
+          "include_nowcast": false
+        }
+      },
+      "n_clients": 20,
+      "client_bas": [
+        "AZPS",
+        "BPAT",
+        "CISO",
+        "CPLE",
+        "DUK",
+        "ERCO",
+        "FPC",
+        "FPL",
+        "ISNE",
+        "LGEE",
+        "MISO",
+        "NEVP",
+        "NYIS",
+        "PACE",
+        "PJM",
+        "PSCO",
+        "SOCO",
+        "SRP",
+        "SWPP",
+        "TVA"
+      ],
+      "feature_cols": [
+        "hour_sin",
+        "hour_cos",
+        "dow_sin",
+        "dow_cos",
+        "month_sin",
+        "month_cos",
+        "is_weekend",
+        "temp_f",
+        "hdh",
+        "cdh",
+        "temp_lag_24",
+        "demand_lag_24",
+        "demand_lag_48",
+        "demand_lag_168",
+        "demand_same_hour_last_week"
+      ],
+      "parameter_bytes": 12548,
+      "non_iid": [
+        {
+          "ba_id": "PJM",
+          "demand_mean_mw": 91538.45069633424,
+          "demand_std_mw": 15108.06634407037,
+          "n_hours": 24988
+        },
+        {
+          "ba_id": "MISO",
+          "demand_mean_mw": 73696.36796004915,
+          "demand_std_mw": 11181.45517459852,
+          "n_hours": 25231
+        },
+        {
+          "ba_id": "ERCO",
+          "demand_mean_mw": 51144.72075873492,
+          "demand_std_mw": 11173.410537077663,
+          "n_hours": 25358
+        },
+        {
+          "ba_id": "SWPP",
+          "demand_mean_mw": 32579.968841787726,
+          "demand_std_mw": 23369.087714341462,
+          "n_hours": 25194
+        },
+        {
+          "ba_id": "SOCO",
+          "demand_mean_mw": 26968.310385616278,
+          "demand_std_mw": 5690.731840544269,
+          "n_hours": 25362
+        },
+        {
+          "ba_id": "CISO",
+          "demand_mean_mw": 25388.328578336557,
+          "demand_std_mw": 4839.632766489419,
+          "n_hours": 24816
+        },
+        {
+          "ba_id": "TVA",
+          "demand_mean_mw": 18547.6369914368,
+          "demand_std_mw": 3884.7725808139926,
+          "n_hours": 25341
+        },
+        {
+          "ba_id": "NYIS",
+          "demand_mean_mw": 17103.000275970826,
+          "demand_std_mw": 3074.1537934740945,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "FPL",
+          "demand_mean_mw": 16424.874257011303,
+          "demand_std_mw": 4397.926519517262,
+          "n_hours": 23890
+        },
+        {
+          "ba_id": "ISNE",
+          "demand_mean_mw": 13011.207179487179,
+          "demand_std_mw": 2508.8078904531885,
+          "n_hours": 25350
+        },
+        {
+          "ba_id": "DUK",
+          "demand_mean_mw": 12171.745379714275,
+          "demand_std_mw": 2591.097548333054,
+          "n_hours": 25269
+        },
+        {
+          "ba_id": "CPLE",
+          "demand_mean_mw": 6927.544327931363,
+          "demand_std_mw": 1717.2807244522298,
+          "n_hours": 25176
+        },
+        {
+          "ba_id": "BPAT",
+          "demand_mean_mw": 6617.005717214731,
+          "demand_std_mw": 987.6665157500179,
+          "n_hours": 25362
+        },
+        {
+          "ba_id": "FPC",
+          "demand_mean_mw": 6559.334599707151,
+          "demand_std_mw": 1897.5913177405032,
+          "n_hours": 25269
+        },
+        {
+          "ba_id": "PACE",
+          "demand_mean_mw": 5857.764833431895,
+          "demand_std_mw": 948.3772603028928,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "PSCO",
+          "demand_mean_mw": 5122.278959810875,
+          "demand_std_mw": 965.2128920952671,
+          "n_hours": 24957
+        },
+        {
+          "ba_id": "NEVP",
+          "demand_mean_mw": 4551.477744924108,
+          "demand_std_mw": 1299.8753096504977,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "LGEE",
+          "demand_mean_mw": 4230.9212393566695,
+          "demand_std_mw": 843.5504611810995,
+          "n_hours": 25368
+        },
+        {
+          "ba_id": "SRP",
+          "demand_mean_mw": 3913.963314693405,
+          "demand_std_mw": 1664.110651802208,
+          "n_hours": 20744
+        },
+        {
+          "ba_id": "AZPS",
+          "demand_mean_mw": 3881.2134973194575,
+          "demand_std_mw": 1257.3329495422417,
+          "n_hours": 25368
+        }
+      ],
+      "results": {
+        "federated": {
+          "strategy": "ditto",
+          "num_rounds": 10,
+          "fl_total_sec": 126.09,
+          "rounds": [
+            {
+              "round": 1,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.635305,
+              "train_sec_sum": 12.7061,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 2,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6219750000000001,
+              "train_sec_sum": 12.4395,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 3,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.636235,
+              "train_sec_sum": 12.7247,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 4,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6388,
+              "train_sec_sum": 12.776,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 5,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6258999999999999,
+              "train_sec_sum": 12.517999999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 6,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62335,
+              "train_sec_sum": 12.466999999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 7,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6337949999999999,
+              "train_sec_sum": 12.675899999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 8,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6301599999999998,
+              "train_sec_sum": 12.603199999999998,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 9,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62196,
+              "train_sec_sum": 12.4392,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 10,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6328349999999999,
+              "train_sec_sum": 12.656699999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            }
+          ],
+          "communication": {
+            "parameter_bytes": 25096,
+            "bytes_down_per_round": 501920,
+            "bytes_up_per_round": 501920
+          },
+          "compression": {
+            "enabled": false,
+            "method": "none",
+            "prune_ratio": 0.1,
+            "topk_fraction": 0.1,
+            "quantize_bits": 8
+          },
+          "parameter_bytes": 25096,
+          "privacy": {
+            "dp_enabled": false,
+            "clip_norm": 1.0,
+            "noise_multiplier": 0.0,
+            "target_epsilon": null,
+            "target_delta": 1e-05,
+            "realized_epsilon": null,
+            "sample_rate": 1.0,
+            "num_rounds": 10.0
+          },
+          "test": {
+            "pooled": {
+              "mae": 549.5210189229492,
+              "rmse": 1092.1079862532426,
+              "r2": 0.9980283385524645,
+              "peak_mae": 1961.35439773692,
+              "top100_mape": 2.2231829031035932
+            },
+            "per_ba": {
+              "AZPS": {
+                "mae": 175.05715891134236,
+                "rmse": 288.36990003810365,
+                "r2": 0.9544871759635749,
+                "peak_mae": 303.14572394696853,
+                "top100_mape": 6.117328394277795
+              },
+              "BPAT": {
+                "mae": 138.96386755202502,
+                "rmse": 183.96928541187768,
+                "r2": 0.9629027749216899,
+                "peak_mae": 237.82154720620323,
+                "top100_mape": 3.291803053039752
+              },
+              "CISO": {
+                "mae": 1145.0630997269836,
+                "rmse": 1629.851188082459,
+                "r2": 0.8992332420190732,
+                "peak_mae": 1170.0841180098685,
+                "top100_mape": 2.43279553769696
+              },
+              "CPLE": {
+                "mae": 267.7061117725089,
+                "rmse": 378.5443588511753,
+                "r2": 0.9498989475776565,
+                "peak_mae": 394.2661710878464,
+                "top100_mape": 2.1049503504648928
+              },
+              "DUK": {
+                "mae": 367.7874454910405,
+                "rmse": 533.2377947653551,
+                "r2": 0.959777274421598,
+                "peak_mae": 505.6918072063917,
+                "top100_mape": 2.133514860905595
+              },
+              "ERCO": {
+                "mae": 1182.9957005490232,
+                "rmse": 1655.554937505804,
+                "r2": 0.976443876178635,
+                "peak_mae": 1777.579099127182,
+                "top100_mape": 2.172842964888673
+              },
+              "FPC": {
+                "mae": 274.51007007838075,
+                "rmse": 384.06464144925246,
+                "r2": 0.9608082035153857,
+                "peak_mae": 529.6739511177582,
+                "top100_mape": 5.140066149919897
+              },
+              "FPL": {
+                "mae": 517.6098788485372,
+                "rmse": 885.8583827613543,
+                "r2": 0.9611916038284564,
+                "peak_mae": 826.418460836039,
+                "top100_mape": 5.35063311742609
+              },
+              "ISNE": {
+                "mae": 249.50390217236773,
+                "rmse": 333.6855850242543,
+                "r2": 0.9826683926395111,
+                "peak_mae": 344.3411783042394,
+                "top100_mape": 1.834249273569986
+              },
+              "LGEE": {
+                "mae": 153.3352768716861,
+                "rmse": 207.00600411123182,
+                "r2": 0.9445013984963233,
+                "peak_mae": 233.9819664705424,
+                "top100_mape": 3.319170831633174
+              },
+              "MISO": {
+                "mae": 1385.1945229598282,
+                "rmse": 1854.5868040724743,
+                "r2": 0.9731236287120484,
+                "peak_mae": 2633.873358386076,
+                "top100_mape": 2.4283760349137697
+              },
+              "NEVP": {
+                "mae": 241.81407418764775,
+                "rmse": 774.7861930400799,
+                "r2": 0.7485414964366874,
+                "peak_mae": 598.1392600042861,
+                "top100_mape": 7.0255189217517025
+              },
+              "NYIS": {
+                "mae": 368.9993239357923,
+                "rmse": 1303.1934305348557,
+                "r2": 0.8287285492404843,
+                "peak_mae": 574.5291117908354,
+                "top100_mape": 2.8553871897742127
+              },
+              "PACE": {
+                "mae": 195.5655425547011,
+                "rmse": 250.05959539003365,
+                "r2": 0.9218836365936117,
+                "peak_mae": 241.41187680213528,
+                "top100_mape": 2.435504099169369
+              },
+              "PJM": {
+                "mae": 1767.4255643466634,
+                "rmse": 2355.453296039633,
+                "r2": 0.9780770016910382,
+                "peak_mae": 2731.5401387117345,
+                "top100_mape": 1.5099922368706395
+              },
+              "PSCO": {
+                "mae": 317.47659482431516,
+                "rmse": 416.32762431569097,
+                "r2": 0.8000256087977196,
+                "peak_mae": 655.0383002454801,
+                "top100_mape": 9.657597154238848
+              },
+              "SOCO": {
+                "mae": 346.7788011209873,
+                "rmse": 1348.2342656452283,
+                "r2": 0.94797080185152,
+                "peak_mae": 544.2369661783042,
+                "top100_mape": 1.2299924434352096
+              },
+              "SRP": {
+                "mae": 146.4337994976683,
+                "rmse": 200.2935741040043,
+                "r2": 0.9798345968669824,
+                "peak_mae": 256.57635622608416,
+                "top100_mape": 3.2843567628826222
+              },
+              "SWPP": {
+                "mae": 1423.4527717145195,
+                "rmse": 1825.4896939869493,
+                "r2": 0.9093781020924129,
+                "peak_mae": 1700.1456444815522,
+                "top100_mape": 3.3077150776910718
+              },
+              "TVA": {
+                "mae": 396.05431993728223,
+                "rmse": 539.4479463949802,
+                "r2": 0.9821408829990156,
+                "peak_mae": 645.884005805798,
+                "top100_mape": 2.82282322417051
+              }
+            },
+            "worst_ba_mae": 1767.4255643466634,
+            "worst_ba_id": "PJM",
+            "n_clients": 20
+          }
+        }
+      },
+      "seed": 1
+    },
+    {
+      "config": {
+        "logging": {
+          "level": "INFO",
+          "to_file": true,
+          "dir": "logs",
+          "run_name": "eia930_fl_mlp_ditto_multiseed"
+        },
+        "data": {
+          "output_path": "data/processed/eia930_featured.parquet",
+          "featured": true
+        },
+        "splits": {
+          "train_end": "2023-06-30",
+          "val_end": "2023-12-31"
+        },
+        "tracking": {
+          "project": "safegrid-research",
+          "enabled": false
+        },
+        "experiment": {
+          "seed": 2,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "quantiles": [
+            0.05,
+            0.5,
+            0.95
+          ],
+          "name": "eia930_fl_mlp_ditto_multiseed"
+        },
+        "fl": {
+          "num_rounds": 10,
+          "local_epochs": 3,
+          "batch_size": 256,
+          "lr": 0.01,
+          "fraction_fit": 1.0,
+          "fraction_evaluate": 1.0,
+          "min_fit_clients": 2,
+          "min_evaluate_clients": 2,
+          "min_available_clients": 2,
+          "proximal_mu": 0.01,
+          "strategy": "ditto",
+          "regimes": [
+            "federated"
+          ],
+          "ditto_lambda": 0.05,
+          "ditto_local_epochs": 1,
+          "multiseed_regime": "federated"
+        },
+        "output_dir": "outputs/eia930_fl_mlp_ditto_multiseed",
+        "model": {
+          "hidden": [
+            64,
+            32
+          ],
+          "device": "cpu",
+          "feature_cols": null,
+          "include_nowcast": false
+        }
+      },
+      "n_clients": 20,
+      "client_bas": [
+        "AZPS",
+        "BPAT",
+        "CISO",
+        "CPLE",
+        "DUK",
+        "ERCO",
+        "FPC",
+        "FPL",
+        "ISNE",
+        "LGEE",
+        "MISO",
+        "NEVP",
+        "NYIS",
+        "PACE",
+        "PJM",
+        "PSCO",
+        "SOCO",
+        "SRP",
+        "SWPP",
+        "TVA"
+      ],
+      "feature_cols": [
+        "hour_sin",
+        "hour_cos",
+        "dow_sin",
+        "dow_cos",
+        "month_sin",
+        "month_cos",
+        "is_weekend",
+        "temp_f",
+        "hdh",
+        "cdh",
+        "temp_lag_24",
+        "demand_lag_24",
+        "demand_lag_48",
+        "demand_lag_168",
+        "demand_same_hour_last_week"
+      ],
+      "parameter_bytes": 12548,
+      "non_iid": [
+        {
+          "ba_id": "PJM",
+          "demand_mean_mw": 91538.45069633424,
+          "demand_std_mw": 15108.06634407037,
+          "n_hours": 24988
+        },
+        {
+          "ba_id": "MISO",
+          "demand_mean_mw": 73696.36796004915,
+          "demand_std_mw": 11181.45517459852,
+          "n_hours": 25231
+        },
+        {
+          "ba_id": "ERCO",
+          "demand_mean_mw": 51144.72075873492,
+          "demand_std_mw": 11173.410537077663,
+          "n_hours": 25358
+        },
+        {
+          "ba_id": "SWPP",
+          "demand_mean_mw": 32579.968841787726,
+          "demand_std_mw": 23369.087714341462,
+          "n_hours": 25194
+        },
+        {
+          "ba_id": "SOCO",
+          "demand_mean_mw": 26968.310385616278,
+          "demand_std_mw": 5690.731840544269,
+          "n_hours": 25362
+        },
+        {
+          "ba_id": "CISO",
+          "demand_mean_mw": 25388.328578336557,
+          "demand_std_mw": 4839.632766489419,
+          "n_hours": 24816
+        },
+        {
+          "ba_id": "TVA",
+          "demand_mean_mw": 18547.6369914368,
+          "demand_std_mw": 3884.7725808139926,
+          "n_hours": 25341
+        },
+        {
+          "ba_id": "NYIS",
+          "demand_mean_mw": 17103.000275970826,
+          "demand_std_mw": 3074.1537934740945,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "FPL",
+          "demand_mean_mw": 16424.874257011303,
+          "demand_std_mw": 4397.926519517262,
+          "n_hours": 23890
+        },
+        {
+          "ba_id": "ISNE",
+          "demand_mean_mw": 13011.207179487179,
+          "demand_std_mw": 2508.8078904531885,
+          "n_hours": 25350
+        },
+        {
+          "ba_id": "DUK",
+          "demand_mean_mw": 12171.745379714275,
+          "demand_std_mw": 2591.097548333054,
+          "n_hours": 25269
+        },
+        {
+          "ba_id": "CPLE",
+          "demand_mean_mw": 6927.544327931363,
+          "demand_std_mw": 1717.2807244522298,
+          "n_hours": 25176
+        },
+        {
+          "ba_id": "BPAT",
+          "demand_mean_mw": 6617.005717214731,
+          "demand_std_mw": 987.6665157500179,
+          "n_hours": 25362
+        },
+        {
+          "ba_id": "FPC",
+          "demand_mean_mw": 6559.334599707151,
+          "demand_std_mw": 1897.5913177405032,
+          "n_hours": 25269
+        },
+        {
+          "ba_id": "PACE",
+          "demand_mean_mw": 5857.764833431895,
+          "demand_std_mw": 948.3772603028928,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "PSCO",
+          "demand_mean_mw": 5122.278959810875,
+          "demand_std_mw": 965.2128920952671,
+          "n_hours": 24957
+        },
+        {
+          "ba_id": "NEVP",
+          "demand_mean_mw": 4551.477744924108,
+          "demand_std_mw": 1299.8753096504977,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "LGEE",
+          "demand_mean_mw": 4230.9212393566695,
+          "demand_std_mw": 843.5504611810995,
+          "n_hours": 25368
+        },
+        {
+          "ba_id": "SRP",
+          "demand_mean_mw": 3913.963314693405,
+          "demand_std_mw": 1664.110651802208,
+          "n_hours": 20744
+        },
+        {
+          "ba_id": "AZPS",
+          "demand_mean_mw": 3881.2134973194575,
+          "demand_std_mw": 1257.3329495422417,
+          "n_hours": 25368
+        }
+      ],
+      "results": {
+        "federated": {
+          "strategy": "ditto",
+          "num_rounds": 10,
+          "fl_total_sec": 125.76,
+          "rounds": [
+            {
+              "round": 1,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62721,
+              "train_sec_sum": 12.5442,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 2,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6287999999999999,
+              "train_sec_sum": 12.575999999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 3,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6207800000000001,
+              "train_sec_sum": 12.415600000000001,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 4,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62333,
+              "train_sec_sum": 12.466600000000001,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 5,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.628375,
+              "train_sec_sum": 12.5675,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 6,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6189800000000001,
+              "train_sec_sum": 12.379600000000002,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 7,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.628865,
+              "train_sec_sum": 12.5773,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 8,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6483599999999999,
+              "train_sec_sum": 12.967199999999998,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 9,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62724,
+              "train_sec_sum": 12.5448,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 10,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6319999999999999,
+              "train_sec_sum": 12.639999999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            }
+          ],
+          "communication": {
+            "parameter_bytes": 25096,
+            "bytes_down_per_round": 501920,
+            "bytes_up_per_round": 501920
+          },
+          "compression": {
+            "enabled": false,
+            "method": "none",
+            "prune_ratio": 0.1,
+            "topk_fraction": 0.1,
+            "quantize_bits": 8
+          },
+          "parameter_bytes": 25096,
+          "privacy": {
+            "dp_enabled": false,
+            "clip_norm": 1.0,
+            "noise_multiplier": 0.0,
+            "target_epsilon": null,
+            "target_delta": 1e-05,
+            "realized_epsilon": null,
+            "sample_rate": 1.0,
+            "num_rounds": 10.0
+          },
+          "test": {
+            "pooled": {
+              "mae": 562.369135315017,
+              "rmse": 1141.804933437451,
+              "r2": 0.997844812750734,
+              "peak_mae": 2073.854757852786,
+              "top100_mape": 2.708142264687693
+            },
+            "per_ba": {
+              "AZPS": {
+                "mae": 174.29145621090834,
+                "rmse": 292.36111714481376,
+                "r2": 0.9532186063478236,
+                "peak_mae": 321.4983062363622,
+                "top100_mape": 6.315197010371552
+              },
+              "BPAT": {
+                "mae": 135.42466507442143,
+                "rmse": 180.24919012521005,
+                "r2": 0.9643879129491324,
+                "peak_mae": 249.2021386962282,
+                "top100_mape": 3.4083114644575403
+              },
+              "CISO": {
+                "mae": 1156.959691310725,
+                "rmse": 1658.5338248004925,
+                "r2": 0.8956553839224357,
+                "peak_mae": 1306.6729851973685,
+                "top100_mape": 2.6308516540689215
+              },
+              "CPLE": {
+                "mae": 269.2984456831068,
+                "rmse": 375.9385814924817,
+                "r2": 0.9505863325322303,
+                "peak_mae": 409.35365583674434,
+                "top100_mape": 2.865924593963423
+              },
+              "DUK": {
+                "mae": 371.36556434295125,
+                "rmse": 538.965267897186,
+                "r2": 0.9589085745595631,
+                "peak_mae": 517.6000939664673,
+                "top100_mape": 2.3281466761559217
+              },
+              "ERCO": {
+                "mae": 1136.7250645452284,
+                "rmse": 1614.8441398194354,
+                "r2": 0.9775881421908671,
+                "peak_mae": 1519.31228569202,
+                "top100_mape": 1.700443865091241
+              },
+              "FPC": {
+                "mae": 244.93820300326783,
+                "rmse": 346.05704024635384,
+                "r2": 0.9681813391825195,
+                "peak_mae": 401.839017238665,
+                "top100_mape": 3.666407669417264
+              },
+              "FPL": {
+                "mae": 502.16674779374836,
+                "rmse": 880.6400957277713,
+                "r2": 0.9616474710104339,
+                "peak_mae": 827.4269784902598,
+                "top100_mape": 5.469490761676718
+              },
+              "ISNE": {
+                "mae": 240.76589412373022,
+                "rmse": 326.3083889727801,
+                "r2": 0.9834262635633859,
+                "peak_mae": 330.6203631546135,
+                "top100_mape": 1.7815912021617808
+              },
+              "LGEE": {
+                "mae": 129.76703217201884,
+                "rmse": 175.52575839124842,
+                "r2": 0.9600977053179971,
+                "peak_mae": 207.01084447085412,
+                "top100_mape": 3.010502801622681
+              },
+              "MISO": {
+                "mae": 1403.5469889898623,
+                "rmse": 1880.8203283438795,
+                "r2": 0.9723579071374195,
+                "peak_mae": 2653.5140427215188,
+                "top100_mape": 2.634561098047939
+              },
+              "NEVP": {
+                "mae": 245.2260215362526,
+                "rmse": 779.7333285987324,
+                "r2": 0.745320037705443,
+                "peak_mae": 621.5025315130143,
+                "top100_mape": 7.503959897589779
+              },
+              "NYIS": {
+                "mae": 366.8848545143752,
+                "rmse": 1300.3345577323412,
+                "r2": 0.829479176438166,
+                "peak_mae": 575.6480186253117,
+                "top100_mape": 2.943632150876306
+              },
+              "PACE": {
+                "mae": 189.56059838812516,
+                "rmse": 246.885232512566,
+                "r2": 0.9238543329582788,
+                "peak_mae": 225.8544982757949,
+                "top100_mape": 2.113382417205218
+              },
+              "PJM": {
+                "mae": 1904.9318789201795,
+                "rmse": 2548.191228942578,
+                "r2": 0.9743424615477753,
+                "peak_mae": 3469.1545360331634,
+                "top100_mape": 2.001613961665029
+              },
+              "PSCO": {
+                "mae": 314.45156631982275,
+                "rmse": 410.08304649771577,
+                "r2": 0.8059795278386399,
+                "peak_mae": 608.288575436409,
+                "top100_mape": 8.89765072914373
+              },
+              "SOCO": {
+                "mae": 333.49959999455643,
+                "rmse": 1340.2074982651602,
+                "r2": 0.9485884735776434,
+                "peak_mae": 535.6516813435162,
+                "top100_mape": 1.2071909536072323
+              },
+              "SRP": {
+                "mae": 122.39257171580302,
+                "rmse": 175.67043441834898,
+                "r2": 0.9844879131915648,
+                "peak_mae": 224.9531735790019,
+                "top100_mape": 3.1082570420976436
+              },
+              "SWPP": {
+                "mae": 1686.47859457425,
+                "rmse": 2158.114131071513,
+                "r2": 0.8733447491264232,
+                "peak_mae": 2429.9786995069976,
+                "top100_mape": 3.924505181888252
+              },
+              "TVA": {
+                "mae": 395.4439258468645,
+                "rmse": 547.6771069792823,
+                "r2": 0.9815918531758338,
+                "peak_mae": 710.5946949033665,
+                "top100_mape": 3.107328031474858
+              }
+            },
+            "worst_ba_mae": 1904.9318789201795,
+            "worst_ba_id": "PJM",
+            "n_clients": 20
+          }
+        }
+      },
+      "seed": 2
+    },
+    {
+      "config": {
+        "logging": {
+          "level": "INFO",
+          "to_file": true,
+          "dir": "logs",
+          "run_name": "eia930_fl_mlp_ditto_multiseed"
+        },
+        "data": {
+          "output_path": "data/processed/eia930_featured.parquet",
+          "featured": true
+        },
+        "splits": {
+          "train_end": "2023-06-30",
+          "val_end": "2023-12-31"
+        },
+        "tracking": {
+          "project": "safegrid-research",
+          "enabled": false
+        },
+        "experiment": {
+          "seed": 3,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "quantiles": [
+            0.05,
+            0.5,
+            0.95
+          ],
+          "name": "eia930_fl_mlp_ditto_multiseed"
+        },
+        "fl": {
+          "num_rounds": 10,
+          "local_epochs": 3,
+          "batch_size": 256,
+          "lr": 0.01,
+          "fraction_fit": 1.0,
+          "fraction_evaluate": 1.0,
+          "min_fit_clients": 2,
+          "min_evaluate_clients": 2,
+          "min_available_clients": 2,
+          "proximal_mu": 0.01,
+          "strategy": "ditto",
+          "regimes": [
+            "federated"
+          ],
+          "ditto_lambda": 0.05,
+          "ditto_local_epochs": 1,
+          "multiseed_regime": "federated"
+        },
+        "output_dir": "outputs/eia930_fl_mlp_ditto_multiseed",
+        "model": {
+          "hidden": [
+            64,
+            32
+          ],
+          "device": "cpu",
+          "feature_cols": null,
+          "include_nowcast": false
+        }
+      },
+      "n_clients": 20,
+      "client_bas": [
+        "AZPS",
+        "BPAT",
+        "CISO",
+        "CPLE",
+        "DUK",
+        "ERCO",
+        "FPC",
+        "FPL",
+        "ISNE",
+        "LGEE",
+        "MISO",
+        "NEVP",
+        "NYIS",
+        "PACE",
+        "PJM",
+        "PSCO",
+        "SOCO",
+        "SRP",
+        "SWPP",
+        "TVA"
+      ],
+      "feature_cols": [
+        "hour_sin",
+        "hour_cos",
+        "dow_sin",
+        "dow_cos",
+        "month_sin",
+        "month_cos",
+        "is_weekend",
+        "temp_f",
+        "hdh",
+        "cdh",
+        "temp_lag_24",
+        "demand_lag_24",
+        "demand_lag_48",
+        "demand_lag_168",
+        "demand_same_hour_last_week"
+      ],
+      "parameter_bytes": 12548,
+      "non_iid": [
+        {
+          "ba_id": "PJM",
+          "demand_mean_mw": 91538.45069633424,
+          "demand_std_mw": 15108.06634407037,
+          "n_hours": 24988
+        },
+        {
+          "ba_id": "MISO",
+          "demand_mean_mw": 73696.36796004915,
+          "demand_std_mw": 11181.45517459852,
+          "n_hours": 25231
+        },
+        {
+          "ba_id": "ERCO",
+          "demand_mean_mw": 51144.72075873492,
+          "demand_std_mw": 11173.410537077663,
+          "n_hours": 25358
+        },
+        {
+          "ba_id": "SWPP",
+          "demand_mean_mw": 32579.968841787726,
+          "demand_std_mw": 23369.087714341462,
+          "n_hours": 25194
+        },
+        {
+          "ba_id": "SOCO",
+          "demand_mean_mw": 26968.310385616278,
+          "demand_std_mw": 5690.731840544269,
+          "n_hours": 25362
+        },
+        {
+          "ba_id": "CISO",
+          "demand_mean_mw": 25388.328578336557,
+          "demand_std_mw": 4839.632766489419,
+          "n_hours": 24816
+        },
+        {
+          "ba_id": "TVA",
+          "demand_mean_mw": 18547.6369914368,
+          "demand_std_mw": 3884.7725808139926,
+          "n_hours": 25341
+        },
+        {
+          "ba_id": "NYIS",
+          "demand_mean_mw": 17103.000275970826,
+          "demand_std_mw": 3074.1537934740945,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "FPL",
+          "demand_mean_mw": 16424.874257011303,
+          "demand_std_mw": 4397.926519517262,
+          "n_hours": 23890
+        },
+        {
+          "ba_id": "ISNE",
+          "demand_mean_mw": 13011.207179487179,
+          "demand_std_mw": 2508.8078904531885,
+          "n_hours": 25350
+        },
+        {
+          "ba_id": "DUK",
+          "demand_mean_mw": 12171.745379714275,
+          "demand_std_mw": 2591.097548333054,
+          "n_hours": 25269
+        },
+        {
+          "ba_id": "CPLE",
+          "demand_mean_mw": 6927.544327931363,
+          "demand_std_mw": 1717.2807244522298,
+          "n_hours": 25176
+        },
+        {
+          "ba_id": "BPAT",
+          "demand_mean_mw": 6617.005717214731,
+          "demand_std_mw": 987.6665157500179,
+          "n_hours": 25362
+        },
+        {
+          "ba_id": "FPC",
+          "demand_mean_mw": 6559.334599707151,
+          "demand_std_mw": 1897.5913177405032,
+          "n_hours": 25269
+        },
+        {
+          "ba_id": "PACE",
+          "demand_mean_mw": 5857.764833431895,
+          "demand_std_mw": 948.3772603028928,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "PSCO",
+          "demand_mean_mw": 5122.278959810875,
+          "demand_std_mw": 965.2128920952671,
+          "n_hours": 24957
+        },
+        {
+          "ba_id": "NEVP",
+          "demand_mean_mw": 4551.477744924108,
+          "demand_std_mw": 1299.8753096504977,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "LGEE",
+          "demand_mean_mw": 4230.9212393566695,
+          "demand_std_mw": 843.5504611810995,
+          "n_hours": 25368
+        },
+        {
+          "ba_id": "SRP",
+          "demand_mean_mw": 3913.963314693405,
+          "demand_std_mw": 1664.110651802208,
+          "n_hours": 20744
+        },
+        {
+          "ba_id": "AZPS",
+          "demand_mean_mw": 3881.2134973194575,
+          "demand_std_mw": 1257.3329495422417,
+          "n_hours": 25368
+        }
+      ],
+      "results": {
+        "federated": {
+          "strategy": "ditto",
+          "num_rounds": 10,
+          "fl_total_sec": 125.397,
+          "rounds": [
+            {
+              "round": 1,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.63566,
+              "train_sec_sum": 12.7132,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 2,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6257499999999999,
+              "train_sec_sum": 12.514999999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 3,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6385950000000001,
+              "train_sec_sum": 12.771900000000002,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 4,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62233,
+              "train_sec_sum": 12.4466,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 5,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6098100000000002,
+              "train_sec_sum": 12.196200000000003,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 6,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62932,
+              "train_sec_sum": 12.5864,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 7,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.624925,
+              "train_sec_sum": 12.4985,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 8,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6280199999999999,
+              "train_sec_sum": 12.560399999999998,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 9,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6291300000000002,
+              "train_sec_sum": 12.582600000000003,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 10,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.622095,
+              "train_sec_sum": 12.441899999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            }
+          ],
+          "communication": {
+            "parameter_bytes": 25096,
+            "bytes_down_per_round": 501920,
+            "bytes_up_per_round": 501920
+          },
+          "compression": {
+            "enabled": false,
+            "method": "none",
+            "prune_ratio": 0.1,
+            "topk_fraction": 0.1,
+            "quantize_bits": 8
+          },
+          "parameter_bytes": 25096,
+          "privacy": {
+            "dp_enabled": false,
+            "clip_norm": 1.0,
+            "noise_multiplier": 0.0,
+            "target_epsilon": null,
+            "target_delta": 1e-05,
+            "realized_epsilon": null,
+            "sample_rate": 1.0,
+            "num_rounds": 10.0
+          },
+          "test": {
+            "pooled": {
+              "mae": 576.0606852337492,
+              "rmse": 1178.2160625580216,
+              "r2": 0.9977051671557796,
+              "peak_mae": 1960.7255076995032,
+              "top100_mape": 2.3019305526250777
+            },
+            "per_ba": {
+              "AZPS": {
+                "mae": 172.1853856583676,
+                "rmse": 290.7100554136579,
+                "r2": 0.9537454949594237,
+                "peak_mae": 296.85331836424564,
+                "top100_mape": 6.070884443578004
+              },
+              "BPAT": {
+                "mae": 133.83475467709889,
+                "rmse": 178.64536179804094,
+                "r2": 0.9650188347404368,
+                "peak_mae": 234.497450222101,
+                "top100_mape": 3.3331095398015522
+              },
+              "CISO": {
+                "mae": 1093.4866398649092,
+                "rmse": 1558.2583230670225,
+                "r2": 0.9078913770077428,
+                "peak_mae": 1342.092578125,
+                "top100_mape": 2.8253196589096308
+              },
+              "CPLE": {
+                "mae": 265.69571476948107,
+                "rmse": 375.63719687161193,
+                "r2": 0.9506655292447136,
+                "peak_mae": 399.70878512673175,
+                "top100_mape": 2.7666861590563268
+              },
+              "DUK": {
+                "mae": 365.8695971821094,
+                "rmse": 532.3478301744342,
+                "r2": 0.9599114244377713,
+                "peak_mae": 526.7537635784005,
+                "top100_mape": 2.42375423592768
+              },
+              "ERCO": {
+                "mae": 1166.8427303020405,
+                "rmse": 1654.828403542186,
+                "r2": 0.9764645466720653,
+                "peak_mae": 1861.184733478803,
+                "top100_mape": 2.1778936412393524
+              },
+              "FPC": {
+                "mae": 227.66008717621702,
+                "rmse": 327.7555405570929,
+                "r2": 0.9714578553354818,
+                "peak_mae": 347.85474555258185,
+                "top100_mape": 2.8176430223128026
+              },
+              "FPL": {
+                "mae": 515.6432377729717,
+                "rmse": 892.8366575157011,
+                "r2": 0.9605777758842019,
+                "peak_mae": 808.0085759943182,
+                "top100_mape": 5.412583138818359
+              },
+              "ISNE": {
+                "mae": 246.32406325223187,
+                "rmse": 330.6469594317091,
+                "r2": 0.9829826074630231,
+                "peak_mae": 349.43440714619703,
+                "top100_mape": 1.9531862435133853
+              },
+              "LGEE": {
+                "mae": 131.66542891611402,
+                "rmse": 178.30213952409085,
+                "r2": 0.9588254118073974,
+                "peak_mae": 209.49142402782107,
+                "top100_mape": 3.4178653557002505
+              },
+              "MISO": {
+                "mae": 1443.457325353714,
+                "rmse": 1949.040260321199,
+                "r2": 0.9703163076457452,
+                "peak_mae": 2688.4354232594937,
+                "top100_mape": 2.472936902169398
+              },
+              "NEVP": {
+                "mae": 261.0863911101224,
+                "rmse": 793.6241326849369,
+                "r2": 0.7361650583099983,
+                "peak_mae": 759.8967400833853,
+                "top100_mape": 9.718951791632545
+              },
+              "NYIS": {
+                "mae": 367.9062995920136,
+                "rmse": 1304.9447112353998,
+                "r2": 0.8282679178137886,
+                "peak_mae": 581.5235543952618,
+                "top100_mape": 2.9041445873797413
+              },
+              "PACE": {
+                "mae": 195.36218981566077,
+                "rmse": 245.74754461628982,
+                "r2": 0.9245544995919043,
+                "peak_mae": 224.07984555213528,
+                "top100_mape": 2.228623624609883
+              },
+              "PJM": {
+                "mae": 1725.0372546405374,
+                "rmse": 2324.067041337333,
+                "r2": 0.9786573540970588,
+                "peak_mae": 2772.5940090880104,
+                "top100_mape": 1.5772496143869073
+              },
+              "PSCO": {
+                "mae": 317.6689098635311,
+                "rmse": 420.28269616461597,
+                "r2": 0.7962080870319561,
+                "peak_mae": 713.8043161140118,
+                "top100_mape": 10.604802391631162
+              },
+              "SOCO": {
+                "mae": 334.8368813767575,
+                "rmse": 1342.9220322543263,
+                "r2": 0.9483799988886676,
+                "peak_mae": 508.46983128117205,
+                "top100_mape": 1.1470953586227133
+              },
+              "SRP": {
+                "mae": 166.9329090237511,
+                "rmse": 229.41288817788995,
+                "r2": 0.9735449552285629,
+                "peak_mae": 227.92507249481824,
+                "top100_mape": 2.5630950256643645
+              },
+              "SWPP": {
+                "mae": 2053.3212000583926,
+                "rmse": 2697.42072455776,
+                "r2": 0.8021337320630508,
+                "peak_mae": 1882.9475290235368,
+                "top100_mape": 3.1494047265063774
+              },
+              "TVA": {
+                "mae": 412.32352019857376,
+                "rmse": 564.2115313610764,
+                "r2": 0.980463587783777,
+                "peak_mae": 734.8342960956983,
+                "top100_mape": 3.199355890480545
+              }
+            },
+            "worst_ba_mae": 2053.3212000583926,
+            "worst_ba_id": "SWPP",
+            "n_clients": 20
+          }
+        }
+      },
+      "seed": 3
+    },
+    {
+      "config": {
+        "logging": {
+          "level": "INFO",
+          "to_file": true,
+          "dir": "logs",
+          "run_name": "eia930_fl_mlp_ditto_multiseed"
+        },
+        "data": {
+          "output_path": "data/processed/eia930_featured.parquet",
+          "featured": true
+        },
+        "splits": {
+          "train_end": "2023-06-30",
+          "val_end": "2023-12-31"
+        },
+        "tracking": {
+          "project": "safegrid-research",
+          "enabled": false
+        },
+        "experiment": {
+          "seed": 4,
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "quantiles": [
+            0.05,
+            0.5,
+            0.95
+          ],
+          "name": "eia930_fl_mlp_ditto_multiseed"
+        },
+        "fl": {
+          "num_rounds": 10,
+          "local_epochs": 3,
+          "batch_size": 256,
+          "lr": 0.01,
+          "fraction_fit": 1.0,
+          "fraction_evaluate": 1.0,
+          "min_fit_clients": 2,
+          "min_evaluate_clients": 2,
+          "min_available_clients": 2,
+          "proximal_mu": 0.01,
+          "strategy": "ditto",
+          "regimes": [
+            "federated"
+          ],
+          "ditto_lambda": 0.05,
+          "ditto_local_epochs": 1,
+          "multiseed_regime": "federated"
+        },
+        "output_dir": "outputs/eia930_fl_mlp_ditto_multiseed",
+        "model": {
+          "hidden": [
+            64,
+            32
+          ],
+          "device": "cpu",
+          "feature_cols": null,
+          "include_nowcast": false
+        }
+      },
+      "n_clients": 20,
+      "client_bas": [
+        "AZPS",
+        "BPAT",
+        "CISO",
+        "CPLE",
+        "DUK",
+        "ERCO",
+        "FPC",
+        "FPL",
+        "ISNE",
+        "LGEE",
+        "MISO",
+        "NEVP",
+        "NYIS",
+        "PACE",
+        "PJM",
+        "PSCO",
+        "SOCO",
+        "SRP",
+        "SWPP",
+        "TVA"
+      ],
+      "feature_cols": [
+        "hour_sin",
+        "hour_cos",
+        "dow_sin",
+        "dow_cos",
+        "month_sin",
+        "month_cos",
+        "is_weekend",
+        "temp_f",
+        "hdh",
+        "cdh",
+        "temp_lag_24",
+        "demand_lag_24",
+        "demand_lag_48",
+        "demand_lag_168",
+        "demand_same_hour_last_week"
+      ],
+      "parameter_bytes": 12548,
+      "non_iid": [
+        {
+          "ba_id": "PJM",
+          "demand_mean_mw": 91538.45069633424,
+          "demand_std_mw": 15108.06634407037,
+          "n_hours": 24988
+        },
+        {
+          "ba_id": "MISO",
+          "demand_mean_mw": 73696.36796004915,
+          "demand_std_mw": 11181.45517459852,
+          "n_hours": 25231
+        },
+        {
+          "ba_id": "ERCO",
+          "demand_mean_mw": 51144.72075873492,
+          "demand_std_mw": 11173.410537077663,
+          "n_hours": 25358
+        },
+        {
+          "ba_id": "SWPP",
+          "demand_mean_mw": 32579.968841787726,
+          "demand_std_mw": 23369.087714341462,
+          "n_hours": 25194
+        },
+        {
+          "ba_id": "SOCO",
+          "demand_mean_mw": 26968.310385616278,
+          "demand_std_mw": 5690.731840544269,
+          "n_hours": 25362
+        },
+        {
+          "ba_id": "CISO",
+          "demand_mean_mw": 25388.328578336557,
+          "demand_std_mw": 4839.632766489419,
+          "n_hours": 24816
+        },
+        {
+          "ba_id": "TVA",
+          "demand_mean_mw": 18547.6369914368,
+          "demand_std_mw": 3884.7725808139926,
+          "n_hours": 25341
+        },
+        {
+          "ba_id": "NYIS",
+          "demand_mean_mw": 17103.000275970826,
+          "demand_std_mw": 3074.1537934740945,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "FPL",
+          "demand_mean_mw": 16424.874257011303,
+          "demand_std_mw": 4397.926519517262,
+          "n_hours": 23890
+        },
+        {
+          "ba_id": "ISNE",
+          "demand_mean_mw": 13011.207179487179,
+          "demand_std_mw": 2508.8078904531885,
+          "n_hours": 25350
+        },
+        {
+          "ba_id": "DUK",
+          "demand_mean_mw": 12171.745379714275,
+          "demand_std_mw": 2591.097548333054,
+          "n_hours": 25269
+        },
+        {
+          "ba_id": "CPLE",
+          "demand_mean_mw": 6927.544327931363,
+          "demand_std_mw": 1717.2807244522298,
+          "n_hours": 25176
+        },
+        {
+          "ba_id": "BPAT",
+          "demand_mean_mw": 6617.005717214731,
+          "demand_std_mw": 987.6665157500179,
+          "n_hours": 25362
+        },
+        {
+          "ba_id": "FPC",
+          "demand_mean_mw": 6559.334599707151,
+          "demand_std_mw": 1897.5913177405032,
+          "n_hours": 25269
+        },
+        {
+          "ba_id": "PACE",
+          "demand_mean_mw": 5857.764833431895,
+          "demand_std_mw": 948.3772603028928,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "PSCO",
+          "demand_mean_mw": 5122.278959810875,
+          "demand_std_mw": 965.2128920952671,
+          "n_hours": 24957
+        },
+        {
+          "ba_id": "NEVP",
+          "demand_mean_mw": 4551.477744924108,
+          "demand_std_mw": 1299.8753096504977,
+          "n_hours": 25365
+        },
+        {
+          "ba_id": "LGEE",
+          "demand_mean_mw": 4230.9212393566695,
+          "demand_std_mw": 843.5504611810995,
+          "n_hours": 25368
+        },
+        {
+          "ba_id": "SRP",
+          "demand_mean_mw": 3913.963314693405,
+          "demand_std_mw": 1664.110651802208,
+          "n_hours": 20744
+        },
+        {
+          "ba_id": "AZPS",
+          "demand_mean_mw": 3881.2134973194575,
+          "demand_std_mw": 1257.3329495422417,
+          "n_hours": 25368
+        }
+      ],
+      "results": {
+        "federated": {
+          "strategy": "ditto",
+          "num_rounds": 10,
+          "fl_total_sec": 125.994,
+          "rounds": [
+            {
+              "round": 1,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6441950000000001,
+              "train_sec_sum": 12.8839,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 2,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6287499999999999,
+              "train_sec_sum": 12.574999999999998,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 3,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.633415,
+              "train_sec_sum": 12.668299999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 4,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6344799999999999,
+              "train_sec_sum": 12.689599999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 5,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6258950000000001,
+              "train_sec_sum": 12.517900000000001,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 6,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6269100000000001,
+              "train_sec_sum": 12.538200000000002,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 7,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6273950000000001,
+              "train_sec_sum": 12.547900000000002,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 8,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.6240399999999999,
+              "train_sec_sum": 12.480799999999999,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 9,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62465,
+              "train_sec_sum": 12.493,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            },
+            {
+              "round": 10,
+              "clients_sampled": 20,
+              "sampled_bas": [
+                "AZPS",
+                "BPAT",
+                "CISO",
+                "CPLE",
+                "DUK",
+                "ERCO",
+                "FPC",
+                "FPL",
+                "ISNE",
+                "LGEE",
+                "MISO",
+                "NEVP",
+                "NYIS",
+                "PACE",
+                "PJM",
+                "PSCO",
+                "SOCO",
+                "SRP",
+                "SWPP",
+                "TVA"
+              ],
+              "train_sec_mean": 0.62582,
+              "train_sec_sum": 12.5164,
+              "compression_method": "none",
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
+              "noise_multiplier": 0.0
+            }
+          ],
+          "communication": {
+            "parameter_bytes": 25096,
+            "bytes_down_per_round": 501920,
+            "bytes_up_per_round": 501920
+          },
+          "compression": {
+            "enabled": false,
+            "method": "none",
+            "prune_ratio": 0.1,
+            "topk_fraction": 0.1,
+            "quantize_bits": 8
+          },
+          "parameter_bytes": 25096,
+          "privacy": {
+            "dp_enabled": false,
+            "clip_norm": 1.0,
+            "noise_multiplier": 0.0,
+            "target_epsilon": null,
+            "target_delta": 1e-05,
+            "realized_epsilon": null,
+            "sample_rate": 1.0,
+            "num_rounds": 10.0
+          },
+          "test": {
+            "pooled": {
+              "mae": 587.620583399403,
+              "rmse": 1219.9659524569008,
+              "r2": 0.9975396516616567,
+              "peak_mae": 2126.723048299742,
+              "top100_mape": 2.667959387611229
+            },
+            "per_ba": {
+              "AZPS": {
+                "mae": 156.5516715630442,
+                "rmse": 272.8062993832474,
+                "r2": 0.9592673449781712,
+                "peak_mae": 246.55511428947165,
+                "top100_mape": 5.214166504560929
+              },
+              "BPAT": {
+                "mae": 135.9416031542592,
+                "rmse": 181.72521543157566,
+                "r2": 0.9638022841181655,
+                "peak_mae": 244.70521084982855,
+                "top100_mape": 3.1106105515380937
+              },
+              "CISO": {
+                "mae": 1161.8965778456154,
+                "rmse": 1690.626046239501,
+                "r2": 0.8915782306483255,
+                "peak_mae": 1222.0556949013157,
+                "top100_mape": 2.196565738327286
+              },
+              "CPLE": {
+                "mae": 276.1392661185686,
+                "rmse": 383.17477048603797,
+                "r2": 0.948665763937657,
+                "peak_mae": 463.6993417427582,
+                "top100_mape": 3.210462422157641
+              },
+              "DUK": {
+                "mae": 379.7353037918464,
+                "rmse": 545.9344584669643,
+                "r2": 0.957839023336882,
+                "peak_mae": 532.230604042034,
+                "top100_mape": 2.4151826032615826
+              },
+              "ERCO": {
+                "mae": 1124.5905912692858,
+                "rmse": 1609.6457285054719,
+                "r2": 0.9777322038097096,
+                "peak_mae": 1328.4363894950125,
+                "top100_mape": 1.3483680120390438
+              },
+              "FPC": {
+                "mae": 262.66894835580416,
+                "rmse": 356.30581516391055,
+                "r2": 0.9662687574204285,
+                "peak_mae": 445.91697004880353,
+                "top100_mape": 4.302717575019108
+              },
+              "FPL": {
+                "mae": 494.37603895821184,
+                "rmse": 882.8306715868341,
+                "r2": 0.9614564312966343,
+                "peak_mae": 838.0952693790584,
+                "top100_mape": 5.511806347873274
+              },
+              "ISNE": {
+                "mae": 247.47542794446434,
+                "rmse": 330.1558595594413,
+                "r2": 0.9830331207533248,
+                "peak_mae": 327.21415211970077,
+                "top100_mape": 1.7518707952721666
+              },
+              "LGEE": {
+                "mae": 135.7514715554154,
+                "rmse": 182.44303359715454,
+                "r2": 0.9568907243987393,
+                "peak_mae": 192.6241963450748,
+                "top100_mape": 2.8008224656501195
+              },
+              "MISO": {
+                "mae": 1543.5678821966587,
+                "rmse": 2098.77559513784,
+                "r2": 0.9655802023784161,
+                "peak_mae": 3019.81346914557,
+                "top100_mape": 2.8845458083586664
+              },
+              "NEVP": {
+                "mae": 251.83471518708984,
+                "rmse": 786.984480278914,
+                "r2": 0.7405612059498685,
+                "peak_mae": 714.9980334807512,
+                "top100_mape": 9.00492544930647
+              },
+              "NYIS": {
+                "mae": 366.48758678906114,
+                "rmse": 1305.1156121517945,
+                "r2": 0.8282229333913664,
+                "peak_mae": 609.36903347101,
+                "top100_mape": 2.9772749982863824
+              },
+              "PACE": {
+                "mae": 197.47998435653304,
+                "rmse": 251.3790917582821,
+                "r2": 0.9210570639916305,
+                "peak_mae": 241.54988140001558,
+                "top100_mape": 2.392501005965206
+              },
+              "PJM": {
+                "mae": 1830.6222504019677,
+                "rmse": 2452.355492223409,
+                "r2": 0.976236095058667,
+                "peak_mae": 3386.2371851084185,
+                "top100_mape": 1.9721976012034685
+              },
+              "PSCO": {
+                "mae": 320.3358507967909,
+                "rmse": 422.4419885393181,
+                "r2": 0.7941086585099344,
+                "peak_mae": 691.3381158919109,
+                "top100_mape": 10.270986708322635
+              },
+              "SOCO": {
+                "mae": 318.812083226406,
+                "rmse": 1339.149458541685,
+                "r2": 0.9486696161854391,
+                "peak_mae": 538.2757461814215,
+                "top100_mape": 1.1872184895433453
+              },
+              "SRP": {
+                "mae": 155.53033662720426,
+                "rmse": 209.40749532782556,
+                "r2": 0.9779576791062162,
+                "peak_mae": 200.88380151865434,
+                "top100_mape": 2.710212293487257
+              },
+              "SWPP": {
+                "mae": 2068.5376873430946,
+                "rmse": 2799.5477998398464,
+                "r2": 0.7868672656171429,
+                "peak_mae": 2616.0587030852416,
+                "top100_mape": 4.947688577665359
+              },
+              "TVA": {
+                "mae": 405.06097470585263,
+                "rmse": 551.7679920343006,
+                "r2": 0.9813158260782714,
+                "peak_mae": 645.4116856296758,
+                "top100_mape": 2.771566509471179
+              }
+            },
+            "worst_ba_mae": 2068.5376873430946,
+            "worst_ba_id": "SWPP",
+            "n_clients": 20
+          }
+        }
+      },
+      "seed": 4
+    }
+  ],
+  "regime": "federated",
+  "strategy": "ditto"
+}

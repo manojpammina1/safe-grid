@@ -19,11 +19,11 @@ Regenerate: `python scripts/export_results_for_review.py`
 
 | Method | Participation | Pooled MAE (MWh) | Worst BA MAE | frac beat local |
 |--------|---------------|------------------|--------------|-----------------|
-| Local MLP | 20/20 | 548.4 | — | — |
-| FL ditto | 20/20 | 560.5 | 1729 | — |
+| Local MLP | 20/20 | 557.7 ± 11.5 | — | — |
+| FL ditto (5-seed) | 20/20 | 567.2 ± 14.8 | — | — |
 | LightGBM (centralized champion) | n/a | 571.5 | — | — |
 | EIA day-ahead | n/a | 764.9 | — | — |
-| FL fedavg | 20/20 | 805.9 | 4509 | 30% |
+| FL fedavg (5-seed) | 20/20 | 808.8 ± 35.3 | — | — |
 | FL fedavg (50% participation) | 10/20 | 824.4 | 4793 | — |
 | FL fedprox | 20/20 | 827.7 | 4853 | — |
 | Centralized MLP | pooled | 872.4 | — | — |

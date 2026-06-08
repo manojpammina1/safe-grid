@@ -44,10 +44,10 @@ Source: `results/phase2/baseline_comparison.json`
 
 | Method | Pooled MAE (MWh) |
 |--------|-----------------:|
-| **Local MLP** | **548.4** |
-| Ditto FL | 560.5 |
-| LightGBM (centralized) | 571.5 |
-| FedAvg | 805.9 |
+| **Local MLP (5-seed)** | **557.7 ± 11.5** |
+| **Ditto FL (5-seed)** | **567.2 ± 14.8** |
+| LightGBM (centralized) | 571.5 (572.0 ± 1.0 multiseed) |
+| FedAvg (5-seed) | 808.8 ± 35.3 |
 | FedProx | 827.7 |
 | Centralized MLP | 872.4 |
 

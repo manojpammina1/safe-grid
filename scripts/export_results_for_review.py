@@ -17,6 +17,8 @@ COPIES: list[tuple[str, str]] = [
     ("eia930_fl_comparison/fl_comparison_table.md", "phase3/fl_comparison_table.md"),
     ("eia930_fl_mlp_fedavg/fl_metrics.json", "phase3/fl_metrics_fedavg.json"),
     ("eia930_fl_mlp_fedavg_multiseed/fl_metrics_multiseed.json", "phase3/fl_metrics_multiseed.json"),
+    ("eia930_fl_mlp_local_multiseed/fl_metrics_multiseed.json", "phase3/fl_metrics_local_multiseed.json"),
+    ("eia930_fl_mlp_ditto_multiseed/fl_metrics_multiseed.json", "phase3/fl_metrics_ditto_multiseed.json"),
     ("fl_hparam_tune/grid_results.json", "phase3/fl_hparam_grid.json"),
     ("eia930_dp_fedavg_sweep/dp_epsilon_frontier.json", "phase4/dp_epsilon_frontier.json"),
     ("eia930_dp_fedavg_smoke/dp_epsilon_frontier.json", "phase4/dp_epsilon_frontier_smoke.json"),

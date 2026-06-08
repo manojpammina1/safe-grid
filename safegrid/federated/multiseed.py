@@ -28,23 +28,38 @@ def _extract_federated_pooled(payload: dict[str, Any]) -> dict[str, float]:
     return dict(test.get("pooled", {}))
 
 
-def aggregate_fl_multiseed(per_seed: list[dict[str, Any]]) -> dict[str, dict[str, float]]:
+def _extract_regime_pooled(payload: dict[str, Any], regime: str) -> dict[str, float]:
+    if regime == "federated":
+        return _extract_federated_pooled(payload)
+    pooled = payload.get("results", {}).get(regime, {}).get("pooled", {})
+    return dict(pooled) if pooled else {}
+
+
+def aggregate_fl_multiseed(
+    per_seed: list[dict[str, Any]],
+    *,
+    regime: str = "federated",
+) -> dict[str, dict[str, float]]:
     if not per_seed:
         return {}
-    pooled_list = [_extract_federated_pooled(p) for p in per_seed]
-    metric_names = set(pooled_list[0].keys()) if pooled_list else set()
+    pooled_list = [_extract_regime_pooled(p, regime) for p in per_seed]
+    pooled_list = [p for p in pooled_list if p]
+    if not pooled_list:
+        return {}
+    metric_names = set(pooled_list[0].keys())
     summary: dict[str, dict[str, float]] = {}
     for name in sorted(metric_names):
         values = [p[name] for p in pooled_list if name in p]
         if values:
             m, s = mean_std_across_seeds(values)
             summary[name] = {"mean": m, "std": s, "n_seeds": len(values)}
-    fairness_vals = [
-        p.get("results", {}).get("fairness", {}).get("frac_clients_beat_local")
-        for p in per_seed
-    ]
-    fairness_vals = [v for v in fairness_vals if v is not None]
-    if fairness_vals:
-        m, s = mean_std_across_seeds(fairness_vals)
-        summary["frac_clients_beat_local"] = {"mean": m, "std": s, "n_seeds": len(fairness_vals)}
+    if regime == "federated":
+        fairness_vals = [
+            p.get("results", {}).get("fairness", {}).get("frac_clients_beat_local")
+            for p in per_seed
+        ]
+        fairness_vals = [v for v in fairness_vals if v is not None]
+        if fairness_vals:
+            m, s = mean_std_across_seeds(fairness_vals)
+            summary["frac_clients_beat_local"] = {"mean": m, "std": s, "n_seeds": len(fairness_vals)}
     return summary

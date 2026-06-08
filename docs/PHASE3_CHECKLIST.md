@@ -21,14 +21,14 @@
 - [x] Tuned defaults — `configs/experiments/eia930_fl_mlp_tuned.yaml` (`lr=0.01`, `local_epochs=3`)
 - [x] Hyperparameter grid — `scripts/tune_fl_hparams.py`, `outputs/fl_hparam_tune/grid_results.json`
 
-## 3.3 Strategies (seed 0, 20 BAs, fair day-ahead features)
+## 3.3 Strategies (5-seed multiseed where noted, fair day-ahead)
 
 | Strategy | Participation | Pooled test MAE (MWh) | Source |
 |----------|---------------|----------------------|--------|
-| **Local MLP** | 20/20 | **548.4** | `eia930_fl_mlp_fedavg` |
-| **Ditto** | 20/20 | **560.5** | `eia930_fl_mlp_ditto` |
-| **LightGBM** | n/a | **571.5** | Phase 2 fair baseline |
-| FedAvg | 20/20 | 805.9 | `eia930_fl_mlp_fedavg` |
+| **Local MLP** | 20/20 | **557.7 ± 11.5** | `eia930_fl_mlp_local_multiseed` |
+| **Ditto** | 20/20 | **567.2 ± 14.8** | `eia930_fl_mlp_ditto_multiseed` |
+| **LightGBM** | n/a | **571.5** (572.0 ± 1.0 multiseed) | Phase 2 fair baseline |
+| FedAvg | 20/20 | **808.8 ± 35.3** | `eia930_fl_mlp_fedavg_multiseed` |
 | FedAvg half | 10/20 | 824.4 | `eia930_fl_mlp_fedavg_half` |
 | FedProx | 20/20 | 827.7 | `eia930_fl_mlp_fedprox` |
 | Centralized MLP | pooled | 872.4 | `eia930_fl_mlp_fedavg` |
@@ -37,7 +37,7 @@
 
 **Fairness (FedAvg):** `frac_clients_beat_local` = **0.30** | worst BA ≈ 4509 MWh.
 
-**Interpretation:** With fair day-ahead features, **local/Ditto FL (~548–561 MWh) beat centralized LightGBM (~572)** and EIA day-ahead (~765). FedAvg still underperforms local on heterogeneous BAs.
+**Interpretation:** With fair day-ahead features, **local/Ditto FL (558–567 MWh, 5-seed) beat or match centralized LightGBM (~572)** and EIA day-ahead (~765). FedAvg still underperforms local on heterogeneous BAs.
 
 ## 3.4 Commands
 
