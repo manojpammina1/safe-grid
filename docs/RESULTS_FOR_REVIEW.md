@@ -11,17 +11,19 @@ Full artifacts: [`results/REVIEW_SUMMARY.md`](../results/REVIEW_SUMMARY.md)
 
 | Phase | Status | Headline result (fair day-ahead MAE) |
 |-------|--------|--------------------------------------|
-| 2 — Baselines | Complete | **LightGBM 571 MWh** — beats EIA day-ahead **765 MWh** |
-| 3 — Federated FL | Complete | **Local MLP 548 MWh** ≈ Ditto **561** — both beat LightGBM |
-| 4 — DP-FedAvg | Prior run | Client-level DP not usable at target ε |
+| 2 — Baselines | Complete | **LightGBM 571 MWh** beats EIA day-ahead **765 MWh** (~25%, DM p≈0) |
+| 3 — Federated FL | Complete | **Ditto 561 MWh** matches LightGBM; **Local MLP 548** best overall |
+| 4 — DP-FedAvg | Complete | Client-level DP unusable at ε≤8 (no-DP FedAvg 806 MWh) |
 | 5 — Compression | Prior run | Top-k 10% ~90% comm savings |
-| Week 8 deep | Complete | **LightGBM champion** — N-HiTS 2,228 · Chronos 20,216 MWh |
+| Week 8 gate | Complete | **No deep model beat LightGBM** — appendix only |
 
 **Important:** Earlier LightGBM **270 MWh** used `demand_lag_1` (1-hour peek). That result is **withdrawn**.
 
+**Paper story (supported by artifacts):** A feature-rich day-ahead model beats the operator's own forecast by ~25%; a privacy-preserving personalized federated model (Ditto) matches it without sharing raw data; naive FedAvg loses on heterogeneous BAs.
+
 ---
 
-## Phase 2 — Fair day-ahead baselines
+## Phase 2 — Fair day-ahead baselines (headline)
 
 | Model | Pooled test MAE (MWh) |
 |-------|----------------------:|
@@ -30,9 +32,11 @@ Full artifacts: [`results/REVIEW_SUMMARY.md`](../results/REVIEW_SUMMARY.md)
 | Same-hour yesterday | 1,083.4 |
 | Seasonal naive 168h | 1,936.7 |
 
-LightGBM improves ~**25%** over the official EIA day-ahead forecast under identical information rules.
+LightGBM improves ~**25%** over the official EIA day-ahead forecast. Statistical test: `day_ahead_vs_lightgbm` in `baseline_comparison.json` — DM p≈0, passes BH correction.
 
-Source: `outputs/eia930_baseline_comparison/baseline_comparison.json`
+Source: `results/phase2/baseline_comparison.json`
+
+**Horizon note:** Pooled MAE (571) is the primary day-ahead metric (features and `demand_forecast` aligned per forecast hour). The `horizons` block (h+1=602, h+24=1079) uses direct-step evaluation with exog at *t* predicting demand at *t+h* — diagnostic only, not comparable to pooled.
 
 ---
 
@@ -47,21 +51,23 @@ Source: `outputs/eia930_baseline_comparison/baseline_comparison.json`
 | FedProx | 827.7 |
 | Centralized MLP | 872.4 |
 
-With fair features, **local/Ditto FL slightly beat centralized LightGBM** — a credible result on heterogeneous BAs.
+**Ditto (560.5)** matches centralized LightGBM (571.5) and beats EIA day-ahead (765) — without sharing raw data. **FedAvg/FedProx lose** → personalization matters.
 
 See [`results/phase3/fl_comparison_table.md`](../results/phase3/fl_comparison_table.md).
 
 ---
 
-## Phase 2 — Week 8 deep baselines (fair rolling h=24)
+## Week 8 — Deep baseline gate (appendix only)
 
-| Model | Pooled test MAE (MWh) | vs LightGBM (>3% + DM) |
-|-------|----------------------:|------------------------|
-| **LightGBM** | **571.5** | baseline (champion) |
-| N-HiTS (5-seed mean) | 2,228.4 ± 25.7 | does_not_beat |
-| Chronos zero-shot | 20,215.9 | does_not_beat |
+**Gate:** Did N-HiTS or Chronos beat LightGBM by >3% MAE **and** DM significance? **No.**
 
-Deep models do not beat centralized LightGBM under fair day-ahead rules. Full record: [WEEK8_DECISION.md](WEEK8_DECISION.md) · `results/phase2/week8_decision.json`
+| Model | MAE (MWh) | Headline? |
+|-------|----------:|:---------:|
+| LightGBM | 571.5 | ✅ champion |
+| N-HiTS | 2,228.4 ± 25.7 | appendix |
+| Chronos | 20,215.9 | appendix |
+
+DM+HLN **not required** — improvement clause fails by 4×+. Details: [WEEK8_DECISION.md](WEEK8_DECISION.md) · [WEEK8_APPENDIX_DEEP_BASELINES.md](WEEK8_APPENDIX_DEEP_BASELINES.md)
 
 ---
 
@@ -71,8 +77,9 @@ Deep models do not beat centralized LightGBM under fair day-ahead rules. Full re
 pip install -e ".[fl,ml,privacy]"
 .\make.ps1 build-data -DataConfig eia930_featured
 .\make.ps1 phase2-eval
-.\make.ps1 week8-complete
+python scripts/run_week8.py --decision-only --skip-nhits --skip-chronos
 .\make.ps1 phase3-complete
+.\make.ps1 dp-sweep
 python scripts/export_results_for_review.py
 ```
 
@@ -84,3 +91,4 @@ python scripts/export_results_for_review.py
 - [`docs/PHASE2_CHECKLIST.md`](PHASE2_CHECKLIST.md)
 - [`docs/PHASE3_CHECKLIST.md`](PHASE3_CHECKLIST.md)
 - [`docs/WEEK8_DECISION.md`](WEEK8_DECISION.md)
+- [`docs/WEEK8_APPENDIX_DEEP_BASELINES.md`](WEEK8_APPENDIX_DEEP_BASELINES.md)

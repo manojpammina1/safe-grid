@@ -2,18 +2,29 @@
   "criterion": ">3% MAE improvement vs LightGBM AND DM+HLN p_adj<0.05 (BH)",
   "lightgbm_mae": 571.452378622215,
   "improvement_threshold_mae": 554.3088072635485,
+  "headline_champion": "lightgbm",
+  "appendix_deep_baselines": "docs/WEEK8_APPENDIX_DEEP_BASELINES.md",
   "models": {
+    "lightgbm_quantile": {
+      "mae": 571.452378622215,
+      "verdict": "champion"
+    }
+  },
+  "appendix_models": {
     "nhits_multiseed": {
       "mae_mean": 2228.3818600053796,
-      "verdict": "does_not_beat"
+      "verdict": "does_not_beat",
+      "headline": false
     },
     "chronos_zero_shot": {
       "mae": 20215.888428754817,
-      "verdict": "does_not_beat"
+      "verdict": "does_not_beat",
+      "headline": false
     }
   },
   "dm_hln_h24": {
-    "note": "DM+HLN skipped (use saved MAE; re-run with --run-dm for full test)"
+    "required_for_verdict": false,
+    "note": "DM+HLN not required: N-HiTS MAE (2228.4) exceeds the >3% improvement threshold (554.3) by 4.0\u00d7; Chronos similarly excluded."
   },
   "benjamini_hochberg_0.05": {},
   "champion": "lightgbm",

@@ -22,6 +22,12 @@ At forecast time the newest legitimate demand observation is **≥ 24 hours old*
 - `demand_roll_mean_24`, `demand_roll_max_24`
 - `temp_lag_1`
 
+## Horizons (diagnostic)
+
+The **`pooled_test`** block is the primary headline metric: each test row predicts demand at that hour using fair day-ahead features (including aligned `demand_forecast`).
+
+The **`horizons`** block (h+1, h+24) uses direct-step evaluation: features at time *t* predict demand at *t+h*. For tabular models, exogenous inputs (especially `demand_forecast`) are aligned to *t*, not the target hour — so horizon MAE is **not comparable** to pooled and will typically be higher. Use pooled MAE for paper tables.
+
 ## Model-specific notes
 
 | Model | Evaluation |

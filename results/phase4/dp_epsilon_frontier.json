@@ -5,7 +5,7 @@
       "target_epsilon": 8.0,
       "realized_epsilon": 7.999470272746166,
       "noise_multiplier": 2.0166015625,
-      "pooled_mae": 5696.072775406988,
+      "pooled_mae": 6208.4619687236045,
       "mia_pooled_auc": null
     },
     {
@@ -13,7 +13,7 @@
       "target_epsilon": 4.0,
       "realized_epsilon": 3.998066544065582,
       "noise_multiplier": 3.662109375,
-      "pooled_mae": 97638.33755911251,
+      "pooled_mae": 62131.01016289102,
       "mia_pooled_auc": null
     },
     {
@@ -21,7 +21,7 @@
       "target_epsilon": 2.0,
       "realized_epsilon": 1.9997428661544214,
       "noise_multiplier": 6.796875,
-      "pooled_mae": 883664.4710322445,
+      "pooled_mae": 451259.57411204756,
       "mia_pooled_auc": null
     },
     {
@@ -29,7 +29,7 @@
       "target_epsilon": 1.0,
       "realized_epsilon": 0.998295719959663,
       "noise_multiplier": 12.8125,
-      "pooled_mae": 7165773.847675253,
+      "pooled_mae": 4312116.133925098,
       "mia_pooled_auc": null
     },
     {
@@ -37,7 +37,7 @@
       "target_epsilon": 0.5,
       "realized_epsilon": 0.49713457720579757,
       "noise_multiplier": 24.375,
-      "pooled_mae": 54352964.60015099,
+      "pooled_mae": 38379395.45364077,
       "mia_pooled_auc": null
     },
     {
@@ -45,7 +45,7 @@
       "target_epsilon": null,
       "realized_epsilon": null,
       "noise_multiplier": 0.0,
-      "pooled_mae": 910.6277723110707,
+      "pooled_mae": 805.858337988829,
       "mia_pooled_auc": null
     }
   ],

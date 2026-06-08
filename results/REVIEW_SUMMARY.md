@@ -8,8 +8,8 @@ Regenerate: `python scripts/export_results_for_review.py`
 | Model | Pooled test MAE (MWh) | File |
 |-------|----------------------:|------|
 | **LightGBM (champion)** | **571.5** | `phase2/lightgbm_metrics_seed0.json` |
-| N-HiTS (5-seed mean) | 2228.4 ± 25.7 | `phase2/nhits_metrics_multiseed.json` |
-| Chronos zero-shot | 20215.9 | `phase2/chronos_metrics_seed0.json` |
+| N-HiTS (appendix) | 2228.4 ± 25.7 | `phase2/nhits_metrics_multiseed.json` |
+| Chronos (appendix) | 20215.9 | `phase2/chronos_metrics_seed0.json` |
 
 **Week 8 champion:** lightgbm — criterion: >3% MAE improvement vs LightGBM AND DM+HLN p_adj<0.05 (BH)
 
@@ -34,12 +34,12 @@ Regenerate: `python scripts/export_results_for_review.py`
 
 | ε | Pooled MAE (MWh) |
 |---|----------------:|
-| 8.0 | 5,696 |
-| 4.0 | 97,638 |
-| 2.0 | 883,664 |
-| 1.0 | 7,165,774 |
-| 0.5 | 54,352,965 |
-| ∞ | 911 |
+| 8.0 | 6,208 |
+| 4.0 | 62,131 |
+| 2.0 | 451,260 |
+| 1.0 | 4,312,116 |
+| 0.5 | 38,379,395 |
+| ∞ | 806 |
 
 ## Phase 5 — Communication compression
 
@@ -55,10 +55,11 @@ Regenerate: `python scripts/export_results_for_review.py`
 ## Key findings
 
 1. **Fair day-ahead protocol** — no `demand_lag_1`; see `docs/FORECAST_TASK.md`.
-2. **Local MLP (~548 MWh)** and **Ditto (~561 MWh)** beat **LightGBM (~572 MWh)** and **EIA day-ahead (~765 MWh)**.
-3. **FedAvg (~806 MWh)** underperforms local on heterogeneous BAs.
-4. Prior LightGBM **270 MWh** result withdrawn (1-hour peek leak).
-5. **Top-k 10%** compression (Phase 5 prior run) cuts ~90% communication.
+2. **LightGBM (571 MWh)** beats **EIA day-ahead (765 MWh)** by ~25% (DM p≈0, BH passes).
+3. **Ditto FL (561 MWh)** matches LightGBM; **Local MLP (548 MWh)** best overall.
+4. **FedAvg (~806 MWh)** underperforms local on heterogeneous BAs — personalization matters.
+5. **Deep baselines (appendix):** N-HiTS/Chronos did not beat LightGBM; not headline claims.
+6. Prior LightGBM **270 MWh** result withdrawn (1-hour peek leak).
 
 ## Reproduce
 

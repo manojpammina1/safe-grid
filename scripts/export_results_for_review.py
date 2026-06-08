@@ -115,13 +115,13 @@ def _build_summary() -> str:
         if s.get("mean") is not None:
             std = s.get("std")
             label = f"{s['mean']:.1f} ± {std:.1f}" if std is not None else f"{s['mean']:.1f}"
-            lines.append(f"| N-HiTS (5-seed mean) | {label} | `phase2/nhits_metrics_multiseed.json` |")
+            lines.append(f"| N-HiTS (appendix) | {label} | `phase2/nhits_metrics_multiseed.json` |")
 
     chronos = RES / "phase2/chronos_metrics_seed0.json"
     if chronos.exists():
         m = json.loads(chronos.read_text(encoding="utf-8")).get("metrics", {})
         if m.get("mae") is not None:
-            lines.append(f"| Chronos zero-shot | {m['mae']:.1f} | `phase2/chronos_metrics_seed0.json` |")
+            lines.append(f"| Chronos (appendix) | {m['mae']:.1f} | `phase2/chronos_metrics_seed0.json` |")
 
     w8 = RES / "phase2/week8_decision.json"
     if w8.exists():
@@ -165,10 +165,11 @@ def _build_summary() -> str:
             "## Key findings",
             "",
             "1. **Fair day-ahead protocol** — no `demand_lag_1`; see `docs/FORECAST_TASK.md`.",
-            "2. **Local MLP (~548 MWh)** and **Ditto (~561 MWh)** beat **LightGBM (~572 MWh)** and **EIA day-ahead (~765 MWh)**.",
-            "3. **FedAvg (~806 MWh)** underperforms local on heterogeneous BAs.",
-            "4. Prior LightGBM **270 MWh** result withdrawn (1-hour peek leak).",
-            "5. **Top-k 10%** compression (Phase 5 prior run) cuts ~90% communication.",
+            "2. **LightGBM (571 MWh)** beats **EIA day-ahead (765 MWh)** by ~25% (DM p≈0, BH passes).",
+            "3. **Ditto FL (561 MWh)** matches LightGBM; **Local MLP (548 MWh)** best overall.",
+            "4. **FedAvg (~806 MWh)** underperforms local on heterogeneous BAs — personalization matters.",
+            "5. **Deep baselines (appendix):** N-HiTS/Chronos did not beat LightGBM; not headline claims.",
+            "6. Prior LightGBM **270 MWh** result withdrawn (1-hour peek leak).",
             "",
             "## Reproduce",
             "",
