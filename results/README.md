@@ -9,6 +9,7 @@ This folder holds **curated experiment outputs** copied from `outputs/` (which s
 | `phase3/` | FL comparison table, FedAvg metrics, hyperparameter grid |
 | `phase4/` | DP-FedAvg ε frontier |
 | `phase5/` | Communication compression frontier and comparison |
+| `phase6/` | SHAP feature ranking + economic value (MAE→USD) |
 
 Regenerate after new runs:
 

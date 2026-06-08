@@ -52,6 +52,14 @@ Regenerate: `python scripts/export_results_for_review.py`
 | magnitude:0.1 | 937 | 10.0 |
 | none | 911 | 0.0 |
 
+## Phase 6 — Explainability & economic value
+
+- **MAE improvement vs EIA day-ahead:** 25.3%
+- **Annualized value @ $45/MWh:** $1,508,742,945
+- **Top SHAP feature:** demand_forecast
+
+See `phase6/economic_value.md` and `phase6/shap_feature_ranking.csv`.
+
 ## Key findings
 
 1. **Fair day-ahead protocol** — no `demand_lag_1`; see `docs/FORECAST_TASK.md`.

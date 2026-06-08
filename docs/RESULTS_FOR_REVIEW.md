@@ -71,6 +71,18 @@ DM+HLN **not required** — improvement clause fails by 4×+. Details: [WEEK8_DE
 
 ---
 
+## Phase 6 — Explainability & economic value
+
+| Item | Result |
+|------|--------|
+| SHAP top driver | `demand_forecast` (71% of \|SHAP\|) — then `demand_lag_24`, weather |
+| MAE win vs EIA | **25.3%** (571 vs 765 MWh) |
+| Portfolio value @ $45/MWh | **~$1.5B/yr** (20 BAs, annualized) |
+
+See [`results/phase6/economic_value.md`](../results/phase6/economic_value.md) and [`results/phase6/shap_feature_ranking.csv`](../results/phase6/shap_feature_ranking.csv).
+
+---
+
 ## Reproduce
 
 ```powershell

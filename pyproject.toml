@@ -42,6 +42,7 @@ ml = [
     "transformers>=4.40",
     "chronos-forecasting>=1.4",
 ]
+explain = ["shap>=0.44"]
 fl = ["flwr>=1.8"]
 privacy = ["opacus>=1.4"]
 tracking = ["wandb>=0.16"]
@@ -50,7 +51,7 @@ dev = [
     "pytest-cov>=5.0",
     "ruff>=0.4",
 ]
-all = ["safegrid[ml,fl,privacy,tracking,dev]"]
+all = ["safegrid[ml,fl,privacy,tracking,dev,explain]"]
 
 [project.scripts]
 safegrid = "safegrid.cli:main"

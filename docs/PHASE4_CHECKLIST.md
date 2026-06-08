@@ -15,7 +15,9 @@
 
 **Artifact:** `outputs/eia930_dp_fedavg_sweep/dp_epsilon_frontier.json` · `results/phase4/dp_epsilon_frontier.json`
 
-**Finding:** Client-level DP on ~30k-parameter MLP yields no usable ε point at 20 clients on the honest day-ahead task. no-DP FedAvg (806 MWh) aligns with Phase 3; any ε≤8 destroys accuracy. Publishable as a correct negative privacy–utility result.
+**Finding:** Client-level DP yields no usable ε at 20 clients on the honest day-ahead task (no-DP FedAvg 806 MWh; ε≤8 unusable).
+
+**Privacy story (Option A — locked):** Formal client-level DP is impractical here. The **practical privacy win** is **Ditto FL (560 MWh)** matching centralized LightGBM (571 MWh) **without sharing raw data**. Report DP as an honest negative; lead with federation + personalization.
 
 ## Commands
 

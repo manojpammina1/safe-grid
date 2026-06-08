@@ -1,0 +1,73 @@
+{
+  "economic_value": {
+    "n_observations": 159031,
+    "eval_hours": 159031.0,
+    "calendar_hours": 8039.0,
+    "annualization_factor": 1.089687772110959,
+    "baseline_mae_mwh": 764.9247127918456,
+    "challenger_mae_mwh": 571.452378622215,
+    "mae_improvement_mwh": 193.4723341696307,
+    "pct_mae_improvement": 25.292990399472053,
+    "mwh_error_reduction_total": 30768098.77533053,
+    "mwh_error_reduction_annualized": 33527621.00657985,
+    "price_per_mwh_default": 45.0,
+    "usd_value_eval_period": 1384564444.8898737,
+    "usd_value_annualized": 1508742945.2960932,
+    "price_sensitivity_usd": {
+      "35.0": {
+        "usd_eval_period": 1076883457.1365685,
+        "usd_annualized": 1173466735.2302947
+      },
+      "45.0": {
+        "usd_eval_period": 1384564444.8898737,
+        "usd_annualized": 1508742945.2960932
+      },
+      "55.0": {
+        "usd_eval_period": 1692245432.6431792,
+        "usd_annualized": 1844019155.3618917
+      }
+    },
+    "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy.",
+    "challenger": "lightgbm",
+    "baseline": "day_ahead",
+    "n_balancing_authorities": 20
+  },
+  "shap_top5": [
+    {
+      "feature": "demand_forecast",
+      "mean_abs_shap": 12913.388934411929,
+      "rank": 1,
+      "pct_of_total": 71.38359068933492
+    },
+    {
+      "feature": "demand_lag_24",
+      "mean_abs_shap": 3412.3017643422113,
+      "rank": 2,
+      "pct_of_total": 18.86277519336503
+    },
+    {
+      "feature": "demand_lag_168",
+      "mean_abs_shap": 818.0921140982196,
+      "rank": 3,
+      "pct_of_total": 4.522310364503819
+    },
+    {
+      "feature": "demand_lag_48",
+      "mean_abs_shap": 268.24873829737925,
+      "rank": 4,
+      "pct_of_total": 1.4828453038011635
+    },
+    {
+      "feature": "temp_f",
+      "mean_abs_shap": 134.2356954587547,
+      "rank": 5,
+      "pct_of_total": 0.7420380497478085
+    }
+  ],
+  "artifacts": {
+    "economic_value_json": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\outputs\\eia930_phase6\\economic_value.json",
+    "economic_value_md": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\outputs\\eia930_phase6\\economic_value.md",
+    "shap_ranking_csv": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\outputs\\eia930_phase6\\shap_feature_ranking.csv",
+    "shap_bar_png": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\outputs\\eia930_phase6\\shap_bar_lightgbm.png"
+  }
+}

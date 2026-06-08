@@ -27,6 +27,11 @@ COPIES: list[tuple[str, str]] = [
     ("eia930_chronos/metrics_seed0.json", "phase2/chronos_metrics_seed0.json"),
     ("week8_decision/week8_decision.json", "phase2/week8_decision.json"),
     ("eia930_baseline_comparison/baseline_comparison.json", "phase2/baseline_comparison.json"),
+    ("eia930_phase6/economic_value.json", "phase6/economic_value.json"),
+    ("eia930_phase6/economic_value.md", "phase6/economic_value.md"),
+    ("eia930_phase6/shap_summary.json", "phase6/shap_summary.json"),
+    ("eia930_phase6/shap_feature_ranking.csv", "phase6/shap_feature_ranking.csv"),
+    ("eia930_phase6/phase6_summary.json", "phase6/phase6_summary.json"),
 ]
 
 
@@ -79,6 +84,7 @@ This folder holds **curated experiment outputs** copied from `outputs/` (which s
 | `phase3/` | FL comparison table, FedAvg metrics, hyperparameter grid |
 | `phase4/` | DP-FedAvg ε frontier |
 | `phase5/` | Communication compression frontier and comparison |
+| `phase6/` | SHAP feature ranking + economic value (MAE→USD) |
 
 Regenerate after new runs:
 
@@ -158,6 +164,24 @@ def _build_summary() -> str:
                 f"| {pt.get('spec', pt.get('label'))} | {pt.get('pooled_mae', 0):.0f} | "
                 f"{pt.get('comm_savings_pct', 0):.1f} |"
             )
+
+    p6 = RES / "phase6/phase6_summary.json"
+    if p6.exists():
+        s6 = json.loads(p6.read_text(encoding="utf-8"))
+        ev = s6.get("economic_value", {})
+        lines.extend(
+            [
+                "",
+                "## Phase 6 — Explainability & economic value",
+                "",
+                f"- **MAE improvement vs EIA day-ahead:** {ev.get('pct_mae_improvement', 0):.1f}%",
+                f"- **Annualized value @ ${ev.get('price_per_mwh_default', 45):.0f}/MWh:** "
+                f"${ev.get('usd_value_annualized', 0):,.0f}",
+                f"- **Top SHAP feature:** {s6.get('shap_top5', [{}])[0].get('feature', 'n/a')}",
+                "",
+                "See `phase6/economic_value.md` and `phase6/shap_feature_ranking.csv`.",
+            ]
+        )
 
     lines.extend(
         [
