@@ -1,0 +1,42 @@
+# Locked day-ahead forecasting task (all models must comply).
+# Standing at end-of-day D, predict all 24 hours of D+1.
+# No feature may use demand or temperature from the last 24 hours.
+
+name: day_ahead_24h
+horizon_hours: 24
+
+allowed_lags: [24, 48, 168]
+
+banned_features:
+  - demand_lag_1
+  - demand_roll_mean_24
+  - demand_roll_max_24
+  - temp_lag_1
+
+exog_features:
+  - hour_sin
+  - hour_cos
+  - dow_sin
+  - dow_cos
+  - month_sin
+  - month_cos
+  - is_weekend
+  - is_holiday
+  - temp_f
+  - hdh
+  - cdh
+  - temp_lag_24
+  - demand_lag_24
+  - demand_lag_48
+  - demand_lag_168
+  - demand_same_hour_last_week
+
+base_forecast: demand_forecast
+
+# Columns never used as model inputs (ids / target).
+meta_columns:
+  - demand
+  - timestamp
+  - ba_id
+  - net_generation
+  - total_interchange

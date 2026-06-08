@@ -21,24 +21,23 @@
 - [x] Tuned defaults — `configs/experiments/eia930_fl_mlp_tuned.yaml` (`lr=0.01`, `local_epochs=3`)
 - [x] Hyperparameter grid — `scripts/tune_fl_hparams.py`, `outputs/fl_hparam_tune/grid_results.json`
 
-## 3.3 Strategies (seed 0, 20 BAs, normalized, tuned)
+## 3.3 Strategies (seed 0, 20 BAs, fair day-ahead features)
 
 | Strategy | Participation | Pooled test MAE (MWh) | Source |
 |----------|---------------|----------------------|--------|
-| **Ditto** | 20/20 | **524.0** | `eia930_fl_mlp_ditto` |
-| Local MLP | 20/20 | 527.1 | `eia930_fl_mlp_fedavg` |
-| FedAvg | 20/20 | 910.6 | `eia930_fl_mlp_fedavg` |
-| FedAvg half | 10/20 | 951.0 | `eia930_fl_mlp_fedavg_half` |
-| FedProx | 20/20 | 994.6 | `eia930_fl_mlp_fedprox` |
-| FedAdam* | 20/20 | 910.6 | `eia930_fl_mlp_fedadam` |
-| Centralized MLP | pooled | 824.5 | `eia930_fl_mlp_fedavg` |
-| **LightGBM** | n/a | **269.7** | Phase 2 champion |
+| **Local MLP** | 20/20 | **548.4** | `eia930_fl_mlp_fedavg` |
+| **Ditto** | 20/20 | **560.5** | `eia930_fl_mlp_ditto` |
+| **LightGBM** | n/a | **571.5** | Phase 2 fair baseline |
+| FedAvg | 20/20 | 805.9 | `eia930_fl_mlp_fedavg` |
+| FedAvg half | 10/20 | 824.4 | `eia930_fl_mlp_fedavg_half` |
+| FedProx | 20/20 | 827.7 | `eia930_fl_mlp_fedprox` |
+| Centralized MLP | pooled | 872.4 | `eia930_fl_mlp_fedavg` |
 
-\*FedAdam uses in-process FedAvg-weighted aggregate.
+**Removed from comparison:** FedAdam (was identical to in-process FedAvg — see `runner.py`).
 
-**Fairness (FedAvg):** `frac_clients_beat_local` = **0.40** | worst BA ≈ 7057 MWh (SWPP).
+**Fairness (FedAvg):** `frac_clients_beat_local` = **0.30** | worst BA ≈ 4509 MWh.
 
-**Interpretation:** Per-BA normalization fixed local training (602→527 MWh). Ditto and local beat FedAvg; pooling/aggregation still struggles on heterogeneous BAs — valid frontier-study finding.
+**Interpretation:** With fair day-ahead features, **local/Ditto FL (~548–561 MWh) beat centralized LightGBM (~572)** and EIA day-ahead (~765). FedAvg still underperforms local on heterogeneous BAs.
 
 ## 3.4 Commands
 

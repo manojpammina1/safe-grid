@@ -21,4 +21,6 @@ def add_lag_features(
     else:
         for lag in lags:
             out[f"{col}_lag_{lag}"] = out[col].shift(lag)
+    if 168 in lags:
+        out[f"{col}_same_hour_last_week"] = out[f"{col}_lag_{168}"]
     return out

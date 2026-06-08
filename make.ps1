@@ -75,7 +75,7 @@ switch ($Target) {
     }
     "week8-complete" {
         $env:WANDB_MODE = "disabled"
-        & $Python scripts/run_week8.py
+        & $Python scripts/run_week8.py --run-dm
     }
     "fl-smoke" {
         $env:WANDB_MODE = "disabled"

@@ -2,14 +2,13 @@
 
 | Method | Participation | Pooled MAE (MWh) | Worst BA MAE | frac beat local |
 |--------|---------------|------------------|--------------|-----------------|
-| LightGBM (centralized champion) | n/a | 269.7 | — | — |
-| FL ditto | 20/20 | 524.0 | 1595 | — |
-| Local MLP | 20/20 | 527.1 | — | — |
+| Local MLP | 20/20 | 548.4 | — | — |
+| FL ditto | 20/20 | 560.5 | 1729 | — |
+| LightGBM (centralized champion) | n/a | 571.5 | — | — |
 | EIA day-ahead | n/a | 764.9 | — | — |
-| Centralized MLP | pooled | 824.5 | — | — |
-| FL fedadam | 20/20 | 910.6 | 7057 | — |
-| FL fedavg | 20/20 | 910.6 | 7057 | 40% |
-| FL fedavg (50% participation) | 10/20 | 951.0 | 7466 | — |
-| FL fedprox | 20/20 | 994.6 | 8648 | — |
+| FL fedavg | 20/20 | 805.9 | 4509 | 30% |
+| FL fedavg (50% participation) | 10/20 | 824.4 | 4793 | — |
+| FL fedprox | 20/20 | 827.7 | 4853 | — |
+| Centralized MLP | pooled | 872.4 | — | — |
 | Same-hour yesterday | n/a | 1083.4 | — | — |
 | Seasonal naive 168h | n/a | 1936.7 | — | — |

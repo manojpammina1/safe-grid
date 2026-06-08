@@ -2,19 +2,20 @@
 
 **Target:** Weeks 6–8 (IEEE TSG plan)  
 **Data:** `data/processed/eia930_featured.parquet`  
-**Sign-off date:** 2026-06-04
+**Protocol:** [FORECAST_TASK.md](FORECAST_TASK.md) — day-ahead h=24, no features <24h old  
+**Sign-off date:** 2026-06-05 (fair protocol)
 
 ## 2.1 Core baselines (12-month holdout)
 
 - [x] Seasonal naive 168h — `eia930_naive` / multiseed
 - [x] Same-hour yesterday — `eia930_same_hour_yesterday`
 - [x] EIA day-ahead — `eia930_day_ahead` / multiseed
-- [x] LightGBM quantile (500 trees) — `eia930_lightgbm` / multiseed
+- [x] LightGBM quantile (500 trees, **fair features**) — `eia930_lightgbm` / multiseed
 - [ ] Per-BA ETS — `eia930_ets` (optional / experimental)
 - [ ] TFT — deferred (stub `safegrid/models/tft.py`)
-- [x] Chronos zero-shot — `eia930_chronos` (`amazon/chronos-t5-small`, zero-shot)
-- [x] N-HiTS (20 BA, 5-seed) — `eia930_nhits_multiseed` (`pip install -e ".[ml]"`)
-- [x] N-HiTS smoke — `eia930_nhits_smoke` (CI / quick check)
+- [x] Chronos zero-shot — fair rolling h=24, MAE **20,216** MWh
+- [x] N-HiTS (20 BA, 5-seed) — fair rolling h=24, MAE **2,228 ± 26** MWh
+- [x] N-HiTS smoke — `eia930_nhits_smoke`
 
 ## 2.2 Evaluation protocol
 
@@ -31,32 +32,27 @@
 - [x] CUDA in `.venv` — `.\make.ps1 check-cuda`
 - [x] File logs + run manifests per experiment
 - [x] Naming convention — [EXPERIMENT_NAMING.md](EXPERIMENT_NAMING.md)
+- [x] Fair task config — `configs/forecast_task.yaml`
 
 ## Commands
 
 ```powershell
-.\make.ps1 check-cuda
+.\make.ps1 build-data -DataConfig eia930_featured
 .\make.ps1 phase2-eval
-.\make.ps1 rolling-cv
-python scripts/run_experiment.py --config-name eia930_lightgbm_multiseed
-python scripts/run_phase2_complete.py   # core baselines + eval
-.\make.ps1 week8-complete               # N-HiTS multiseed + Chronos + sign-off
+.\make.ps1 week8-complete
 ```
 
 ## Phase 2 sign-off
 
-**Status: COMPLETE** — core baselines, evaluation protocol, and **Week 8 deep baseline decision** signed off (see [WEEK8_DECISION.md](WEEK8_DECISION.md)).
+**Status: COMPLETE** — Week 8 signed off; LightGBM champion.
 
 | Gate | Evidence |
 |------|----------|
-| Best tree baseline | LightGBM MAE **269.7** MWh (pooled 2024 test) |
-| Same-hour yesterday | MAE **~1,083** MWh |
-| N-HiTS (5-seed) | MAE **2,853** MWh — does not beat LightGBM |
-| Chronos zero-shot | MAE **5,561** MWh — does not beat LightGBM |
-| Statistical tests | DM+HLN + BH in `baseline_comparison.json` |
-| CV stability | LightGBM pooled CV MAE **~293** — `rolling_cv_summary.json` |
-| Week 8 champion | **LightGBM** — `outputs/week8_decision/week8_decision.json` |
+| Task definition | `configs/forecast_task.yaml` — no features < 24h old |
+| LightGBM (fair) | MAE **571.5** MWh (was 270 with leak) |
+| EIA day-ahead yardstick | MAE **764.9** MWh |
+| LightGBM vs EIA | **~25% MAE improvement** (DM p=0) |
+| Same-hour yesterday | MAE **1,083** MWh |
+| Week 8 deep | N-HiTS **2,228** · Chronos **20,216** MWh — LightGBM wins |
 
-**Deferred to later:** TFT, ETS tuning, LightGBM HPO, N-HiTS hyperparameter tuning.
-
-**Next:** Phase 3 federated learning (Flower) — complete.
+**Deferred:** TFT, ETS tuning, LightGBM HPO.

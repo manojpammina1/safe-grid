@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from safegrid.config.logging_config import get_logger, log_step
+from safegrid.config.forecast_task import resolve_tabular_feature_cols
 from safegrid.data.builder import chronological_splits
 from safegrid.evaluation.horizons import (
     HORIZONS,
@@ -45,15 +46,22 @@ def predict_on_test(
     set_seed(seed)
     model = model_factory()
     target = "demand"
-    model.fit_frame(train_df, target_col=target) if hasattr(model, "fit_frame") else model.fit(
-        train_df[[c for c in train_df.columns if c not in (target, "timestamp", "ba_id")]],
-        train_df[target],
-    )
+    fit_train = pd.concat([train_df, val_df], ignore_index=True)
+    feature_cols = resolve_tabular_feature_cols(train_df.columns)
+
+    if hasattr(model, "fit_frame"):
+        ctx = fit_train if getattr(model, "fit_on_train_val", False) else train_df
+        model.fit_frame(ctx, target_col=target)
+    else:
+        model.fit(train_df[feature_cols], train_df[target])
+
+    if hasattr(model, "set_rollout_context"):
+        model.set_rollout_context(fit_train)
+
     if hasattr(model, "predict_frame"):
         pred = model.predict_frame(test_df, target_col=target)
     else:
-        feats = [c for c in test_df.columns if c not in (target, "timestamp", "ba_id")]
-        pred = model.predict(test_df[feats])
+        pred = model.predict(test_df[feature_cols])
     out = test_df[["timestamp", "ba_id", target]].copy()
     out = out.rename(columns={target: "y_true"})
     out["y_pred"] = pred

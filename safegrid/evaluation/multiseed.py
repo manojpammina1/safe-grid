@@ -5,11 +5,17 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass, field
 
-from safegrid.config.logging_config import get_logger, log_progress, log_step
+from safegrid.config.logging_config import get_logger, log_step
 from safegrid.evaluation.stats import mean_std_across_seeds
 from safegrid.training.trainer import TrainResult, run_single_experiment
 
 logger = get_logger("evaluation.multiseed")
+
+
+def _fmt(seconds: float) -> str:
+    from safegrid.config.logging_config import format_duration
+
+    return format_duration(seconds)
 
 
 @dataclass
@@ -63,11 +69,18 @@ def run_multiseed_experiment(
     **kwargs,
 ) -> MultiSeedResult:
     """Run the same experiment across multiple seeds and aggregate."""
-    logger.info("Multi-seed run: %s seeds", len(seeds))
+    logger.info("Multi-seed run: %s seeds %s", len(seeds), seeds)
     per_seed: list[TrainResult] = []
     t0 = time.perf_counter()
     for i, seed in enumerate(seeds, start=1):
-        log_progress(logger, i, len(seeds), f"seed={seed}")
+        seed_t0 = time.perf_counter()
+        logger.info(
+            "[seed %s/%s] START seed=%s | multiseed_elapsed=%s",
+            i,
+            len(seeds),
+            seed,
+            _fmt(time.perf_counter() - t0),
+        )
         with log_step(logger, "multiseed_seed", seed=seed, index=f"{i}/{len(seeds)}"):
             model = model_factory(seed)
             result = run_single_experiment(
@@ -80,9 +93,26 @@ def run_multiseed_experiment(
             )
             per_seed.append(result)
 
+        elapsed = time.perf_counter() - t0
+        seed_elapsed = time.perf_counter() - seed_t0
+        avg_seed = elapsed / i
+        eta_all = avg_seed * (len(seeds) - i)
+        mae = result.metrics.get("mae")
+        mae_str = f"mae={mae:.2f}" if mae is not None else "mae=n/a"
+        logger.info(
+            "[seed %s/%s] DONE seed=%s | %s | seed_wall=%s | total_elapsed=%s | eta_remaining=%s",
+            i,
+            len(seeds),
+            seed,
+            mae_str,
+            _fmt(seed_elapsed),
+            _fmt(elapsed),
+            _fmt(eta_all),
+        )
+
     elapsed = time.perf_counter() - t0
     summary = aggregate_metrics(per_seed)
-    logger.info("Multi-seed aggregate (%.1fs total): %s", elapsed, summary)
+    logger.info("Multi-seed aggregate (total=%s): %s", _fmt(elapsed), summary)
     return MultiSeedResult(
         seeds=list(seeds),
         per_seed=per_seed,

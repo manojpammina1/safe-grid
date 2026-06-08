@@ -26,6 +26,7 @@ COPIES: list[tuple[str, str]] = [
     ("eia930_nhits_multiseed/metrics_multiseed.json", "phase2/nhits_metrics_multiseed.json"),
     ("eia930_chronos/metrics_seed0.json", "phase2/chronos_metrics_seed0.json"),
     ("week8_decision/week8_decision.json", "phase2/week8_decision.json"),
+    ("eia930_baseline_comparison/baseline_comparison.json", "phase2/baseline_comparison.json"),
 ]
 
 
@@ -112,7 +113,9 @@ def _build_summary() -> str:
     if nhits.exists():
         s = json.loads(nhits.read_text(encoding="utf-8")).get("summary", {}).get("mae", {})
         if s.get("mean") is not None:
-            lines.append(f"| N-HiTS (5-seed mean) | {s['mean']:.1f} | `phase2/nhits_metrics_multiseed.json` |")
+            std = s.get("std")
+            label = f"{s['mean']:.1f} ± {std:.1f}" if std is not None else f"{s['mean']:.1f}"
+            lines.append(f"| N-HiTS (5-seed mean) | {label} | `phase2/nhits_metrics_multiseed.json` |")
 
     chronos = RES / "phase2/chronos_metrics_seed0.json"
     if chronos.exists():
@@ -161,11 +164,11 @@ def _build_summary() -> str:
             "",
             "## Key findings",
             "",
-            "1. **LightGBM** remains best point forecaster (~270 MWh MAE).",
-            "2. **Per-BA normalization** fixed local MLP training; **Ditto FL (~524 MWh)** ≈ local (~527).",
-            "3. **FedAvg (~911 MWh)** underperforms local on heterogeneous BAs — valid tradeoff-study result.",
-            "4. **Client-level DP** at 20 BAs: no usable ε with ~30k-parameter MLP (see Phase 4 frontier).",
-            "5. **Top-k 10%** upload cuts ~90% communication with best FL MAE in compression sweep (~774 MWh).",
+            "1. **Fair day-ahead protocol** — no `demand_lag_1`; see `docs/FORECAST_TASK.md`.",
+            "2. **Local MLP (~548 MWh)** and **Ditto (~561 MWh)** beat **LightGBM (~572 MWh)** and **EIA day-ahead (~765 MWh)**.",
+            "3. **FedAvg (~806 MWh)** underperforms local on heterogeneous BAs.",
+            "4. Prior LightGBM **270 MWh** result withdrawn (1-hour peek leak).",
+            "5. **Top-k 10%** compression (Phase 5 prior run) cuts ~90% communication.",
             "",
             "## Reproduce",
             "",

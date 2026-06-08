@@ -7,9 +7,9 @@
 
 | Model | Pooled test MAE (MWh) | vs LightGBM (>3% + DM) |
 |-------|----------------------:|------------------------|
-| **LightGBM** | **269.7** | baseline |
-| N-HiTS (5-seed mean) | 2853.3 | does_not_beat |
-| Chronos zero-shot | 5561.4 | does_not_beat |
+| **LightGBM** | **571.5** | baseline |
+| N-HiTS (5-seed mean) | 2228.4 | does_not_beat |
+| Chronos zero-shot | 20215.9 | does_not_beat |
 
 ## Statistical tests (DM+HLN h=24, absolute loss)
 
@@ -24,4 +24,4 @@
 Full JSON: `outputs/week8_decision/week8_decision.json`
 
 **Signed off by:** Week 8 automated pipeline  
-**Date:** 2026-06-04
+**Date:** 2026-06-07

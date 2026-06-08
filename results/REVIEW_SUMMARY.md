@@ -7,9 +7,9 @@ Regenerate: `python scripts/export_results_for_review.py`
 
 | Model | Pooled test MAE (MWh) | File |
 |-------|----------------------:|------|
-| **LightGBM (champion)** | **269.7** | `phase2/lightgbm_metrics_seed0.json` |
-| N-HiTS (5-seed mean) | 2853.3 | `phase2/nhits_metrics_multiseed.json` |
-| Chronos zero-shot | 5561.4 | `phase2/chronos_metrics_seed0.json` |
+| **LightGBM (champion)** | **571.5** | `phase2/lightgbm_metrics_seed0.json` |
+| N-HiTS (5-seed mean) | 2228.4 ± 25.7 | `phase2/nhits_metrics_multiseed.json` |
+| Chronos zero-shot | 20215.9 | `phase2/chronos_metrics_seed0.json` |
 
 **Week 8 champion:** lightgbm — criterion: >3% MAE improvement vs LightGBM AND DM+HLN p_adj<0.05 (BH)
 
@@ -19,15 +19,14 @@ Regenerate: `python scripts/export_results_for_review.py`
 
 | Method | Participation | Pooled MAE (MWh) | Worst BA MAE | frac beat local |
 |--------|---------------|------------------|--------------|-----------------|
-| LightGBM (centralized champion) | n/a | 269.7 | — | — |
-| FL ditto | 20/20 | 524.0 | 1595 | — |
-| Local MLP | 20/20 | 527.1 | — | — |
+| Local MLP | 20/20 | 548.4 | — | — |
+| FL ditto | 20/20 | 560.5 | 1729 | — |
+| LightGBM (centralized champion) | n/a | 571.5 | — | — |
 | EIA day-ahead | n/a | 764.9 | — | — |
-| Centralized MLP | pooled | 824.5 | — | — |
-| FL fedadam | 20/20 | 910.6 | 7057 | — |
-| FL fedavg | 20/20 | 910.6 | 7057 | 40% |
-| FL fedavg (50% participation) | 10/20 | 951.0 | 7466 | — |
-| FL fedprox | 20/20 | 994.6 | 8648 | — |
+| FL fedavg | 20/20 | 805.9 | 4509 | 30% |
+| FL fedavg (50% participation) | 10/20 | 824.4 | 4793 | — |
+| FL fedprox | 20/20 | 827.7 | 4853 | — |
+| Centralized MLP | pooled | 872.4 | — | — |
 | Same-hour yesterday | n/a | 1083.4 | — | — |
 | Seasonal naive 168h | n/a | 1936.7 | — | — |
 
@@ -55,11 +54,11 @@ Regenerate: `python scripts/export_results_for_review.py`
 
 ## Key findings
 
-1. **LightGBM** remains best point forecaster (~270 MWh MAE).
-2. **Per-BA normalization** fixed local MLP training; **Ditto FL (~524 MWh)** ≈ local (~527).
-3. **FedAvg (~911 MWh)** underperforms local on heterogeneous BAs — valid tradeoff-study result.
-4. **Client-level DP** at 20 BAs: no usable ε with ~30k-parameter MLP (see Phase 4 frontier).
-5. **Top-k 10%** upload cuts ~90% communication with best FL MAE in compression sweep (~774 MWh).
+1. **Fair day-ahead protocol** — no `demand_lag_1`; see `docs/FORECAST_TASK.md`.
+2. **Local MLP (~548 MWh)** and **Ditto (~561 MWh)** beat **LightGBM (~572 MWh)** and **EIA day-ahead (~765 MWh)**.
+3. **FedAvg (~806 MWh)** underperforms local on heterogeneous BAs.
+4. Prior LightGBM **270 MWh** result withdrawn (1-hour peek leak).
+5. **Top-k 10%** compression (Phase 5 prior run) cuts ~90% communication.
 
 ## Reproduce
 

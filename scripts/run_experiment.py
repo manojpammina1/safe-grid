@@ -14,7 +14,7 @@ from safegrid.config.logging_config import get_logger, log_step, setup_logging_f
 logger = get_logger("scripts.run_experiment")
 
 
-def _model_factory(name: str, seed: int = 0):
+def _model_factory(name: str, seed: int = 0, experiment_cfg: dict | None = None):
     from safegrid.models.naive import (
         EIADayAheadForecast,
         EmpiricalResidualQuantileWrapper,
@@ -51,15 +51,30 @@ def _model_factory(name: str, seed: int = 0):
     if name == "nhits":
         from safegrid.models.nhits import NHITSForecaster
 
+        nh = (experiment_cfg or {}).get("nhits", {}) if experiment_cfg else {}
+
         def factory():
-            return NHITSForecaster(random_state=seed)
+            return NHITSForecaster(
+                random_state=seed,
+                max_steps=int(nh.get("max_steps", 500)),
+                input_size=int(nh.get("input_size", 168)),
+                h=int(nh.get("h", 24)),
+                rolling_refit=bool(nh.get("rolling_refit", True)),
+                rolling_max_steps=int(nh.get("rolling_max_steps", 50)),
+            )
 
         return factory
     if name == "chronos_zero_shot":
         from safegrid.models.chronos import ChronosZeroShotForecaster
 
+        ch = (experiment_cfg or {}).get("chronos", {}) if experiment_cfg else {}
+
         def factory():
-            return ChronosZeroShotForecaster()
+            return ChronosZeroShotForecaster(
+                model_id=str(ch.get("model_id", "amazon/chronos-t5-small")),
+                context_length=int(ch.get("context_length", 512)),
+                num_samples=int(ch.get("num_samples", 10)),
+            )
 
         return factory
     if name not in registry:
@@ -71,8 +86,8 @@ def _model_factory(name: str, seed: int = 0):
     return factory
 
 
-def _get_model(name: str, seed: int = 0):
-    return _model_factory(name, seed=seed)()
+def _get_model(name: str, seed: int = 0, experiment_cfg: dict | None = None):
+    return _model_factory(name, seed=seed, experiment_cfg=experiment_cfg)()
 
 
 def run_experiment(cfg: DictConfig, *, log_file: str | None = None) -> dict:
@@ -129,6 +144,9 @@ def run_experiment(cfg: DictConfig, *, log_file: str | None = None) -> dict:
         )
 
         quantiles = list(cfg.experiment.quantiles)
+        exp_cfg = OmegaConf.to_container(cfg.experiment, resolve=True)
+        if not isinstance(exp_cfg, dict):
+            exp_cfg = {}
         wandb_project = (
             cfg.tracking.get("project") or wandb_settings()["project"] or "safegrid-research"
         )
@@ -141,7 +159,9 @@ def run_experiment(cfg: DictConfig, *, log_file: str | None = None) -> dict:
             t_ms = time.perf_counter()
             with log_step(logger, "multiseed_train", n_seeds=len(seeds)):
                 result = run_multiseed_experiment(
-                    model_factory=lambda s: _model_factory(cfg.experiment.model, seed=s)(),
+                    model_factory=lambda s: _model_factory(
+                        cfg.experiment.model, seed=s, experiment_cfg=exp_cfg
+                    )(),
                     train_df=train,
                     val_df=val,
                     test_df=test,
@@ -160,7 +180,7 @@ def run_experiment(cfg: DictConfig, *, log_file: str | None = None) -> dict:
             return payload
 
         seed = int(cfg.experiment.seed)
-        model = _get_model(cfg.experiment.model, seed=seed)
+        model = _get_model(cfg.experiment.model, seed=seed, experiment_cfg=exp_cfg)
         logger.info("Single experiment: model=%s seed=%s", cfg.experiment.model, seed)
         t_run = time.perf_counter()
         with log_step(logger, "train_eval", model=cfg.experiment.model, seed=seed):
@@ -186,7 +206,10 @@ def run_experiment(cfg: DictConfig, *, log_file: str | None = None) -> dict:
         mf.metrics = result.metrics
         out_file.write_text(json.dumps(payload, indent=2))
         logger.info("Metrics: %s", result.metrics)
-        logger.info("Conformal coverage: %.3f", result.conformal_coverage)
+        if result.conformal_coverage is not None:
+            logger.info("Conformal coverage: %.3f", result.conformal_coverage)
+        else:
+            logger.info("Conformal coverage: skipped (rolling deep model)")
         logger.info("Wrote %s", out_file)
         return payload
 

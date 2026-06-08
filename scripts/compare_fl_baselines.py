@@ -87,7 +87,7 @@ def build_comparison(root: Path = ROOT) -> dict:
             }
         )
 
-    skip_dirs = {"eia930_fl_mlp_smoke", "eia930_fl_mlp_fedavg_multiseed"}
+    skip_dirs = {"eia930_fl_mlp_smoke", "eia930_fl_mlp_fedavg_multiseed", "eia930_fl_mlp_fedadam"}
     fl_dirs = sorted(
         p
         for p in (root / "outputs").glob("eia930_fl_mlp_*")

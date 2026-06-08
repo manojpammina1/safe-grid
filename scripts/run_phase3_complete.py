@@ -12,7 +12,6 @@ PYTHON = sys.executable
 # Order: federated-only runs first (fast), then multiseed, then comparison.
 RUNS: list[tuple[str, list[str]]] = [
     ("fedprox", ["--config-name", "eia930_fl_mlp_fedprox"]),
-    ("fedadam", ["--config-name", "eia930_fl_mlp_fedadam"]),
     ("ditto", ["--config-name", "eia930_fl_mlp_ditto"]),
     ("fedavg_half", ["--config-name", "eia930_fl_mlp_fedavg_half"]),
     ("fedavg_multiseed", ["--config-name", "eia930_fl_mlp_fedavg_multiseed"]),

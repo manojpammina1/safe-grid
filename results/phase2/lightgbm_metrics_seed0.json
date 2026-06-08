@@ -32,16 +32,16 @@
     "output_dir": "outputs/eia930_lightgbm"
   },
   "metrics": {
-    "mae": 269.72387504410017,
-    "rmse": 743.9892508321668,
-    "r2": 0.9990849717540697,
-    "peak_mae": 1271.984382716291,
-    "top100_mape": 10.188789827900612,
-    "fit_sec": 12.831,
-    "predict_sec": 0.29,
-    "quantile_predict_sec": 0.732,
-    "pinball": 106.96486782267057
+    "mae": 571.452378622215,
+    "rmse": 1209.5495174982284,
+    "r2": 0.9975814866790494,
+    "peak_mae": 2523.9555828170323,
+    "top100_mape": 11.013994540925912,
+    "fit_sec": 17.327,
+    "predict_sec": 0.294,
+    "quantile_predict_sec": 0.792,
+    "pinball": 156.87732164452464
   },
-  "conformal_coverage": 0.8926750130477705,
+  "conformal_coverage": 0.8941024077066736,
   "seed": 0
 }

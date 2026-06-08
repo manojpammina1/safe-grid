@@ -1,33 +1,33 @@
 {
   "rows": [
     {
-      "method": "LightGBM (centralized champion)",
-      "regime": "centralized",
-      "participation": "n/a",
-      "pooled_mae_mwh": 269.72387504410017,
-      "source": "baseline_comparison.json"
+      "method": "Local MLP",
+      "regime": "local",
+      "participation": "20/20",
+      "pooled_mae_mwh": 548.424591843663,
+      "worst_ba_mae": null,
+      "frac_beat_local": null,
+      "param_bytes": 25096,
+      "source": "eia930_fl_mlp_fedavg"
     },
     {
       "method": "FL ditto",
       "regime": "federated",
       "participation": "20/20",
-      "pooled_mae_mwh": 523.9575533905352,
+      "pooled_mae_mwh": 560.5141989688894,
       "worst_ba_id": "PJM",
-      "worst_ba_mae": 1595.1531387305781,
+      "worst_ba_mae": 1728.5663176977203,
       "frac_beat_local": null,
-      "param_bytes": 30216,
+      "param_bytes": 25096,
       "fl_rounds": 10,
       "source": "eia930_fl_mlp_ditto"
     },
     {
-      "method": "Local MLP",
-      "regime": "local",
-      "participation": "20/20",
-      "pooled_mae_mwh": 527.1423967279906,
-      "worst_ba_mae": null,
-      "frac_beat_local": null,
-      "param_bytes": 30216,
-      "source": "eia930_fl_mlp_fedavg"
+      "method": "LightGBM (centralized champion)",
+      "regime": "centralized",
+      "participation": "n/a",
+      "pooled_mae_mwh": 571.452378622215,
+      "source": "baseline_comparison.json"
     },
     {
       "method": "EIA day-ahead",
@@ -37,33 +37,14 @@
       "source": "baseline_comparison.json"
     },
     {
-      "method": "Centralized MLP",
-      "regime": "centralized",
-      "participation": "pooled",
-      "pooled_mae_mwh": 824.5061746943628,
-      "source": "eia930_fl_mlp_fedavg"
-    },
-    {
-      "method": "FL fedadam",
-      "regime": "federated",
-      "participation": "20/20",
-      "pooled_mae_mwh": 910.6277723110707,
-      "worst_ba_id": "SWPP",
-      "worst_ba_mae": 7056.5844495052515,
-      "frac_beat_local": null,
-      "param_bytes": 30216,
-      "fl_rounds": 10,
-      "source": "eia930_fl_mlp_fedadam"
-    },
-    {
       "method": "FL fedavg",
       "regime": "federated",
       "participation": "20/20",
-      "pooled_mae_mwh": 910.6277723110707,
+      "pooled_mae_mwh": 805.858337988829,
       "worst_ba_id": "SWPP",
-      "worst_ba_mae": 7056.5844495052515,
-      "frac_beat_local": 0.4,
-      "param_bytes": 30216,
+      "worst_ba_mae": 4508.682678882118,
+      "frac_beat_local": 0.3,
+      "param_bytes": 25096,
       "fl_rounds": 10,
       "source": "eia930_fl_mlp_fedavg"
     },
@@ -71,11 +52,11 @@
       "method": "FL fedavg (50% participation)",
       "regime": "federated",
       "participation": "10/20",
-      "pooled_mae_mwh": 950.9977366314818,
+      "pooled_mae_mwh": 824.3592246835707,
       "worst_ba_id": "SWPP",
-      "worst_ba_mae": 7466.403742119971,
+      "worst_ba_mae": 4793.189456849022,
       "frac_beat_local": null,
-      "param_bytes": 30216,
+      "param_bytes": 25096,
       "fl_rounds": 10,
       "source": "eia930_fl_mlp_fedavg_half"
     },
@@ -83,13 +64,20 @@
       "method": "FL fedprox",
       "regime": "federated",
       "participation": "20/20",
-      "pooled_mae_mwh": 994.5983019217958,
+      "pooled_mae_mwh": 827.7196862100067,
       "worst_ba_id": "SWPP",
-      "worst_ba_mae": 8647.926884925759,
+      "worst_ba_mae": 4853.367310640969,
       "frac_beat_local": null,
-      "param_bytes": 30216,
+      "param_bytes": 25096,
       "fl_rounds": 10,
       "source": "eia930_fl_mlp_fedprox"
+    },
+    {
+      "method": "Centralized MLP",
+      "regime": "centralized",
+      "participation": "pooled",
+      "pooled_mae_mwh": 872.3782048932933,
+      "source": "eia930_fl_mlp_fedavg"
     },
     {
       "method": "Same-hour yesterday",
@@ -106,6 +94,6 @@
       "source": "baseline_comparison.json"
     }
   ],
-  "n_fl_experiments": 5,
+  "n_fl_experiments": 4,
   "generated_from": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID"
 }

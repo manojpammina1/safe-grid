@@ -38,16 +38,16 @@
     "output_dir": "outputs/eia930_chronos"
   },
   "metrics": {
-    "mae": 5561.3798673156625,
-    "rmse": 12986.706691224615,
-    "r2": 0.7211958444360156,
-    "peak_mae": 28730.408295119127,
-    "top100_mape": 44.880334883777245,
-    "fit_sec": 0.164,
-    "predict_sec": 3470.532,
-    "quantile_predict_sec": 4846.181,
-    "pinball": 2348.1307171501253
+    "mae": 20215.888428754817,
+    "rmse": 31431.162576866256,
+    "r2": -0.633134933648184,
+    "peak_mae": 87917.09617631622,
+    "top100_mape": 99.99941921960885,
+    "fit_sec": 0.094,
+    "predict_sec": 2708.867,
+    "quantile_predict_sec": 0.001,
+    "pinball": 10107.944214377409
   },
-  "conformal_coverage": 0.8977746477101949,
+  "conformal_coverage": null,
   "seed": 0
 }

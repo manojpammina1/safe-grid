@@ -8,28 +8,28 @@
   ],
   "summary": {
     "mae": {
-      "mean": 1007.1944357601669,
-      "std": 64.77053310102285,
+      "mean": 808.8059343263078,
+      "std": 35.34429043879116,
       "n_seeds": 5
     },
     "peak_mae": {
-      "mean": 2727.060240948466,
-      "std": 26.016679908672742,
+      "mean": 2845.385294302603,
+      "std": 29.552830179871535,
       "n_seeds": 5
     },
     "r2": {
-      "mean": 0.9862329631170305,
-      "std": 0.0030174622161928772,
+      "mean": 0.9946155266828132,
+      "std": 0.0005987561192011637,
       "n_seeds": 5
     },
     "rmse": {
-      "mean": 2871.470478557825,
-      "std": 321.38387343552796,
+      "mean": 1802.6317981310706,
+      "std": 98.1120731380696,
       "n_seeds": 5
     },
     "top100_mape": {
-      "mean": 2.846095235646299,
-      "std": 0.15450608767937882,
+      "mean": 2.911946311408612,
+      "std": 0.17819346045592122,
       "n_seeds": 5
     }
   },
@@ -121,33 +121,23 @@
         "TVA"
       ],
       "feature_cols": [
-        "temp_f",
-        "hour",
-        "dow",
-        "month",
-        "week_of_year",
-        "is_weekend",
-        "holiday",
         "hour_sin",
         "hour_cos",
         "dow_sin",
         "dow_cos",
         "month_sin",
         "month_cos",
+        "is_weekend",
+        "temp_f",
         "hdh",
         "cdh",
-        "temp_lag_1",
         "temp_lag_24",
-        "demand_lag_1",
         "demand_lag_24",
         "demand_lag_48",
         "demand_lag_168",
-        "demand_roll_mean_24",
-        "demand_roll_max_24",
-        "demand_roll_mean_168",
         "demand_same_hour_last_week"
       ],
-      "parameter_bytes": 15108,
+      "parameter_bytes": 12548,
       "non_iid": [
         {
           "ba_id": "PJM",
@@ -274,7 +264,7 @@
         "federated": {
           "strategy": "fedavg",
           "num_rounds": 10,
-          "fl_total_sec": 81.223,
+          "fl_total_sec": 92.642,
           "rounds": [
             {
               "round": 1,
@@ -301,13 +291,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.4167350000000001,
-              "train_sec_sum": 8.334700000000002,
+              "train_sec_mean": 0.46526500000000004,
+              "train_sec_sum": 9.3053,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -335,13 +325,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40299499999999994,
-              "train_sec_sum": 8.059899999999999,
+              "train_sec_mean": 0.46857499999999996,
+              "train_sec_sum": 9.3715,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -369,13 +359,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.4106349999999999,
-              "train_sec_sum": 8.212699999999998,
+              "train_sec_mean": 0.4621099999999999,
+              "train_sec_sum": 9.242199999999999,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -403,13 +393,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40160999999999997,
-              "train_sec_sum": 8.0322,
+              "train_sec_mean": 0.46678,
+              "train_sec_sum": 9.3356,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -437,13 +427,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40385,
-              "train_sec_sum": 8.077,
+              "train_sec_mean": 0.45118500000000006,
+              "train_sec_sum": 9.023700000000002,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -471,13 +461,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.406825,
-              "train_sec_sum": 8.1365,
+              "train_sec_mean": 0.468395,
+              "train_sec_sum": 9.3679,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -505,13 +495,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.4063149999999999,
-              "train_sec_sum": 8.126299999999999,
+              "train_sec_mean": 0.459585,
+              "train_sec_sum": 9.1917,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -539,13 +529,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40329,
-              "train_sec_sum": 8.0658,
+              "train_sec_mean": 0.4587349999999999,
+              "train_sec_sum": 9.174699999999998,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -573,13 +563,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.394585,
-              "train_sec_sum": 7.8917,
+              "train_sec_mean": 0.455875,
+              "train_sec_sum": 9.1175,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -607,20 +597,20 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.4100750000000001,
-              "train_sec_sum": 8.201500000000001,
+              "train_sec_mean": 0.470955,
+              "train_sec_sum": 9.4191,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             }
           ],
           "communication": {
-            "parameter_bytes": 30216,
-            "bytes_down_per_round": 604320,
-            "bytes_up_per_round": 604320
+            "parameter_bytes": 25096,
+            "bytes_down_per_round": 501920,
+            "bytes_up_per_round": 501920
           },
           "compression": {
             "enabled": false,
@@ -629,7 +619,7 @@
             "topk_fraction": 0.1,
             "quantize_bits": 8
           },
-          "parameter_bytes": 30216,
+          "parameter_bytes": 25096,
           "privacy": {
             "dp_enabled": false,
             "clip_norm": 1.0,
@@ -642,155 +632,155 @@
           },
           "test": {
             "pooled": {
-              "mae": 910.6277723110707,
-              "rmse": 2414.5162300122547,
-              "r2": 0.9903625655605964,
-              "peak_mae": 2707.970082870865,
-              "top100_mape": 2.582276857791354
+              "mae": 805.858337988829,
+              "rmse": 1826.5110440876042,
+              "r2": 0.9944849966097089,
+              "peak_mae": 2803.4650319142247,
+              "top100_mape": 2.835452544936799
             },
             "per_ba": {
               "AZPS": {
-                "mae": 158.73850252237142,
-                "rmse": 269.30162429993305,
-                "r2": 0.9603071871969768,
-                "peak_mae": 260.6162011962282,
-                "top100_mape": 5.470420294684052
+                "mae": 167.401564680532,
+                "rmse": 282.7668309481119,
+                "r2": 0.9562386350602685,
+                "peak_mae": 318.5046271041147,
+                "top100_mape": 6.232199148434268
               },
               "BPAT": {
-                "mae": 137.84073270498942,
-                "rmse": 183.71776747048722,
-                "r2": 0.9630041422708673,
-                "peak_mae": 250.90518089541771,
-                "top100_mape": 3.82468201612138
+                "mae": 138.7065383514332,
+                "rmse": 185.18827819920017,
+                "r2": 0.9624095287886613,
+                "peak_mae": 254.33749853880923,
+                "top100_mape": 3.754514227115633
               },
               "CISO": {
-                "mae": 1430.2310923582122,
-                "rmse": 1973.6553827878852,
-                "r2": 0.8522375695160834,
-                "peak_mae": 1469.9933645148026,
-                "top100_mape": 3.8730145612258555
+                "mae": 1509.205841682348,
+                "rmse": 2032.1012096618392,
+                "r2": 0.843356619155662,
+                "peak_mae": 1491.7878443667764,
+                "top100_mape": 2.721097144831138
               },
               "CPLE": {
-                "mae": 264.8725988637347,
-                "rmse": 362.2651828472557,
-                "r2": 0.9541154492565526,
-                "peak_mae": 342.66191750629724,
-                "top100_mape": 2.4961265305966194
+                "mae": 269.0119274776308,
+                "rmse": 377.3606161408785,
+                "r2": 0.9502117987687185,
+                "peak_mae": 332.1321139011335,
+                "top100_mape": 1.840953786890721
               },
               "DUK": {
-                "mae": 354.8888224417063,
-                "rmse": 502.3118639978334,
-                "r2": 0.9643075368217504,
-                "peak_mae": 474.32604150267633,
-                "top100_mape": 2.420958332717539
+                "mae": 360.55433871889556,
+                "rmse": 529.8313617805794,
+                "r2": 0.960289535094781,
+                "peak_mae": 465.004026782903,
+                "top100_mape": 2.0139998474353344
               },
               "ERCO": {
-                "mae": 1079.9785630132512,
-                "rmse": 1537.2881469761144,
-                "r2": 0.9796891924057157,
-                "peak_mae": 1233.5262235037405,
-                "top100_mape": 1.3368720255428699
+                "mae": 1170.5684087073846,
+                "rmse": 1669.192974403266,
+                "r2": 0.9760541790392371,
+                "peak_mae": 1384.7871337281795,
+                "top100_mape": 1.5268750586785422
               },
               "FPC": {
-                "mae": 413.7246892694201,
-                "rmse": 550.1727672319207,
-                "r2": 0.9195761798547717,
-                "peak_mae": 1244.7447826471978,
-                "top100_mape": 12.414924514918706
+                "mae": 449.4255855870589,
+                "rmse": 585.5620244511869,
+                "r2": 0.908897073875848,
+                "peak_mae": 1309.982239845718,
+                "top100_mape": 13.124910869295887
               },
               "FPL": {
-                "mae": 586.4265227844334,
-                "rmse": 925.5792100448032,
-                "r2": 0.9576333349820445,
-                "peak_mae": 853.7962636972403,
-                "top100_mape": 5.56628259898461
+                "mae": 653.8254451484739,
+                "rmse": 986.6406012197234,
+                "r2": 0.9518590049188199,
+                "peak_mae": 902.7723949878247,
+                "top100_mape": 5.731156708188209
               },
               "ISNE": {
-                "mae": 328.27648787324335,
-                "rmse": 432.1887689276907,
-                "r2": 0.9709255904435247,
-                "peak_mae": 329.2868609725686,
-                "top100_mape": 1.7679050513490655
+                "mae": 314.94204601224607,
+                "rmse": 414.58214024090887,
+                "r2": 0.9732462214184918,
+                "peak_mae": 329.9760851776808,
+                "top100_mape": 1.637539448063389
               },
               "LGEE": {
-                "mae": 119.29219207972463,
-                "rmse": 157.9648644233802,
-                "r2": 0.9676825449483879,
-                "peak_mae": 154.49728827345697,
-                "top100_mape": 2.263784961122629
+                "mae": 133.37115946965574,
+                "rmse": 178.44545576955218,
+                "r2": 0.9587591943300202,
+                "peak_mae": 231.31305281717582,
+                "top100_mape": 3.181709074832556
               },
               "MISO": {
-                "mae": 1331.8519937863189,
-                "rmse": 1755.1048019624282,
-                "r2": 0.9759296497189922,
-                "peak_mae": 2283.520490506329,
-                "top100_mape": 1.9724396797206458
+                "mae": 1326.3885559112873,
+                "rmse": 1758.6709695499915,
+                "r2": 0.9758317340729286,
+                "peak_mae": 2387.72792721519,
+                "top100_mape": 1.960114492052216
               },
               "NEVP": {
-                "mae": 246.5240589909721,
-                "rmse": 784.9297603427154,
-                "r2": 0.7419141631687401,
-                "peak_mae": 597.0115738485816,
-                "top100_mape": 6.906771273876247
+                "mae": 260.46273895590184,
+                "rmse": 789.5796297462733,
+                "r2": 0.7388473410168823,
+                "peak_mae": 707.8004317818734,
+                "top100_mape": 8.940352656948358
               },
               "NYIS": {
-                "mae": 376.0329342073515,
-                "rmse": 1301.2661127562055,
-                "r2": 0.8292347679072462,
-                "peak_mae": 563.0754364089776,
-                "top100_mape": 2.6357590221428686
+                "mae": 386.2207316417367,
+                "rmse": 1298.9247003502333,
+                "r2": 0.8298487424256048,
+                "peak_mae": 581.8050771508728,
+                "top100_mape": 2.8404395098206523
               },
               "PACE": {
-                "mae": 238.0479059307158,
-                "rmse": 295.60027700969454,
-                "r2": 0.8908397196717037,
-                "peak_mae": 343.1376831359102,
-                "top100_mape": 3.369677374242626
+                "mae": 245.83819387207637,
+                "rmse": 307.3723240188229,
+                "r2": 0.8819721515207293,
+                "peak_mae": 338.31625282496884,
+                "top100_mape": 3.4510648181313766
               },
               "PJM": {
-                "mae": 2839.4366493011335,
-                "rmse": 3608.269996699227,
-                "r2": 0.9485543084324853,
-                "peak_mae": 3599.1032565369896,
-                "top100_mape": 1.8901431796767836
+                "mae": 2885.213861217683,
+                "rmse": 3692.3703891906343,
+                "r2": 0.9461282015234947,
+                "peak_mae": 4144.6329121492345,
+                "top100_mape": 2.148440817874979
               },
               "PSCO": {
-                "mae": 297.64001371944147,
-                "rmse": 389.31593919266504,
-                "r2": 0.8251328241075465,
-                "peak_mae": 428.81101932668327,
-                "top100_mape": 5.460439030063676
+                "mae": 304.9801691448727,
+                "rmse": 399.8210848265439,
+                "r2": 0.8155684088441764,
+                "peak_mae": 542.3697311896041,
+                "top100_mape": 7.771717610574315
               },
               "SOCO": {
-                "mae": 393.7487416596678,
-                "rmse": 1369.108684121229,
-                "r2": 0.9463472160286583,
-                "peak_mae": 574.5893274625935,
-                "top100_mape": 1.2959843049850117
+                "mae": 380.973150302896,
+                "rmse": 1362.3438141882486,
+                "r2": 0.9468761110936236,
+                "peak_mae": 560.5589639183291,
+                "top100_mape": 1.246805663406172
               },
               "SRP": {
-                "mae": 313.51102260542444,
-                "rmse": 425.4701192809919,
-                "r2": 0.9090063667823256,
-                "peak_mae": 548.5273786272321,
-                "top100_mape": 7.5351018523063
+                "mae": 372.8225380158719,
+                "rmse": 478.7284294184468,
+                "r2": 0.8848003090979997,
+                "peak_mae": 335.76070232780614,
+                "top100_mape": 3.326811939777028
               },
               "SWPP": {
-                "mae": 7056.5844495052515,
-                "rmse": 9417.582058912765,
-                "r2": -1.4118661852778445,
-                "peak_mae": 10373.343223202926,
-                "top100_mape": 16.575590291729416
+                "mae": 4508.682678882118,
+                "rmse": 6062.117293703584,
+                "r2": 0.0006374912038346059,
+                "peak_mae": 5850.010188056615,
+                "top100_mape": 12.344840711335417
               },
               "TVA": {
-                "mae": 406.05077468854984,
-                "rmse": 566.9511144487177,
-                "r2": 0.9802734053390604,
-                "peak_mae": 723.9613076683291,
-                "top100_mape": 3.3366214108208894
+                "mae": 417.9041304085791,
+                "rmse": 571.766050270961,
+                "r2": 0.9799369191339586,
+                "peak_mae": 687.1962720152743,
+                "top100_mape": 2.8482061008243393
               }
             },
-            "worst_ba_mae": 7056.5844495052515,
+            "worst_ba_mae": 4508.682678882118,
             "worst_ba_id": "SWPP",
             "n_clients": 20
           }
@@ -885,33 +875,23 @@
         "TVA"
       ],
       "feature_cols": [
-        "temp_f",
-        "hour",
-        "dow",
-        "month",
-        "week_of_year",
-        "is_weekend",
-        "holiday",
         "hour_sin",
         "hour_cos",
         "dow_sin",
         "dow_cos",
         "month_sin",
         "month_cos",
+        "is_weekend",
+        "temp_f",
         "hdh",
         "cdh",
-        "temp_lag_1",
         "temp_lag_24",
-        "demand_lag_1",
         "demand_lag_24",
         "demand_lag_48",
         "demand_lag_168",
-        "demand_roll_mean_24",
-        "demand_roll_max_24",
-        "demand_roll_mean_168",
         "demand_same_hour_last_week"
       ],
-      "parameter_bytes": 15108,
+      "parameter_bytes": 12548,
       "non_iid": [
         {
           "ba_id": "PJM",
@@ -1038,7 +1018,7 @@
         "federated": {
           "strategy": "fedavg",
           "num_rounds": 10,
-          "fl_total_sec": 81.416,
+          "fl_total_sec": 93.188,
           "rounds": [
             {
               "round": 1,
@@ -1065,13 +1045,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.41418999999999995,
-              "train_sec_sum": 8.2838,
+              "train_sec_mean": 0.46932,
+              "train_sec_sum": 9.3864,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1099,13 +1079,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.41034,
-              "train_sec_sum": 8.2068,
+              "train_sec_mean": 0.46896000000000004,
+              "train_sec_sum": 9.3792,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1133,13 +1113,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.4133450000000001,
-              "train_sec_sum": 8.266900000000001,
+              "train_sec_mean": 0.46585,
+              "train_sec_sum": 9.317,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1167,13 +1147,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40081500000000003,
-              "train_sec_sum": 8.016300000000001,
+              "train_sec_mean": 0.4574,
+              "train_sec_sum": 9.148,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1201,13 +1181,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40412,
-              "train_sec_sum": 8.0824,
+              "train_sec_mean": 0.45696499999999995,
+              "train_sec_sum": 9.139299999999999,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1235,13 +1215,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40339,
-              "train_sec_sum": 8.0678,
+              "train_sec_mean": 0.46960500000000005,
+              "train_sec_sum": 9.392100000000001,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1269,13 +1249,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.405635,
-              "train_sec_sum": 8.1127,
+              "train_sec_mean": 0.463525,
+              "train_sec_sum": 9.2705,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1303,13 +1283,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40004,
-              "train_sec_sum": 8.0008,
+              "train_sec_mean": 0.465325,
+              "train_sec_sum": 9.3065,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1337,13 +1317,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.4092650000000001,
-              "train_sec_sum": 8.185300000000002,
+              "train_sec_mean": 0.46463,
+              "train_sec_sum": 9.2926,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1371,20 +1351,20 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40539,
-              "train_sec_sum": 8.1078,
+              "train_sec_mean": 0.47323499999999996,
+              "train_sec_sum": 9.464699999999999,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             }
           ],
           "communication": {
-            "parameter_bytes": 30216,
-            "bytes_down_per_round": 604320,
-            "bytes_up_per_round": 604320
+            "parameter_bytes": 25096,
+            "bytes_down_per_round": 501920,
+            "bytes_up_per_round": 501920
           },
           "compression": {
             "enabled": false,
@@ -1393,7 +1373,7 @@
             "topk_fraction": 0.1,
             "quantize_bits": 8
           },
-          "parameter_bytes": 30216,
+          "parameter_bytes": 25096,
           "privacy": {
             "dp_enabled": false,
             "clip_norm": 1.0,
@@ -1406,155 +1386,155 @@
           },
           "test": {
             "pooled": {
-              "mae": 979.1642138818777,
-              "rmse": 2731.3484897492567,
-              "r2": 0.9876673783424573,
-              "peak_mae": 2720.317139255282,
-              "top100_mape": 2.9274076372036024
+              "mae": 785.5764910383004,
+              "rmse": 1728.3030799431424,
+              "r2": 0.995062114827618,
+              "peak_mae": 2886.5440692405045,
+              "top100_mape": 2.810416825491701
             },
             "per_ba": {
               "AZPS": {
-                "mae": 159.56897572454403,
-                "rmse": 268.98150471290626,
-                "r2": 0.9604014970235971,
-                "peak_mae": 283.62471080599283,
-                "top100_mape": 5.929741271727596
+                "mae": 171.43407176634997,
+                "rmse": 284.8061603283094,
+                "r2": 0.9556051403000645,
+                "peak_mae": 304.4053659795823,
+                "top100_mape": 6.117129489183984
               },
               "BPAT": {
-                "mae": 133.54936221489285,
-                "rmse": 177.8131763641965,
-                "r2": 0.9653439818620402,
-                "peak_mae": 238.8525451507949,
-                "top100_mape": 3.399576157058771
+                "mae": 140.45453206653602,
+                "rmse": 186.47827599709916,
+                "r2": 0.9618840039684216,
+                "peak_mae": 252.2896969003273,
+                "top100_mape": 3.4786790373328618
               },
               "CISO": {
-                "mae": 1437.6186830298448,
-                "rmse": 1989.045905454072,
-                "r2": 0.8499240877328107,
-                "peak_mae": 1443.5817434210526,
-                "top100_mape": 3.775064317913749
+                "mae": 1565.8671654162831,
+                "rmse": 2086.562995449905,
+                "r2": 0.8348477931652439,
+                "peak_mae": 1690.2063527960527,
+                "top100_mape": 3.1457731407915976
               },
               "CPLE": {
-                "mae": 262.3215643124567,
-                "rmse": 358.7124468340441,
-                "r2": 0.9550110161273707,
-                "peak_mae": 336.78762102487406,
-                "top100_mape": 2.4303308729902042
+                "mae": 275.7002140949127,
+                "rmse": 378.6105921820536,
+                "r2": 0.9498814138339404,
+                "peak_mae": 347.7913895229849,
+                "top100_mape": 2.1439976556751517
               },
               "DUK": {
-                "mae": 353.6986643767903,
-                "rmse": 496.4371197922071,
-                "r2": 0.9651375308364752,
-                "peak_mae": 441.4590434115239,
-                "top100_mape": 2.053255890817875
+                "mae": 363.8209951223519,
+                "rmse": 523.39528872709,
+                "r2": 0.9612484331843307,
+                "peak_mae": 503.4391235044081,
+                "top100_mape": 2.2645437618126265
               },
               "ERCO": {
-                "mae": 1086.3897997153788,
-                "rmse": 1520.2688544736443,
-                "r2": 0.9801364242297557,
-                "peak_mae": 1282.1647054239402,
-                "top100_mape": 1.395177859764072
+                "mae": 1169.9678143858093,
+                "rmse": 1665.1098350367654,
+                "r2": 0.9761711871256358,
+                "peak_mae": 1307.0682083852869,
+                "top100_mape": 1.5760665845794497
               },
               "FPC": {
-                "mae": 416.63788980730413,
-                "rmse": 555.4738060549731,
-                "r2": 0.9180189101740269,
-                "peak_mae": 1272.6052695017318,
-                "top100_mape": 13.016776500590147
+                "mae": 430.2671606697384,
+                "rmse": 567.7783976771864,
+                "r2": 0.9143466706308576,
+                "peak_mae": 1244.642742935296,
+                "top100_mape": 12.442977949212768
               },
               "FPL": {
-                "mae": 583.2597387935783,
-                "rmse": 909.3455630412396,
-                "r2": 0.9591064323680673,
-                "peak_mae": 889.6892476663961,
-                "top100_mape": 5.688327005143864
+                "mae": 615.6786095602887,
+                "rmse": 963.9797087224035,
+                "r2": 0.9540449882651576,
+                "peak_mae": 918.0414341517857,
+                "top100_mape": 5.865286703595753
               },
               "ISNE": {
-                "mae": 329.6216099052139,
-                "rmse": 433.4088553997937,
-                "r2": 0.970761202252004,
-                "peak_mae": 334.4298336190773,
-                "top100_mape": 1.6881244023819186
+                "mae": 317.33076931410085,
+                "rmse": 426.20884509057146,
+                "r2": 0.9717245928815523,
+                "peak_mae": 321.4903269170823,
+                "top100_mape": 1.609018228303176
               },
               "LGEE": {
-                "mae": 121.29267486409029,
-                "rmse": 162.95945990365328,
-                "r2": 0.9656065843296499,
-                "peak_mae": 167.5807551433915,
-                "top100_mape": 2.0686275903326385
+                "mae": 141.405871565328,
+                "rmse": 190.514823309587,
+                "r2": 0.9529917915537485,
+                "peak_mae": 291.0042350179239,
+                "top100_mape": 4.29767257235714
               },
               "MISO": {
-                "mae": 1351.7993280026212,
-                "rmse": 1779.1991184214166,
-                "r2": 0.9752642313215728,
-                "peak_mae": 2226.268512658228,
-                "top100_mape": 1.8835899658078823
+                "mae": 1375.7390974371526,
+                "rmse": 1832.7343508303447,
+                "r2": 0.9737532616890735,
+                "peak_mae": 2498.9476859177216,
+                "top100_mape": 2.048166751444136
               },
               "NEVP": {
-                "mae": 250.73942817636734,
-                "rmse": 784.5257701259465,
-                "r2": 0.7421797597276303,
-                "peak_mae": 621.3858359472413,
-                "top100_mape": 7.043561365584491
+                "mae": 273.79271950665975,
+                "rmse": 799.4365416965752,
+                "r2": 0.7322863147685945,
+                "peak_mae": 787.457897005533,
+                "top100_mape": 10.40196456736279
               },
               "NYIS": {
-                "mae": 377.788834007322,
-                "rmse": 1304.134768936434,
-                "r2": 0.8284810301559192,
-                "peak_mae": 571.4803275015586,
-                "top100_mape": 2.5748720530935123
+                "mae": 386.60607573582064,
+                "rmse": 1303.6060050875676,
+                "r2": 0.8286200873254386,
+                "peak_mae": 562.5045491739402,
+                "top100_mape": 2.7048575644523325
               },
               "PACE": {
-                "mae": 234.65934516126524,
-                "rmse": 292.79430042616264,
-                "r2": 0.8929022848099937,
-                "peak_mae": 322.9549575767612,
-                "top100_mape": 3.0462970849731774
+                "mae": 253.66749000596775,
+                "rmse": 314.28608060071184,
+                "r2": 0.876602812041172,
+                "peak_mae": 333.41236264806736,
+                "top100_mape": 3.484707372346181
               },
               "PJM": {
-                "mae": 2858.9244380412633,
-                "rmse": 3644.6377307065595,
-                "r2": 0.9475120405630348,
-                "peak_mae": 4010.9137834821427,
-                "top100_mape": 2.254637197064365
+                "mae": 2977.0095661336286,
+                "rmse": 3788.1062292039182,
+                "r2": 0.9432984078096357,
+                "peak_mae": 4039.3037109375,
+                "top100_mape": 2.1183512495932573
               },
               "PSCO": {
-                "mae": 297.9112937941009,
-                "rmse": 389.92955715898063,
-                "r2": 0.824581158010927,
-                "peak_mae": 437.94264582683917,
-                "top100_mape": 5.543744382371924
+                "mae": 318.69291788097877,
+                "rmse": 416.78724557327786,
+                "r2": 0.7995838258796619,
+                "peak_mae": 598.0463051355985,
+                "top100_mape": 8.554400627312475
               },
               "SOCO": {
-                "mae": 395.30866325276844,
-                "rmse": 1367.9867564368442,
-                "r2": 0.9464351124548747,
-                "peak_mae": 581.7105381078553,
-                "top100_mape": 1.3501829854044705
+                "mae": 380.67869380482455,
+                "rmse": 1364.6903491204318,
+                "r2": 0.9466929496684872,
+                "peak_mae": 523.7570429395262,
+                "top100_mape": 1.162525843529115
               },
               "SRP": {
-                "mae": 491.70145741094825,
-                "rmse": 709.4612482141554,
-                "r2": 0.7469943421361553,
-                "peak_mae": 565.5936902104592,
-                "top100_mape": 6.043134677210516
+                "mae": 425.49469198706015,
+                "rmse": 591.9293429599455,
+                "r2": 0.8238784031718922,
+                "peak_mae": 789.0695277622768,
+                "top100_mape": 8.960748949288798
               },
               "SWPP": {
-                "mae": 8200.729214003115,
-                "rmse": 10999.59880867004,
-                "r2": -2.290243752643096,
-                "peak_mae": 11830.288461156171,
-                "top100_mape": 18.228742197699003
+                "mae": 3846.458737720661,
+                "rmse": 5328.210633029595,
+                "r2": 0.22796471036550592,
+                "peak_mae": 2730.618897105598,
+                "top100_mape": 3.3991298975628386
               },
               "TVA": {
-                "mae": 415.75669012749626,
-                "rmse": 575.6812469347451,
-                "r2": 0.979661212495307,
-                "peak_mae": 736.7807337125935,
-                "top100_mape": 3.5216284587678803
+                "mae": 416.60492135494434,
+                "rmse": 568.4295315782472,
+                "r2": 0.9801703905999756,
+                "peak_mae": 725.7716792004364,
+                "top100_mape": 2.984839123422008
               }
             },
-            "worst_ba_mae": 8200.729214003115,
+            "worst_ba_mae": 3846.458737720661,
             "worst_ba_id": "SWPP",
             "n_clients": 20
           }
@@ -1649,33 +1629,23 @@
         "TVA"
       ],
       "feature_cols": [
-        "temp_f",
-        "hour",
-        "dow",
-        "month",
-        "week_of_year",
-        "is_weekend",
-        "holiday",
         "hour_sin",
         "hour_cos",
         "dow_sin",
         "dow_cos",
         "month_sin",
         "month_cos",
+        "is_weekend",
+        "temp_f",
         "hdh",
         "cdh",
-        "temp_lag_1",
         "temp_lag_24",
-        "demand_lag_1",
         "demand_lag_24",
         "demand_lag_48",
         "demand_lag_168",
-        "demand_roll_mean_24",
-        "demand_roll_max_24",
-        "demand_roll_mean_168",
         "demand_same_hour_last_week"
       ],
-      "parameter_bytes": 15108,
+      "parameter_bytes": 12548,
       "non_iid": [
         {
           "ba_id": "PJM",
@@ -1802,7 +1772,7 @@
         "federated": {
           "strategy": "fedavg",
           "num_rounds": 10,
-          "fl_total_sec": 81.712,
+          "fl_total_sec": 94.267,
           "rounds": [
             {
               "round": 1,
@@ -1829,13 +1799,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.41607000000000005,
-              "train_sec_sum": 8.3214,
+              "train_sec_mean": 0.4756149999999999,
+              "train_sec_sum": 9.512299999999998,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1863,13 +1833,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.4077349999999999,
-              "train_sec_sum": 8.154699999999998,
+              "train_sec_mean": 0.46381500000000003,
+              "train_sec_sum": 9.2763,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1897,13 +1867,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40067,
-              "train_sec_sum": 8.0134,
+              "train_sec_mean": 0.46787999999999996,
+              "train_sec_sum": 9.3576,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1931,13 +1901,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40375000000000005,
-              "train_sec_sum": 8.075000000000001,
+              "train_sec_mean": 0.46899499999999994,
+              "train_sec_sum": 9.3799,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1965,13 +1935,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.423405,
-              "train_sec_sum": 8.4681,
+              "train_sec_mean": 0.46394,
+              "train_sec_sum": 9.2788,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -1999,13 +1969,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.41068,
-              "train_sec_sum": 8.2136,
+              "train_sec_mean": 0.46473,
+              "train_sec_sum": 9.294599999999999,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2033,13 +2003,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40219000000000005,
-              "train_sec_sum": 8.043800000000001,
+              "train_sec_mean": 0.46152499999999996,
+              "train_sec_sum": 9.2305,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2067,13 +2037,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40076,
-              "train_sec_sum": 8.0152,
+              "train_sec_mean": 0.46309500000000003,
+              "train_sec_sum": 9.2619,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2101,13 +2071,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40976,
-              "train_sec_sum": 8.1952,
+              "train_sec_mean": 0.4752249999999999,
+              "train_sec_sum": 9.504499999999998,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2135,20 +2105,20 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40630499999999997,
-              "train_sec_sum": 8.1261,
+              "train_sec_mean": 0.503925,
+              "train_sec_sum": 10.0785,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             }
           ],
           "communication": {
-            "parameter_bytes": 30216,
-            "bytes_down_per_round": 604320,
-            "bytes_up_per_round": 604320
+            "parameter_bytes": 25096,
+            "bytes_down_per_round": 501920,
+            "bytes_up_per_round": 501920
           },
           "compression": {
             "enabled": false,
@@ -2157,7 +2127,7 @@
             "topk_fraction": 0.1,
             "quantize_bits": 8
           },
-          "parameter_bytes": 30216,
+          "parameter_bytes": 25096,
           "privacy": {
             "dp_enabled": false,
             "clip_norm": 1.0,
@@ -2170,155 +2140,155 @@
           },
           "test": {
             "pooled": {
-              "mae": 1041.506650739658,
-              "rmse": 2934.938182282069,
-              "r2": 0.9857603571998205,
-              "peak_mae": 2727.075290745661,
-              "top100_mape": 2.9698126104487192
+              "mae": 869.7056765953292,
+              "rmse": 1963.1489430511535,
+              "r2": 0.993628998904589,
+              "peak_mae": 2849.8155234011447,
+              "top100_mape": 3.1453463316383887
             },
             "per_ba": {
               "AZPS": {
-                "mae": 163.63250285230595,
-                "rmse": 273.83716658881707,
-                "r2": 0.9589589261978044,
-                "peak_mae": 293.0314247340633,
-                "top100_mape": 6.055769430122265
+                "mae": 177.8723989867025,
+                "rmse": 293.20782042230155,
+                "r2": 0.9529472479902865,
+                "peak_mae": 314.5894163516989,
+                "top100_mape": 6.3428450135517425
               },
               "BPAT": {
-                "mae": 138.06407997289878,
-                "rmse": 183.26749795731732,
-                "r2": 0.9631852645825396,
-                "peak_mae": 254.75017534289276,
-                "top100_mape": 3.8598270236714987
+                "mae": 150.38353529233933,
+                "rmse": 197.09976046691426,
+                "r2": 0.9574183020363563,
+                "peak_mae": 259.37977322319205,
+                "top100_mape": 3.4187275319987025
               },
               "CISO": {
-                "mae": 1415.5785255883513,
-                "rmse": 1984.763074490465,
-                "r2": 0.8505696814569119,
-                "peak_mae": 1441.24873046875,
-                "top100_mape": 3.865838819275036
+                "mae": 1575.3324386432175,
+                "rmse": 2127.231321264947,
+                "r2": 0.8283472296423106,
+                "peak_mae": 1585.134513774671,
+                "top100_mape": 2.9636204906381356
               },
               "CPLE": {
-                "mae": 268.8861669589878,
-                "rmse": 358.8711375059892,
-                "r2": 0.9549712020014478,
-                "peak_mae": 325.1083517002519,
-                "top100_mape": 2.2629667797682864
+                "mae": 297.0119347323761,
+                "rmse": 395.47287963187074,
+                "r2": 0.9453177087206224,
+                "peak_mae": 385.96194358076195,
+                "top100_mape": 2.417688370356043
               },
               "DUK": {
-                "mae": 358.3714488636364,
-                "rmse": 501.7494387824409,
-                "r2": 0.9643874198759893,
-                "peak_mae": 468.44863330447106,
-                "top100_mape": 2.337811012959396
+                "mae": 373.7703431666693,
+                "rmse": 531.1396155241907,
+                "r2": 0.9600931877020354,
+                "peak_mae": 500.6297253817695,
+                "top100_mape": 2.170264390468765
               },
               "ERCO": {
-                "mae": 1080.7950353637862,
-                "rmse": 1527.2608649606177,
-                "r2": 0.9799532912105778,
-                "peak_mae": 1250.0891910847881,
-                "top100_mape": 1.2839670737271818
+                "mae": 1202.7900423432252,
+                "rmse": 1671.0515414771126,
+                "r2": 0.9760008242838185,
+                "peak_mae": 1454.553499064838,
+                "top100_mape": 1.6142588743634347
               },
               "FPC": {
-                "mae": 406.5113831565471,
-                "rmse": 550.1991909777511,
-                "r2": 0.9195684544647087,
-                "peak_mae": 1296.7276866538098,
-                "top100_mape": 13.14263804905202
+                "mae": 445.7559503974617,
+                "rmse": 615.0572967291884,
+                "r2": 0.8994880568001108,
+                "peak_mae": 1442.095658847607,
+                "top100_mape": 14.411634975275224
               },
               "FPL": {
-                "mae": 559.7734424359691,
-                "rmse": 903.7319197071438,
-                "r2": 0.9596097686966856,
-                "peak_mae": 945.2890548904221,
-                "top100_mape": 5.938041579656514
+                "mae": 572.0193717802294,
+                "rmse": 927.7822019935234,
+                "r2": 0.9574314192661216,
+                "peak_mae": 1072.3661931818183,
+                "top100_mape": 6.727900386506935
               },
               "ISNE": {
-                "mae": 331.6213517363167,
-                "rmse": 436.9633061524787,
-                "r2": 0.9702796521897896,
-                "peak_mae": 314.81201780704487,
-                "top100_mape": 1.5706309744052267
+                "mae": 315.6233553752688,
+                "rmse": 430.3411129660889,
+                "r2": 0.9711736518533203,
+                "peak_mae": 319.27156717581045,
+                "top100_mape": 1.5783258084928493
               },
               "LGEE": {
-                "mae": 122.03245794792379,
-                "rmse": 161.9515136042179,
-                "r2": 0.9660307328237514,
-                "peak_mae": 169.42364182317644,
-                "top100_mape": 2.3321603088625453
+                "mae": 151.8201111500381,
+                "rmse": 200.32472940219023,
+                "r2": 0.9480261025926424,
+                "peak_mae": 304.77842016053614,
+                "top100_mape": 4.488221360601402
               },
               "MISO": {
-                "mae": 1341.803269781929,
-                "rmse": 1772.7819199906046,
-                "r2": 0.9754423430051525,
-                "peak_mae": 2301.2166139240508,
-                "top100_mape": 2.0044868662401463
+                "mae": 1364.5036086920477,
+                "rmse": 1818.0987455084187,
+                "r2": 0.9741707833098511,
+                "peak_mae": 2363.910443037975,
+                "top100_mape": 2.0378864632885416
               },
               "NEVP": {
-                "mae": 254.73248737503206,
-                "rmse": 788.3265044520097,
-                "r2": 0.7396756230519026,
-                "peak_mae": 612.7552968165523,
-                "top100_mape": 7.0612244676805425
+                "mae": 275.87164278545316,
+                "rmse": 799.5989454369017,
+                "r2": 0.7321775328509581,
+                "peak_mae": 764.6007539744389,
+                "top100_mape": 9.91066924182425
               },
               "NYIS": {
-                "mae": 377.19043009184463,
-                "rmse": 1302.9112907657593,
-                "r2": 0.828802701328054,
-                "peak_mae": 550.0483459320449,
-                "top100_mape": 2.4980739822114937
+                "mae": 395.87794567904507,
+                "rmse": 1309.128623227099,
+                "r2": 0.8271649381123523,
+                "peak_mae": 611.560006234414,
+                "top100_mape": 2.8565732727776205
               },
               "PACE": {
-                "mae": 234.24893013070727,
-                "rmse": 290.56084302645075,
-                "r2": 0.8945299522412244,
-                "peak_mae": 288.98114942136846,
-                "top100_mape": 2.591469707108981
+                "mae": 267.8060518081107,
+                "rmse": 330.27295202036566,
+                "r2": 0.8637297711227627,
+                "peak_mae": 344.0008998499844,
+                "top100_mape": 3.404116169931476
               },
               "PJM": {
-                "mae": 2849.2977908693647,
-                "rmse": 3641.4770314629213,
-                "r2": 0.947603038204342,
-                "peak_mae": 4151.534976881378,
-                "top100_mape": 2.2949114656477008
+                "mae": 2949.704096090168,
+                "rmse": 3776.7198616527357,
+                "r2": 0.9436387651352808,
+                "peak_mae": 4340.950992506378,
+                "top100_mape": 2.4615069582045592
               },
               "PSCO": {
-                "mae": 304.52514449444897,
-                "rmse": 397.3594771700459,
-                "r2": 0.8178324246856904,
-                "peak_mae": 450.68852161588217,
-                "top100_mape": 5.726125304502074
+                "mae": 337.46338403696564,
+                "rmse": 436.0023327601946,
+                "r2": 0.7806783257644935,
+                "peak_mae": 618.3859516248441,
+                "top100_mape": 8.995915186300182
               },
               "SOCO": {
-                "mae": 394.9173682558013,
-                "rmse": 1366.7300002466973,
-                "r2": 0.9465334863338335,
-                "peak_mae": 541.9048277743142,
-                "top100_mape": 1.264245261545497
+                "mae": 393.355664135405,
+                "rmse": 1366.489267243997,
+                "r2": 0.9465523196378909,
+                "peak_mae": 538.2138598815461,
+                "top100_mape": 1.2091644232619612
               },
               "SRP": {
-                "mae": 477.7045949928864,
-                "rmse": 654.600666696426,
-                "r2": 0.7846098877929055,
-                "peak_mae": 988.0407640106824,
-                "top100_mape": 12.160825711460127
+                "mae": 363.80676971120533,
+                "rmse": 457.48007907533935,
+                "r2": 0.8947996339592961,
+                "peak_mae": 438.8734056122449,
+                "top100_mape": 4.400592625370609
               },
               "SWPP": {
-                "mae": 9530.926315274644,
-                "rmse": 12018.530354083468,
-                "r2": -2.9280509462347943,
-                "peak_mae": 18187.905196405853,
-                "top100_mape": 36.63262468431993
+                "mae": 5516.372980339154,
+                "rmse": 6778.1941289238675,
+                "r2": -0.24940255144296097,
+                "peak_mae": 6187.050328999682,
+                "top100_mape": 11.215796227524153
               },
               "TVA": {
-                "mae": 407.5848791623896,
-                "rmse": 558.5594897775959,
-                "r2": 0.9808530429215602,
-                "peak_mae": 688.9489995713841,
-                "top100_mape": 3.0614882129850796
+                "mae": 416.59488051356226,
+                "rmse": 560.2530795011396,
+                "r2": 0.9807367571869453,
+                "peak_mae": 680.6452180096634,
+                "top100_mape": 2.8616909346502855
               }
             },
-            "worst_ba_mae": 9530.926315274644,
+            "worst_ba_mae": 5516.372980339154,
             "worst_ba_id": "SWPP",
             "n_clients": 20
           }
@@ -2413,33 +2383,23 @@
         "TVA"
       ],
       "feature_cols": [
-        "temp_f",
-        "hour",
-        "dow",
-        "month",
-        "week_of_year",
-        "is_weekend",
-        "holiday",
         "hour_sin",
         "hour_cos",
         "dow_sin",
         "dow_cos",
         "month_sin",
         "month_cos",
+        "is_weekend",
+        "temp_f",
         "hdh",
         "cdh",
-        "temp_lag_1",
         "temp_lag_24",
-        "demand_lag_1",
         "demand_lag_24",
         "demand_lag_48",
         "demand_lag_168",
-        "demand_roll_mean_24",
-        "demand_roll_max_24",
-        "demand_roll_mean_168",
         "demand_same_hour_last_week"
       ],
-      "parameter_bytes": 15108,
+      "parameter_bytes": 12548,
       "non_iid": [
         {
           "ba_id": "PJM",
@@ -2566,7 +2526,7 @@
         "federated": {
           "strategy": "fedavg",
           "num_rounds": 10,
-          "fl_total_sec": 81.474,
+          "fl_total_sec": 101.593,
           "rounds": [
             {
               "round": 1,
@@ -2593,13 +2553,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.41095500000000007,
-              "train_sec_sum": 8.219100000000001,
+              "train_sec_mean": 0.5066799999999999,
+              "train_sec_sum": 10.133599999999998,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2627,13 +2587,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.41425999999999996,
-              "train_sec_sum": 8.2852,
+              "train_sec_mean": 0.5001300000000001,
+              "train_sec_sum": 10.002600000000001,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2661,13 +2621,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.41272000000000003,
-              "train_sec_sum": 8.2544,
+              "train_sec_mean": 0.50273,
+              "train_sec_sum": 10.0546,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2695,13 +2655,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40162499999999995,
-              "train_sec_sum": 8.032499999999999,
+              "train_sec_mean": 0.49792500000000006,
+              "train_sec_sum": 9.9585,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2729,13 +2689,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.403465,
-              "train_sec_sum": 8.0693,
+              "train_sec_mean": 0.508835,
+              "train_sec_sum": 10.1767,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2763,13 +2723,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.39380000000000004,
-              "train_sec_sum": 7.876,
+              "train_sec_mean": 0.49491499999999994,
+              "train_sec_sum": 9.898299999999999,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2797,13 +2757,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40970000000000006,
-              "train_sec_sum": 8.194,
+              "train_sec_mean": 0.5166099999999999,
+              "train_sec_sum": 10.332199999999998,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2831,13 +2791,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40837,
-              "train_sec_sum": 8.1674,
+              "train_sec_mean": 0.53357,
+              "train_sec_sum": 10.6714,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2865,13 +2825,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.4100750000000001,
-              "train_sec_sum": 8.201500000000001,
+              "train_sec_mean": 0.5175399999999999,
+              "train_sec_sum": 10.350799999999998,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -2899,20 +2859,20 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.4045249999999999,
-              "train_sec_sum": 8.090499999999999,
+              "train_sec_mean": 0.495655,
+              "train_sec_sum": 9.9131,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             }
           ],
           "communication": {
-            "parameter_bytes": 30216,
-            "bytes_down_per_round": 604320,
-            "bytes_up_per_round": 604320
+            "parameter_bytes": 25096,
+            "bytes_down_per_round": 501920,
+            "bytes_up_per_round": 501920
           },
           "compression": {
             "enabled": false,
@@ -2921,7 +2881,7 @@
             "topk_fraction": 0.1,
             "quantize_bits": 8
           },
-          "parameter_bytes": 30216,
+          "parameter_bytes": 25096,
           "privacy": {
             "dp_enabled": false,
             "clip_norm": 1.0,
@@ -2934,155 +2894,155 @@
           },
           "test": {
             "pooled": {
-              "mae": 1078.9552331155855,
-              "rmse": 3276.679652093644,
-              "r2": 0.9822511938097953,
-              "peak_mae": 2708.6302587724813,
-              "top100_mape": 2.9089756732122742
+              "mae": 783.1690631121679,
+              "rmse": 1730.4845350690937,
+              "r2": 0.9950496418151183,
+              "peak_mae": 2846.3588738837884,
+              "top100_mape": 2.7186631782870525
             },
             "per_ba": {
               "AZPS": {
-                "mae": 159.30284463156661,
-                "rmse": 265.2430889453384,
-                "r2": 0.9614945605612248,
-                "peak_mae": 276.04323115550966,
-                "top100_mape": 5.692668261909333
+                "mae": 166.88820022106586,
+                "rmse": 282.39197828622645,
+                "r2": 0.956354583532549,
+                "peak_mae": 284.2992725705268,
+                "top100_mape": 5.756440980027686
               },
               "BPAT": {
-                "mae": 135.87494732613615,
-                "rmse": 181.25452457375928,
-                "r2": 0.9639895544286444,
-                "peak_mae": 261.18807108206045,
-                "top100_mape": 4.0879573662950515
+                "mae": 140.42611612697524,
+                "rmse": 187.06099878965267,
+                "r2": 0.961645415714527,
+                "peak_mae": 254.24198536860973,
+                "top100_mape": 3.6442451889565177
               },
               "CISO": {
-                "mae": 1421.878384714781,
-                "rmse": 1967.1472046979964,
-                "r2": 0.8532104634316429,
-                "peak_mae": 1457.859765625,
-                "top100_mape": 4.021263098824019
+                "mae": 1554.3371739313536,
+                "rmse": 2083.297069384033,
+                "r2": 0.83536438698834,
+                "peak_mae": 1688.446134868421,
+                "top100_mape": 3.0053595366821524
               },
               "CPLE": {
-                "mae": 258.33237314524445,
-                "rmse": 353.85873556041014,
-                "r2": 0.9562202644251593,
-                "peak_mae": 333.6562008028967,
-                "top100_mape": 2.7340245513375736
+                "mae": 277.70339960440737,
+                "rmse": 385.63298812744154,
+                "r2": 0.9480049923204122,
+                "peak_mae": 366.04744076668766,
+                "top100_mape": 2.4963027200209895
               },
               "DUK": {
-                "mae": 351.4027741162491,
-                "rmse": 497.5520526453329,
-                "r2": 0.9649807618989551,
-                "peak_mae": 458.6187126102015,
-                "top100_mape": 2.2299787906692363
+                "mae": 367.490132931527,
+                "rmse": 530.4506002177155,
+                "r2": 0.9601966579346874,
+                "peak_mae": 498.05944485988664,
+                "top100_mape": 2.216408911765841
               },
               "ERCO": {
-                "mae": 1092.4639824989113,
-                "rmse": 1526.8538832611418,
-                "r2": 0.9799639738080945,
-                "peak_mae": 1280.3128506857856,
-                "top100_mape": 1.3688316133053546
+                "mae": 1148.7139154263095,
+                "rmse": 1640.447353372013,
+                "r2": 0.9768718322196016,
+                "peak_mae": 1236.0667471945137,
+                "top100_mape": 1.3626847088702954
               },
               "FPC": {
-                "mae": 415.1920763609902,
-                "rmse": 549.0562875158357,
-                "r2": 0.9199022609008075,
-                "peak_mae": 1235.4054333280856,
-                "top100_mape": 12.66817628738951
+                "mae": 443.3179869852328,
+                "rmse": 580.5602672183855,
+                "r2": 0.910446793831002,
+                "peak_mae": 1281.0872363035264,
+                "top100_mape": 12.826735976504738
               },
               "FPL": {
-                "mae": 593.7828406476801,
-                "rmse": 922.1778126016258,
-                "r2": 0.9579441480993699,
-                "peak_mae": 853.9046722808441,
-                "top100_mape": 5.643350484044181
+                "mae": 633.5204035243326,
+                "rmse": 973.2936091391565,
+                "r2": 0.9531526704087874,
+                "peak_mae": 931.4780539772727,
+                "top100_mape": 5.879355254350763
               },
               "ISNE": {
-                "mae": 332.42361128016717,
-                "rmse": 432.10737040001,
-                "r2": 0.9709365411735617,
-                "peak_mae": 354.1524411627182,
-                "top100_mape": 1.8371893398049104
+                "mae": 314.44397667983844,
+                "rmse": 417.53455888648625,
+                "r2": 0.9728638141600023,
+                "peak_mae": 317.3513140975686,
+                "top100_mape": 1.6691174868643033
               },
               "LGEE": {
-                "mae": 116.68538640242102,
-                "rmse": 155.85379090173288,
-                "r2": 0.9685405666472839,
-                "peak_mae": 156.4430379130299,
-                "top100_mape": 1.8794717219829682
+                "mae": 135.2237015691084,
+                "rmse": 181.77065397022298,
+                "r2": 0.9572078906464285,
+                "peak_mae": 261.24349404808294,
+                "top100_mape": 3.564018324619393
               },
               "MISO": {
-                "mae": 1319.7811123239326,
-                "rmse": 1744.7237546637652,
-                "r2": 0.9762135489666721,
-                "peak_mae": 2268.963587816456,
-                "top100_mape": 2.005603081311092
+                "mae": 1357.0456472650328,
+                "rmse": 1803.8307803541777,
+                "r2": 0.9745745944883979,
+                "peak_mae": 2482.38457278481,
+                "top100_mape": 2.0585329951060056
               },
               "NEVP": {
-                "mae": 255.37126237499564,
-                "rmse": 788.6621871581779,
-                "r2": 0.739453874839352,
-                "peak_mae": 665.7150495343672,
-                "top100_mape": 8.02047612729981
+                "mae": 271.2498091417452,
+                "rmse": 796.185934256715,
+                "r2": 0.7344590021958644,
+                "peak_mae": 780.8306090243142,
+                "top100_mape": 10.0975990855702
               },
               "NYIS": {
-                "mae": 377.29025884942945,
-                "rmse": 1302.7344751291014,
-                "r2": 0.8288491639009192,
-                "peak_mae": 558.651038419576,
-                "top100_mape": 2.5412560760669014
+                "mae": 387.85018358992295,
+                "rmse": 1302.9343380289693,
+                "r2": 0.8287966446392702,
+                "peak_mae": 572.9860602400249,
+                "top100_mape": 2.749342275841389
               },
               "PACE": {
-                "mae": 228.19906755168807,
-                "rmse": 285.606498968073,
-                "r2": 0.8980960214727668,
-                "peak_mae": 315.85453480556424,
-                "top100_mape": 3.0368908916846946
+                "mae": 247.27063319350273,
+                "rmse": 308.93359380112304,
+                "r2": 0.8807700828981667,
+                "peak_mae": 351.6405982115025,
+                "top100_mape": 3.7376698989603585
               },
               "PJM": {
-                "mae": 2823.9128471448357,
-                "rmse": 3600.41739941418,
-                "r2": 0.9487779849918782,
-                "peak_mae": 3907.2966557716836,
-                "top100_mape": 2.2248881804776612
+                "mae": 2925.1013366419384,
+                "rmse": 3736.7855279286177,
+                "r2": 0.9448243700765102,
+                "peak_mae": 4070.703543526786,
+                "top100_mape": 2.0221010348122914
               },
               "PSCO": {
-                "mae": 291.0341507275029,
-                "rmse": 384.0064787647666,
-                "r2": 0.8298699498758977,
-                "peak_mae": 451.84785351075436,
-                "top100_mape": 5.966579080307043
+                "mae": 312.6109159635234,
+                "rmse": 408.87302531992617,
+                "r2": 0.8071228207354586,
+                "peak_mae": 585.952583141755,
+                "top100_mape": 8.565313420418496
               },
               "SOCO": {
-                "mae": 387.93789417304345,
-                "rmse": 1364.6986539146735,
-                "r2": 0.9466923008686594,
-                "peak_mae": 572.6920686564838,
-                "top100_mape": 1.2821622019775132
+                "mae": 367.7673057033097,
+                "rmse": 1357.799090436847,
+                "r2": 0.9472299581785534,
+                "peak_mae": 522.8306869544888,
+                "top100_mape": 1.192054232509287
               },
               "SRP": {
-                "mae": 476.6831981065365,
-                "rmse": 690.4089103684928,
-                "r2": 0.7604006412721751,
-                "peak_mae": 1135.6898317920918,
-                "top100_mape": 15.611121424083638
+                "mae": 340.47868585762774,
+                "rmse": 434.23010709730977,
+                "r2": 0.9052208653124009,
+                "peak_mae": 445.1509374501754,
+                "top100_mape": 5.041960387802694
               },
               "SWPP": {
-                "mae": 10325.818014282366,
-                "rmse": 13702.362139581983,
-                "r2": -4.105817237130619,
-                "peak_mae": 27448.59443086037,
-                "top100_mape": 57.866327482628385
+                "mae": 3991.1753275400806,
+                "rmse": 5412.662374696437,
+                "r2": 0.20329735588004605,
+                "peak_mae": 2537.2228749204833,
+                "top100_mape": 3.361487408408901
               },
               "TVA": {
-                "mae": 413.310584421076,
-                "rmse": 580.5783027399177,
-                "r2": 0.9793137153189757,
-                "peak_mae": 763.6780850607855,
-                "top100_mape": 3.6537722082209156
+                "mae": 416.3105280412079,
+                "rmse": 566.1724216310942,
+                "r2": 0.980327556070038,
+                "peak_mae": 683.8919498129676,
+                "top100_mape": 2.9342963388033705
               }
             },
-            "worst_ba_mae": 10325.818014282366,
+            "worst_ba_mae": 3991.1753275400806,
             "worst_ba_id": "SWPP",
             "n_clients": 20
           }
@@ -3177,33 +3137,23 @@
         "TVA"
       ],
       "feature_cols": [
-        "temp_f",
-        "hour",
-        "dow",
-        "month",
-        "week_of_year",
-        "is_weekend",
-        "holiday",
         "hour_sin",
         "hour_cos",
         "dow_sin",
         "dow_cos",
         "month_sin",
         "month_cos",
+        "is_weekend",
+        "temp_f",
         "hdh",
         "cdh",
-        "temp_lag_1",
         "temp_lag_24",
-        "demand_lag_1",
         "demand_lag_24",
         "demand_lag_48",
         "demand_lag_168",
-        "demand_roll_mean_24",
-        "demand_roll_max_24",
-        "demand_roll_mean_168",
         "demand_same_hour_last_week"
       ],
-      "parameter_bytes": 15108,
+      "parameter_bytes": 12548,
       "non_iid": [
         {
           "ba_id": "PJM",
@@ -3330,7 +3280,7 @@
         "federated": {
           "strategy": "fedavg",
           "num_rounds": 10,
-          "fl_total_sec": 81.476,
+          "fl_total_sec": 100.849,
           "rounds": [
             {
               "round": 1,
@@ -3357,13 +3307,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.418715,
-              "train_sec_sum": 8.3743,
+              "train_sec_mean": 0.5077200000000002,
+              "train_sec_sum": 10.154400000000003,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -3391,13 +3341,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40917499999999996,
-              "train_sec_sum": 8.183499999999999,
+              "train_sec_mean": 0.5013150000000001,
+              "train_sec_sum": 10.0263,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -3425,13 +3375,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40936000000000006,
-              "train_sec_sum": 8.1872,
+              "train_sec_mean": 0.5023949999999999,
+              "train_sec_sum": 10.047899999999998,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -3459,13 +3409,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40651000000000004,
-              "train_sec_sum": 8.1302,
+              "train_sec_mean": 0.5057649999999999,
+              "train_sec_sum": 10.115299999999998,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -3493,13 +3443,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40436999999999995,
-              "train_sec_sum": 8.087399999999999,
+              "train_sec_mean": 0.4946149999999999,
+              "train_sec_sum": 9.892299999999999,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -3527,13 +3477,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.4011349999999999,
-              "train_sec_sum": 8.022699999999999,
+              "train_sec_mean": 0.4987700000000001,
+              "train_sec_sum": 9.975400000000002,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -3561,13 +3511,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40786,
-              "train_sec_sum": 8.1572,
+              "train_sec_mean": 0.5116149999999999,
+              "train_sec_sum": 10.232299999999999,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -3595,13 +3545,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.40904500000000005,
-              "train_sec_sum": 8.180900000000001,
+              "train_sec_mean": 0.5115700000000001,
+              "train_sec_sum": 10.2314,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -3629,13 +3579,13 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.39678,
-              "train_sec_sum": 7.9356,
+              "train_sec_mean": 0.49726499999999996,
+              "train_sec_sum": 9.9453,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             },
             {
@@ -3663,20 +3613,20 @@
                 "SWPP",
                 "TVA"
               ],
-              "train_sec_mean": 0.406645,
-              "train_sec_sum": 8.1329,
+              "train_sec_mean": 0.5065,
+              "train_sec_sum": 10.129999999999999,
               "compression_method": "none",
-              "mean_bytes_upload_per_client": 15108,
-              "parameter_bytes": 30216,
-              "bytes_down_per_round": 604320,
-              "bytes_up_per_round": 604320,
+              "mean_bytes_upload_per_client": 12548,
+              "parameter_bytes": 25096,
+              "bytes_down_per_round": 501920,
+              "bytes_up_per_round": 501920,
               "noise_multiplier": 0.0
             }
           ],
           "communication": {
-            "parameter_bytes": 30216,
-            "bytes_down_per_round": 604320,
-            "bytes_up_per_round": 604320
+            "parameter_bytes": 25096,
+            "bytes_down_per_round": 501920,
+            "bytes_up_per_round": 501920
           },
           "compression": {
             "enabled": false,
@@ -3685,7 +3635,7 @@
             "topk_fraction": 0.1,
             "quantize_bits": 8
           },
-          "parameter_bytes": 30216,
+          "parameter_bytes": 25096,
           "privacy": {
             "dp_enabled": false,
             "clip_norm": 1.0,
@@ -3698,155 +3648,155 @@
           },
           "test": {
             "pooled": {
-              "mae": 1025.7183087526425,
-              "rmse": 2999.869838651902,
-              "r2": 0.9851233206724825,
-              "peak_mae": 2771.3084330980378,
-              "top100_mape": 2.842003399575542
+              "mae": 799.7201028969118,
+              "rmse": 1764.711388504359,
+              "r2": 0.9948518812570323,
+              "peak_mae": 2840.7429730733556,
+              "top100_mape": 3.049852676689119
             },
             "per_ba": {
               "AZPS": {
-                "mae": 160.61361816952902,
-                "rmse": 270.84137273882436,
-                "r2": 0.9598519974695466,
-                "peak_mae": 297.1297330404458,
-                "top100_mape": 6.1153743096207025
+                "mae": 169.27376937818758,
+                "rmse": 283.6259467496306,
+                "r2": 0.9559723153289198,
+                "peak_mae": 307.2823574608401,
+                "top100_mape": 6.239081106703688
               },
               "BPAT": {
-                "mae": 137.33139065805028,
-                "rmse": 182.56012727793993,
-                "r2": 0.9634689090612936,
-                "peak_mae": 254.1196776126091,
-                "top100_mape": 3.826679520000874
+                "mae": 139.75802532185128,
+                "rmse": 185.39115007795615,
+                "r2": 0.9623271237172164,
+                "peak_mae": 250.69710002337905,
+                "top100_mape": 3.6038403835846453
               },
               "CISO": {
-                "mae": 1406.048550794603,
-                "rmse": 1944.8184241675544,
-                "r2": 0.8565239210089872,
-                "peak_mae": 1446.735505756579,
-                "top100_mape": 3.682594227745767
+                "mae": 1562.468412709744,
+                "rmse": 2081.261751909757,
+                "r2": 0.8356859177586912,
+                "peak_mae": 1576.5845703125,
+                "top100_mape": 2.8909324249565245
               },
               "CPLE": {
-                "mae": 262.06256799786735,
-                "rmse": 359.90904657366815,
-                "r2": 0.9547103653036998,
-                "peak_mae": 327.84952819977957,
-                "top100_mape": 2.2293306993378224
+                "mae": 273.2580106836577,
+                "rmse": 377.99670649465804,
+                "r2": 0.9500438083375157,
+                "peak_mae": 400.3211709894521,
+                "top100_mape": 2.806647120110922
               },
               "DUK": {
-                "mae": 349.22059018460004,
-                "rmse": 497.0529513351364,
-                "r2": 0.9650509832204842,
-                "peak_mae": 468.8762545261335,
-                "top100_mape": 2.2899537854403236
+                "mae": 364.13577225165653,
+                "rmse": 526.7797956952056,
+                "r2": 0.9607456430221316,
+                "peak_mae": 539.3938941475126,
+                "top100_mape": 2.359928465135106
               },
               "ERCO": {
-                "mae": 1096.4654196995148,
-                "rmse": 1554.6108627146593,
-                "r2": 0.9792288744521996,
-                "peak_mae": 1260.5948799875312,
-                "top100_mape": 1.3653710838297457
+                "mae": 1163.561393788105,
+                "rmse": 1642.7997843520668,
+                "r2": 0.9768054522423418,
+                "peak_mae": 1362.94932590399,
+                "top100_mape": 1.4281581776794865
               },
               "FPC": {
-                "mae": 420.28736885510773,
-                "rmse": 558.0340486797319,
-                "r2": 0.9172614480388761,
-                "peak_mae": 1306.0522128857053,
-                "top100_mape": 13.253223566748867
+                "mae": 445.102116688767,
+                "rmse": 588.6891525002111,
+                "r2": 0.907921425809337,
+                "peak_mae": 1326.009600814704,
+                "top100_mape": 13.457340750118691
               },
               "FPL": {
-                "mae": 602.8292279992467,
-                "rmse": 935.624583212712,
-                "r2": 0.9567087281454018,
-                "peak_mae": 941.0226131290584,
-                "top100_mape": 6.044426042596812
+                "mae": 637.8557163078343,
+                "rmse": 973.1501304319231,
+                "r2": 0.9531664814495461,
+                "peak_mae": 989.2148564326299,
+                "top100_mape": 6.178020929620458
               },
               "ISNE": {
-                "mae": 326.6623495901432,
-                "rmse": 426.81440938201206,
-                "r2": 0.9716441875071039,
-                "peak_mae": 314.4293562967581,
-                "top100_mape": 1.5682214163770352
+                "mae": 311.22372519825814,
+                "rmse": 416.7481064700559,
+                "r2": 0.9729659432873731,
+                "peak_mae": 312.2303713372818,
+                "top100_mape": 1.6076931574194617
               },
               "LGEE": {
-                "mae": 119.90620651083779,
-                "rmse": 159.92029654539846,
-                "r2": 0.9668774832675189,
-                "peak_mae": 170.01468496726932,
-                "top100_mape": 2.4439395167519127
+                "mae": 141.18564047388122,
+                "rmse": 190.0784961975646,
+                "r2": 0.9532068663478199,
+                "peak_mae": 299.5784708151496,
+                "top100_mape": 4.506816961054047
               },
               "MISO": {
-                "mae": 1303.6700245152224,
-                "rmse": 1729.9089555968624,
-                "r2": 0.976615784997725,
-                "peak_mae": 2273.099881329114,
-                "top100_mape": 1.94376149824808
+                "mae": 1360.1022780207807,
+                "rmse": 1810.374551044655,
+                "r2": 0.9743897880080913,
+                "peak_mae": 2412.5052017405064,
+                "top100_mape": 1.9721131482124812
               },
               "NEVP": {
-                "mae": 250.51113704046404,
-                "rmse": 782.5870013118396,
-                "r2": 0.7434524679688769,
-                "peak_mae": 611.5026143138248,
-                "top100_mape": 7.27294269418227
+                "mae": 276.7656045891391,
+                "rmse": 801.77049229224,
+                "r2": 0.7307208556555667,
+                "peak_mae": 821.7032540718516,
+                "top100_mape": 10.769450232182766
               },
               "NYIS": {
-                "mae": 374.19640075273554,
-                "rmse": 1298.6966571937298,
-                "r2": 0.8299084817219111,
-                "peak_mae": 555.9685308213841,
-                "top100_mape": 2.5446902919011167
+                "mae": 392.12497509389,
+                "rmse": 1305.3368726048807,
+                "r2": 0.8281646846155519,
+                "peak_mae": 603.7633552836659,
+                "top100_mape": 2.9208653392150374
               },
               "PACE": {
-                "mae": 225.55896321088113,
-                "rmse": 281.9657006384995,
-                "r2": 0.9006775249070265,
-                "peak_mae": 296.8886012507793,
-                "top100_mape": 2.6142519935602486
+                "mae": 254.35379347999347,
+                "rmse": 315.61673380988134,
+                "r2": 0.8755556993981652,
+                "peak_mae": 342.6919554141989,
+                "top100_mape": 3.481732106318646
               },
               "PJM": {
-                "mae": 2891.9022566901745,
-                "rmse": 3681.596995997588,
-                "r2": 0.9464421111818674,
-                "peak_mae": 3961.267179528061,
-                "top100_mape": 2.1592992707457435
+                "mae": 2932.5507200593797,
+                "rmse": 3740.605985920361,
+                "r2": 0.9447114902053856,
+                "peak_mae": 4295.681202168367,
+                "top100_mape": 2.3674231938760544
               },
               "PSCO": {
-                "mae": 295.9996329599662,
-                "rmse": 387.83509406535353,
-                "r2": 0.8264605823194149,
-                "peak_mae": 433.1893514504754,
-                "top100_mape": 5.697590664418195
+                "mae": 317.37656929268115,
+                "rmse": 417.0290065345058,
+                "r2": 0.799351252257769,
+                "peak_mae": 631.2799726757326,
+                "top100_mape": 9.2659911254994
               },
               "SOCO": {
-                "mae": 394.76048130910164,
-                "rmse": 1368.9015083691536,
-                "r2": 0.9463634524531105,
-                "peak_mae": 565.1788692331671,
-                "top100_mape": 1.3846490604336739
+                "mae": 372.39547901502425,
+                "rmse": 1361.5780923293216,
+                "r2": 0.9469358121628063,
+                "peak_mae": 519.9111790835411,
+                "top100_mape": 1.1607356069214045
               },
               "SRP": {
-                "mae": 372.53989991136643,
-                "rmse": 498.1119499506177,
-                "r2": 0.8752826720706551,
-                "peak_mae": 518.7233064612564,
-                "top100_mape": 6.296626728475339
+                "mae": 322.96559210152964,
+                "rmse": 441.6533413809932,
+                "r2": 0.9019526371877528,
+                "peak_mae": 782.488947654257,
+                "top100_mape": 10.09498076061082
               },
               "SWPP": {
-                "mae": 9299.936974292337,
-                "rmse": 12341.157820412698,
-                "r2": -3.1417720678668966,
-                "peak_mae": 16294.981909987277,
-                "top100_mape": 31.91174764297181
+                "mae": 4281.604691919172,
+                "rmse": 5623.232472009374,
+                "r2": 0.14010295015367535,
+                "peak_mae": 6098.350076534669,
+                "top100_mape": 14.18960510402043
               },
               "TVA": {
-                "mae": 409.49774650639233,
-                "rmse": 567.7219195559131,
-                "r2": 0.9802197298251119,
-                "peak_mae": 715.8061973971322,
-                "top100_mape": 3.3628708547370905
+                "mae": 414.8388554011914,
+                "rmse": 563.3435493078691,
+                "r2": 0.9805236511137153,
+                "peak_mae": 661.4985777743142,
+                "top100_mape": 2.8093425282021367
               }
             },
-            "worst_ba_mae": 9299.936974292337,
+            "worst_ba_mae": 4281.604691919172,
             "worst_ba_id": "SWPP",
             "n_clients": 20
           }

@@ -156,3 +156,44 @@ def log_progress(
     if current == 1 or current == total or current % every == 0:
         pct = 100.0 * current / total
         logger.info("[%s/%s] (%.0f%%) %s", current, total, pct, message)
+
+
+def format_duration(seconds: float) -> str:
+    """Human-readable duration for log ETA lines."""
+    if seconds < 0:
+        return "0s"
+    if seconds < 60:
+        return f"{seconds:.0f}s"
+    if seconds < 3600:
+        return f"{seconds / 60:.1f}m"
+    hours = int(seconds // 3600)
+    minutes = int((seconds % 3600) // 60)
+    return f"{hours}h{minutes:02d}m"
+
+
+def log_progress_eta(
+    logger: logging.Logger,
+    current: int,
+    total: int,
+    message: str,
+    *,
+    elapsed_sec: float,
+    extra: str = "",
+) -> None:
+    """Log [current/total] with elapsed time and ETA for remaining steps."""
+    if total <= 0:
+        return
+    pct = 100.0 * current / total
+    avg = elapsed_sec / current if current > 0 else 0.0
+    eta_sec = avg * (total - current)
+    suffix = f" | {extra}" if extra else ""
+    logger.info(
+        "[%s/%s] (%.0f%%) %s | elapsed=%s eta=%s%s",
+        current,
+        total,
+        pct,
+        message,
+        format_duration(elapsed_sec),
+        format_duration(eta_sec),
+        suffix,
+    )

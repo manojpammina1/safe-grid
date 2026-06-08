@@ -1,14 +1,14 @@
 {
   "criterion": ">3% MAE improvement vs LightGBM AND DM+HLN p_adj<0.05 (BH)",
-  "lightgbm_mae": 269.72387504410017,
-  "improvement_threshold_mae": 261.63215879277715,
+  "lightgbm_mae": 571.452378622215,
+  "improvement_threshold_mae": 554.3088072635485,
   "models": {
     "nhits_multiseed": {
-      "mae_mean": 2853.2614072565843,
+      "mae_mean": 2228.3818600053796,
       "verdict": "does_not_beat"
     },
     "chronos_zero_shot": {
-      "mae": 5561.3798673156625,
+      "mae": 20215.888428754817,
       "verdict": "does_not_beat"
     }
   },

@@ -13,6 +13,8 @@ experiment:
   nhits:
     max_steps: 500
     input_size: 168
-    h: 7392
+    h: 24
+    rolling_refit: true
+    rolling_max_steps: 25
 
 output_dir: outputs/eia930_nhits
