@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{%
+  \textbf{SAFE-GRID:} Federated Day-Ahead Load Forecasting\\
+  with Honest Privacy--Utility Tradeoffs
+}
+
+\author{%
+  \textit{Authors TBD}\\
+  \textit{Affiliations TBD}
+}
+
+\date{Draft --- 2026-06-08}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We evaluate federated learning (FL) for day-ahead electricity load forecasting across 20 U.S.\ balancing authorities using EIA-930 hourly data.
+A locked \emph{fair day-ahead protocol}---predict all 24 hours of $D{+}1$ from information available at end-of-day $D$, with no same-day demand peek---yields a centralized LightGBM champion at \textbf{571.5\,MWh} pooled MAE, beating the published EIA day-ahead baseline (764.9\,MWh) by \textbf{25.3\%}.
+Ditto FL (\textbf{567.2\,$\pm$\,14.8\,MWh}) matches centralized accuracy without sharing raw load series; local MLP (\textbf{557.7\,$\pm$\,11.5\,MWh}) is best overall.
+Naive FedAvg (\textbf{808.8\,$\pm$\,35.3\,MWh}) fails on heterogeneous balancing authorities.
+Client-level differential privacy collapses utility at every tested $\varepsilon$.
+Deep baselines (N-HiTS, Chronos) are appendix-only and do not beat gradient boosting.
+SHAP analysis shows the operator forecast and 24\,h lags dominate; annualized portfolio value at \$45/MWh is ${\sim}\$\,1.51$\,B/yr.
+\end{abstract}
+
+\section{Introduction}
+Day-ahead load forecasts drive unit commitment, reserve procurement, and market participation.
+Independent system operators publish day-ahead demand forecasts; researchers often compare against naive baselines but rarely against the operator forecast under a leak-free protocol.
+Federated learning promises multi-utility collaboration without centralizing sensitive load data, yet personalization, privacy, and communication costs interact in ways that are easy to overclaim.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*]
+  \item A reproducible fair day-ahead task (\texttt{configs/forecast\_task.yaml}) applied uniformly to centralized, FL, DP, and deep models.
+  \item Evidence that feature-rich LightGBM beats EIA day-ahead by ${\sim}$25\% on the 2024 holdout (Diebold--Mariano test $p{\approx}0$, Benjamini--Hochberg adjusted).
+  \item Ditto FL matching centralized LightGBM; FedAvg as a negative baseline motivating personalization.
+  \item Honest DP-FedAvg frontier: no usable $\varepsilon$ at client-level DP on high-dimensional updates.
+  \item SHAP and economic valuation linking MAE gains to ${\sim}\$\,1.5$\,B/yr portfolio proxy.
+\end{enumerate}
+
+\paragraph{Non-claims.}
+N-HiTS and Chronos do not beat LightGBM (appendix only).
+A prior LightGBM result of 270\,MWh is withdrawn (used banned \texttt{demand\_lag\_1}).
+Formal client-level DP is not a practical deployment option under tested settings.
+
+\section{Data and Task}
+\textbf{Source:} EIA-930 hourly demand for 20 balancing authorities, featured parquet (\texttt{data/processed/eia930\_featured.parquet})~\citep{eia930}.
+\textbf{Splits:} train $\leq$ 2023-06-30, validation $\leq$ 2023-12-31, test = 2024 (chronological).
+\textbf{Target:} hourly demand (MWh).
+\textbf{Protocol:} standing at end-of-day $D$, predict hours 0--23 of $D{+}1$; allowed lags $\geq$ 24\,h; banned \texttt{demand\_lag\_1}, rolling 24\,h demand statistics, and \texttt{temp\_lag\_1}.
+\textbf{Primary metric:} pooled test MAE (MWh) across all BA-hour rows in the 2024 holdout.
+
+Horizon diagnostics (pooled MAE $<$ $h{+}1$ $<$ $h{+}24$) are expected under aligned \texttt{demand\_forecast}; see project documentation \texttt{docs/FORECAST\_TASK.md}.
+
+\section{Methods}
+
+\subsection{Centralized Baselines}
+\textbf{LightGBM} (median quantile): exogenous, lag, and weather features plus \texttt{demand\_forecast}~\citep{ke2017lightgbm}.
+\textbf{Naive:} same-hour yesterday, seasonal naive 168\,h.
+\textbf{EIA day-ahead:} published \texttt{demand\_forecast} as prediction (operator baseline).
+
+\subsection{Federated FedResidualMLP}
+We use a residual architecture:
+\begin{equation}
+  \hat{d}_{t} = \text{demand\_forecast}_{t} + \text{MLP}(\mathbf{x}_{t}),
+\end{equation}
+with per-BA normalization.
+Algorithms: local-only, FedAvg~\citep{mcmahan2017fedavg}, FedProx, and Ditto~\citep{li2021ditto}.
+We report 5-seed means $\pm$ std for local, Ditto, and FedAvg.
+
+\subsection{Privacy and Compression}
+\textbf{DP-FedAvg:} client-level Gaussian mechanism~\citep{abadi2016deep}; $\varepsilon \in \{0.5, 1, 2, 4, 8, \infty\}$.
+\textbf{Compression:} top-$k$, magnitude pruning, and 8-bit quantization on FedAvg updates.
+
+\subsection{Explainability and Economics}
+Tree SHAP~\citep{lundberg2017shap} on fair LightGBM; MAE improvement translated to MWh error reduction and USD via a configurable \$/MWh proxy.
+
+\section{Results}
+
+\subsection{Main Accuracy}
+Table~\ref{tab:main} summarizes pooled test MAE.
+Figure~\ref{fig:mae} visualizes the headline comparison.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pooled test MAE (MWh) on 2024 holdout, fair day-ahead protocol, 20 balancing authorities.}
+  \label{tab:main}
+  \begin{tabular}{lr}
+    \toprule
+    Method & Pooled MAE (MWh) \\
+    \midrule
+    Local MLP (5-seed)       & 557.7 $\pm$ 11.5 \\
+    Ditto FL (5-seed)        & 567.2 $\pm$ 14.8 \\
+    LightGBM (centralized)   & 571.5 \\
+    EIA day-ahead            & 764.9 \\
+    FedAvg FL (5-seed)       & 808.8 $\pm$ 35.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../results/phase7/figures/fig_mae_comparison.png}
+  \caption{Day-ahead load forecast accuracy under the fair protocol.}
+  \label{fig:mae}
+\end{figure}
+
+Centralized gradient boosting beats the operator forecast; Ditto FL achieves similar accuracy without raw data pooling; FedAvg underperforms on heterogeneous BAs.
+
+\paragraph{Statistical significance.}
+Diebold--Mariano with Harvey--Ley--Liechti correction (absolute loss, $h{=}24$) for EIA day-ahead vs.\ LightGBM yields DM statistic 21.98 and $p{=}0$; Benjamini--Hochberg adjusted $p{=}0$ (reject at FDR 0.05)~\citep{diebold1995comparing,harvey1997testing}.
+
+\subsection{Explainability and Economic Value}
+Figure~\ref{fig:shap} shows SHAP feature shares.
+Top drivers: \texttt{demand\_forecast} (71\%), \texttt{demand\_lag\_24} (19\%), then weather and calendar features.
+The 25.3\% MAE improvement corresponds to ${\sim}\$\,1.51$\,B/yr at \$45/MWh across the 20-BA portfolio (annualized; sensitivity \$35--55/MWh).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{../results/phase7/figures/fig_shap_ranking.png}
+  \caption{SHAP feature importance shares for fair LightGBM (median quantile).}
+  \label{fig:shap}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{../results/phase7/figures/fig_economic_value.png}
+  \caption{Annualized portfolio value of MAE improvement under price sensitivity.}
+  \label{fig:econ}
+\end{figure}
+
+\subsection{Communication Compression}
+Top-$k$ sparsification and 8-bit quantization reduce communication 50--90\% with modest MAE change vs.\ uncompressed FedAvg (${\sim}$911\,MWh); primarily a communications story rather than an accuracy gain.
+
+\section{Discussion}
+\textbf{Why LightGBM wins.}
+Tabular lags, the operator forecast, and weather capture most signal under fair constraints; deep sequence models underperform without leak-prone features.
+
+\textbf{FL deployment.}
+Ditto closes the gap to centralized GBM; utilities can collaborate on model updates while retaining local data.
+FedAvg is insufficient for BA heterogeneity.
+
+\textbf{Privacy honesty.}
+Client-level DP on high-dimensional FL updates is not deployment-ready (Figure~\ref{fig:dp}, Appendix~\ref{app:dp}).
+Practical privacy is federated Ditto without raw data export.
+
+\textbf{Limitations.}
+Single price proxy for economics; 2024 test only; no live operator integration; N-HiTS/Chronos not tuned per-BA.
+
+\section{Conclusion}
+Under a fair day-ahead protocol, SAFE-GRID shows that (1) gradient boosting beats EIA day-ahead materially, (2) Ditto FL matches centralized accuracy without raw data sharing, and (3) naive FL and formal DP fail complementary goals.
+Deep models belong in the appendix.
+Future work: per-BA calibration, live shadow deployment, and aggregation-level privacy.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Deep Baselines (Not Headline)}
+\label{app:deep}
+Week 8 gate: did any deep baseline beat LightGBM by ${>}3\%$ pooled MAE \emph{and} pass DM+HLN at FDR 0.05?
+\textbf{No}---improvement clause fails by 4--35$\times$ before significance testing is required.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Deep baselines under fair day-ahead protocol (appendix only).}
+  \label{tab:deep}
+  \begin{tabular}{lr}
+    \toprule
+    Model & Pooled test MAE (MWh) \\
+    \midrule
+    LightGBM (champion)     & 571.5 \\
+    N-HiTS (5-seed mean)    & 2228.4 $\pm$ 25.7 \\
+    Chronos zero-shot       & 20{,}215.9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{DP-FedAvg $\varepsilon$ Frontier}
+\label{app:dp}
+\begin{table}[htbp]
+  \centering
+  \caption{Client-level DP-FedAvg: pooled MAE vs.\ privacy budget $\varepsilon$.}
+  \label{tab:dp}
+  \begin{tabular}{lr}
+    \toprule
+    $\varepsilon$ & Pooled MAE (MWh) \\
+    \midrule
+    8   & 6{,}208 \\
+    4   & 62{,}131 \\
+    2   & 451{,}260 \\
+    1   & 4{,}312{,}116 \\
+    0.5 & 38{,}379{,}395 \\
+    $\infty$ (no DP) & 806 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\linewidth]{../results/phase7/figures/fig_dp_frontier.png}
+  \caption{Utility collapse under client-level DP-FedAvg.}
+  \label{fig:dp}
+\end{figure}
+
+\section{Data Availability and Reproducibility}
+Code and curated results: \url{https://github.com/sai-kalyani-22/SAFE-GRID}.
+Regenerate figures: \texttt{python scripts/build\_paper.py}.
+Processed EIA-930 features require running \texttt{make.ps1 build-data}.
+
+\end{document}

@@ -70,8 +70,21 @@ def main() -> int:
     summary = _build_summary()
     (RES / "REVIEW_SUMMARY.md").write_text(summary, encoding="utf-8")
     (RES / "README.md").write_text(_readme_text(), encoding="utf-8")
+    _copy_phase7_artifacts()
     print("Wrote results/REVIEW_SUMMARY.md")
     return 0
+
+
+def _copy_phase7_artifacts() -> None:
+    """Sync paper bundle into results/phase7/ when build_paper has been run."""
+    paper = ROOT / "outputs" / "paper"
+    if not paper.exists():
+        return
+    dest = RES / "phase7"
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(paper, dest)
+    print("OK results/phase7/ (from outputs/paper/)")
 
 
 def _readme_text() -> str:
@@ -87,6 +100,7 @@ This folder holds **curated experiment outputs** copied from `outputs/` (which s
 | `phase4/` | DP-FedAvg ε frontier |
 | `phase5/` | Communication compression frontier and comparison |
 | `phase6/` | SHAP feature ranking + economic value (MAE→USD) |
+| `phase7/` | Paper tables, figures, draft (after `build_paper.py`) |
 
 Regenerate after new runs:
 
@@ -192,8 +206,8 @@ def _build_summary() -> str:
             "",
             "1. **Fair day-ahead protocol** — no `demand_lag_1`; see `docs/FORECAST_TASK.md`.",
             "2. **LightGBM (571 MWh)** beats **EIA day-ahead (765 MWh)** by ~25% (DM p≈0, BH passes).",
-            "3. **Ditto FL (561 MWh)** matches LightGBM; **Local MLP (548 MWh)** best overall.",
-            "4. **FedAvg (~806 MWh)** underperforms local on heterogeneous BAs — personalization matters.",
+            "3. **Ditto FL (567 MWh ± 15)** matches LightGBM; **Local MLP (558 MWh ± 12)** best overall.",
+            "4. **FedAvg (~809 MWh ± 35)** underperforms local on heterogeneous BAs — personalization matters.",
             "5. **Deep baselines (appendix):** N-HiTS/Chronos did not beat LightGBM; not headline claims.",
             "6. Prior LightGBM **270 MWh** result withdrawn (1-hour peek leak).",
             "",

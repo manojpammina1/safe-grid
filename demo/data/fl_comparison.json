@@ -1,0 +1,92 @@
+{
+  "rows": [
+    {
+      "method": "Local MLP",
+      "regime": "local",
+      "participation": "20/20",
+      "pooled_mae_mwh": 557.6790934366702,
+      "pooled_mae_std": 11.470668631432702,
+      "n_seeds": 5,
+      "source": "eia930_fl_mlp_local_multiseed/fl_metrics_multiseed.json"
+    },
+    {
+      "method": "FL ditto (5-seed)",
+      "regime": "federated",
+      "participation": "20/20",
+      "pooled_mae_mwh": 567.2171243680016,
+      "pooled_mae_std": 14.799443096942793,
+      "n_seeds": 5,
+      "source": "eia930_fl_mlp_ditto_multiseed/fl_metrics_multiseed.json"
+    },
+    {
+      "method": "LightGBM (centralized champion)",
+      "regime": "centralized",
+      "participation": "n/a",
+      "pooled_mae_mwh": 571.452378622215,
+      "source": "baseline_comparison.json"
+    },
+    {
+      "method": "EIA day-ahead",
+      "regime": "centralized",
+      "participation": "n/a",
+      "pooled_mae_mwh": 764.9247127918456,
+      "source": "baseline_comparison.json"
+    },
+    {
+      "method": "FL fedavg (5-seed)",
+      "regime": "federated",
+      "participation": "20/20",
+      "pooled_mae_mwh": 808.8059343263078,
+      "pooled_mae_std": 35.34429043879116,
+      "n_seeds": 5,
+      "source": "eia930_fl_mlp_fedavg_multiseed/fl_metrics_multiseed.json"
+    },
+    {
+      "method": "FL fedavg (50% participation)",
+      "regime": "federated",
+      "participation": "10/20",
+      "pooled_mae_mwh": 824.3592246835707,
+      "worst_ba_id": "SWPP",
+      "worst_ba_mae": 4793.189456849022,
+      "frac_beat_local": null,
+      "param_bytes": 25096,
+      "fl_rounds": 10,
+      "source": "eia930_fl_mlp_fedavg_half"
+    },
+    {
+      "method": "FL fedprox",
+      "regime": "federated",
+      "participation": "20/20",
+      "pooled_mae_mwh": 827.7196862100067,
+      "worst_ba_id": "SWPP",
+      "worst_ba_mae": 4853.367310640969,
+      "frac_beat_local": null,
+      "param_bytes": 25096,
+      "fl_rounds": 10,
+      "source": "eia930_fl_mlp_fedprox"
+    },
+    {
+      "method": "Centralized MLP",
+      "regime": "centralized",
+      "participation": "pooled",
+      "pooled_mae_mwh": 872.3782048932933,
+      "source": "eia930_fl_mlp_fedavg"
+    },
+    {
+      "method": "Same-hour yesterday",
+      "regime": "centralized",
+      "participation": "n/a",
+      "pooled_mae_mwh": 1083.400249008055,
+      "source": "baseline_comparison.json"
+    },
+    {
+      "method": "Seasonal naive 168h",
+      "regime": "centralized",
+      "participation": "n/a",
+      "pooled_mae_mwh": 1936.738541542215,
+      "source": "baseline_comparison.json"
+    }
+  ],
+  "n_fl_experiments": 4,
+  "generated_from": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID"
+}

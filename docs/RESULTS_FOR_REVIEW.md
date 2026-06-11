@@ -83,6 +83,25 @@ See [`results/phase6/economic_value.md`](../results/phase6/economic_value.md) an
 
 ---
 
+## Phase 7 — Paper & commercialization
+
+| Deliverable | Path |
+|-------------|------|
+| Paper draft | [`docs/PAPER_DRAFT.md`](PAPER_DRAFT.md) |
+| LaTeX source | [`paper/safegrid.tex`](../paper/safegrid.tex) |
+| Auto tables + figures | [`results/phase7/`](../results/phase7/) |
+| Commercial one-pager | [`outputs/commercial_demo/ONE_PAGER.md`](../outputs/commercial_demo/ONE_PAGER.md) |
+| Demo script | [`docs/COMMERCIALIZATION_DEMO.md`](COMMERCIALIZATION_DEMO.md) |
+
+Regenerate:
+
+```powershell
+.\make.ps1 phase7-complete
+python scripts/export_results_for_review.py
+```
+
+---
+
 ## Reproduce
 
 ```powershell
@@ -103,4 +122,6 @@ python scripts/export_results_for_review.py
 - [`docs/PHASE2_CHECKLIST.md`](PHASE2_CHECKLIST.md)
 - [`docs/PHASE3_CHECKLIST.md`](PHASE3_CHECKLIST.md)
 - [`docs/WEEK8_DECISION.md`](WEEK8_DECISION.md)
-- [`docs/WEEK8_APPENDIX_DEEP_BASELINES.md`](WEEK8_APPENDIX_DEEP_BASELINES.md)
+- [`docs/PHASE6_CHECKLIST.md`](PHASE6_CHECKLIST.md)
+- [`docs/PHASE7_CHECKLIST.md`](PHASE7_CHECKLIST.md)
+- [`docs/PAPER_DRAFT.md`](PAPER_DRAFT.md)

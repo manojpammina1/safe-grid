@@ -23,6 +23,7 @@ data/processed/
 # Experiment outputs
 outputs/
 wandb/
+lightning_logs/
 
 # Run logs (optional file logging via LOG_TO_FILE=1)
 logs/

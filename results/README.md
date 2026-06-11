@@ -10,6 +10,7 @@ This folder holds **curated experiment outputs** copied from `outputs/` (which s
 | `phase4/` | DP-FedAvg ε frontier |
 | `phase5/` | Communication compression frontier and comparison |
 | `phase6/` | SHAP feature ranking + economic value (MAE→USD) |
+| `phase7/` | Paper tables, figures, draft (after `build_paper.py`) |
 
 Regenerate after new runs:
 

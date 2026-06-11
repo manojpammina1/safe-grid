@@ -1,6 +1,6 @@
 param(
     [Parameter(Position = 0, Mandatory = $true)]
-    [ValidateSet("install", "test", "reproduce", "multiseed", "build-data", "autonomous", "connections", "env-check", "lint", "phase2-local", "check-cuda", "phase2-eval", "phase2-complete", "rolling-cv", "week8-complete", "fl-smoke", "fl", "fl-all", "fl-compare", "phase3-complete", "dp-smoke", "dp-sweep", "phase4-complete", "compression-smoke", "compression-sweep", "phase5-complete", "phase6-complete", "tune-fl")]
+    [ValidateSet("install", "test", "reproduce", "multiseed", "build-data", "autonomous", "connections", "env-check", "lint", "phase2-local", "check-cuda", "phase2-eval", "phase2-complete", "rolling-cv", "week8-complete", "fl-smoke", "fl", "fl-all", "fl-compare", "phase3-complete", "dp-smoke", "dp-sweep", "phase4-complete", "compression-smoke", "compression-sweep", "phase5-complete", "phase6-complete", "phase7-complete", "demo-export", "demo", "tune-fl")]
     [string]$Target,
     [string]$Python = "",
     [int]$Seed = 0,
@@ -130,6 +130,17 @@ switch ($Target) {
     "phase6-complete" {
         $env:WANDB_MODE = "disabled"
         & $Python scripts/run_phase6_complete.py
+    }
+    "phase7-complete" {
+        & $Python scripts/build_paper.py
+        & $Python scripts/build_commercialization_demo.py
+    }
+    "demo-export" {
+        & $Python scripts/export_demo_data.py
+    }
+    "demo" {
+        & $Python scripts/export_demo_data.py
+        & $Python -m streamlit run (Join-Path $PSScriptRoot "demo\app.py")
     }
     "tune-fl" {
         $env:WANDB_MODE = "disabled"

@@ -1,0 +1,15 @@
+{
+  "tables": [
+    "outputs\\paper\\tables\\table_main_results.md",
+    "outputs\\paper\\tables\\table_appendix_deep.md",
+    "outputs\\paper\\tables\\table_dp_frontier.md",
+    "outputs\\paper\\tables\\table_compression.md"
+  ],
+  "figures": [
+    "outputs\\paper\\figures\\fig_mae_comparison.png",
+    "outputs\\paper\\figures\\fig_shap_ranking.png",
+    "outputs\\paper\\figures\\fig_dp_frontier.png",
+    "outputs\\paper\\figures\\fig_economic_value.png"
+  ],
+  "draft": "docs\\PAPER_DRAFT.md"
+}

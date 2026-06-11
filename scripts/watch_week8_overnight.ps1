@@ -48,11 +48,11 @@ function Get-Week8Procs {
         Where-Object { $_.Name -eq "python.exe" -and $_.CommandLine -match "run_week8|eia930_nhits|eia930_chronos|watch_week8" }
 }
 
-function Invoke-Step([string]$Name, [string[]]$Args) {
+function Invoke-Step([string]$Name, [string[]]$CommandArgs) {
     Write-Log "START $Name"
     $env:WANDB_MODE = "disabled"
     $env:LOG_TO_FILE = "1"
-    $proc = Start-Process -FilePath $Py -ArgumentList $Args -WorkingDirectory $Root -Wait -PassThru -NoNewWindow
+    $proc = Start-Process -FilePath $Py -ArgumentList $CommandArgs -WorkingDirectory $Root -Wait -PassThru -NoNewWindow
     Write-Log "END $Name exit=$($proc.ExitCode)"
     return $proc.ExitCode
 }
@@ -70,7 +70,8 @@ while ($true) {
         $needDecision = $true
         if (Test-Path $dec) {
             $j = Get-Content $dec -Raw | ConvertFrom-Json
-            $nh = $j.models.nhits_multiseed.mae_mean
+            $nh = $j.appendix_models.nhits_multiseed.mae_mean
+            if ($null -eq $nh) { $nh = $j.models.nhits_multiseed.mae_mean }
             if ($null -ne $nh -and [double]$nh -lt 2500) { $needDecision = $false }
         }
         if ($needDecision) {

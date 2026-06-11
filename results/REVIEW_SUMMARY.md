@@ -64,8 +64,8 @@ See `phase6/economic_value.md` and `phase6/shap_feature_ranking.csv`.
 
 1. **Fair day-ahead protocol** — no `demand_lag_1`; see `docs/FORECAST_TASK.md`.
 2. **LightGBM (571 MWh)** beats **EIA day-ahead (765 MWh)** by ~25% (DM p≈0, BH passes).
-3. **Ditto FL (561 MWh)** matches LightGBM; **Local MLP (548 MWh)** best overall.
-4. **FedAvg (~806 MWh)** underperforms local on heterogeneous BAs — personalization matters.
+3. **Ditto FL (567 MWh ± 15)** matches LightGBM; **Local MLP (558 MWh ± 12)** best overall.
+4. **FedAvg (~809 MWh ± 35)** underperforms local on heterogeneous BAs — personalization matters.
 5. **Deep baselines (appendix):** N-HiTS/Chronos did not beat LightGBM; not headline claims.
 6. Prior LightGBM **270 MWh** result withdrawn (1-hour peek leak).
 
