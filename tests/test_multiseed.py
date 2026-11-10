@@ -21,7 +21,7 @@ def test_aggregate_metrics_mean_std():
     assert summary["conformal_coverage"]["mean"] == pytest.approx(0.90, abs=0.01)
 
 
-def test_phase0_sample_1mo_multiseed_integration():
+def test_phase0_sample_1mo_multiseed_integration(tmp_path):
     from hydra import compose, initialize_config_dir
     from hydra.core.global_hydra import GlobalHydra
 
@@ -36,10 +36,13 @@ def test_phase0_sample_1mo_multiseed_integration():
             config_name="phase0_sample_1mo_multiseed",
             overrides=["experiment.seeds=[0,1,2]", "tracking.enabled=false"],
         )
+    out_dir = tmp_path / "run"
+    cfg.output_dir = str(out_dir)
+    cfg.data.output_path = str(tmp_path / "sample_1mo.parquet")
     payload = run_experiment(cfg)
     assert len(payload["per_seed"]) == 3
     assert "mae" in payload["summary"]
     assert payload["summary"]["mae"]["n_seeds"] == 3
 
-    out = root / "outputs" / "phase0_sample_1mo_multiseed" / "metrics_multiseed.json"
-    assert out.is_file()
+    assert (out_dir / "metrics_multiseed.json").is_file()
+    assert (out_dir / "run_manifest.json").is_file()

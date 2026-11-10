@@ -45,7 +45,7 @@ BA_STATION_WBAN: dict[str, str] = {
     "DUK": "13724",  # Charlotte
     "SOCO": "13874",  # Atlanta Hartsfield
     "AECI": "13985",  # Kansas City (same region as SWPP)
-    "PACE": "24157",  # Salt Lake City
+    "PACE": "24157",  # Spokane (existing anchor)
     "PACW": "24233",  # Portland
     "FPL": "12839",  # Miami
     "FPC": "12842",  # Tampa
@@ -55,6 +55,44 @@ BA_STATION_WBAN: dict[str, str] = {
     "PSEI": "24233",  # Seattle (PDX proxy)
     "SC": "13721",  # Columbia SC
 }
+
+# EIA reporting clocks, checked against local and UTC timestamps in the 2024
+# EIA-930 BALANCE archive. MISO reports fixed Eastern Standard Time.
+BA_REPORTING_TIMEZONE = {
+    "PJM": "America/New_York",
+    "ERCO": "America/Chicago",
+    "MISO": "Etc/GMT+5",
+    "CISO": "America/Los_Angeles",
+    "NYIS": "America/New_York",
+    "ISNE": "America/New_York",
+    "SWPP": "America/Chicago",
+    "TVA": "America/Chicago",
+    "DUK": "America/New_York",
+    "SOCO": "America/Chicago",
+    "AECI": "America/Chicago",
+    "PACE": "America/Denver",
+    "PACW": "America/Los_Angeles",
+    "FPL": "America/New_York",
+    "FPC": "America/New_York",
+    "AZPS": "America/Phoenix",
+    "LDWP": "America/Los_Angeles",
+    "BANC": "America/Los_Angeles",
+    "PSEI": "America/Los_Angeles",
+    "SC": "America/New_York",
+}
+
+# LCDv2's PDF form uses standard time. The station-year CSV DATE field can
+# follow DST, as verified against the UTC METAR remarks around both 2024
+# transitions. The Phoenix CSV even follows Pacific offsets.
+LCD_TIMEZONE_BY_WBAN = {
+    BA_STATION_WBAN[ba]: zone for ba, zone in BA_REPORTING_TIMEZONE.items()
+}
+LCD_TIMEZONE_BY_WBAN.update({
+    "94846": "America/Chicago",      # Chicago for MISO
+    "13874": "America/New_York",     # Atlanta for SOCO
+    "24157": "America/Los_Angeles",  # Spokane for PACE
+    "23183": "America/Los_Angeles",  # Phoenix CSV clock for AZPS
+})
 
 # ISD station id = 6-digit USAF + 5-digit WBAN (Integrated Surface Database).
 WBAN_TO_USAF: dict[str, str] = {
@@ -80,7 +118,9 @@ WBAN_TO_USAF: dict[str, str] = {
 
 # Per-BA ISD ids (preferred over 999999+WBAN placeholder).
 BA_STATION_ISD: dict[str, str] = {
-    ba: f"{WBAN_TO_USAF[wban]}{wban}" for ba, wban in BA_STATION_WBAN.items() if wban in WBAN_TO_USAF
+    ba: f"{WBAN_TO_USAF[wban]}{wban}"
+    for ba, wban in BA_STATION_WBAN.items()
+    if wban in WBAN_TO_USAF
 }
 
 
@@ -151,7 +191,7 @@ def parse_tmp_to_fahrenheit(raw: object) -> float:
 
 def _month_ranges(start: str, end: str) -> Iterator[tuple[str, str]]:
     """Yield (month_start, month_end) date strings for chunked API pulls."""
-    cur = pd.Timestamp(start).to_period("M").to_timestamp()
+    cur = pd.Timestamp(start)
     end_ts = pd.Timestamp(end)
     while cur <= end_ts:
         period = cur.to_period("M")
@@ -253,7 +293,7 @@ class NOAAClient:
                 frame = pd.DataFrame(rows)
                 if "DATE" not in frame.columns or "TMP" not in frame.columns:
                     return pd.DataFrame(columns=["timestamp", "temp_f"])
-                frame["timestamp"] = pd.to_datetime(frame["DATE"], utc=True).dt.tz_convert(None)
+                frame["timestamp"] = pd.to_datetime(frame["DATE"], utc=True)
                 frame["temp_f"] = frame["TMP"].map(parse_tmp_to_fahrenheit)
                 out = frame[["timestamp", "temp_f"]].dropna(subset=["temp_f"])
                 out["timestamp"] = out["timestamp"].dt.floor("h")
@@ -279,36 +319,69 @@ class NOAAClient:
         cache_dir: Path | str = "data/raw/noaa",
         *,
         ghcn_id: str | None = None,
+        reporting_timezone: str | None = None,
+        lcd_timezone: str | None = None,
     ) -> pd.DataFrame:
-        """Return hourly dry-bulb temperature (F). ``station_id`` is GHCN or ISD id."""
+        """Return hourly temperature on the requested BA's naive reporting clock."""
         cache = Path(cache_dir)
         cache.mkdir(parents=True, exist_ok=True)
         key = ghcn_id or station_id
-        cache_file = cache / f"wx_{key}_{start}_{end}.parquet"
+        source = "lcd" if self.prefer_lcd else "isd"
+        clock = f"{lcd_timezone or 'native'}_{reporting_timezone or 'native'}".replace("/", "-")
+        # Legacy combined caches contain indistinguishable local and UTC timestamps.
+        cache_file = cache / f"wx_local_{key}_{source}_{clock}_{start}_{end}.parquet"
         if cache_file.exists():
             return pd.read_parquet(cache_file)
 
         start_ts = pd.Timestamp(start)
         end_ts = pd.Timestamp(end) + pd.Timedelta(hours=23)
+        bounds = pd.DatetimeIndex([start_ts, end_ts]).tz_localize(reporting_timezone)
         parts: list[pd.DataFrame] = []
 
         if self.prefer_lcd and (ghcn_id or str(station_id).startswith("USW")):
             ghcn = ghcn_id or station_id
-            for year in range(start_ts.year, end_ts.year + 1):
-                parts.append(self._fetch_lcd_year(ghcn, year, cache))
+            convert_lcd = reporting_timezone and lcd_timezone and lcd_timezone != reporting_timezone
+            lcd_bounds = bounds.tz_convert(lcd_timezone) if convert_lcd else bounds
+            for year in range(lcd_bounds[0].year, lcd_bounds[1].year + 1):
+                try:
+                    part = self._fetch_lcd_year(ghcn, year, cache)
+                except RuntimeError as exc:
+                    logger.warning("%s", exc)
+                    continue
+                if not part.empty:
+                    parts.append(part)
+            if parts:
+                lcd = pd.concat(parts, ignore_index=True)
+                if convert_lcd:
+                    # The cache has collapsed repeated fall hours, so their
+                    # UTC instant is unknown when clocks differ.
+                    station_time = lcd["timestamp"].dt.tz_localize(
+                        lcd_timezone, ambiguous="NaT", nonexistent="NaT"
+                    )
+                    lcd["timestamp"] = (
+                        station_time.dt.tz_convert(reporting_timezone).dt.tz_localize(None)
+                    )
+                lcd = lcd[lcd["timestamp"].between(start_ts, end_ts)]
+                parts = [lcd] if not lcd.empty else []
 
-        merged_parts = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
-        if merged_parts.empty:
-            logger.info("LCD empty for %s; trying global-hourly API", station_id)
-            isd = station_id if station_id[:6].isdigit() else isd_station_for_ba(station_id)
-            parts = []
-            if self.chunk_months:
-                for m_start, m_end in _month_ranges(start, end):
-                    part = self._fetch_chunk(isd, m_start, m_end)
-                    if not part.empty:
-                        parts.append(part)
+        if not parts:
+            logger.info("LCD unavailable for %s; trying global-hourly API", station_id)
+            if station_id.startswith("USW000"):
+                isd = wban_to_isd_station(station_id[-5:])
             else:
-                parts = [self._fetch_chunk(isd, start, end)]
+                isd = station_id if station_id.isdigit() else isd_station_for_ba(station_id)
+            utc_bounds = bounds.tz_convert("UTC") if reporting_timezone else bounds
+            utc_start, utc_end = utc_bounds.strftime("%Y-%m-%d")
+            ranges = (
+                _month_ranges(utc_start, utc_end) if self.chunk_months else [(utc_start, utc_end)]
+            )
+            for m_start, m_end in ranges:
+                part = self._fetch_chunk(isd, m_start, m_end)
+                if not part.empty:
+                    part["timestamp"] = part["timestamp"].dt.tz_convert(reporting_timezone)
+                    if reporting_timezone:
+                        part["timestamp"] = part["timestamp"].dt.tz_localize(None)
+                    parts.append(part)
 
         if not parts:
             return pd.DataFrame(columns=["timestamp", "temp_f"])
@@ -334,7 +407,7 @@ def join_weather_to_load(
     chunk_months: bool = True,
     allow_proxy_fallback: bool = True,
 ) -> pd.DataFrame:
-    """Join hourly temperature per BA (sequential, rate-limited to protect CPU/network)."""
+    """Join on EIA reporting wall time. Custom stations default to the BA's clock."""
     load_dotenv()
     wban_map = ba_station_map or BA_STATION_WBAN
     out = df.copy()
@@ -363,18 +436,30 @@ def join_weather_to_load(
             sub["ba_id"] = ba
             temp_frames.append(sub)
             continue
-        try:
-            ghcn = ghcn_for_ba(str(ba))
-        except KeyError:
+        wban = wban_map.get(str(ba))
+        if not wban:
             sub = out[out["ba_id"] == ba][["timestamp"]].copy()
             sub["temp_f"] = _seasonal_temp_proxy(sub)
             sub["ba_id"] = ba
             temp_frames.append(sub)
             continue
         try:
-            wx = client.fetch_hourly_temp_f(ghcn, start, end, ghcn_id=ghcn)
+            ghcn = f"USW000{wban.zfill(5)}"
+            reporting_timezone = BA_REPORTING_TIMEZONE.get(str(ba))
+            if reporting_timezone is None:
+                raise ValueError(f"No EIA reporting timezone for BA {ba}")
+            wx = client.fetch_hourly_temp_f(
+                ghcn,
+                start,
+                end,
+                reporting_timezone=reporting_timezone,
+                lcd_timezone=LCD_TIMEZONE_BY_WBAN.get(wban, reporting_timezone),
+            )
             if wx.empty:
                 raise ValueError("empty NOAA response")
+            # Bulk EIA timestamps are naive local hour-ending minus one hour.
+            # The original UTC and repeated fall hour are absent from older
+            # parquet, so exact transition-hour matching requires a UTC rebuild.
             sub = out[out["ba_id"] == ba][["timestamp", "ba_id"]].merge(
                 wx, on="timestamp", how="left"
             )

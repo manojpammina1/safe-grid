@@ -53,7 +53,7 @@ def generate_synthetic_hourly(
 
 def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     out = add_temporal_features(df, ts_col="timestamp")
-    out = add_weather_features(out, temp_col="temp_f")
+    out = add_weather_features(out, temp_col="temp_f", group_col="ba_id")
     out = add_lag_features(out, col="demand", group_col="ba_id")
     out = add_rolling_features(out, col="demand", group_col="ba_id")
     out["demand_same_hour_last_week"] = out.groupby("ba_id")["demand"].shift(168)

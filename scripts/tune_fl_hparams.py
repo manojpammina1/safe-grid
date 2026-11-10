@@ -5,13 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pyarrow.parquet as pq
 from hydra import compose, initialize_config_dir
 from omegaconf import open_dict
 
 from safegrid.federated.metrics_fl import evaluate_clients, frac_clients_beat_local
 from safegrid.federated.runner import (
-    _models_from_global_params,
     _prepare_fl_data,
     run_centralized_mlp,
     run_fl_simulation,
@@ -47,7 +45,6 @@ def main() -> int:
     with initialize_config_dir(version_base=None, config_dir=config_dir):
         cfg = compose(config_name="eia930_fl_mlp_fedavg")
 
-    df = pq.read_table(ROOT / "data/processed/eia930_featured.parquet").to_pandas()
     _, clients, _ = _prepare_fl_data(cfg, ROOT)
     hidden = tuple(int(h) for h in cfg.model.hidden)
     device = str(cfg.model.device)
@@ -68,13 +65,13 @@ def main() -> int:
         local_models = run_local_baselines(
             clients, hidden=hidden, device=device, train_cfg=train_cfg, seed=0
         )
-        local_eval = evaluate_clients(clients, local_models, split="test")
+        local_eval = evaluate_clients(clients, local_models, split="val")
         cen_models = run_centralized_mlp(
             clients, hidden=hidden, device=device, train_cfg=train_cfg, seed=0
         )
-        cen_eval = evaluate_clients(clients, cen_models, split="test")
-        fed_meta = run_fl_simulation(cfg, clients)
-        fed_eval = fed_meta["test"]
+        cen_eval = evaluate_clients(clients, cen_models, split="val")
+        fed_meta = run_fl_simulation(cfg, clients, evaluation_split="val")
+        fed_eval = fed_meta["val"]
         frac = frac_clients_beat_local(fed_eval["per_ba"], local_eval["per_ba"])
 
         local_mae = float(local_eval["pooled"]["mae"])
@@ -97,7 +94,10 @@ def main() -> int:
     best = min(results, key=lambda r: r["score"])
     out = ROOT / "outputs" / "fl_hparam_tune" / "grid_results.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"candidates": results, "best": best}, indent=2), encoding="utf-8")
+    out.write_text(
+        json.dumps({"split": "val", "candidates": results, "best": best}, indent=2),
+        encoding="utf-8",
+    )
     print("\nBEST:", json.dumps(best, indent=2))
     return 0
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import pandas as pd
 from omegaconf import DictConfig, OmegaConf
@@ -95,7 +95,12 @@ def _models_from_global_params(
     return models
 
 
-def run_fl_simulation(cfg: DictConfig, clients: dict) -> dict[str, Any]:
+def run_fl_simulation(
+    cfg: DictConfig,
+    clients: dict,
+    *,
+    evaluation_split: Literal["val", "test"] = "test",
+) -> dict[str, Any]:
     set_seed(int(_cfg_get(cfg, "experiment", "seed", default=0)))
     hidden = tuple(int(h) for h in _cfg_get(cfg, "model", "hidden", default=[64, 32]))
     device = str(_cfg_get(cfg, "model", "device", default="cpu"))
@@ -149,8 +154,8 @@ def run_fl_simulation(cfg: DictConfig, clients: dict) -> dict[str, Any]:
     eval_models = _models_from_global_params(
         clients, global_params, hidden=hidden, device=device, local_params_by_ba=local
     )
-    test_eval = evaluate_clients(clients, eval_models, split="test")
-    return {**meta, "test": test_eval}
+    metrics = evaluate_clients(clients, eval_models, split=evaluation_split)
+    return {**meta, evaluation_split: metrics}
 
 
 def _load_featured_dataframe(cfg: DictConfig, root: Path) -> pd.DataFrame:

@@ -1,5 +1,8 @@
 """One in-process FL round on synthetic sample (fast, no Ray)."""
 
+from types import SimpleNamespace
+
+import numpy as np
 from omegaconf import OmegaConf
 
 from safegrid.data.builder import build_sample_dataset
@@ -58,3 +61,55 @@ def test_run_fl_experiment_smoke_config(tmp_path, monkeypatch):
     assert "federated" in payload["results"]
     assert "local" in payload["results"]
     assert payload["results"]["federated"]["test"]["pooled"]["mae"] > 0
+
+
+def test_ditto_carries_each_clients_personalized_weights(monkeypatch):
+    from safegrid.federated import flower_client, loop
+
+    updates = []
+
+    class ToyModel:
+        def __init__(self, *args, **kwargs):
+            self.weight = 0.0
+
+        def get_parameters(self):
+            return [np.array([self.weight])]
+
+        def set_parameters(self, parameters):
+            self.weight = parameters[0].item()
+
+        def fit_arrays(self, x, y, base, *, global_params, config, scaler):
+            personalized = config.local_epochs == 2
+            if personalized:
+                updates.append((self.weight, global_params[0].item()))
+            self.weight += y.item() if personalized else 1
+            return 0.0
+
+    monkeypatch.setattr(loop, "FedResidualMLP", ToyModel)
+    monkeypatch.setattr(flower_client, "FedResidualMLP", ToyModel)
+    clients = {
+        ba: SimpleNamespace(
+            ba_id=ba,
+            feature_cols=["x"],
+            x_train=np.zeros((1, 1)),
+            y_train=np.array([increment]),
+            base_train=np.zeros(1),
+            n_train=1,
+            scaler=None,
+        )
+        for ba, increment in (("A", 10), ("B", 20))
+    }
+
+    global_params, _, local = run_fl_inprocess(
+        clients,
+        strategy="ditto",
+        num_rounds=2,
+        hidden=(1,),
+        device="cpu",
+        fit_config={"local_epochs": 1, "ditto_local_epochs": 2},
+    )
+
+    assert updates == [(1, 0), (1, 0), (11, 16), (21, 16)]
+    assert local["A"][0].item() == 21
+    assert local["B"][0].item() == 41
+    assert global_params[0].item() == 31

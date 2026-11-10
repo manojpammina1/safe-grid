@@ -77,7 +77,7 @@ class EmpiricalResidualQuantileWrapper(BaseForecaster):
         return self.base.predict(X)
 
     def predict_quantiles(
-        self, X: pd.DataFrame, quantiles: list[float] | None = None
+        self, X: pd.DataFrame, quantiles: list[float] | None = None, target_col: str = "demand"
     ) -> dict[float, np.ndarray]:
         if self.residuals is None:
             raise RuntimeError("Model not fitted")

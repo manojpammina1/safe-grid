@@ -25,6 +25,7 @@ class LoadForecastClient(NumPyClient):
         hidden: tuple[int, ...] = (64, 32),
         device: str = "cpu",
         mode: str = "federated",
+        local_params: list[np.ndarray] | None = None,
     ) -> None:
         self.arrays = arrays
         self.ba_id = arrays.ba_id
@@ -33,7 +34,7 @@ class LoadForecastClient(NumPyClient):
         self.mode = mode
         self.model = FedResidualMLP(len(arrays.feature_cols), hidden=hidden, device=device)
         self._global_params: list[np.ndarray] | None = None
-        self._local_params: list[np.ndarray] | None = None
+        self._local_params = local_params
 
     def get_parameters(self, config: dict[str, Any]) -> list[np.ndarray]:
         if self.mode == "ditto" and self._local_params is not None:
@@ -70,8 +71,6 @@ class LoadForecastClient(NumPyClient):
         )
         out_params = self.model.get_parameters()
         if self.mode == "ditto":
-            self._local_params = [p.copy() for p in out_params]
-            # Second pass: personalize toward local optimum while anchoring global
             personal_cfg = TrainConfig(
                 local_epochs=int(config.get("ditto_local_epochs", 1)),
                 batch_size=train_cfg.batch_size,
@@ -79,7 +78,10 @@ class LoadForecastClient(NumPyClient):
                 proximal_mu=float(config.get("ditto_lambda", 0.01)),
                 device=str(self.device),
             )
-            self.model.set_parameters(out_params)
+            # Ditto (Li et al., 2021) carries each personalized model across rounds
+            # while anchoring its next update to the current global broadcast.
+            if self._local_params is not None:
+                self.model.set_parameters(self._local_params)
             self.model.fit_arrays(
                 self.arrays.x_train,
                 self.arrays.y_train,

@@ -13,13 +13,16 @@ def hdh_cdh(temp_f: pd.Series, base: float = 65.0) -> tuple[pd.Series, pd.Series
     return pd.Series(hdh, index=temp_f.index), pd.Series(cdh, index=temp_f.index)
 
 
-def add_weather_features(df: pd.DataFrame, temp_col: str = "temp_f") -> pd.DataFrame:
+def add_weather_features(
+    df: pd.DataFrame, temp_col: str = "temp_f", *, group_col: str | None = None
+) -> pd.DataFrame:
     out = df.copy()
     if temp_col not in out.columns:
         return out
     hdh, cdh = hdh_cdh(out[temp_col])
     out["hdh"] = hdh
     out["cdh"] = cdh
-    out["temp_lag_1"] = out[temp_col].shift(1)
-    out["temp_lag_24"] = out[temp_col].shift(24)
+    temperature = out.groupby(group_col)[temp_col] if group_col else out[temp_col]
+    out["temp_lag_1"] = temperature.shift(1)
+    out["temp_lag_24"] = temperature.shift(24)
     return out

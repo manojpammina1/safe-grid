@@ -117,6 +117,7 @@ def run_fl_inprocess(
                 hidden=hidden,
                 device=device,
                 mode=mode,
+                local_params=local_params_by_ba.get(ba),
             )
             out, n, metrics = client.fit(global_params, fit_config)
             upload_params, comm_stats = compress_client_upload(out, global_params, compression)
