@@ -7,7 +7,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from safegrid.evaluation.metrics import compute_all_point_metrics
+from safegrid.evaluation.metrics import compute_all_point_metrics, normalized_mae
 from safegrid.federated.partitions import ClientArrays
 from safegrid.models.fed_residual_mlp import FedResidualMLP, parameter_bytes
 
@@ -31,6 +31,7 @@ def evaluate_clients(
             x, y, base = arrays.x_test, arrays.y_test, arrays.base_test
         pred = model.predict_arrays(x, base, scaler=arrays.scaler)
         per_ba[ba] = compute_all_point_metrics(y, pred)
+        per_ba[ba]["nmae"] = normalized_mae(y, pred)
         y_all.append(y)
         p_all.append(pred)
 

@@ -1,14 +1,16 @@
-"""Quick FL hyperparameter grid for normalized FedResidualMLP (20 BA)."""
+"""Select each neural arm independently on median per-BA validation nMAE."""
 
 from __future__ import annotations
 
 import json
+from math import isfinite
 from pathlib import Path
+from statistics import median
 
 from hydra import compose, initialize_config_dir
 from omegaconf import open_dict
 
-from safegrid.federated.metrics_fl import evaluate_clients, frac_clients_beat_local
+from safegrid.federated.metrics_fl import evaluate_clients
 from safegrid.federated.runner import (
     _prepare_fl_data,
     run_centralized_mlp,
@@ -26,18 +28,14 @@ CANDIDATES = [
     {"lr": 0.01, "local_epochs": 5, "num_rounds": 15, "label": "lr1e-2_e5_r15"},
     {"lr": 0.005, "local_epochs": 4, "num_rounds": 12, "label": "lr5e-3_e4_r12"},
 ]
+DITTO_LAMBDAS = (0.01, 0.1, 1.0)
 
 
-def _score(local_mae: float, cen_mae: float, fed_mae: float, frac: float) -> float:
-    """Lower is better; penalize gate violations."""
-    penalty = 0.0
-    if cen_mae > local_mae:
-        penalty += (cen_mae - local_mae) * 2
-    if fed_mae > max(local_mae, cen_mae) + 50:
-        penalty += (fed_mae - local_mae) * 2
-    if frac < 0.30:
-        penalty += (0.30 - frac) * 500
-    return fed_mae + penalty
+def _scored(candidate: dict, metrics: dict) -> dict:
+    scores = [values["nmae"] for values in metrics["per_ba"].values()]
+    if not scores or not all(isfinite(value) for value in scores):
+        raise ValueError("Candidate requires a finite validation nMAE for every BA")
+    return {**candidate, "median_validation_nmae": median(scores)}
 
 
 def main() -> int:
@@ -45,11 +43,14 @@ def main() -> int:
     with initialize_config_dir(version_base=None, config_dir=config_dir):
         cfg = compose(config_name="eia930_fl_mlp_fedavg")
 
-    _, clients, _ = _prepare_fl_data(cfg, ROOT)
+    _, clients, _ = _prepare_fl_data(cfg, ROOT, include_test=False)
     hidden = tuple(int(h) for h in cfg.model.hidden)
     device = str(cfg.model.device)
+    seed = int(cfg.experiment.seed)
 
-    results: list[dict] = []
+    results: dict[str, list[dict]] = {
+        arm: [] for arm in ("local", "centralized", "fedavg", "ditto")
+    }
     for cand in CANDIDATES:
         train_cfg = TrainConfig(
             local_epochs=int(cand["local_epochs"]),
@@ -63,39 +64,42 @@ def main() -> int:
             cfg.fl.num_rounds = cand["num_rounds"]
 
         local_models = run_local_baselines(
-            clients, hidden=hidden, device=device, train_cfg=train_cfg, seed=0
+            clients, hidden=hidden, device=device, train_cfg=train_cfg, seed=seed
         )
         local_eval = evaluate_clients(clients, local_models, split="val")
+        results["local"].append(_scored(cand, local_eval))
         cen_models = run_centralized_mlp(
-            clients, hidden=hidden, device=device, train_cfg=train_cfg, seed=0
+            clients, hidden=hidden, device=device, train_cfg=train_cfg, seed=seed
         )
         cen_eval = evaluate_clients(clients, cen_models, split="val")
-        fed_meta = run_fl_simulation(cfg, clients, evaluation_split="val")
-        fed_eval = fed_meta["val"]
-        frac = frac_clients_beat_local(fed_eval["per_ba"], local_eval["per_ba"])
+        results["centralized"].append(_scored(cand, cen_eval))
 
-        local_mae = float(local_eval["pooled"]["mae"])
-        cen_mae = float(cen_eval["pooled"]["mae"])
-        fed_mae = float(fed_eval["pooled"]["mae"])
-        row = {
-            **cand,
-            "local_mae": local_mae,
-            "centralized_mae": cen_mae,
-            "fedavg_mae": fed_mae,
-            "frac_beat_local": frac,
-            "score": _score(local_mae, cen_mae, fed_mae, frac),
-            "gates_ok": cen_mae <= local_mae + 1
-            and fed_mae <= max(local_mae, cen_mae) + 50
-            and frac >= 0.30,
-        }
-        results.append(row)
-        print(json.dumps(row, indent=2))
+        cfg.fl.strategy = "fedavg"
+        fed_eval = run_fl_simulation(cfg, clients, evaluation_split="val")["val"]
+        results["fedavg"].append(_scored(cand, fed_eval))
+        cfg.fl.strategy = "ditto"
+        for strength in DITTO_LAMBDAS:
+            with open_dict(cfg.fl):
+                cfg.fl.ditto_lambda = strength
+            ditto_eval = run_fl_simulation(cfg, clients, evaluation_split="val")["val"]
+            results["ditto"].append(_scored({**cand, "ditto_lambda": strength}, ditto_eval))
 
-    best = min(results, key=lambda r: r["score"])
+    best = {
+        arm: min(candidates, key=lambda row: row["median_validation_nmae"])
+        for arm, candidates in results.items()
+    }
     out = ROOT / "outputs" / "fl_hparam_tune" / "grid_results.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
-        json.dumps({"split": "val", "candidates": results, "best": best}, indent=2),
+        json.dumps(
+            {
+                "split": "val",
+                "objective": "median_validation_nmae",
+                "candidates": results,
+                "best": best,
+            },
+            indent=2,
+        ),
         encoding="utf-8",
     )
     print("\nBEST:", json.dumps(best, indent=2))

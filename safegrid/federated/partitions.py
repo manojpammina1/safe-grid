@@ -84,6 +84,7 @@ def build_client_arrays(
     max_train_rows: int | None = None,
     max_eval_rows: int | None = None,
     seed: int = 0,
+    include_test: bool = True,
 ) -> ClientArrays:
     """Build train/val/test numpy arrays for one BA client."""
     data = ensure_demand_forecast(df)
@@ -94,7 +95,11 @@ def build_client_arrays(
         include_nowcast=include_nowcast,
     )
     train_df, val_df, test_df = split_by_timestamp(data, train_end=train_end, val_end=val_end)
-    if len(train_df) == 0 or len(test_df) == 0:
+    if not include_test:
+        test_df = test_df.iloc[:0]
+        if val_df.empty:
+            raise ValueError(f"BA {ba_id}: empty validation split")
+    if train_df.empty or (include_test and test_df.empty):
         raise ValueError(f"BA {ba_id}: empty split (train={len(train_df)} test={len(test_df)})")
 
     x_train, y_train, base_train = _to_arrays(

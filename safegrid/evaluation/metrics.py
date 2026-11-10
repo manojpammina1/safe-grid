@@ -10,6 +10,17 @@ def mae(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     return float(np.mean(np.abs(y_true - y_pred)))
 
 
+def normalized_mae(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    """Return MAE divided by mean observed demand, as a fraction."""
+    actual, predicted = _align(y_true, y_pred)
+    if len(actual) == 0 or len(actual) != np.size(y_true):
+        return float("nan")
+    mean_demand = float(actual.mean())
+    if mean_demand <= 0:
+        return float("nan")
+    return float(np.abs(actual - predicted).mean() / mean_demand)
+
+
 def rmse(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     y_true, y_pred = _align(y_true, y_pred)
     return float(np.sqrt(np.mean((y_true - y_pred) ** 2)))

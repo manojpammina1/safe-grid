@@ -158,7 +158,9 @@ def run_fl_simulation(
     return {**meta, evaluation_split: metrics}
 
 
-def _load_featured_dataframe(cfg: DictConfig, root: Path) -> pd.DataFrame:
+def _load_featured_dataframe(
+    cfg: DictConfig, root: Path, *, include_test: bool = True
+) -> pd.DataFrame:
     """Load featured parquet; rebuild sample_1mo in-memory when needed.
 
     On Windows, call this before importing torch (see ``scripts/run_dp_sweep_point.py``).
@@ -173,11 +175,18 @@ def _load_featured_dataframe(cfg: DictConfig, root: Path) -> pd.DataFrame:
         )
     import pyarrow.parquet as pq
 
-    return pq.read_table(path).to_pandas()
+    filters = None
+    if not include_test:
+        timezone = pq.read_schema(path).field("timestamp").type.tz
+        cutoff = pd.Timestamp(str(cfg.splits.val_end), tz=timezone)
+        filters = [("timestamp", "<=", cutoff)]
+    return pq.read_table(path, filters=filters).to_pandas()
 
 
-def _prepare_fl_data(cfg: DictConfig, root: Path) -> tuple[pd.DataFrame, dict, list[str]]:
-    df = _load_featured_dataframe(cfg, root)
+def _prepare_fl_data(
+    cfg: DictConfig, root: Path, *, include_test: bool = True
+) -> tuple[pd.DataFrame, dict, list[str]]:
+    df = _load_featured_dataframe(cfg, root, include_test=include_test)
     bas = list_bas(df, list(cfg.fl.get("bas")) if cfg.fl.get("bas") else None)
     if cfg.fl.get("max_clients"):
         bas = bas[: int(cfg.fl.max_clients)]
@@ -191,6 +200,7 @@ def _prepare_fl_data(cfg: DictConfig, root: Path) -> tuple[pd.DataFrame, dict, l
         max_train_rows=int(cfg.fl.max_train_rows) if cfg.fl.get("max_train_rows") else None,
         max_eval_rows=int(cfg.fl.max_eval_rows) if cfg.fl.get("max_eval_rows") else None,
         seed=int(cfg.experiment.seed),
+        include_test=include_test,
     )
     return df, clients, bas
 
