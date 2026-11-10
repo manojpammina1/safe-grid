@@ -82,6 +82,8 @@ def test_ditto_carries_each_clients_personalized_weights(monkeypatch):
             personalized = config.local_epochs == 2
             if personalized:
                 updates.append((self.weight, global_params[0].item()))
+            else:
+                assert config.proximal_mu == 0.0
             self.weight += y.item() if personalized else 1
             return 0.0
 
@@ -106,10 +108,40 @@ def test_ditto_carries_each_clients_personalized_weights(monkeypatch):
         num_rounds=2,
         hidden=(1,),
         device="cpu",
-        fit_config={"local_epochs": 1, "ditto_local_epochs": 2},
+        fit_config={"local_epochs": 1, "ditto_local_epochs": 2, "proximal_mu": 0.5},
     )
 
-    assert updates == [(1, 0), (1, 0), (11, 16), (21, 16)]
+    assert updates == [(1, 0), (1, 0), (11, 1), (21, 1)]
     assert local["A"][0].item() == 21
     assert local["B"][0].item() == 41
-    assert global_params[0].item() == 31
+    assert global_params[0].item() == 2
+
+
+def test_ditto_uploads_global_copy_and_large_lambda_anchors_personal_model():
+    from safegrid.models.fed_residual_mlp import parameter_bytes
+
+    arrays = SimpleNamespace(
+        ba_id="A",
+        feature_cols=["x"],
+        x_train=np.zeros((16, 1)),
+        y_train=np.ones(16),
+        base_train=np.zeros(16),
+        n_train=16,
+        scaler=None,
+    )
+    broadcast = [np.zeros((1, 1), dtype=np.float32), np.zeros(1, dtype=np.float32)]
+    previous = [broadcast[0].copy(), np.array([0.2], dtype=np.float32)]
+    client = LoadForecastClient(arrays, hidden=(), mode="ditto", local_params=previous)
+
+    upload, _, metrics = client.fit(
+        broadcast,
+        {"batch_size": 16, "lr": 0.02, "ditto_lambda": 1e6, "ditto_local_epochs": 100},
+    )
+
+    assert metrics["bytes_up"] == parameter_bytes(upload)
+    for returned, requested in zip(upload, client.get_parameters({}), strict=True):
+        np.testing.assert_array_equal(returned, requested)
+    np.testing.assert_allclose(upload[1], [0.02], atol=1e-6)
+    assert not np.allclose(client._local_params[1], upload[1])
+    for personalized, anchor in zip(client._local_params, broadcast, strict=True):
+        np.testing.assert_allclose(personalized, anchor, atol=0.002)

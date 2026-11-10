@@ -34,11 +34,12 @@ class LoadForecastClient(NumPyClient):
         self.mode = mode
         self.model = FedResidualMLP(len(arrays.feature_cols), hidden=hidden, device=device)
         self._global_params: list[np.ndarray] | None = None
+        self._upload_params: list[np.ndarray] | None = None
         self._local_params = local_params
 
     def get_parameters(self, config: dict[str, Any]) -> list[np.ndarray]:
-        if self.mode == "ditto" and self._local_params is not None:
-            return self._local_params
+        if self._upload_params is not None:
+            return self._upload_params
         return self.model.get_parameters()
 
     def fit(
@@ -50,15 +51,11 @@ class LoadForecastClient(NumPyClient):
         self._global_params = [p.copy() for p in parameters]
         self.model.set_parameters(parameters)
 
-        proximal_mu = float(config.get("proximal_mu", 0.0))
-        if self.mode == "ditto":
-            proximal_mu = float(config.get("ditto_lambda", config.get("proximal_mu", 0.01)))
-
         train_cfg = TrainConfig(
             local_epochs=int(config.get("local_epochs", 1)),
             batch_size=int(config.get("batch_size", 256)),
             lr=float(config.get("lr", 1e-3)),
-            proximal_mu=proximal_mu,
+            proximal_mu=0.0 if self.mode == "ditto" else float(config.get("proximal_mu", 0.0)),
             device=str(self.device),
         )
         loss = self.model.fit_arrays(
@@ -71,6 +68,10 @@ class LoadForecastClient(NumPyClient):
         )
         out_params = self.model.get_parameters()
         if self.mode == "ditto":
+            # CPU parameters can alias the model, so save the server upload
+            # before loading or updating the persistent personalized model.
+            out_params = [p.copy() for p in out_params]
+            self._upload_params = out_params
             personal_cfg = TrainConfig(
                 local_epochs=int(config.get("ditto_local_epochs", 1)),
                 batch_size=train_cfg.batch_size,
@@ -90,8 +91,7 @@ class LoadForecastClient(NumPyClient):
                 config=personal_cfg,
                 scaler=self.arrays.scaler,
             )
-            out_params = self.model.get_parameters()
-            self._local_params = [p.copy() for p in out_params]
+            self._local_params = [p.copy() for p in self.model.get_parameters()]
 
         metrics = {
             "train_loss": float(loss),
