@@ -187,7 +187,9 @@ def resolve_ba_codes(ba_ids: list[str]) -> list[str]:
     return resolved
 
 
-def _normalize_balance_chunk(chunk: pd.DataFrame) -> pd.DataFrame:
+def _normalize_balance_chunk(
+    chunk: pd.DataFrame, *, timestamps_only: bool = False
+) -> pd.DataFrame:
     hour = pd.Timedelta(hours=1)
     local = pd.to_datetime(
         chunk[LOCAL_TIME_COL], format="%m/%d/%Y %I:%M:%S %p", errors="coerce"
@@ -196,16 +198,21 @@ def _normalize_balance_chunk(chunk: pd.DataFrame) -> pd.DataFrame:
         chunk[UTC_TIME_COL], format="%m/%d/%Y %I:%M:%S %p", errors="coerce", utc=True
     )
     out = chunk.assign(timestamp=local - hour, timestamp_utc=utc - hour, ba_id=chunk[BA_COL])
-    out = out.dropna(subset=["timestamp", "timestamp_utc"]).rename(columns=COLUMN_MAP)
-    keep = ["timestamp", "timestamp_utc", "ba_id", *COLUMN_MAP.values()]
+    keep = ["timestamp", "timestamp_utc", "ba_id"]
+    out = out.dropna(subset=["timestamp", "timestamp_utc"])
+    if timestamps_only:
+        return out[keep]
+    out = out.rename(columns=COLUMN_MAP)
     for col in COLUMN_MAP.values():
         if col not in out.columns:
             out[col] = pd.NA
         out[col] = pd.to_numeric(out[col], errors="coerce")
-    return out[keep]
+    return out[[*keep, *COLUMN_MAP.values()]]
 
 
-def read_balance_csv(zip_path: Path | str, ba_ids: list[str] | None = None) -> pd.DataFrame:
+def read_balance_csv(
+    zip_path: Path | str, ba_ids: list[str] | None = None, *, timestamps_only: bool = False
+) -> pd.DataFrame:
     """Read the BALANCE page from a half-year ZIP into the canonical schema.
 
     Output columns: timestamp, timestamp_utc, ba_id, demand, demand_forecast,
@@ -217,6 +224,7 @@ def read_balance_csv(zip_path: Path | str, ba_ids: list[str] | None = None) -> p
     if ba_ids is not None:
         wanted = {b.upper() for b in resolve_ba_codes(ba_ids)}
 
+    columns = [BA_COL, LOCAL_TIME_COL, UTC_TIME_COL] if timestamps_only else READ_COLS
     parts: list[pd.DataFrame] = []
     with zipfile.ZipFile(zip_path) as z:
         members = [n for n in z.namelist() if "balance" in n.lower() and n.lower().endswith(".csv")]
@@ -226,7 +234,7 @@ def read_balance_csv(zip_path: Path | str, ba_ids: list[str] | None = None) -> p
         with z.open(member) as fh:
             reader = pd.read_csv(
                 io.TextIOWrapper(fh, encoding="utf-8"),
-                usecols=lambda c: c in READ_COLS,
+                usecols=lambda c: c in columns,
                 dtype={BA_COL: str},
                 thousands=",",
                 chunksize=CHUNK_ROWS,
@@ -236,10 +244,11 @@ def read_balance_csv(zip_path: Path | str, ba_ids: list[str] | None = None) -> p
                     chunk = chunk[chunk[BA_COL].str.upper().isin(wanted)]
                 if chunk.empty:
                     continue
-                parts.append(_normalize_balance_chunk(chunk))
+                parts.append(_normalize_balance_chunk(chunk, timestamps_only=timestamps_only))
 
     if not parts:
-        return pd.DataFrame(columns=["timestamp", "timestamp_utc", "ba_id", *COLUMN_MAP.values()])
+        metrics = [] if timestamps_only else list(COLUMN_MAP.values())
+        return pd.DataFrame(columns=["timestamp", "timestamp_utc", "ba_id", *metrics])
     return pd.concat(parts, ignore_index=True)
 
 

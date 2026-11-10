@@ -1,7 +1,8 @@
-"""FedResidualMLP: demand_forecast + MLP(features) for Phase 3 FL."""
+"""FedResidualMLP: seasonal baseline plus a learned residual."""
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -60,7 +61,7 @@ class TrainConfig:
 
 
 class FedResidualMLP:
-    """PyTorch residual forecaster: y_hat = demand_forecast + MLP(norm_x) in scaled residual space."""
+    """Forecast load from a baseline and an MLP in scaled residual space."""
 
     name = "fed_residual_mlp"
 
@@ -91,6 +92,7 @@ class FedResidualMLP:
         global_params: list[np.ndarray] | None = None,
         config: TrainConfig | None = None,
         scaler: ResidualScaler | None = None,
+        after_epoch: Callable[[int], bool] | None = None,
     ) -> float:
         cfg = config or TrainConfig()
         self.model.train()
@@ -116,7 +118,8 @@ class FedResidualMLP:
             ]
 
         last_loss = 0.0
-        for _ in range(cfg.local_epochs):
+        for epoch in range(1, cfg.local_epochs + 1):
+            self.model.train()
             for batch in loader:
                 opt.zero_grad()
                 if scaler is not None:
@@ -140,6 +143,8 @@ class FedResidualMLP:
                 loss.backward()
                 opt.step()
                 last_loss = float(loss.detach().cpu())
+            if after_epoch is not None and not after_epoch(epoch):
+                break
         return last_loss
 
     def fit_normalized_arrays(
@@ -149,6 +154,7 @@ class FedResidualMLP:
         *,
         global_params: list[np.ndarray] | None = None,
         config: TrainConfig | None = None,
+        after_epoch: Callable[[int], bool] | None = None,
     ) -> float:
         """Train on pre-normalized pooled data (centralized multi-BA)."""
         cfg = config or TrainConfig()
@@ -165,7 +171,8 @@ class FedResidualMLP:
                 torch.tensor(p, dtype=torch.float32, device=self.device) for p in global_params
             ]
         last_loss = 0.0
-        for _ in range(cfg.local_epochs):
+        for epoch in range(1, cfg.local_epochs + 1):
+            self.model.train()
             for xb, rb in loader:
                 xb = xb.to(self.device)
                 rb = rb.to(self.device)
@@ -180,6 +187,8 @@ class FedResidualMLP:
                 loss.backward()
                 opt.step()
                 last_loss = float(loss.detach().cpu())
+            if after_epoch is not None and not after_epoch(epoch):
+                break
         return last_loss
 
     def predict_arrays(

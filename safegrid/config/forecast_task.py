@@ -23,17 +23,18 @@ class ForecastTask:
             "demand_roll_mean_24",
             "demand_roll_max_24",
             "temp_lag_1",
+            "demand_forecast",
         }
     )
     exog_features: tuple[str, ...] = field(default_factory=tuple)
-    base_forecast: str = "demand_forecast"
+    base_forecast: str = "demand_lag_168"
     meta_columns: frozenset[str] = frozenset(
-        {"demand", "timestamp", "ba_id", "net_generation", "total_interchange"}
+        {"demand", "demand_forecast", "timestamp", "ba_id", "net_generation", "total_interchange"}
     )
 
     @property
     def tabular_features(self) -> tuple[str, ...]:
-        """Exogenous + official day-ahead base forecast (LightGBM / FL MLP inputs)."""
+        """Exogenous features and the seasonal reference forecast."""
         cols = list(self.exog_features)
         if self.base_forecast and self.base_forecast not in cols:
             cols.append(self.base_forecast)
@@ -54,7 +55,7 @@ def load_forecast_task(path: Path | str | None = None) -> ForecastTask:
         allowed_lags=tuple(int(x) for x in raw.get("allowed_lags", [24, 48, 168])),
         banned_features=frozenset(raw.get("banned_features", [])),
         exog_features=tuple(raw.get("exog_features", [])),
-        base_forecast=str(raw.get("base_forecast", "demand_forecast")),
+        base_forecast=str(raw.get("base_forecast", "demand_lag_168")),
         meta_columns=frozenset(raw.get("meta_columns", [])),
     )
 

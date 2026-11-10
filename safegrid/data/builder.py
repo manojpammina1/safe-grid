@@ -101,6 +101,10 @@ def build_from_config(cfg: DictConfig, root: Path | None = None) -> Path:
 
     root = root or Path(__file__).resolve().parents[2]
     dataset = cfg.get("dataset", "sample_1mo")
+    if dataset == "eia930_v5":
+        from safegrid.data.eia930_v5 import build_development
+
+        return build_development(cfg, root)
     source = str(cfg.get("source", "bulk_csv")).lower()
     join_weather = bool(cfg.get("join_weather", dataset == "eia930_featured"))
     validate_pipeline_keys(source=source, join_weather=join_weather)

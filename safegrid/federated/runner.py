@@ -168,11 +168,7 @@ def _load_featured_dataframe(
     path = root / cfg.data.output_path
     if "sample_1mo" in path.name.replace("\\", "/"):
         from safegrid.data.builder import build_sample_dataset
-        from safegrid.federated.partitions import ensure_demand_forecast
-
-        return ensure_demand_forecast(
-            build_sample_dataset(n_days=31, seed=int(cfg.experiment.seed))
-        )
+        return build_sample_dataset(n_days=31, seed=int(cfg.experiment.seed))
     import pyarrow.parquet as pq
 
     filters = None

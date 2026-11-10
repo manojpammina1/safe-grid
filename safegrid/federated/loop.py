@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from typing import Any
 
 import numpy as np
@@ -72,6 +73,7 @@ def run_fl_inprocess(
     seed: int = 0,
     dp_config: DPFedAvgConfig | None = None,
     compression_config: CompressionConfig | None = None,
+    after_round: Callable[[int, list[np.ndarray], dict[str, list[np.ndarray]]], bool] | None = None,
 ) -> tuple[list[np.ndarray], dict[str, Any], dict[str, list[np.ndarray] | None]]:
     """Run FL without Ray; returns global parameters and round metadata."""
     rng = np.random.default_rng(seed)
@@ -161,10 +163,13 @@ def run_fl_inprocess(
                 **noise_stats,
             }
         )
+        if after_round is not None and not after_round(rnd, global_params, local_params_by_ba):
+            break
 
     meta = {
         "strategy": strategy,
         "num_rounds": num_rounds,
+        "rounds_completed": len(rounds_meta),
         "fl_total_sec": round(time.perf_counter() - t0, 3),
         "rounds": rounds_meta,
         "communication": _summarize_communication(

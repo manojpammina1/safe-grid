@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
+from safegrid.config.forecast_task import get_forecast_task
 from safegrid.data.builder import chronological_splits
 from safegrid.federated.features import resolve_feature_cols
 from safegrid.federated.scaling import ResidualScaler
@@ -60,6 +61,7 @@ def _to_arrays(
     frame: pd.DataFrame,
     feature_cols: list[str],
     *,
+    base_col: str,
     max_rows: int | None,
     seed: int,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -69,7 +71,7 @@ def _to_arrays(
         frame = frame.iloc[idx]
     x = frame[feature_cols].to_numpy(dtype=np.float32)
     y = frame["demand"].to_numpy(dtype=np.float32)
-    base = frame["demand_forecast"].to_numpy(dtype=np.float32)
+    base = frame[base_col].to_numpy(dtype=np.float32)
     return x, y, base
 
 
@@ -85,16 +87,23 @@ def build_client_arrays(
     max_eval_rows: int | None = None,
     seed: int = 0,
     include_test: bool = True,
+    preassigned_splits: bool = False,
 ) -> ClientArrays:
     """Build train/val/test numpy arrays for one BA client."""
-    data = ensure_demand_forecast(df)
-    data = data[data["ba_id"] == ba_id].sort_values("timestamp").reset_index(drop=True)
+    base_col = get_forecast_task().base_forecast
+    data = df[df["ba_id"] == ba_id].dropna(subset=["demand", base_col])
+    data = data.sort_values("timestamp").reset_index(drop=True)
     feats = resolve_feature_cols(
         data.columns.tolist(),
         feature_cols=feature_cols,
         include_nowcast=include_nowcast,
     )
-    train_df, val_df, test_df = split_by_timestamp(data, train_end=train_end, val_end=val_end)
+    if preassigned_splits:
+        train_df = data[data["split"] == "train"]
+        val_df = data[data["split"] == "val"]
+        test_df = data[data["split"] == "test"]
+    else:
+        train_df, val_df, test_df = split_by_timestamp(data, train_end=train_end, val_end=val_end)
     if not include_test:
         test_df = test_df.iloc[:0]
         if val_df.empty:
@@ -103,10 +112,14 @@ def build_client_arrays(
         raise ValueError(f"BA {ba_id}: empty split (train={len(train_df)} test={len(test_df)})")
 
     x_train, y_train, base_train = _to_arrays(
-        train_df, feats, max_rows=max_train_rows, seed=seed
+        train_df, feats, base_col=base_col, max_rows=max_train_rows, seed=seed
     )
-    x_val, y_val, base_val = _to_arrays(val_df, feats, max_rows=max_eval_rows, seed=seed + 1)
-    x_test, y_test, base_test = _to_arrays(test_df, feats, max_rows=max_eval_rows, seed=seed + 2)
+    x_val, y_val, base_val = _to_arrays(
+        val_df, feats, base_col=base_col, max_rows=max_eval_rows, seed=seed + 1
+    )
+    x_test, y_test, base_test = _to_arrays(
+        test_df, feats, base_col=base_col, max_rows=max_eval_rows, seed=seed + 2
+    )
     scaler = ResidualScaler.fit(x_train, y_train, base_train)
 
     return ClientArrays(
@@ -132,6 +145,4 @@ def build_all_clients(
     **kwargs,
 ) -> dict[str, ClientArrays]:
     """Partition featured data into one ClientArrays per BA."""
-    data = ensure_demand_forecast(df)
-    ids = list_bas(data, bas)
-    return {ba: build_client_arrays(data, ba, **kwargs) for ba in ids}
+    return {ba: build_client_arrays(df, ba, **kwargs) for ba in list_bas(df, bas)}

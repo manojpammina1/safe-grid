@@ -36,7 +36,9 @@ def test_tabular_features_exclude_near_term_leaks():
     assert "temp_lag_1" not in features
     assert "demand_roll_mean_24" not in features
     assert "demand_lag_24" in features
-    assert "demand_forecast" in features
+    assert "demand_forecast" not in features
+    assert "temp_lag_24" not in features
+    assert load_forecast_task().base_forecast == "demand_lag_168"
 
 
 def test_horizon_is_24h():
