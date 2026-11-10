@@ -54,6 +54,7 @@ def test_read_balance_csv_schema_and_local_shift(tmp_path):
     df = read_balance_csv(zp, ba_ids=["PJM"])
     assert list(df.columns) == [
         "timestamp",
+        "timestamp_utc",
         "ba_id",
         "demand",
         "demand_forecast",
@@ -62,6 +63,7 @@ def test_read_balance_csv_schema_and_local_shift(tmp_path):
     ]
     assert len(df) == 2
     assert df["timestamp"].iloc[0] == pd.Timestamp("2024-01-01 00:00:00")
+    assert df["timestamp_utc"].iloc[0] == pd.Timestamp("2024-01-01 05:00:00Z")
     assert df["demand"].iloc[0] == 1000.0
     assert df["demand_forecast"].iloc[0] == 990.0
 

@@ -71,7 +71,7 @@ DEMAND_COL = "Demand (MW)"
 # PUDL/Zenodo v11 bulk archive ends 2024-11-30 (no Dec 2024 in static files).
 BULK_ARCHIVE_END = "2024-11-30"
 
-READ_COLS = [BA_COL, LOCAL_TIME_COL, *COLUMN_MAP.keys()]
+READ_COLS = [BA_COL, LOCAL_TIME_COL, UTC_TIME_COL, *COLUMN_MAP.keys()]
 CHUNK_ROWS = 400_000
 
 
@@ -188,12 +188,16 @@ def resolve_ba_codes(ba_ids: list[str]) -> list[str]:
 
 
 def _normalize_balance_chunk(chunk: pd.DataFrame) -> pd.DataFrame:
+    hour = pd.Timedelta(hours=1)
     local = pd.to_datetime(
         chunk[LOCAL_TIME_COL], format="%m/%d/%Y %I:%M:%S %p", errors="coerce"
     )
-    out = chunk.assign(timestamp=local - pd.Timedelta(hours=1), ba_id=chunk[BA_COL])
-    out = out.dropna(subset=["timestamp"]).rename(columns=COLUMN_MAP)
-    keep = ["timestamp", "ba_id", *COLUMN_MAP.values()]
+    utc = pd.to_datetime(
+        chunk[UTC_TIME_COL], format="%m/%d/%Y %I:%M:%S %p", errors="coerce", utc=True
+    )
+    out = chunk.assign(timestamp=local - hour, timestamp_utc=utc - hour, ba_id=chunk[BA_COL])
+    out = out.dropna(subset=["timestamp", "timestamp_utc"]).rename(columns=COLUMN_MAP)
+    keep = ["timestamp", "timestamp_utc", "ba_id", *COLUMN_MAP.values()]
     for col in COLUMN_MAP.values():
         if col not in out.columns:
             out[col] = pd.NA
@@ -204,7 +208,7 @@ def _normalize_balance_chunk(chunk: pd.DataFrame) -> pd.DataFrame:
 def read_balance_csv(zip_path: Path | str, ba_ids: list[str] | None = None) -> pd.DataFrame:
     """Read the BALANCE page from a half-year ZIP into the canonical schema.
 
-    Output columns: timestamp, ba_id, demand, demand_forecast,
+    Output columns: timestamp, timestamp_utc, ba_id, demand, demand_forecast,
     net_generation, total_interchange. `timestamp` is local start-of-hour
     (EIA reports local end-of-hour; we subtract one hour).
     """
@@ -235,7 +239,7 @@ def read_balance_csv(zip_path: Path | str, ba_ids: list[str] | None = None) -> p
                 parts.append(_normalize_balance_chunk(chunk))
 
     if not parts:
-        return pd.DataFrame(columns=["timestamp", "ba_id", *COLUMN_MAP.values()])
+        return pd.DataFrame(columns=["timestamp", "timestamp_utc", "ba_id", *COLUMN_MAP.values()])
     return pd.concat(parts, ignore_index=True)
 
 
@@ -368,8 +372,8 @@ def build_eia930_dataset_bulk(
     ts = pd.to_datetime(df["timestamp"])
     df = df[(ts >= start_ts) & (ts <= end_ts)]
     df = (
-        df.drop_duplicates(subset=["ba_id", "timestamp"])
-        .sort_values(["ba_id", "timestamp"])
+        df.drop_duplicates(subset=["ba_id", "timestamp_utc"])
+        .sort_values(["ba_id", "timestamp_utc"])
         .reset_index(drop=True)
     )
 

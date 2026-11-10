@@ -233,7 +233,7 @@ def engineer_eia930_features(
         ts = out["timestamp"]
         out["temp_f"] = 55 + 20 * np.sin(2 * np.pi * ts.dt.dayofyear / 365)
 
-    out = engineer_features(out)
+    out = engineer_features(out.drop(columns="timestamp_utc", errors="ignore"))
     return out
 
 

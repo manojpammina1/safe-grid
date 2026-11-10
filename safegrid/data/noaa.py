@@ -160,6 +160,23 @@ def _lcd_temp_to_fahrenheit(series: pd.Series) -> pd.Series:
     return vals * 9.0 / 5.0 + 32.0
 
 
+def _lcd_timestamp_utc(raw: pd.DataFrame) -> pd.Series:
+    """Use the UTC METAR timestamp embedded in LCD remarks, including at DST."""
+    civil_date = pd.to_datetime(raw["DATE"], errors="coerce").dt.normalize().dt.tz_localize("UTC")
+    remarks = raw.get("REM", pd.Series("", index=raw.index)).astype("string")
+    metar = remarks.str.extract(
+        r"\b(?:METAR|SPECI)\s+(?:COR\s+)?[A-Z0-9]{4}\s+(\d{6})Z\b", expand=False
+    )
+    day = metar.str[:2]
+    clock = pd.to_timedelta(metar.str[2:4] + ":" + metar.str[4:6] + ":00", errors="coerce")
+    date = civil_date.where(civil_date.dt.strftime("%d").eq(day))
+    # An observation's UTC day can differ from its civil day at midnight.
+    for offset in (-1, 1):
+        adjacent = civil_date + pd.Timedelta(days=offset)
+        date = date.fillna(adjacent.where(adjacent.dt.strftime("%d").eq(day)))
+    return date + clock
+
+
 # Back-compat alias
 BA_WEATHER_STATIONS: dict[str, str] = dict(BA_STATION_ISD)
 wban_to_ncei_station = wban_to_isd_station
@@ -229,9 +246,10 @@ class NOAAClient:
         self.session.headers["token"] = self.token
 
     def _fetch_lcd_year(
-        self, ghcn_id: str, year: int, cache_dir: Path
+        self, ghcn_id: str, year: int, cache_dir: Path, as_utc: bool = False
     ) -> pd.DataFrame:
-        cache_file = cache_dir / f"lcd_{ghcn_id}_{year}.parquet"
+        source = "lcd_metar_utc" if as_utc else "lcd"
+        cache_file = cache_dir / f"{source}_{ghcn_id}_{year}.parquet"
         if cache_file.exists():
             return pd.read_parquet(cache_file)
 
@@ -245,14 +263,18 @@ class NOAAClient:
                 resp.raise_for_status()
                 raw = pd.read_csv(
                     io.BytesIO(resp.content),
-                    usecols=lambda c: c in ("DATE", LCD_TEMP_COL, "REPORT_TYPE"),
+                    usecols=lambda c: c in ("DATE", LCD_TEMP_COL, "REM"),
                     low_memory=False,
                 )
                 if "DATE" not in raw.columns or LCD_TEMP_COL not in raw.columns:
                     return pd.DataFrame(columns=["timestamp", "temp_f"])
-                raw["timestamp"] = pd.to_datetime(raw["DATE"], errors="coerce")
+                raw["timestamp"] = (
+                    _lcd_timestamp_utc(raw)
+                    if as_utc
+                    else pd.to_datetime(raw["DATE"], errors="coerce")
+                )
                 raw["temp_f"] = _lcd_temp_to_fahrenheit(raw[LCD_TEMP_COL])
-                out = raw.dropna(subset=["timestamp", "temp_f"])
+                out = raw.dropna(subset=["timestamp", "temp_f"]).copy()
                 out["timestamp"] = out["timestamp"].dt.floor("h")
                 out = out[["timestamp", "temp_f"]].drop_duplicates(subset=["timestamp"])
                 out.to_parquet(cache_file, index=False)
@@ -321,30 +343,38 @@ class NOAAClient:
         ghcn_id: str | None = None,
         reporting_timezone: str | None = None,
         lcd_timezone: str | None = None,
+        as_utc: bool = False,
     ) -> pd.DataFrame:
-        """Return hourly temperature on the requested BA's naive reporting clock."""
+        """Return hourly temperature in UTC or on the BA's naive reporting clock."""
         cache = Path(cache_dir)
         cache.mkdir(parents=True, exist_ok=True)
         key = ghcn_id or station_id
         source = "lcd" if self.prefer_lcd else "isd"
         clock = f"{lcd_timezone or 'native'}_{reporting_timezone or 'native'}".replace("/", "-")
         # Legacy combined caches contain indistinguishable local and UTC timestamps.
-        cache_file = cache / f"wx_local_{key}_{source}_{clock}_{start}_{end}.parquet"
+        basis = "utc" if as_utc else "local"
+        cache_file = cache / f"wx_{basis}_{key}_{source}_{clock}_{start}_{end}.parquet"
         if cache_file.exists():
             return pd.read_parquet(cache_file)
 
-        start_ts = pd.Timestamp(start)
-        end_ts = pd.Timestamp(end) + pd.Timedelta(hours=23)
-        bounds = pd.DatetimeIndex([start_ts, end_ts]).tz_localize(reporting_timezone)
+        output_timezone = "UTC" if as_utc else None
+        start_ts = pd.Timestamp(start, tz=output_timezone)
+        end_ts = pd.Timestamp(end, tz=output_timezone) + pd.Timedelta(hours=23)
+        bounds = pd.DatetimeIndex([start_ts, end_ts])
+        if not as_utc:
+            bounds = bounds.tz_localize(reporting_timezone)
         parts: list[pd.DataFrame] = []
 
         if self.prefer_lcd and (ghcn_id or str(station_id).startswith("USW")):
             ghcn = ghcn_id or station_id
-            convert_lcd = reporting_timezone and lcd_timezone and lcd_timezone != reporting_timezone
-            lcd_bounds = bounds.tz_convert(lcd_timezone) if convert_lcd else bounds
+            convert_lcd = (
+                not as_utc and reporting_timezone and lcd_timezone
+                and lcd_timezone != reporting_timezone
+            )
+            lcd_bounds = bounds.tz_convert(lcd_timezone) if (as_utc or convert_lcd) else bounds
             for year in range(lcd_bounds[0].year, lcd_bounds[1].year + 1):
                 try:
-                    part = self._fetch_lcd_year(ghcn, year, cache)
+                    part = self._fetch_lcd_year(ghcn, year, cache, as_utc)
                 except RuntimeError as exc:
                     logger.warning("%s", exc)
                     continue
@@ -370,18 +400,20 @@ class NOAAClient:
                 isd = wban_to_isd_station(station_id[-5:])
             else:
                 isd = station_id if station_id.isdigit() else isd_station_for_ba(station_id)
-            utc_bounds = bounds.tz_convert("UTC") if reporting_timezone else bounds
+            utc_bounds = bounds.tz_convert("UTC") if bounds.tz is not None else bounds
             utc_start, utc_end = utc_bounds.strftime("%Y-%m-%d")
             ranges = (
                 _month_ranges(utc_start, utc_end) if self.chunk_months else [(utc_start, utc_end)]
             )
             for m_start, m_end in ranges:
                 part = self._fetch_chunk(isd, m_start, m_end)
-                if not part.empty:
+                if part.empty:
+                    continue
+                if not as_utc:
                     part["timestamp"] = part["timestamp"].dt.tz_convert(reporting_timezone)
                     if reporting_timezone:
                         part["timestamp"] = part["timestamp"].dt.tz_localize(None)
-                    parts.append(part)
+                parts.append(part)
 
         if not parts:
             return pd.DataFrame(columns=["timestamp", "temp_f"])
@@ -407,13 +439,17 @@ def join_weather_to_load(
     chunk_months: bool = True,
     allow_proxy_fallback: bool = True,
 ) -> pd.DataFrame:
-    """Join on EIA reporting wall time. Custom stations default to the BA's clock."""
+    """Prefer the original EIA UTC instants when present in the bulk data."""
     load_dotenv()
     wban_map = ba_station_map or BA_STATION_WBAN
     out = df.copy()
     out["timestamp"] = pd.to_datetime(out["timestamp"])
-    start = out["timestamp"].min().strftime("%Y-%m-%d")
-    end = out["timestamp"].max().strftime("%Y-%m-%d")
+    as_utc = "timestamp_utc" in out.columns
+    key = "timestamp_utc" if as_utc else "timestamp"
+    if as_utc:
+        out[key] = pd.to_datetime(out[key], utc=True)
+    start = out[key].min().strftime("%Y-%m-%d")
+    end = out[key].max().strftime("%Y-%m-%d")
 
     try:
         client = NOAAClient(
@@ -428,20 +464,15 @@ def join_weather_to_load(
 
     bas = sorted(out["ba_id"].unique())
     temp_frames: list[pd.DataFrame] = []
+    join_keys = ["ba_id", key]
+    input_cols = list(dict.fromkeys([*join_keys, "timestamp"]))
     for i, ba in enumerate(bas, start=1):
         log_progress(logger, i, len(bas), f"weather join BA {ba}")
-        if client is None:
-            sub = out[out["ba_id"] == ba][["timestamp"]].copy()
-            sub["temp_f"] = _seasonal_temp_proxy(sub)
-            sub["ba_id"] = ba
-            temp_frames.append(sub)
-            continue
+        sub = out.loc[out["ba_id"] == ba, input_cols].drop_duplicates(subset=join_keys)
         wban = wban_map.get(str(ba))
-        if not wban:
-            sub = out[out["ba_id"] == ba][["timestamp"]].copy()
+        if client is None or not wban:
             sub["temp_f"] = _seasonal_temp_proxy(sub)
-            sub["ba_id"] = ba
-            temp_frames.append(sub)
+            temp_frames.append(sub[[*join_keys, "temp_f"]])
             continue
         try:
             ghcn = f"USW000{wban.zfill(5)}"
@@ -454,15 +485,11 @@ def join_weather_to_load(
                 end,
                 reporting_timezone=reporting_timezone,
                 lcd_timezone=LCD_TIMEZONE_BY_WBAN.get(wban, reporting_timezone),
+                as_utc=as_utc,
             )
             if wx.empty:
                 raise ValueError("empty NOAA response")
-            # Bulk EIA timestamps are naive local hour-ending minus one hour.
-            # The original UTC and repeated fall hour are absent from older
-            # parquet, so exact transition-hour matching requires a UTC rebuild.
-            sub = out[out["ba_id"] == ba][["timestamp", "ba_id"]].merge(
-                wx, on="timestamp", how="left"
-            )
+            sub["temp_f"] = sub[key].map(wx.set_index("timestamp")["temp_f"])
             sub["temp_f"] = sub["temp_f"].interpolate(limit=max_gap_hours)
             n_real = sub["temp_f"].notna().sum()
             logger.info(
@@ -472,21 +499,18 @@ def join_weather_to_load(
                 n_real,
                 len(sub),
             )
-            temp_frames.append(sub[["timestamp", "ba_id", "temp_f"]])
         except Exception as exc:
             if not allow_proxy_fallback:
                 raise
             logger.warning("NOAA join failed for %s (%s); seasonal proxy", ba, exc)
-            sub = out[out["ba_id"] == ba][["timestamp"]].copy()
             sub["temp_f"] = _seasonal_temp_proxy(sub)
-            sub["ba_id"] = ba
-            temp_frames.append(sub)
+        temp_frames.append(sub[[*join_keys, "temp_f"]])
         if request_delay_sec > 0:
             time.sleep(request_delay_sec)
 
     weather = pd.concat(temp_frames, ignore_index=True)
     merged = out.drop(columns=["temp_f"], errors="ignore").merge(
-        weather, on=["timestamp", "ba_id"], how="left"
+        weather, on=join_keys, how="left", validate="many_to_one"
     )
     merged["temp_f"] = merged.groupby("ba_id")["temp_f"].transform(
         lambda s: s.interpolate(limit=max_gap_hours)

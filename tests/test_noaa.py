@@ -1,10 +1,56 @@
 """Offline regressions for NOAA's source-specific clocks."""
 
+from pathlib import Path
 from types import SimpleNamespace
 
+import numpy as np
 import pandas as pd
+import pytest
+import requests
 
-from safegrid.data.noaa import NOAAClient, join_weather_to_load
+from safegrid.data.eia930_bulk import BA_COL, LOCAL_TIME_COL, _normalize_balance_chunk
+from safegrid.data.noaa import BA_REPORTING_TIMEZONE, NOAAClient, join_weather_to_load
+
+FIXTURES = Path(__file__).parent / "data"
+
+
+@pytest.mark.parametrize("ba", ["MISO", "AZPS", "ISNE", "SOCO", "PACE"])
+def test_real_dst_rows_join_on_the_metar_utc_instant(ba, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("NOAA_API_TOKEN", "test")
+    raw_load = pd.read_csv(FIXTURES / "eia930_2024_dst.csv").loc[lambda f: f[BA_COL] == ba]
+    raw_weather = pd.read_csv(FIXTURES / "lcd_2024_dst.csv").loc[lambda f: f["ba_id"] == ba]
+    load = _normalize_balance_chunk(raw_load)
+
+    utc_ending = load["timestamp_utc"] + pd.Timedelta(hours=1)
+    reported_local = pd.to_datetime(raw_load[LOCAL_TIME_COL], format="%m/%d/%Y %I:%M:%S %p")
+    localized_end = utc_ending.dt.tz_convert(BA_REPORTING_TIMEZONE[ba]).dt.tz_localize(None)
+    pd.testing.assert_series_equal(localized_end, reported_local, check_names=False)
+
+    token = raw_weather["REM"].str.extract(r"\b(\d{6})Z\b", expand=False)
+    metar_hour = pd.to_datetime(
+        raw_weather["DATE"].str[:7] + "-" + token.str[:2] + "T" + token.str[2:4] + ":00:00Z",
+        utc=True,
+    )
+    expected = pd.Series(
+        raw_weather["HourlyDryBulbTemperature"].to_numpy() * 9 / 5 + 32, index=metar_hour
+    )
+
+    def get(_session, url, *, timeout):
+        assert f"/LCD_{raw_weather['STATION'].iloc[0]}_2024.csv" in url
+        return SimpleNamespace(
+            raise_for_status=lambda: None, content=raw_weather.to_csv(index=False).encode()
+        )
+
+    monkeypatch.setattr(requests.Session, "get", get)
+    actual = join_weather_to_load(load, request_delay_sec=0, allow_proxy_fallback=False)
+    assert len(actual) == 8 and actual["timestamp_utc"].is_unique
+    assert set(actual["timestamp_utc"]) == set(metar_hour)
+    np.testing.assert_allclose(
+        actual["temp_f"], actual["timestamp_utc"].map(expected), rtol=0, atol=1e-9
+    )
+    if ba == "ISNE":
+        assert actual["timestamp"].duplicated().any()
 
 
 def test_lcd_weather_uses_ba_reporting_clock(tmp_path, monkeypatch):
