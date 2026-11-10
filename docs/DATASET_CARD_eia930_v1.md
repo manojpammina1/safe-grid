@@ -59,7 +59,7 @@ Hourly dry-bulb temperature (`temp_f`, °F) from **NCEI LCD v2** yearly CSVs
 | DUK | 13724 | USW00013724 |
 | SOCO | 13874 | USW00013874 |
 | AECI | 13985 | USW00013985 |
-| PACE | 24157 | USW00024157 |
+| PACE (existing Spokane anchor) | 24157 | USW00024157 |
 | PACW | 24233 | USW00024233 |
 | FPL | 12839 | USW00012839 |
 | FPC | 12842 | USW00012842 |
@@ -71,14 +71,21 @@ Hourly dry-bulb temperature (`temp_f`, °F) from **NCEI LCD v2** yearly CSVs
 
 **v1 limitation:** single station per BA (no 1–3 station distance weighting).
 
-**Verification (2026-06-04):** `eia930_featured.parquet` — 499,138 rows;
-`temp_f` 100% non-null for all 20 BAs; range −9.9–118.9 °F (consistent with LCD,
-not seasonal proxy).
+The archived featured parquet has 499,138 rows. The earlier builder filled
+unmapped BAs and missing weather with a seasonal proxy, so non-null temperature
+does not establish observational coverage. New builds reject synthetic weather,
+unmapped BAs, and any BA with over 2% unmatched weather hours.
+
+BPAT, CPLE, LGEE, NEVP, PSCO, and SRP have proposed station mappings controlled
+by `noaa_enable_proposed_stations`, which defaults to false. The verified
+Salt Lake City alternative for PACE is WBAN `24127` and GHCN `USW00024127`.
+The existing PACE mapping still uses Spokane. [NCEI station record](https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00024127/detail)
 
 ## Gap handling
 
 - Missing hours flagged in validation report when >1% of expected hours absent
-- Small weather gaps: linear interpolation after LCD join (see `noaa.py`)
+- NOAA observations join on the original EIA UTC hour when available. Short
+  weather gaps may carry forward the previous observation for at most three hours.
 
 ## Validation
 

@@ -211,13 +211,14 @@ def engineer_eia930_features(
     join_weather: bool = True,
     noaa_request_delay_sec: float = 1.0,
     noaa_chunk_months: bool = True,
-    noaa_allow_proxy: bool = True,
+    noaa_allow_proxy: bool = False,
+    noaa_enable_proposed_stations: bool = False,
 ) -> pd.DataFrame:
     """Feature pipeline for EIA-930 hourly load (locked feature set)."""
     out = df.copy()
     out["timestamp"] = pd.to_datetime(out["timestamp"])
 
-    if join_weather and "temp_f" not in out.columns:
+    if join_weather:
         from safegrid.data.noaa import join_weather_to_load
 
         with log_step(logger, "noaa_join"):
@@ -226,12 +227,8 @@ def engineer_eia930_features(
                 request_delay_sec=noaa_request_delay_sec,
                 chunk_months=noaa_chunk_months,
                 allow_proxy_fallback=noaa_allow_proxy,
+                enable_proposed_stations=noaa_enable_proposed_stations,
             )
-
-    if "temp_f" not in out.columns:
-        logger.warning("No weather column; using seasonal temperature proxy")
-        ts = out["timestamp"]
-        out["temp_f"] = 55 + 20 * np.sin(2 * np.pi * ts.dt.dayofyear / 365)
 
     out = engineer_features(out.drop(columns="timestamp_utc", errors="ignore"))
     return out
@@ -273,7 +270,8 @@ def build_eia930_featured(cfg: DictConfig, root: Path) -> Path:
             join_weather=bool(cfg.get("join_weather", True)),
             noaa_request_delay_sec=float(cfg.get("noaa_request_delay_sec", 1.0)),
             noaa_chunk_months=bool(cfg.get("noaa_chunk_months", True)),
-            noaa_allow_proxy=bool(cfg.get("noaa_allow_proxy", True)),
+            noaa_allow_proxy=bool(cfg.get("noaa_allow_proxy", False)),
+            noaa_enable_proposed_stations=bool(cfg.get("noaa_enable_proposed_stations", False)),
         )
 
     out_path = root / cfg.output_path

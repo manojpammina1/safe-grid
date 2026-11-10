@@ -14,6 +14,25 @@ from safegrid.data.noaa import BA_REPORTING_TIMEZONE, NOAAClient, join_weather_t
 FIXTURES = Path(__file__).parent / "data"
 
 
+def test_proposed_station_stays_disabled_and_proxy_is_rejected():
+    load = pd.DataFrame({"ba_id": ["BPAT"], "timestamp": [pd.Timestamp("2024-01-01")]})
+    with pytest.raises(ValueError, match="No active NOAA station.*BPAT"):
+        join_weather_to_load(load)
+    with pytest.raises(ValueError, match="Synthetic weather is prohibited"):
+        join_weather_to_load(load, allow_proxy_fallback=True)
+
+
+def test_weather_build_fails_on_low_coverage(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("NOAA_API_TOKEN", "test")
+    ts = pd.date_range("2024-01-01", periods=10, freq="h")
+    load = pd.DataFrame({"ba_id": "PJM", "timestamp": ts})
+    wx = pd.DataFrame({"timestamp": ts[1:], "temp_f": 30.0})
+    monkeypatch.setattr(NOAAClient, "fetch_hourly_temp_f", lambda *args, **kwargs: wx)
+    with pytest.raises(ValueError, match="PJM.*10.00% missing weather"):
+        join_weather_to_load(load, request_delay_sec=0)
+
+
 @pytest.mark.parametrize("ba", ["MISO", "AZPS", "ISNE", "SOCO", "PACE"])
 def test_real_dst_rows_join_on_the_metar_utc_instant(ba, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)

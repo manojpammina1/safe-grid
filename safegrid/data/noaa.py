@@ -56,6 +56,16 @@ BA_STATION_WBAN: dict[str, str] = {
     "SC": "13721",  # Columbia SC
 }
 
+# Proposed in Final Plan v4 §5.1. These mappings require author approval.
+PROPOSED_BA_STATION_WBAN = {
+    "BPAT": "24229",
+    "CPLE": "13722",
+    "LGEE": "93821",
+    "NEVP": "23169",
+    "PSCO": "03017",
+    "SRP": "23183",
+}
+
 # EIA reporting clocks, checked against local and UTC timestamps in the 2024
 # EIA-930 BALANCE archive. MISO reports fixed Eastern Standard Time.
 BA_REPORTING_TIMEZONE = {
@@ -79,13 +89,19 @@ BA_REPORTING_TIMEZONE = {
     "BANC": "America/Los_Angeles",
     "PSEI": "America/Los_Angeles",
     "SC": "America/New_York",
+    "BPAT": "America/Los_Angeles",
+    "CPLE": "America/New_York",
+    "LGEE": "Etc/GMT+5",
+    "NEVP": "America/Los_Angeles",
+    "PSCO": "America/Denver",
+    "SRP": "America/Phoenix",
 }
 
 # LCDv2's PDF form uses standard time. The station-year CSV DATE field can
 # follow DST, as verified against the UTC METAR remarks around both 2024
 # transitions. The Phoenix CSV even follows Pacific offsets.
 LCD_TIMEZONE_BY_WBAN = {
-    BA_STATION_WBAN[ba]: zone for ba, zone in BA_REPORTING_TIMEZONE.items()
+    wban: BA_REPORTING_TIMEZONE[ba] for ba, wban in BA_STATION_WBAN.items()
 }
 LCD_TIMEZONE_BY_WBAN.update({
     "94846": "America/Chicago",      # Chicago for MISO
@@ -425,96 +441,73 @@ class NOAAClient:
         return result
 
 
-def _seasonal_temp_proxy(df: pd.DataFrame) -> pd.Series:
-    ts = pd.to_datetime(df["timestamp"])
-    base = 55 + 20 * np.sin(2 * np.pi * ts.dt.dayofyear / 365)
-    return base + 5 * np.sin(2 * np.pi * ts.dt.hour / 24)
-
-
 def join_weather_to_load(
     df: pd.DataFrame,
     ba_station_map: dict[str, str] | None = None,
     max_gap_hours: int = 3,
     request_delay_sec: float = 1.0,
     chunk_months: bool = True,
-    allow_proxy_fallback: bool = True,
+    allow_proxy_fallback: bool = False,
+    *,
+    enable_proposed_stations: bool = False,
 ) -> pd.DataFrame:
-    """Prefer the original EIA UTC instants when present in the bulk data."""
-    load_dotenv()
-    wban_map = ba_station_map or BA_STATION_WBAN
+    """Join observed weather and reject inadequate coverage or proxy requests."""
+    if allow_proxy_fallback:
+        raise ValueError("Synthetic weather is prohibited for EIA-930 builds")
+    if not 0 <= max_gap_hours <= 3:
+        raise ValueError("Weather gaps may only be forward filled for up to three hours")
+    wban_map = dict(BA_STATION_WBAN if ba_station_map is None else ba_station_map)
+    if enable_proposed_stations:
+        wban_map.update(PROPOSED_BA_STATION_WBAN)
+    bas = sorted(df["ba_id"].unique())
+    unmapped = [ba for ba in bas if ba not in wban_map or ba not in BA_REPORTING_TIMEZONE]
+    if unmapped:
+        raise ValueError(f"No active NOAA station or EIA reporting clock for {', '.join(unmapped)}")
     out = df.copy()
     out["timestamp"] = pd.to_datetime(out["timestamp"])
     as_utc = "timestamp_utc" in out.columns
     key = "timestamp_utc" if as_utc else "timestamp"
+    if enable_proposed_stations and not as_utc:
+        raise ValueError("Proposed NOAA stations require original EIA UTC timestamps")
     if as_utc:
         out[key] = pd.to_datetime(out[key], utc=True)
     start = out[key].min().strftime("%Y-%m-%d")
     end = out[key].max().strftime("%Y-%m-%d")
 
-    try:
-        client = NOAAClient(
-            request_delay_sec=min(request_delay_sec, 0.5),
-            chunk_months=chunk_months,
-        )
-    except EnvironmentError as exc:
-        if not allow_proxy_fallback:
-            raise
-        logger.warning("%s — using seasonal proxy for all BAs", exc)
-        client = None
-
-    bas = sorted(out["ba_id"].unique())
+    client = NOAAClient(
+        request_delay_sec=min(request_delay_sec, 0.5),
+        chunk_months=chunk_months,
+    )
     temp_frames: list[pd.DataFrame] = []
     join_keys = ["ba_id", key]
-    input_cols = list(dict.fromkeys([*join_keys, "timestamp"]))
     for i, ba in enumerate(bas, start=1):
         log_progress(logger, i, len(bas), f"weather join BA {ba}")
-        sub = out.loc[out["ba_id"] == ba, input_cols].drop_duplicates(subset=join_keys)
-        wban = wban_map.get(str(ba))
-        if client is None or not wban:
-            sub["temp_f"] = _seasonal_temp_proxy(sub)
-            temp_frames.append(sub[[*join_keys, "temp_f"]])
-            continue
-        try:
-            ghcn = f"USW000{wban.zfill(5)}"
-            reporting_timezone = BA_REPORTING_TIMEZONE.get(str(ba))
-            if reporting_timezone is None:
-                raise ValueError(f"No EIA reporting timezone for BA {ba}")
-            wx = client.fetch_hourly_temp_f(
-                ghcn,
-                start,
-                end,
-                reporting_timezone=reporting_timezone,
-                lcd_timezone=LCD_TIMEZONE_BY_WBAN.get(wban, reporting_timezone),
-                as_utc=as_utc,
-            )
-            if wx.empty:
-                raise ValueError("empty NOAA response")
-            sub["temp_f"] = sub[key].map(wx.set_index("timestamp")["temp_f"])
-            sub["temp_f"] = sub["temp_f"].interpolate(limit=max_gap_hours)
-            n_real = sub["temp_f"].notna().sum()
-            logger.info(
-                "NOAA %s: GHCN %s, %s/%s hours matched",
-                ba,
-                ghcn,
-                n_real,
-                len(sub),
-            )
-        except Exception as exc:
-            if not allow_proxy_fallback:
-                raise
-            logger.warning("NOAA join failed for %s (%s); seasonal proxy", ba, exc)
-            sub["temp_f"] = _seasonal_temp_proxy(sub)
-        temp_frames.append(sub[[*join_keys, "temp_f"]])
+        sub = out.loc[out["ba_id"] == ba, join_keys].drop_duplicates().sort_values(key)
+        wban = wban_map[ba]
+        ghcn = f"USW000{wban.zfill(5)}"
+        reporting_timezone = BA_REPORTING_TIMEZONE[ba]
+        wx = client.fetch_hourly_temp_f(
+            ghcn,
+            start,
+            end,
+            reporting_timezone=reporting_timezone,
+            lcd_timezone=LCD_TIMEZONE_BY_WBAN.get(wban, reporting_timezone),
+            as_utc=as_utc,
+        )
+        observed = sub[key].map(wx.set_index("timestamp")["temp_f"])
+        missing_fraction = observed.isna().mean()
+        if missing_fraction > 0.02:
+            raise ValueError(f"NOAA {ba} ({ghcn}) has {missing_fraction:.2%} missing weather (>2%)")
+        last_observation = sub[key].where(observed.notna()).ffill()
+        sub["temp_f"] = observed.ffill().where(
+            sub[key] - last_observation <= pd.Timedelta(hours=max_gap_hours)
+        )
+        logger.info("NOAA %s (%s): %s/%s observed hours", ba, ghcn, observed.count(), len(sub))
+        temp_frames.append(sub)
         if request_delay_sec > 0:
             time.sleep(request_delay_sec)
 
     weather = pd.concat(temp_frames, ignore_index=True)
-    merged = out.drop(columns=["temp_f"], errors="ignore").merge(
+    return out.drop(columns=["temp_f"], errors="ignore").merge(
         weather, on=join_keys, how="left", validate="many_to_one"
     )
-    merged["temp_f"] = merged.groupby("ba_id")["temp_f"].transform(
-        lambda s: s.interpolate(limit=max_gap_hours)
-    )
-    if allow_proxy_fallback:
-        merged["temp_f"] = merged["temp_f"].fillna(_seasonal_temp_proxy(merged))
-    return merged

@@ -12,7 +12,8 @@ meta_path: data/processed/eia930_featured_meta.json
 join_weather: true
 noaa_request_delay_sec: 1.0
 noaa_chunk_months: true
-noaa_allow_proxy: true
+noaa_allow_proxy: false
+noaa_enable_proposed_stations: false
 
 # Used only if v1 parquet must be built first
 source: bulk_csv
