@@ -26,6 +26,8 @@ Extra or missing timestamps, wrong origins and duplicate keys are rejected.
 The evaluator takes labels and normalization from the release, ignoring any
 supplied prediction labels. It reports per-BA nMAE, MAE, training-scaled seasonal
 MASE, daily-peak MAE and peak timing error. It averages seed metrics within BA,
+and peak metrics use the selected index's eligible hours rather than filling
+excluded hours of an incomplete day. The evaluator
 then reports BA medians. It does not ensemble seed predictions. Cold-start paired
 error ratios are formed per onboarding date after averaging seed metrics, then
 averaged within BA. These ratios cannot be replaced by ratios of aggregated

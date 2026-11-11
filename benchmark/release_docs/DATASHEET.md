@@ -79,6 +79,9 @@ supervised target observations. Donors exclude the target BA and train only on
 preceding history. Scores average seed metrics; they do not ensemble seeds.
 Paired ratios are formed per BA/onboarding after seed averaging, then averaged
 across onboarding dates within BA, followed by BA medians and bootstrap intervals.
+Peak metrics use the eligible hours in the selected index. Days with excluded
+hours do not constitute complete-day peak evaluation; use the supplied coverage
+and quality indexes when interpreting these measures.
 
 Missing/nonpositive demand is not fabricated. BA exclusion is fixed at more than
 5% missing target hours in any split. Coverage tables report this separately from
