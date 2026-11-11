@@ -95,3 +95,23 @@ def test_complete_benchmark_export_cannot_open_sealed_h2(tmp_path, monkeypatch):
     with pytest.raises(PermissionError, match="H1 is complete"):
         export_benchmark.Release(tmp_path / "release", False)
     assert not (tmp_path / "release").exists()
+
+
+def test_archive_is_portable_and_rejects_modified_release_before_writing(tmp_path):
+    from zipfile import ZipFile
+
+    from safegrid.benchmark.archive import package_candidate
+
+    root = tmp_path / "candidate"
+    write_json(root / "protocol.json", {"units": "MW"})
+    checksum_manifest(root)
+    a = package_candidate(root, tmp_path / "a.zip")
+    b = package_candidate(root, tmp_path / "b.zip")
+    assert a["archive_sha256"] == b["archive_sha256"]
+    with ZipFile(tmp_path / "a.zip") as archive:
+        assert archive.namelist() == ["CHECKSUMS.sha256", "protocol.json"]
+        assert archive.testzip() is None
+    (root / "protocol.json").write_text("altered")
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        package_candidate(root, tmp_path / "bad.zip")
+    assert not (tmp_path / "bad.zip").exists()
