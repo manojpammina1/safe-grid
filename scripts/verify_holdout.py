@@ -22,9 +22,24 @@ from scripts.run_leakage_audit import ROOT
 def verify_prediction_frame(prediction, expected, means, stored):
     keys = ["ba_id", "target_utc", "origin_utc"]
     actual = prediction.reset_index(drop=True)
-    truth = expected.rename(
-        columns={"timestamp": "target_utc", "forecast_origin_utc": "origin_utc"}
-    ).reset_index(drop=True)
+    if "origin_utc" in expected and not expected.origin_utc.equals(expected.forecast_origin_utc):
+        raise ValueError("Weather and task forecast-origin timestamps disagree")
+    # HRRR joins retain origin_utc as well as the task's forecast_origin_utc.
+    # Project named source fields before renaming, avoiding a duplicate origin key.
+    truth = (
+        expected[
+            [
+                "ba_id",
+                "timestamp",
+                "forecast_origin_utc",
+                "demand",
+                "demand_lag_168",
+                "demand_forecast",
+            ]
+        ]
+        .rename(columns={"timestamp": "target_utc", "forecast_origin_utc": "origin_utc"})
+        .reset_index(drop=True)
+    )
     if actual.duplicated(["ba_id", "target_utc"]).any():
         raise ValueError("Duplicate prediction keys")
     pd.testing.assert_frame_equal(actual[keys], truth[keys])

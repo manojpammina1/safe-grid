@@ -49,3 +49,39 @@ def test_prediction_verification_detects_coverage_truth_origin_and_metric_change
         verify_prediction_frame(pd.concat([prediction, prediction]), expected, {"A": 10.0}, stored)
     with pytest.raises(ValueError, match="Stored metric"):
         verify_prediction_frame(prediction, expected, {"A": 100.0}, stored)
+
+
+def test_verifier_handles_joined_origin_alias_and_rejects_disagreement():
+    instant = pd.to_datetime(["2025-01-01T00:00Z"])
+    source = pd.DataFrame(
+        {
+            "ba_id": ["A"],
+            "timestamp": instant,
+            "forecast_origin_utc": instant,
+            "origin_utc": instant,
+            "demand": [10.0],
+            "demand_lag_168": [9.0],
+            "demand_forecast": [11.0],
+        }
+    )
+    prediction = pd.DataFrame(
+        {
+            "ba_id": ["A"],
+            "target_utc": instant,
+            "origin_utc": instant,
+            "y": [10.0],
+            "yhat": [12.0],
+            "seasonal_naive": [9.0],
+            "eia_df": [11.0],
+        }
+    )
+    metric = {"A": {"mae": 2.0, "nmae": 0.2}}
+    verify_prediction_frame(prediction, source, {"A": 10.0}, metric)
+    changed = source.copy()
+    changed["origin_utc"] += pd.Timedelta(hours=1)
+    with pytest.raises(ValueError, match="forecast-origin timestamps disagree"):
+        verify_prediction_frame(prediction, changed, {"A": 10.0}, metric)
+    changed = prediction.copy()
+    changed["y"] = 999
+    with pytest.raises(AssertionError):
+        verify_prediction_frame(changed, source, {"A": 10.0}, metric)
