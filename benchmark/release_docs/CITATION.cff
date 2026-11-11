@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: 'PRIVATE DRAFT: final author list and benchmark DOI are UNKNOWN; do not cite as a published deposit.'
+title: 'SAFE-GRID-DA20: operator-scale input-timing and cold-start evaluation (working name)'
+type: dataset
+version: draft-1
+abstract: >-
+  Private author-review candidate. Final author names/order/affiliations,
+  release date, DOI and repository-owner distribution consent are pending.
+  The DOI 10.5281/zenodo.23856424 identifies the input archive, not this dataset.
