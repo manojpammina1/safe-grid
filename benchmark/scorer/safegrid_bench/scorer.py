@@ -9,6 +9,13 @@ import numpy as np
 import pandas as pd
 import yaml
 
+RATIO_TIE_TOLERANCE = 1e-12
+
+
+def error_harm_share(ratios, threshold):
+    """Do not classify CSV round-trip noise at a comparison threshold as harm."""
+    return float((ratios > threshold + RATIO_TIE_TOLERANCE).mean())
+
 
 def utc_column(values, name):
     if isinstance(values.dtype, pd.DatetimeTZDtype):
@@ -144,6 +151,7 @@ class Benchmark:
             "seeds": int(rows.seed.nunique()),
             "n_bas": len(per_ba),
             "aggregation": "mean metric across seeds within BA, then BA median",
+            "numerical_ratio_tie_tolerance": RATIO_TIE_TOLERANCE,
         }
         for metric in metrics:
             if metric != "n":
@@ -161,8 +169,8 @@ class Benchmark:
             if ratio.isna().any():
                 raise ValueError("Local-LightGBM baseline coverage mismatch")
             summary.update(
-                harm_share_vs_local_lgbm=float((ratio > 1).mean()),
-                harm_share_gt2pct_vs_local_lgbm=float((ratio > 1.02).mean()),
+                harm_share_vs_local_lgbm=error_harm_share(ratio, 1),
+                harm_share_gt2pct_vs_local_lgbm=error_harm_share(ratio, 1.02),
             )
         return detailed, per_ba, summary
 
@@ -241,9 +249,9 @@ class Benchmark:
                     summary[f"median_{metric}"] = float(valid.median()) if len(valid) else None
             if reference:
                 summary.update(
-                    harm_share_vs_local_lgbm=float((group.error_ratio_vs_local_lgbm > 1).mean()),
-                    harm_share_gt2pct_vs_local_lgbm=float(
-                        (group.error_ratio_vs_local_lgbm > 1.02).mean()
+                    harm_share_vs_local_lgbm=error_harm_share(group.error_ratio_vs_local_lgbm, 1),
+                    harm_share_gt2pct_vs_local_lgbm=error_harm_share(
+                        group.error_ratio_vs_local_lgbm, 1.02
                     ),
                 )
             summaries.append(summary)
@@ -251,6 +259,7 @@ class Benchmark:
             "task": "cold_start",
             "split": split,
             "seeds": int(rows.seed.nunique()),
+            "numerical_ratio_tie_tolerance": RATIO_TIE_TOLERANCE,
             "aggregation": (
                 "Mean seed metrics within BA/date; paired error ratios before averaging dates; "
                 "BA medians within k"

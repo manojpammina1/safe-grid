@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "safegrid-bench"
-version = "0.1.0"
+version = "0.1.1"
 description = "Standalone evaluator for the SAFE-GRID research benchmark"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26,<2.4", "pandas>=2.1,<2.4", "pyarrow>=14,<19", "PyYAML>=6", "scipy>=1.11"]

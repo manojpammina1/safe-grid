@@ -66,6 +66,19 @@ def test_standalone_scorer_known_metrics_and_untrusted_supplied_labels(tmp_path)
     assert summary["harm_share_vs_local_lgbm"] == 1.0
 
 
+def test_rescored_baseline_does_not_harm_itself_through_csv_roundoff(tmp_path):
+    benchmark, truth, _ = toy_release(tmp_path)
+    pd.DataFrame({"ba_id": ["A"], "nmae": [np.nextafter(0.1, 0)]}).to_csv(
+        tmp_path / "reference.csv", index=False
+    )
+    predictions = truth.drop(columns="demand_mw").assign(yhat=[11.0, 21.0])
+    _, _, summary = benchmark.full_history(predictions, "toy")
+    assert summary["harm_share_vs_local_lgbm"] == 0
+    from benchmark.scorer.safegrid_bench.scorer import error_harm_share
+
+    assert error_harm_share(pd.Series([1 + 2e-11, 1 + 5e-13]), 1) == 0.5
+
+
 def test_standalone_scorer_averages_seed_metrics_without_ensembling(tmp_path):
     benchmark, truth, _ = toy_release(tmp_path)
     a = truth.drop(columns="demand_mw").assign(yhat=[0.0, 30.0], seed=0)

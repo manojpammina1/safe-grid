@@ -32,7 +32,10 @@ averaged within BA. These ratios cannot be replaced by ratios of aggregated
 means or by reciprocals of averaged gain ratios.
 
 Harm shares compare to the specified local LightGBM baseline, with both any-error
-and greater-than-2% definitions labeled. Undefined MASE is reported as missing
+and greater-than-2% definitions labeled. Ratios within 1e-12 of a threshold
+are numerical ties, so CSV round-trip noise cannot make the baseline harm itself.
+This does not change the frozen research hypothesis definitions or model scores.
+Undefined MASE is reported as missing
 when training seasonal error is zero. The main leakage quality screen is optional
 and is a diagnostic evaluation filter, never a model-selection operation.
 
