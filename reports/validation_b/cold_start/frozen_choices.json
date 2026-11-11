@@ -1,0 +1,100 @@
+{
+  "local_best": "local_lgbm",
+  "choices_by_k": {
+    "30": {
+      "best_personalized": "fed_prox_ft",
+      "best_federated": "avg_local_fed"
+    },
+    "90": {
+      "best_personalized": "fed_prox_ft",
+      "best_federated": "avg_local_fed"
+    },
+    "365": {
+      "best_personalized": "ditto_join",
+      "best_federated": "avg_local_fed"
+    }
+  },
+  "hypotheses_descriptive": [
+    {
+      "hypothesis": "H1",
+      "p_raw_descriptive": 0.9999990463256836,
+      "local_best": "local_lgbm",
+      "median": 1.061374033684236,
+      "ci_lower": 1.0480185146782395,
+      "ci_upper": 1.090368731277381,
+      "n_bas": 20,
+      "resamples": 10000,
+      "seed": 2026,
+      "harm_share": 0.95,
+      "harm_share_gt2pct": 0.95,
+      "p_holm_descriptive": 0.9999990463256836,
+      "family_size": 4,
+      "note": "Validation selection data; descriptive only, no confirmatory inference"
+    },
+    {
+      "hypothesis": "H2@30",
+      "p_raw_descriptive": 0.0004253387451171875,
+      "p_holm_descriptive": 0.00170135498046875,
+      "family_size": 4,
+      "note": "Validation selection data; descriptive only, no confirmatory inference"
+    },
+    {
+      "hypothesis": "H2@90",
+      "p_raw_descriptive": 0.3371114730834961,
+      "p_holm_descriptive": 0.6742229461669922,
+      "family_size": 4,
+      "note": "Validation selection data; descriptive only, no confirmatory inference"
+    },
+    {
+      "hypothesis": "H3",
+      "p_raw_descriptive": 0.1471261978149414,
+      "p_holm_descriptive": 0.4413785934448242,
+      "family_size": 4,
+      "note": "Validation selection data; descriptive only, no confirmatory inference"
+    }
+  ],
+  "original_v4_secondary": [
+    {
+      "k": 30,
+      "quantity": "fed_ft/local_lgbm",
+      "median": 1.0327053752371302,
+      "ci_lower": 0.9069583489579103,
+      "ci_upper": 1.2297764660137762,
+      "n_bas": 20,
+      "resamples": 10000,
+      "seed": 2026,
+      "any_error_harmed_BAs": 11,
+      "v4_diagnostic_pass": false,
+      "note": "Original fixed-arm v4 criterion; descriptive secondary after latest CS.4 amendment"
+    },
+    {
+      "k": 90,
+      "quantity": "fed_ft/local_lgbm",
+      "median": 1.246084812748994,
+      "ci_lower": 1.1531453318005078,
+      "ci_upper": 1.5664031836105174,
+      "n_bas": 20,
+      "resamples": 10000,
+      "seed": 2026,
+      "any_error_harmed_BAs": 17,
+      "v4_diagnostic_pass": false,
+      "note": "Original fixed-arm v4 criterion; descriptive secondary after latest CS.4 amendment"
+    }
+  ],
+  "fc_pooled_over_k": {
+    "median": 1.0199040545215938,
+    "ci_lower": 0.9927373201964513,
+    "ci_upper": 1.0737880216681157,
+    "n_bas": 20,
+    "resamples": 10000,
+    "seed": 2026
+  },
+  "h3_aggregation": "mean within BA across k, then paired BA inference",
+  "ratio_aggregation": "Mean nMAE over seeds within BA/k/onboarding/arm; form paired ratios at each onboarding; mean ratios within BA across onboarding dates; median and bootstrap across BAs",
+  "selected_arm_fit_and_inference_seconds": 71117.16064680033,
+  "all_unique_adaptation_variant_seconds_including_selection": 71968.29591420027,
+  "all_unique_donor_fit_seconds_including_selection": 51651.26267099996,
+  "gate_unique_donor_fit_seconds": 5816.711963400008,
+  "gate_adaptation_fit_inference_seconds": 7.065572099985729,
+  "compute_accounting": "Sum of measured task seconds, not elapsed wall time; cached fits counted once. Selected-arm times are a subset of the all-variant times; do not add them twice. Model payload bytes are computed, not metered network transfers."
+}

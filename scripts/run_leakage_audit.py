@@ -15,6 +15,7 @@ import pandas as pd
 from omegaconf import OmegaConf
 
 from safegrid.config.forecast_task import load_feature_tier
+from safegrid.config.leakage_protocol import ARMS, CELLS
 from safegrid.data.holdout import read_development, require_holdout_authorization
 from safegrid.data.leakage import load_leakage_frames
 from safegrid.data.noaa import BA_REPORTING_TIMEZONE
@@ -24,16 +25,6 @@ from safegrid.federated.validation import NeuralBudget
 from safegrid.training.resources import cpu_workers
 
 ROOT = Path(__file__).resolve().parents[1]
-ARMS = ("local_lgbm", "pooled_lgbm", "local", "centralized", "fedavg", "ditto")
-CELLS = (
-    "dfin_wobs",
-    "dfin_wfcst",
-    "dfin_wnone",
-    "dfout_wobs",
-    "dfout_wfcst",
-    "dfout_wnone",
-    "legacy_rowshift",
-)
 
 
 def budget_from_config() -> NeuralBudget:
@@ -280,7 +271,7 @@ def run(args: argparse.Namespace) -> None:
                     json.dumps({**future.result(), "completed": completed, "total": len(jobs)}),
                     flush=True,
                 )
-    for arm in ("seasonal_naive", "eia_df"):
+    for arm in args.comparators:
         for cell in cells:
             print(json.dumps(run_job((cell, arm, 0, False, str(base)))), flush=True)
 
@@ -290,6 +281,12 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--split", choices=["val", "h1", "h2"], default="val")
     result.add_argument("--cells", nargs="+", choices=CELLS, default=list(CELLS))
     result.add_argument("--arms", nargs="+", choices=ARMS, default=list(ARMS))
+    result.add_argument(
+        "--comparators",
+        nargs="+",
+        choices=["seasonal_naive", "eia_df"],
+        default=["seasonal_naive", "eia_df"],
+    )
     result.add_argument("--seeds", type=int, default=5)
     result.add_argument("--workers", type=int, default=cpu_workers())
     result.add_argument("--prepare-only", action="store_true")

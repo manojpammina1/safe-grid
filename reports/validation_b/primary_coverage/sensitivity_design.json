@@ -1,0 +1,77 @@
+{
+  "rationale": "Common seven-cell mask removes 25.617% of SRP training rows and 6.264% of FPL training rows. Test primary eligibility without late-forecast or observed-weather missingness conditions. Main choices are unchanged.",
+  "selection": "original per-arm primary hyperparameters fixed; validation early stopping within the same budget on the expanded eligible validation cohort",
+  "comparators": [
+    "seasonal_naive"
+  ],
+  "eia_comparator_omitted": "EIA forecast may be missing on some otherwise deployable primary rows; do not drop these rows",
+  "settings": [
+    {
+      "selected": {
+        "leaves": 31
+      },
+      "candidates": [],
+      "selection_seed": 0,
+      "split": "val",
+      "policy": "Fixed from the main seven-cell primary run; no additional hyperparameter grid search",
+      "source": "outputs/leakage/dfout_wfcst/local_lgbm/selected_settings.json",
+      "source_sha256": "076a677d45dde0d09ccddb976866caf4e0e25da8ca8472a31304c64dc3ab96e2"
+    },
+    {
+      "selected": {
+        "leaves": 63
+      },
+      "candidates": [],
+      "selection_seed": 0,
+      "split": "val",
+      "policy": "Fixed from the main seven-cell primary run; no additional hyperparameter grid search",
+      "source": "outputs/leakage/dfout_wfcst/pooled_lgbm/selected_settings.json",
+      "source_sha256": "dc8dc09c662df80dd7ad0400cd554bfa549d407c555a052805af6b61dda74a32"
+    },
+    {
+      "selected": {
+        "lr": 0.01
+      },
+      "candidates": [],
+      "selection_seed": 0,
+      "split": "val",
+      "policy": "Fixed from the main seven-cell primary run; no additional hyperparameter grid search",
+      "source": "outputs/leakage/dfout_wfcst/local/selected_settings.json",
+      "source_sha256": "d5b802c61d82850a827a14c309153348145cdc95dcd4d2f78942e0fc1d088698"
+    },
+    {
+      "selected": {
+        "lr": 0.005
+      },
+      "candidates": [],
+      "selection_seed": 0,
+      "split": "val",
+      "policy": "Fixed from the main seven-cell primary run; no additional hyperparameter grid search",
+      "source": "outputs/leakage/dfout_wfcst/centralized/selected_settings.json",
+      "source_sha256": "996b8ada40e9a8ed831ee6b956d986eec572736fa17ec8939f6931e7268308c2"
+    },
+    {
+      "selected": {
+        "lr": 0.01
+      },
+      "candidates": [],
+      "selection_seed": 0,
+      "split": "val",
+      "policy": "Fixed from the main seven-cell primary run; no additional hyperparameter grid search",
+      "source": "outputs/leakage/dfout_wfcst/fedavg/selected_settings.json",
+      "source_sha256": "7efc78c1903b0e8d5a94bc9a801451558e1f7938ae14aec3007c61d8bfa55081"
+    },
+    {
+      "selected": {
+        "lr": 0.01,
+        "ditto_lambda": 0.01
+      },
+      "candidates": [],
+      "selection_seed": 0,
+      "split": "val",
+      "policy": "Fixed from the main seven-cell primary run; no additional hyperparameter grid search",
+      "source": "outputs/leakage/dfout_wfcst/ditto/selected_settings.json",
+      "source_sha256": "8394da9f35231b36e2ccd11612aabf734ddcbd8099b5c8c3e88f59c8179de415"
+    }
+  ]
+}

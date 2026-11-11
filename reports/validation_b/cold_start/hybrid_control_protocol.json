@@ -1,0 +1,13 @@
+{
+  "scope": "Exploratory validation-only addition before preregistration; no primary choices or hypotheses changed",
+  "reason": "The only positive cold-start screen uses local+federated averaging. Compare to an equally weighted local+pooled control before attributing benefit to federation.",
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "new_model_fits": 0,
+  "rows": 720,
+  "source": "Existing selected local_lgbm, pool_ft and avg_local_fed predictions, whose hashes are in the validation-verification receipt",
+  "aggregation": "mean MAE across seeds per BA/k/date, form paired error ratios, mean dates within BA, median/10000-resample CI across BAs",
+  "inference": "Descriptive only, no p value or new pass/fail criterion; not added to best-federated selection"
+}

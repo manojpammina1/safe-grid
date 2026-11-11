@@ -26,6 +26,11 @@ predicted maxima within each local day.
 
 ## Fitting and selection
 
+"Zero-shot" here means no model-weight updates. It still uses the target's
+label-derived feature/residual normalization from its available k-day fitting
+history; it is not a zero-target-observation experiment. Shared preprocessing
+and normalization costs are outside the per-variant fit/inference timers.
+
 Donor pooled and FedAvg models reuse the learning rates and fixed selected
 epoch/round counts of the primary full-history validation cell. This applies
 the selection rule without early stopping on the future target evaluation window.
@@ -52,6 +57,9 @@ Communication reports donor pretraining, incremental target onboarding and
 continuing-donor traffic separately. Pooled raw-array bytes are not serialized
 network traffic. Time totals sum measured task durations under parallel execution;
 they are not isolated latency or total elapsed wall time.
+Model traffic is computed payload accounting, not a metered network experiment.
+Hybrid timing separately reports its measured averaging arithmetic and the two
+required component adaptation times; inclusive comparisons must include both.
 
 Local-best switches to local MLP only for a greater-than-2% validation median
 improvement. Best federated and personalized arms are selected globally per k,
@@ -78,6 +86,13 @@ only the active feature tier and scoring fields. Donor pretraining can run ahead
 of target-adaptation selection with `--pretrain-only`; its cache keys are identical.
 For example, `--pretrain-only --seed-start 1 --seeds 2` prepares seeds 1 and 2
 while the disjoint seed-0 adaptation sweep runs.
+
+The final validation phase used 24 workers after measuring approximately
+1.5 GiB private memory per optimized worker. Start the process with
+`OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, and `OPENBLAS_NUM_THREADS=1` so
+numerical-library pools do not multiply across workers. Torch and LightGBM
+also use one thread per fit. The setting affects execution throughput, not
+model selection or the number of training passes.
 
 An initial concurrent batch exhausted Windows commit memory. Completed fits were
 retained; 13 unfinished non-Ditto seed jobs and one incomplete Ditto tuning grid

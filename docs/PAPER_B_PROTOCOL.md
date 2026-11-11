@@ -11,6 +11,9 @@ local reporting dates. Calendar features and split membership use that BA's
 reporting clock. A local DST day can contain 23 or 25 hourly intervals.
 
 The forecast origin is local midnight at the start of the target day.
+Demand availability is modeled with the documented publication lag. Historical
+as-of demand vintages are not reconstructed from this retrospective archive;
+the protocol therefore does not establish an exact real-time ingestion guarantee.
 Demand lags use exact UTC offsets and must be published by the origin.
 The default publication delay is one hour after the source interval ends.
 Missing or unavailable lag 24 and 48 inputs use the observed 168-hour
@@ -29,9 +32,12 @@ read. H1 needs a preregistration file and a freeze JSON with
 `approved: true` and its `prereg_sha256`. H2 also needs an H1 receipt
 with `split: H1`, `status: complete`, and the same hash.
 
-The default tier is T0. T-oracle builds request observed weather and use
-the strict weather checks. The six proposed station mappings require
-author approval before the flag can be enabled.
+The base v5 gate uses T0. The novelty study's primary cell is
+`dfout_wfcst`, with HRRR forecast weather; DF-in and observed-weather
+cells are availability-oracle diagnostics. All eight station changes
+were approved by the author, and publication configurations enable the
+six added mappings plus the corrected PACE and DUK stations. Weather
+builds reject proxies and enforce the strict coverage checks.
 
 The validation gate fixes seed 0 and a maximum of 30 epochs per BA for
 all neural arms. Ditto spends two epochs on the global copy and one on

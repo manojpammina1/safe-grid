@@ -1,0 +1,68 @@
+{
+  "source": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20240401/conus/hrrr.t12z.wrfsfcf18.grib2",
+  "random_seed": 2026,
+  "full_bytes": 152613293,
+  "full_sha256": "7752e9bc1faf87ece64e7798cc60cc30e1f5702bdda7bc6e5a8aa164ffd776a9",
+  "spot_checks": [
+    {
+      "ba_id": "AZPS",
+      "full_decode_f": 50.99870117187504,
+      "range_decode_f": 50.99870117187504,
+      "absolute_difference_f": 0.0
+    },
+    {
+      "ba_id": "TVA",
+      "full_decode_f": 69.33620117187505,
+      "range_decode_f": 69.33620117187505,
+      "absolute_difference_f": 0.0
+    },
+    {
+      "ba_id": "CISO",
+      "full_decode_f": 55.27370117187504,
+      "range_decode_f": 55.27370117187504,
+      "absolute_difference_f": 0.0
+    },
+    {
+      "ba_id": "ISNE",
+      "full_decode_f": 40.198701171875044,
+      "range_decode_f": 40.198701171875044,
+      "absolute_difference_f": 0.0
+    },
+    {
+      "ba_id": "LGEE",
+      "full_decode_f": 68.09870117187504,
+      "range_decode_f": 68.09870117187504,
+      "absolute_difference_f": 0.0
+    },
+    {
+      "ba_id": "ERCO",
+      "full_decode_f": 72.93620117187504,
+      "range_decode_f": 72.93620117187504,
+      "absolute_difference_f": 0.0
+    },
+    {
+      "ba_id": "BPAT",
+      "full_decode_f": 52.011201171875044,
+      "range_decode_f": 52.011201171875044,
+      "absolute_difference_f": 0.0
+    },
+    {
+      "ba_id": "FPL",
+      "full_decode_f": 67.53620117187504,
+      "range_decode_f": 67.53620117187504,
+      "absolute_difference_f": 0.0
+    },
+    {
+      "ba_id": "FPC",
+      "full_decode_f": 66.29870117187504,
+      "range_decode_f": 66.29870117187504,
+      "absolute_difference_f": 0.0
+    },
+    {
+      "ba_id": "NYIS",
+      "full_decode_f": 46.61120117187504,
+      "range_decode_f": 46.61120117187504,
+      "absolute_difference_f": 0.0
+    }
+  ]
+}

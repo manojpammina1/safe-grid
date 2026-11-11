@@ -1,0 +1,5 @@
+{
+  "fit_inference_task_seconds": 2234.26532770001,
+  "model_seed_fits": 22,
+  "scope": "Additional validation sensitivity only; fixed main hyperparameters, same caps, early stopping on expanded validation. Main and cold-start protocol choices unchanged."
+}

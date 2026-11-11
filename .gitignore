@@ -53,3 +53,6 @@ manuscript_v5_final.docx.tmp
 lit_review/cache/
 lit_review/searches/
 lit_review/fulltext_candidates.json
+
+# Preserved intermediate figure exports; final scientific figures are tracked.
+figures/drafts/

@@ -1,0 +1,194 @@
+{
+  "settings": {
+    "local_lgbm": {
+      "leaves": 31,
+      "min_child": 20
+    },
+    "local_mlp": {
+      "epochs": 10
+    },
+    "pool_ft": {
+      "epochs": 3,
+      "lr": 0.01
+    },
+    "fed_ft": {
+      "epochs": 3,
+      "lr": 0.01
+    },
+    "fed_prox_ft": {
+      "epochs": 3,
+      "lr": 0.01,
+      "strength": 0.01
+    }
+  },
+  "selection": "median BA nMAE across all dates/k; pool_ft and fed_ft share epochs/LR selected jointly across both arms; proximal lambda selected at that same adaptation budget",
+  "shared_ft_candidates": [
+    {
+      "settings": {
+        "epochs": 3,
+        "lr": 0.01
+      },
+      "median_joint_nmae": 0.05982498109397373
+    },
+    {
+      "settings": {
+        "epochs": 1,
+        "lr": 0.01
+      },
+      "median_joint_nmae": 0.062077643713672914
+    },
+    {
+      "settings": {
+        "epochs": 3,
+        "lr": 0.001
+      },
+      "median_joint_nmae": 0.08722780490586252
+    },
+    {
+      "settings": {
+        "epochs": 1,
+        "lr": 0.001
+      },
+      "median_joint_nmae": 0.10404481738379526
+    }
+  ],
+  "split": "val",
+  "seed": 0,
+  "candidates": [
+    {
+      "arm": "local_lgbm",
+      "variant": "leaves31_min_child20",
+      "median_nmae": 0.053349438531275495
+    },
+    {
+      "arm": "local_lgbm",
+      "variant": "leaves31_min_child50",
+      "median_nmae": 0.05344106123537477
+    },
+    {
+      "arm": "local_lgbm",
+      "variant": "leaves63_min_child50",
+      "median_nmae": 0.05370963703043443
+    },
+    {
+      "arm": "local_lgbm",
+      "variant": "leaves63_min_child20",
+      "median_nmae": 0.05386340849592888
+    },
+    {
+      "arm": "local_mlp",
+      "variant": "epochs10",
+      "median_nmae": 0.07127355542036241
+    },
+    {
+      "arm": "local_mlp",
+      "variant": "epochs3",
+      "median_nmae": 0.07457696585309576
+    },
+    {
+      "arm": "local_mlp",
+      "variant": "epochs1",
+      "median_nmae": 0.08442690267034231
+    },
+    {
+      "arm": "pool_ft",
+      "variant": "epochs1_lr0.01",
+      "median_nmae": 0.05923537861818434
+    },
+    {
+      "arm": "pool_ft",
+      "variant": "epochs3_lr0.01",
+      "median_nmae": 0.06024862671240981
+    },
+    {
+      "arm": "pool_ft",
+      "variant": "epochs3_lr0.001",
+      "median_nmae": 0.06510629702813545
+    },
+    {
+      "arm": "pool_ft",
+      "variant": "epochs1_lr0.001",
+      "median_nmae": 0.07821895332160236
+    },
+    {
+      "arm": "fed_ft",
+      "variant": "epochs3_lr0.01",
+      "median_nmae": 0.05560867049907523
+    },
+    {
+      "arm": "fed_ft",
+      "variant": "epochs1_lr0.01",
+      "median_nmae": 0.06644246753245645
+    },
+    {
+      "arm": "fed_ft",
+      "variant": "epochs3_lr0.001",
+      "median_nmae": 0.10105597167585346
+    },
+    {
+      "arm": "fed_ft",
+      "variant": "epochs1_lr0.001",
+      "median_nmae": 0.12547649222357835
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs3_lr0.01_strength0.01",
+      "median_nmae": 0.05519149338751266
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs1_lr0.01_strength0.01",
+      "median_nmae": 0.06635510085474665
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs3_lr0.01_strength0.1",
+      "median_nmae": 0.06755673181233376
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs1_lr0.01_strength0.1",
+      "median_nmae": 0.07086880400655812
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs3_lr0.01_strength1.0",
+      "median_nmae": 0.09813642913035645
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs1_lr0.01_strength1.0",
+      "median_nmae": 0.10056062228964266
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs3_lr0.001_strength0.01",
+      "median_nmae": 0.10132872933541087
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs3_lr0.001_strength0.1",
+      "median_nmae": 0.10794792557557678
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs3_lr0.001_strength1.0",
+      "median_nmae": 0.1152240521540123
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs1_lr0.001_strength0.01",
+      "median_nmae": 0.12549234194849848
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs1_lr0.001_strength0.1",
+      "median_nmae": 0.12569724827745096
+    },
+    {
+      "arm": "fed_prox_ft",
+      "variant": "epochs1_lr0.001_strength1.0",
+      "median_nmae": 0.1272205960364371
+    }
+  ]
+}

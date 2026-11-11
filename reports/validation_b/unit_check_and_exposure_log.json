@@ -1,0 +1,18 @@
+{
+  "logged_at_utc": "2026-11-11T13:52:53.283340+00:00",
+  "purpose": "Verify target units against primary-source metadata",
+  "query": "EIA 930 hourly electricity demand data units megawatthours MWh average megawatts; eia.gov domain",
+  "unexpected_exposure": "Search snippets included live US aggregate demand and chart summaries for November 2026, beyond H2 end 2026-10-31; a PJM chart snippet supplied only date-range metadata, no target values",
+  "registered_holdout_target_values_obtained": false,
+  "registered_holdout_files_opened": false,
+  "used_for_selection_scoring_or_claims": false,
+  "parameters_changed_in_response": false,
+  "mitigation": "No live dashboard opened. Subsequent unit checks restricted to the pinned 2022-2024 source headers and static documentation. Explicit disclosure in author report and preregistration.",
+  "local_unit_evidence": {
+    "archive": "data/raw/eia930/zenodo-23856424/eia930-2022half1.zip",
+    "member": "eia930-2022half1-balance.csv",
+    "target_header": "Demand (MW)",
+    "forecast_header": "Demand Forecast (MW)"
+  },
+  "numeric_live_values_retained_in_this_record": false
+}

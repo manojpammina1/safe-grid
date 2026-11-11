@@ -1,0 +1,7 @@
+{
+  "successful_grid_fit_seconds": 16143.447799099986,
+  "successful_additional_seed_fit_seconds": 8373.641172299995,
+  "grid_candidates_without_time": 0,
+  "additional_fits_without_time": 0,
+  "accounting": "Sum of measured task durations under concurrent load, not elapsed wall time or isolated latency. Seed-0 selected fits are counted in their selection grids only. Incomplete failed fits have UNKNOWN unlogged compute and are excluded."
+}

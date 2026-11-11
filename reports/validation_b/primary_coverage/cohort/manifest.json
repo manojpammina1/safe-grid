@@ -1,0 +1,25 @@
+{
+  "normalization": "mean training demand",
+  "rows": {
+    "dfout_wfcst": {
+      "train": 345834,
+      "val": 175186
+    }
+  },
+  "excluded_rows": 0,
+  "tier_sha256": {
+    "dfout_wfcst": "3742edc35d63e3e24488da7b19b39baced2aa9ce08362fb4626946a971f9d2d5"
+  },
+  "sources": {
+    "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\data\\processed\\eia930_v5_t0_development.parquet": "d5cb8d86fd4534aa6c2564fd7d4e08f22d890e01d87b2ab81c82eb83183358f4",
+    "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\configs\\experiments\\eia930_v5_gate.yaml": "941529bc004e6e872e9831b673163e08e256e431fea9383769b0533c731b1d83",
+    "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\safegrid\\federated\\factorial.py": "5ebde7970b6dcc84cf0d4335ebbe554a2f207612270af3abd6e7465d373e2432",
+    "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\safegrid\\federated\\validation.py": "473ac0eaf75ca1bdc731d4c1fd3668df21aa46bd1415f671c89857dc6ed45c5d",
+    "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\safegrid\\models\\fed_residual_mlp.py": "2ab6aec935a4c7591f8001361d65ea7c6f0c60d92acc500503d165f2cf2dd6eb",
+    "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\safegrid\\federated\\flower_client.py": "4bc4601e9c69a052e5fb435f826742e4ff7b4579fa911f92d95e36b34982ba7e",
+    "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\safegrid\\federated\\loop.py": "6f381009cbdd6e03ab17478508ebbead5cd4abc680c8a06eb149e2a8fb9ae8b8",
+    "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\safegrid\\data\\leakage.py": "965a665e33877de0169aaf563c60ca66473a1f11d6df5fcbeb4d27a96a36b670",
+    "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\configs\\tiers\\dfout_wfcst.yaml": "3742edc35d63e3e24488da7b19b39baced2aa9ce08362fb4626946a971f9d2d5",
+    "data\\processed\\eia930_v5_hrrr_forecasts.parquet": "cb951e387efb855bbc2ca4b7bffff2777baee55e92954b5591bc37e405c91d2c"
+  }
+}

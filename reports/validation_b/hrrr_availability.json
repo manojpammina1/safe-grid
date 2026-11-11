@@ -1,0 +1,100 @@
+{
+  "cycles": [
+    {
+      "cycle": 6,
+      "n": 204,
+      "median_h": 1.3477777777777775,
+      "p99_h": 1.7083277777777777,
+      "max_h": 3.0169444444444444
+    },
+    {
+      "cycle": 12,
+      "n": 204,
+      "median_h": 1.3518055555555555,
+      "p99_h": 3.277555555555554,
+      "max_h": 3.783611111111111
+    }
+  ],
+  "ba_cutoffs_12z": {
+    "AZPS": {
+      "late_files": 0,
+      "minimum_margin_h": 15.216388888888888
+    },
+    "BPAT": {
+      "late_files": 0,
+      "minimum_margin_h": 15.216388888888888
+    },
+    "CISO": {
+      "late_files": 0,
+      "minimum_margin_h": 15.216388888888888
+    },
+    "CPLE": {
+      "late_files": 0,
+      "minimum_margin_h": 12.216388888888888
+    },
+    "DUK": {
+      "late_files": 0,
+      "minimum_margin_h": 12.216388888888888
+    },
+    "ERCO": {
+      "late_files": 0,
+      "minimum_margin_h": 13.216388888888888
+    },
+    "FPC": {
+      "late_files": 0,
+      "minimum_margin_h": 12.216388888888888
+    },
+    "FPL": {
+      "late_files": 0,
+      "minimum_margin_h": 12.216388888888888
+    },
+    "ISNE": {
+      "late_files": 0,
+      "minimum_margin_h": 12.216388888888888
+    },
+    "LGEE": {
+      "late_files": 0,
+      "minimum_margin_h": 13.216388888888888
+    },
+    "MISO": {
+      "late_files": 0,
+      "minimum_margin_h": 13.216388888888888
+    },
+    "NEVP": {
+      "late_files": 0,
+      "minimum_margin_h": 15.216388888888888
+    },
+    "NYIS": {
+      "late_files": 0,
+      "minimum_margin_h": 12.216388888888888
+    },
+    "PACE": {
+      "late_files": 0,
+      "minimum_margin_h": 14.216388888888888
+    },
+    "PJM": {
+      "late_files": 0,
+      "minimum_margin_h": 12.216388888888888
+    },
+    "PSCO": {
+      "late_files": 0,
+      "minimum_margin_h": 14.216388888888888
+    },
+    "SOCO": {
+      "late_files": 0,
+      "minimum_margin_h": 13.216388888888888
+    },
+    "SRP": {
+      "late_files": 0,
+      "minimum_margin_h": 15.216388888888888
+    },
+    "SWPP": {
+      "late_files": 0,
+      "minimum_margin_h": 13.216388888888888
+    },
+    "TVA": {
+      "late_files": 0,
+      "minimum_margin_h": 13.216388888888888
+    }
+  }
+}

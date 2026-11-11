@@ -1,0 +1,22 @@
+k,descriptor,spearman_rho,n_bas,note
+30,normalization,0.1789473684210526,20,
+30,load_coefficient_of_variation,-0.23308270676691725,20,
+30,expected_history_hours,-0.108388746190515,20,
+30,available_history_hours,0.24393505277843877,20,
+30,missing_history_hours,-0.10432520228169342,20,
+30,fitted_target_rows,0.056886187445420906,20,
+30,climate_distance_c,-0.4496240601503759,20,
+90,normalization,0.14285714285714285,20,
+90,load_coefficient_of_variation,-0.6676691729323309,20,
+90,expected_history_hours,,20,UNKNOWN: descriptor is constant across BAs
+90,available_history_hours,0.220858271029463,20,
+90,missing_history_hours,-0.220858271029463,20,
+90,fitted_target_rows,0.1942026568111932,20,
+90,climate_distance_c,-0.3488721804511278,20,
+365,normalization,0.12330827067669171,20,
+365,load_coefficient_of_variation,-0.4240601503759398,20,
+365,expected_history_hours,,20,UNKNOWN: descriptor is constant across BAs
+365,available_history_hours,0.10868818529542512,20,
+365,missing_history_hours,-0.10868818529542512,20,
+365,fitted_target_rows,0.23276877434996462,20,
+365,climate_distance_c,-0.32481203007518794,20,

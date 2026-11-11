@@ -1,0 +1,9 @@
+{
+  "split": "validation 2024 only",
+  "seed_aggregation": "mean metric within BA, then BA median",
+  "bootstrap": "10000 paired BA resamples, seed 2026",
+  "df_quality_multiplier": 5,
+  "df_quality_reference": "BA median daily EIA MAE on noninvalid training days",
+  "quality_flags_used_in_model_selection": false,
+  "common_validation_rows": 174403
+}

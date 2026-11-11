@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-11T13:14:03.037068+00:00",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "logical_cpus": 32,
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "pyarrow": "18.1.0",
+    "torch": "2.6.0+cu124",
+    "lightgbm": "4.6.0",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.17.1",
+    "eccodes": "2.50.0",
+    "requests": "2.34.2",
+    "omegaconf": "2.3.0",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.9",
+    "pytest": "9.0.3"
+  },
+  "execution": {
+    "device": "cpu",
+    "torch_threads_per_worker": 1,
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "note": "Package versions and execution settings only; no environment credentials collected"
+}

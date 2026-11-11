@@ -1,0 +1,572 @@
+{
+  "archive_record": 23856424,
+  "archive_version": "99.0.0",
+  "archive_md5": {
+    "2022half1": "a8dbd4c9aebf0d1790bc933eca10e24a",
+    "2022half2": "85a8f92bcfa2c3e8ac41f009cf3b06da",
+    "2023half1": "1b4acef4e1ec596cf92e7658f9be64c7",
+    "2023half2": "1de4e47693426671123bb08ec0d33995",
+    "2024half1": "2a33ced450649e0126a5dd40f48d1081",
+    "2024half2": "97a78ba1c3c5401b1f3881c0616bf295",
+    "2025half1": "44e8f0a994c413571e2c18bb23771455",
+    "2025half2": "48cf49085d90c80c60d9fd38a65caa49",
+    "2026half1": "8492870c863e2c2203c2f1a96fead5af",
+    "2026half2": "fb29a12d00cf994b85c3604751f8cc27"
+  },
+  "tier": "T0",
+  "sealed_coverage_basis": "unique reported UTC timestamps; target values were not read",
+  "per_ba": {
+    "AZPS": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7296,
+        "observed_timestamps": 7296,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "BPAT": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "CISO": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "CPLE": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "DUK": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "ERCO": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "FPC": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "FPL": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "ISNE": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "LGEE": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7296,
+        "observed_timestamps": 7296,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "MISO": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7296,
+        "observed_timestamps": 7296,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "NEVP": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "NYIS": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "PACE": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "PJM": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "PSCO": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "SOCO": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "SRP": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7296,
+        "observed_timestamps": 7296,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "SWPP": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    },
+    "TVA": {
+      "train": {
+        "expected_hours": 17352,
+        "observed_timestamps": 17352,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "val": {
+        "expected_hours": 8784,
+        "observed_timestamps": 8784,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H1": {
+        "expected_hours": 8760,
+        "observed_timestamps": 8760,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      },
+      "H2": {
+        "expected_hours": 7295,
+        "observed_timestamps": 7295,
+        "missing_hours": 0,
+        "missing_hour_pct": 0.0
+      }
+    }
+  },
+  "excluded": {},
+  "development_rows": 522720,
+  "development_bas": [
+    "AZPS",
+    "BPAT",
+    "CISO",
+    "CPLE",
+    "DUK",
+    "ERCO",
+    "FPC",
+    "FPL",
+    "ISNE",
+    "LGEE",
+    "MISO",
+    "NEVP",
+    "NYIS",
+    "PACE",
+    "PJM",
+    "PSCO",
+    "SOCO",
+    "SRP",
+    "SWPP",
+    "TVA"
+  ],
+  "development_rows_by_split": {
+    "train": 347040,
+    "val": 175680
+  },
+  "unusable_development_targets_by_split": {
+    "train": 771,
+    "val": 247
+  }
+}

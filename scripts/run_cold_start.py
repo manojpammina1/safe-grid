@@ -322,7 +322,7 @@ def run_fold(job):
                     if arm == "local_mlp":
                         set_seed(seed)
                         init = FedResidualMLP(
-                            len(client.feature_cols), hidden=tuple(profile["hidden"])
+                            len(client.feature_cols), hidden=tuple(profile["hidden"]), device="cpu"
                         )
                         parameters = [p.copy() for p in init.get_parameters()]
                         lr = profile["local_lr"]
@@ -362,7 +362,9 @@ def run_fold(job):
                 if arm in {"local_lgbm", "fed_ft"} and not sweep:
                     fitted[arm] = predicted
         if not gate and not sweep:
+            combination_started = perf_counter()
             predicted = (fitted["local_lgbm"] + fitted["fed_ft"]) / 2
+            combination_seconds = perf_counter() - combination_started
             row = record_prediction(
                 directory,
                 split.evaluation,
@@ -370,7 +372,7 @@ def run_fold(job):
                 split,
                 "avg_local_fed",
                 "fixed",
-                0.0,
+                combination_seconds,
                 {
                     "pretraining_bytes": bank_meta["fed"]["pretraining_bytes"],
                     "onboarding_bytes": parameter_bytes(bank["fed"]),

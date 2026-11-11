@@ -1,0 +1,6 @@
+{
+  "median_pool_ft_over_local_lgbm": 0.9956066776641082,
+  "bas_improved_at_least_5pct": 8,
+  "pass": false,
+  "definition": "median pool/local <=0.95 and >=12 BA ratios <=0.95"
+}

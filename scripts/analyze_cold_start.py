@@ -172,6 +172,53 @@ def characteristics(folder, metrics, ratios, leakage):
     )
 
 
+def donor_budgets(folder):
+    profile = json.loads((folder.parent / "profile.json").read_text())
+    banks, rows = {}, []
+    for path in (folder.parent / "cache").glob("*/manifest.json"):
+        info = json.loads(path.read_text())
+        config = info["configuration"]
+        family = config["arm"]
+        if (
+            config["cohort_sha256"] != profile["cohort_sha256"]
+            or config["training_source_sha256"] != profile["training_source_sha256"]
+            or config["budget"] != profile[f"{family}_budget"]
+            or config["lr"] != profile[f"{family}_lr"]
+        ):
+            continue
+        if len(info["donor_ids"]) != 19 or config["target"] in info["donor_ids"]:
+            raise ValueError("Donor cache contains an invalid leave-one-BA-out cohort")
+        key = config["target"], config["date"], config["seed"], family
+        if key in banks:
+            raise ValueError("Duplicate donor bank for the frozen profile")
+        banks[key] = info
+        rows.append(
+            {
+                "target": key[0],
+                "onboarding": key[1],
+                "seed": key[2],
+                "family": family,
+                "fixed_epochs_or_rounds": config["budget"],
+                "lr": config["lr"],
+                **{
+                    name: info[name]
+                    for name in (
+                        "donor_rows",
+                        "gradient_steps",
+                        "model_bytes",
+                        "pretraining_bytes",
+                        "centralized_raw_bytes",
+                        "fit_seconds_this_run",
+                    )
+                },
+            }
+        )
+    if len(banks) != 480:
+        raise ValueError(f"Expected 480 unique validation donor models, found {len(banks)}")
+    pd.DataFrame(rows).to_csv(folder / "donor_budgets.csv", index=False)
+    return banks
+
+
 def analyze(folder, leakage):
     frame = read_metrics(folder, "metrics.json")
     if len(frame) != 20 * 4 * 3 * 3 * 11:
@@ -180,6 +227,7 @@ def analyze(folder, leakage):
         raise ValueError("Duplicate cold-start arm-fold metrics")
     if frame.ba_id.nunique() != 20 or set(frame.k) != {30, 90, 365} or set(frame.seed) != {0, 1, 2}:
         raise ValueError("Incomplete cold-start BA/history/seed coverage")
+    banks = donor_budgets(folder)
     grouped = (
         frame.groupby(["ba_id", "k", "arm"])[
             ["nmae", "mae", "mase", "daily_peak_mae", "peak_timing_error_h"]
@@ -272,6 +320,28 @@ def analyze(folder, leakage):
             "p_raw_descriptive": float(wilcoxon(np.log(fc_ba / 1.05), alternative="less").pvalue),
         }
     )
+    original_secondary = []
+    fixed_ratios = (by_origin.fed_ft / by_origin.local_lgbm).groupby(level=["ba_id", "k"]).mean()
+    for k in (30, 90):
+        values = fixed_ratios.xs(k, level="k")
+        interval = ba_bootstrap(values)
+        harmed = int((values > 1.0).sum())
+        original_secondary.append(
+            {
+                "k": k,
+                "quantity": "fed_ft/local_lgbm",
+                **interval,
+                "any_error_harmed_BAs": harmed,
+                "v4_diagnostic_pass": interval["median"] <= 0.95
+                and interval["ci_upper"] < 1.0
+                and harmed <= 4,
+                "note": (
+                    "Original fixed-arm v4 criterion; descriptive secondary "
+                    "after latest CS.4 amendment"
+                ),
+            }
+        )
+    pd.DataFrame(original_secondary).to_csv(folder / "v4_original_secondary.csv", index=False)
     leakage_table = pd.read_csv(leakage / "tables/per_ba.csv")
     primary = leakage_table[
         (leakage_table.cell == "dfout_wfcst") & (leakage_table.screen == "all")
@@ -303,7 +373,39 @@ def analyze(folder, leakage):
             }
         )
     pd.DataFrame(rows).to_csv(folder / "decomposition.csv", index=False)
-    frame[
+    timing = frame.copy()
+    timing["continuing_donor_bytes"] = timing.continuing_donor_bytes.fillna(0).astype("int64")
+    donor_rows, donor_seconds, raw_rows = [], [], []
+    for row in timing.itertuples():
+        family = (
+            "pool"
+            if row.arm.startswith("pool_")
+            else "fed"
+            if row.arm in {"fed_zs", "fed_ft", "fed_prox_ft", "ditto_join", "avg_local_fed"}
+            else None
+        )
+        info = banks[(row.ba_id, row.onboarding, row.seed, family)] if family else None
+        donor_rows.append(info["donor_rows"] if info else 0)
+        donor_seconds.append(info["fit_seconds_this_run"] if info else 0.0)
+        raw_rows.append(info["donor_rows"] if family == "pool" else 0)
+    timing["donor_training_rows"] = donor_rows
+    timing["shared_donor_pretraining_seconds"] = donor_seconds
+    timing["centralized_raw_rows"] = raw_rows
+    component_times = frame.pivot(
+        index=["ba_id", "k", "onboarding", "seed"], columns="arm", values="seconds"
+    )
+    timing["required_component_seconds"] = [
+        float(
+            component_times.loc[
+                (row.ba_id, row.k, row.onboarding, row.seed), ["local_lgbm", "fed_ft"]
+            ].sum()
+        )
+        if row.arm == "avg_local_fed"
+        else 0.0
+        for row in timing.itertuples()
+    ]
+    timing["inclusive_adaptation_seconds"] = timing.seconds + timing.required_component_seconds
+    timing[
         [
             "ba_id",
             "k",
@@ -311,8 +413,14 @@ def analyze(folder, leakage):
             "seed",
             "arm",
             "seconds",
+            "required_component_seconds",
+            "inclusive_adaptation_seconds",
             "pretraining_bytes",
             "onboarding_bytes",
+            "continuing_donor_bytes",
+            "donor_training_rows",
+            "shared_donor_pretraining_seconds",
+            "centralized_raw_rows",
             "centralized_raw_bytes",
         ]
     ].to_csv(folder / "bytes.csv", index=False)
@@ -322,6 +430,7 @@ def analyze(folder, leakage):
                 "local_best": local,
                 "choices_by_k": choices,
                 "hypotheses_descriptive": hypotheses,
+                "original_v4_secondary": original_secondary,
                 "fc_pooled_over_k": ba_bootstrap(fc_ba),
                 "h3_aggregation": "mean within BA across k, then paired BA inference",
                 "ratio_aggregation": (
@@ -333,14 +442,24 @@ def analyze(folder, leakage):
                 "all_unique_adaptation_variant_seconds_including_selection": sum(
                     json.loads(path.read_text())["seconds"]
                     for path in folder.glob("*/*/seed*/k*/*/*/metrics.json")
-                ),
+                )
+                + float(frame.loc[frame.arm == "avg_local_fed", "seconds"].sum()),
                 "all_unique_donor_fit_seconds_including_selection": sum(
                     json.loads(path.read_text())["fit_seconds_this_run"]
                     for path in (folder.parent / "cache").glob("*/manifest.json")
                 ),
+                "gate_unique_donor_fit_seconds": sum(
+                    json.loads(path.read_text())["fit_seconds_this_run"]
+                    for path in (ROOT / "outputs/cold_start_gate/cache").glob("*/manifest.json")
+                ),
+                "gate_adaptation_fit_inference_seconds": float(
+                    read_metrics(ROOT / "outputs/cold_start_gate/val", "gate.json").seconds.sum()
+                ),
                 "compute_accounting": (
                     "Sum of measured task seconds, not elapsed wall time; "
-                    "cached fits counted once. Gate output is separate."
+                    "cached fits counted once. Selected-arm times are a subset of the "
+                    "all-variant times; do not add them twice. Model payload bytes are "
+                    "computed, not metered network transfers."
                 ),
             },
             indent=2,

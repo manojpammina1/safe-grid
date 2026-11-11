@@ -1,0 +1,7 @@
+{
+  "history": "Mean across four onboarding dates; legal raw k-day observations only",
+  "normalization": "mean target history load (MW)",
+  "load_coefficient_of_variation": "sample standard deviation / mean target history load",
+  "climate_distance_c": "Mean over the 19 donors of RMS differences between 12 UTC-month mean HRRR temperature profiles on 2022-2023 training rows, converted to Celsius",
+  "inference": "Descriptive BA Spearman correlations only; no confirmatory p values"
+}

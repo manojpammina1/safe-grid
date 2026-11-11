@@ -1,0 +1,3 @@
+k,quantity,median,ci_lower,ci_upper,n_bas,resamples,seed,any_error_harmed_BAs,v4_diagnostic_pass,note
+30,fed_ft/local_lgbm,1.0327053752371302,0.9069583489579103,1.2297764660137762,20,10000,2026,11,False,Original fixed-arm v4 criterion; descriptive secondary after latest CS.4 amendment
+90,fed_ft/local_lgbm,1.246084812748994,1.1531453318005078,1.5664031836105174,20,10000,2026,17,False,Original fixed-arm v4 criterion; descriptive secondary after latest CS.4 amendment

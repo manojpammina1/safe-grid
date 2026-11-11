@@ -1,0 +1,149 @@
+{
+  "dfin_wfcst": {
+    "centralized": {
+      "lr": 0.005
+    },
+    "ditto": {
+      "ditto_lambda": 0.01,
+      "lr": 0.01
+    },
+    "fedavg": {
+      "lr": 0.01
+    },
+    "local": {
+      "lr": 0.005
+    },
+    "local_lgbm": {
+      "leaves": 63
+    },
+    "pooled_lgbm": {
+      "leaves": 63
+    }
+  },
+  "dfin_wnone": {
+    "centralized": {
+      "lr": 0.001
+    },
+    "ditto": {
+      "ditto_lambda": 0.01,
+      "lr": 0.003
+    },
+    "fedavg": {
+      "lr": 0.001
+    },
+    "local": {
+      "lr": 0.001
+    },
+    "local_lgbm": {
+      "leaves": 31
+    },
+    "pooled_lgbm": {
+      "leaves": 63
+    }
+  },
+  "dfin_wobs": {
+    "centralized": {
+      "lr": 0.005
+    },
+    "ditto": {
+      "ditto_lambda": 0.01,
+      "lr": 0.01
+    },
+    "fedavg": {
+      "lr": 0.01
+    },
+    "local": {
+      "lr": 0.001
+    },
+    "local_lgbm": {
+      "leaves": 31
+    },
+    "pooled_lgbm": {
+      "leaves": 63
+    }
+  },
+  "dfout_wfcst": {
+    "centralized": {
+      "lr": 0.005
+    },
+    "ditto": {
+      "ditto_lambda": 0.01,
+      "lr": 0.01
+    },
+    "fedavg": {
+      "lr": 0.01
+    },
+    "local": {
+      "lr": 0.01
+    },
+    "local_lgbm": {
+      "leaves": 31
+    },
+    "pooled_lgbm": {
+      "leaves": 63
+    }
+  },
+  "dfout_wnone": {
+    "centralized": {
+      "lr": 0.005
+    },
+    "ditto": {
+      "ditto_lambda": 0.1,
+      "lr": 0.001
+    },
+    "fedavg": {
+      "lr": 0.01
+    },
+    "local": {
+      "lr": 0.001
+    },
+    "local_lgbm": {
+      "leaves": 31
+    },
+    "pooled_lgbm": {
+      "leaves": 63
+    }
+  },
+  "dfout_wobs": {
+    "centralized": {
+      "lr": 0.01
+    },
+    "ditto": {
+      "ditto_lambda": 0.01,
+      "lr": 0.003
+    },
+    "fedavg": {
+      "lr": 0.01
+    },
+    "local": {
+      "lr": 0.003
+    },
+    "local_lgbm": {
+      "leaves": 31
+    },
+    "pooled_lgbm": {
+      "leaves": 63
+    }
+  },
+  "legacy_rowshift": {
+    "centralized": {
+      "lr": 0.003
+    },
+    "ditto": {
+      "ditto_lambda": 0.01,
+      "lr": 0.01
+    },
+    "fedavg": {
+      "lr": 0.01
+    },
+    "local": {
+      "lr": 0.01
+    },
+    "local_lgbm": {
+      "leaves": 31
+    },
+    "pooled_lgbm": {
+      "leaves": 63
+    }
+  }
+}
