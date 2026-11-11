@@ -72,6 +72,7 @@ def load_validation_cohort(
 @dataclass
 class _Selection:
     patience: int
+    normalization: str = "validation"
     best_score: float = float("inf")
     selected: int = 0
     completed: int = 0
@@ -81,7 +82,7 @@ class _Selection:
         self, step: int, models: dict[str, FedResidualMLP], clients: dict[str, ClientArrays]
     ) -> bool:
         self.completed = step
-        scores = validation_nmae(models, clients)
+        scores = validation_nmae(models, clients, normalization=self.normalization)
         score = median(scores.values())
         if score < self.best_score:
             self.best_score = score
@@ -91,19 +92,25 @@ class _Selection:
 
 
 def validation_nmae(
-    models: dict[str, FedResidualMLP], clients: dict[str, ClientArrays]
+    models: dict[str, FedResidualMLP], clients: dict[str, ClientArrays],
+    *, normalization: str = "validation",
 ) -> dict[str, float]:
+    if normalization not in {"training", "validation"}:
+        raise ValueError(f"Unknown nMAE normalization {normalization}")
     scores = {}
     for ba, arrays in clients.items():
         predicted = models[ba].predict_arrays(arrays.x_val, arrays.base_val, scaler=arrays.scaler)
         scores[ba] = normalized_mae(arrays.y_val, predicted)
+        if normalization == "training":
+            scores[ba] *= float(arrays.y_val.mean() / arrays.y_train.mean())
         if not isfinite(scores[ba]):
             raise ValueError(f"{ba}: nonfinite validation nMAE")
     return scores
 
 
 def fit_validation_neural_arm(
-    arm: str, clients: dict[str, ClientArrays], budget: NeuralBudget, *, seed: int
+    arm: str, clients: dict[str, ClientArrays], budget: NeuralBudget, *, seed: int,
+    normalization: str = "validation",
 ) -> tuple[dict[str, FedResidualMLP], dict]:
     """Train within the common epoch cap and return the best validation checkpoint."""
     if budget.patience < 1 or budget.max_rounds < 1 or budget.epochs_per_round < 1:
@@ -123,7 +130,7 @@ def fit_validation_neural_arm(
         completed = {}
         for ba, data in clients.items():
             model = FedResidualMLP(n_features, hidden=hidden, device=device)
-            selection = _Selection(budget.patience)
+            selection = _Selection(budget.patience, normalization)
             model.fit_arrays(
                 data.x_train, data.y_train, data.base_train, config=train, scaler=data.scaler,
                 after_epoch=lambda step: selection.check(step, {ba: model}, {ba: data}),
@@ -139,7 +146,7 @@ def fit_validation_neural_arm(
             "gradient_steps": sum(batches[ba] * completed[ba] for ba in clients),
         }
 
-    selection = _Selection(budget.patience)
+    selection = _Selection(budget.patience, normalization)
     if arm == "centralized":
         x = np.concatenate([data.scaler.norm_x(data.x_train) for data in clients.values()])
         residual = np.concatenate([

@@ -27,6 +27,8 @@ class LightGBMQuantileForecaster(BaseForecaster):
         colsample_bytree: float = 0.8,
         random_state: int = 0,
         feature_cols: list[str] | None = None,
+        min_child_samples: int = 20,
+        n_jobs: int = -1,
     ):
         self.quantiles = quantiles or [0.05, 0.5, 0.95]
         self.n_estimators = n_estimators
@@ -36,6 +38,8 @@ class LightGBMQuantileForecaster(BaseForecaster):
         self.colsample_bytree = colsample_bytree
         self.random_state = random_state
         self._feature_cols = feature_cols
+        self.min_child_samples = min_child_samples
+        self.n_jobs = n_jobs
         self._models: dict[float, object] = {}
         self._median_q = min(self.quantiles, key=lambda q: abs(q - 0.5))
 
@@ -67,7 +71,9 @@ class LightGBMQuantileForecaster(BaseForecaster):
             self.quantiles,
         )
         for i, q in enumerate(self.quantiles, start=1):
-            with log_step(logger, "lgbm_fit_quantile", quantile=q, index=f"{i}/{len(self.quantiles)}"):
+            with log_step(
+                logger, "lgbm_fit_quantile", quantile=q, index=f"{i}/{len(self.quantiles)}"
+            ):
                 model = lgb.LGBMRegressor(
                     objective="quantile",
                     alpha=q,
@@ -77,7 +83,8 @@ class LightGBMQuantileForecaster(BaseForecaster):
                     subsample=self.subsample,
                     colsample_bytree=self.colsample_bytree,
                     random_state=self.random_state,
-                    n_jobs=-1,
+                    n_jobs=self.n_jobs,
+                    min_child_samples=self.min_child_samples,
                     verbose=-1,
                 )
                 model.fit(Xn, y)

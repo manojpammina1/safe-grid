@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from safegrid.config.forecast_task import get_forecast_task
+from safegrid.config.forecast_task import FeatureTier, get_forecast_task
 from safegrid.data.builder import chronological_splits
 from safegrid.federated.features import resolve_feature_cols
 from safegrid.federated.scaling import ResidualScaler
@@ -88,16 +88,20 @@ def build_client_arrays(
     seed: int = 0,
     include_test: bool = True,
     preassigned_splits: bool = False,
+    tier: FeatureTier | None = None,
 ) -> ClientArrays:
     """Build train/val/test numpy arrays for one BA client."""
-    base_col = get_forecast_task().base_forecast
+    base_col = tier.residual_base if tier is not None else get_forecast_task().base_forecast
     data = df[df["ba_id"] == ba_id].dropna(subset=["demand", base_col])
     data = data.sort_values("timestamp").reset_index(drop=True)
-    feats = resolve_feature_cols(
-        data.columns.tolist(),
-        feature_cols=feature_cols,
-        include_nowcast=include_nowcast,
-    )
+    if tier is not None:
+        feats = tier.resolve(data.columns)
+        if feature_cols is not None and feature_cols != feats:
+            raise ValueError("Tier inputs must match the configured allow-list exactly")
+    else:
+        feats = resolve_feature_cols(
+            data.columns.tolist(), feature_cols=feature_cols, include_nowcast=include_nowcast
+        )
     if preassigned_splits:
         train_df = data[data["split"] == "train"]
         val_df = data[data["split"] == "val"]

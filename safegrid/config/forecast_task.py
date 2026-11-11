@@ -10,6 +10,46 @@ from typing import Iterable
 import yaml
 
 DEFAULT_TASK_PATH = Path(__file__).resolve().parents[2] / "configs" / "forecast_task.yaml"
+TIER_PATH = DEFAULT_TASK_PATH.parent / "tiers"
+
+
+@dataclass(frozen=True)
+class FeatureTier:
+    name: str
+    allowed_columns: tuple[str, ...]
+    residual_base: str
+    weather: str
+    lag_mode: str
+
+    def resolve(self, available: Iterable[str]) -> list[str]:
+        missing = set(self.allowed_columns) - set(available)
+        if missing:
+            raise ValueError(f"{self.name} requires columns {sorted(missing)}")
+        return list(self.allowed_columns)
+
+
+def load_feature_tier(name: str) -> FeatureTier:
+    if Path(name).name != name:
+        raise ValueError("Use a named tier configuration")
+    raw = yaml.safe_load((TIER_PATH / f"{name}.yaml").read_text(encoding="utf-8"))
+    tier = FeatureTier(
+        name=name, allowed_columns=tuple(raw["allowed_columns"]),
+        residual_base=raw["residual_base"], weather=raw["weather"], lag_mode=raw["lag_mode"],
+    )
+    df_in = name.startswith("dfin_") or name == "legacy_rowshift"
+    observed = {"temp_f", "hdh", "cdh"}
+    forecast = {"temp_fcst_f", "hdh_fcst", "cdh_fcst"}
+    columns = set(tier.allowed_columns)
+    if ("demand_forecast" in columns) != df_in:
+        raise ValueError(f"{name} has an inconsistent operator-forecast input")
+    if columns & observed and tier.weather != "observed":
+        raise ValueError(f"{name} exposes observed weather")
+    if columns & forecast and tier.weather != "forecast":
+        raise ValueError(f"{name} exposes forecast weather")
+    expected_base = "demand_forecast" if df_in else "demand_lag_168"
+    if tier.residual_base != expected_base or tier.residual_base not in columns:
+        raise ValueError(f"{name} has an inconsistent residual base")
+    return tier
 
 
 @dataclass(frozen=True)
