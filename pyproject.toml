@@ -43,6 +43,7 @@ ml = [
     "chronos-forecasting>=1.4",
 ]
 explain = ["shap>=0.44"]
+weather = ["eccodes>=2.50", "requests>=2.31"]
 literature = ["pypdf>=6"]
 fl = ["flwr>=1.8"]
 privacy = ["opacus>=1.4"]
