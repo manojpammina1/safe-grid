@@ -1,0 +1,8 @@
+{
+  "raw_openalex_returned_records": 774,
+  "unique_openalex_ids": 735,
+  "records_after_known_publication_version_merge": 744,
+  "retrieval_attempt_records": 75,
+  "downloaded_pdfs": 50,
+  "exclusions_are_not_pending_records": true
+}

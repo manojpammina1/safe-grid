@@ -48,3 +48,8 @@ manuscript_v5_final.docx.tmp
 # Test / lint caches
 .pytest_cache/
 .ruff_cache/
+
+# Third-party literature full texts are retained locally for verification.
+lit_review/cache/
+lit_review/searches/
+lit_review/fulltext_candidates.json

@@ -1,0 +1,19 @@
+{
+  "query_log_rows": 53,
+  "screening_records_after_version_deduplication": 744,
+  "screening_decisions": {
+    "candidate_pending_manual": 281,
+    "exclude": 1,
+    "included": 34,
+    "pending_full_text": 1,
+    "title_triage_not_prioritized": 427
+  },
+  "included_full_text_reports": 34,
+  "included_study_families": 33,
+  "energy_reports": 30,
+  "methodological_seeds": 4,
+  "backward_pre2017_timing_exceptions": 1,
+  "verified_bibliography_entries": 43,
+  "unverified_bibliography_entries": 0,
+  "limitations": "OpenAlex fallback and explicit seeds; inaccessible databases and pending records prevent an exhaustive systematic-review or priority claim."
+}
