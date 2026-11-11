@@ -26,6 +26,7 @@ from safegrid.data.eia930_v5 import calendar_features, utc_calendar
 from safegrid.data.holdout import require_holdout_authorization
 from safegrid.evaluation.df_quality import forecast_quality_flags
 from safegrid.evaluation.frozen_models import file_sha256, verify_registered_inputs
+from safegrid.evaluation.leakage import per_ba_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLITS = {"train": "train", "val": "val", "h1_2025": "H1", "h2_2026": "H2"}
@@ -334,6 +335,37 @@ class Release:
                                 for key in ["ba_id", "k", "onboarding", "seed", *METRICS]
                             }
                         )
+                    # Registered secondary control: fixed 50/50 local + pooled.
+                    # It has no fitting step and does not replace a primary arm.
+                    derived_root = (
+                        ROOT / "outputs/scoring_analysis_reproduction_20261111/cold_start"
+                        if raw_split == "val"
+                        else folder
+                    )
+                    for k in cold["k_days"]:
+                        path = (
+                            derived_root
+                            / "controls"
+                            / ba
+                            / date
+                            / f"seed{seed}"
+                            / f"k{k}/local_pooled_predictions.parquet"
+                        )
+                        frame = pd.read_parquet(path)
+                        ref = lookup.loc[(ba, k, date)]
+                        values = per_ba_metrics(
+                            frame,
+                            {ba: ref.mean_history_load},
+                            self.protocol["reporting_timezones"],
+                            {ba: ref.seasonal_history_mae},
+                        )[ba]
+                        arm = "avg_local_pool"
+                        parts.setdefault(arm, []).append(
+                            frame[THIN].assign(seed=seed, k=k, onboarding=date)
+                        )
+                        expected.setdefault(arm, []).append(
+                            {"ba_id": ba, "k": k, "onboarding": date, "seed": seed, **values}
+                        )
         for arm, frames in parts.items():
             path = self.out / f"baselines/{name}/cold_start/{arm}.parquet"
             write_parquet(path, pd.concat(frames, ignore_index=True))
@@ -371,6 +403,10 @@ class Release:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, dest)
         shutil.copy2(ROOT / "LICENSE", self.out / "scorer/LICENSE")
+        for path in (ROOT / "benchmark/release_docs").glob("*"):
+            if path.is_file():
+                shutil.copy2(path, self.out / path.name)
+        self.evidence()
         if not self.development_only:
             shutil.copy2(
                 self.out / "baselines/h1_2025/common/dfout_wfcst/local_lgbm.parquet",
@@ -392,6 +428,57 @@ class Release:
             },
         )
         return checksum_manifest(self.out)
+
+    def evidence(self):
+        """Retain analysis tables, source cards and access receipts with the candidate."""
+
+        def copy(source, relative):
+            if not source.is_file():
+                raise FileNotFoundError(f"Required benchmark evidence missing: {source}")
+            target = self.out / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+
+        for name, raw_split in SPLITS.items():
+            if raw_split == "train" or (self.development_only and raw_split in {"H1", "H2"}):
+                continue
+            original = raw_split == "val"
+            leakage = ROOT / (
+                "outputs/leakage/tables"
+                if original
+                else f"outputs/holdout/{raw_split}/leakage/tables"
+            )
+            cold = ROOT / (
+                "outputs/cold_start/val"
+                if original
+                else f"outputs/holdout/{raw_split}/cold_start/{raw_split}"
+            )
+            for path in sorted(leakage.glob("*.csv")):
+                copy(path, f"analysis/{name}/leakage/{path.name}")
+            for path in sorted(cold.glob("*.csv")):
+                copy(path, f"analysis/{name}/cold_start/{path.name}")
+            if not original:
+                for receipt in [
+                    "completion.json",
+                    "data/target_access.json",
+                    "data/calendar_receipt.json",
+                    "data/hrrr_coverage.json",
+                    "data/observed_weather_coverage.json",
+                ]:
+                    copy(
+                        ROOT / f"outputs/holdout/{raw_split}" / receipt,
+                        f"evidence/{name}/{receipt}",
+                    )
+        for name in ["DATASET_CARD_eia930_v1.md", "DATASET_CARD_hrrr.md", "SCORING_WEATHER_FIX.md"]:
+            copy(ROOT / "docs" / name, f"evidence/{name}")
+        copy(ROOT / "data/raw/hrrr/availability_2024_2026.csv", "evidence/hrrr_availability.csv")
+        copy(
+            ROOT / "data/raw/eia930/zenodo-23856424/verified_metadata_20261111.json",
+            "evidence/input_archive_metadata.json",
+        )
+        write_json(self.out / "evidence/approved_stations.json", self.protocol["stations"])
+        for name in ["claims_final.md", "novelty_matrix.md"]:
+            copy(ROOT / "lit_review" / name, f"evidence/literature/{name}")
 
 
 def main(args):
