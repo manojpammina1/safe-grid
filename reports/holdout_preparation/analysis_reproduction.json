@@ -1,0 +1,15 @@
+{
+  "scope": "2024 validation only; no holdout predictions generated",
+  "leakage_tables_reproduced": [
+    "per_ba.csv",
+    "per_ba_seed.csv",
+    "effects.csv",
+    "leakage_ladder.csv",
+    "claim_inflation.csv",
+    "primary shared-row coverage sensitivity"
+  ],
+  "cold_start_ratios_reproduced": 60,
+  "hybrid_control_summaries_reproduced": 9,
+  "tolerance": 1e-12,
+  "all_approved_source_and_receipt_hashes_intact": true
+}

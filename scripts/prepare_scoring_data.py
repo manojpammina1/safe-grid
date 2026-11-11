@@ -17,7 +17,8 @@ from safegrid.data.eia930_bulk import _md5, read_balance_csv
 from safegrid.data.eia930_v5 import calendar_features, utc_calendar
 from safegrid.data.holdout import require_holdout_authorization
 from safegrid.data.hrrr import fetch_origin, station_locations
-from safegrid.data.noaa import BA_REPORTING_TIMEZONE, join_weather_to_load
+from safegrid.data.noaa import BA_REPORTING_TIMEZONE
+from safegrid.data.scoring_weather import join_scoring_weather
 from safegrid.evaluation.frozen_models import file_sha256, verify_registered_inputs
 from safegrid.features.temporal import add_temporal_features
 
@@ -171,6 +172,14 @@ def build_weather(args, protocol):
             )
         frames = [pd.read_parquet(ROOT / f"data/raw/hrrr/points/{day}.parquet") for day in days]
         pd.concat(frames, ignore_index=True).to_parquet(output, index=False)
+    build_observed_weather(args, protocol)
+
+
+def build_observed_weather(args, protocol):
+    """Fetch the registered oracle observations independently of the HRRR queue."""
+    first, last = protocol["splits"][args.split]
+    folder = args.output
+    folder.mkdir(parents=True, exist_ok=True)
     observed_path = folder / "observed_weather.parquet"
     if not observed_path.exists():
         parts = []
@@ -180,7 +189,7 @@ def build_weather(args, protocol):
                 pd.DataFrame({"timestamp": calendar, "timestamp_utc": calendar, "ba_id": ba})
             )
         coverage = {}
-        weather = join_weather_to_load(
+        weather = join_scoring_weather(
             pd.concat(parts, ignore_index=True),
             enable_proposed_stations=True,
             allow_proxy_fallback=False,
@@ -194,7 +203,7 @@ def build_weather(args, protocol):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=["H1", "H2"], required=True)
-    parser.add_argument("--operation", choices=["calendar", "weather"], required=True)
+    parser.add_argument("--operation", choices=["calendar", "weather", "observed"], required=True)
     parser.add_argument("--prereg", type=Path, default=ROOT / "configs/prereg_b.yaml")
     parser.add_argument("--freeze", type=Path, default=ROOT / "configs/freeze_b.json")
     parser.add_argument("--h1-receipt", type=Path)
@@ -205,5 +214,7 @@ if __name__ == "__main__":
     protocol = authorize(args)
     if args.operation == "calendar":
         build_calendar(args, protocol)
+    elif args.operation == "observed":
+        build_observed_weather(args, protocol)
     else:
         build_weather(args, protocol)

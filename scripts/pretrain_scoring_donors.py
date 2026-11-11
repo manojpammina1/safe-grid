@@ -1,4 +1,4 @@
-"""Pretrain January-2025 donor banks on development data only."""
+"""Pretrain fixed H1 donor banks without producing holdout predictions."""
 
 import argparse
 import hashlib
@@ -22,11 +22,10 @@ def pretrain(job):
     import torch
 
     torch.set_num_threads(1)
-    target, seed, profile, output, cell = job
-    date = "2025-01-01"
+    target, seed, profile, output, cell, date, cohort, development_only = job
     tier = load_feature_tier(cell)
-    frame = read_cohort(ROOT / f"outputs/leakage/cohort/{cell}.parquet", tier)
-    if not set(frame.split).issubset({"train", "val"}):
+    frame = read_cohort(Path(cohort), tier)
+    if development_only and not set(frame.split).issubset({"train", "val"}):
         raise PermissionError("January donor pretraining accepts development rows only")
     cutoff = pd.Timestamp(date).tz_localize(BA_REPORTING_TIMEZONE[target]).tz_convert(
         "UTC"
@@ -45,7 +44,7 @@ def pretrain(job):
         "target": target,
         "seed": seed,
         "date": date,
-        "holdout_targets_read": False,
+        "uses_approved_past_H1_donor_rows": not development_only,
         "cache_hits": {k: v["cache_hit"] for k, v in results.items()},
     }
 
@@ -58,6 +57,7 @@ if __name__ == "__main__":
     parser.add_argument("--freeze", type=Path, default=ROOT / "configs/freeze_b.json")
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/holdout/H1/cold_start")
     parser.add_argument("--workers", type=int, default=cpu_workers())
+    parser.add_argument("--approved-cohort", action="store_true")
     args = parser.parse_args()
     require_holdout_authorization("H1", prereg=args.prereg, freeze=args.freeze)
     cold = yaml.safe_load(args.prereg.read_text())["cold_start"]
@@ -76,11 +76,28 @@ if __name__ == "__main__":
         pd.Timestamp("2025-01-01").tz_localize(BA_REPORTING_TIMEZONE[ba]).tz_convert("UTC")
         for ba in cold["target_bas"]
     )
+    dates = cold["H1_onboarding"] if args.approved_cohort else ["2025-01-01"]
+    cohort = (
+        ROOT / "outputs/holdout/H1/leakage/cohort/cold_start.parquet"
+        if args.approved_cohort
+        else ROOT / f"outputs/leakage/cohort/{cold['primary_cell']}.parquet"
+    )
     jobs = [
-        (ba, seed, profile, str(args.output), cold["primary_cell"])
+        (
+            ba,
+            seed,
+            profile,
+            str(args.output),
+            cold["primary_cell"],
+            date,
+            str(cohort),
+            not args.approved_cohort,
+        )
+        for date in dates
         for seed in cold["seeds"]
         for ba in cold["target_bas"]
-        if pd.Timestamp("2025-01-01").tz_localize(BA_REPORTING_TIMEZONE[ba]).tz_convert("UTC")
+        if args.approved_cohort
+        or pd.Timestamp("2025-01-01").tz_localize(BA_REPORTING_TIMEZONE[ba]).tz_convert("UTC")
         - pd.Timedelta(hours=2)
         < earliest_new_hour
     ]
@@ -89,7 +106,11 @@ if __name__ == "__main__":
             {
                 "folds": len(jobs),
                 "workers": args.workers,
-                "scope": "Only cutoffs strictly before the earliest H1 hour in any BA",
+                "scope": (
+                    "Approved published donor rows through each onboarding cutoff; no predictions"
+                    if args.approved_cohort
+                    else "Only cutoffs before the earliest H1 hour in any BA"
+                ),
             }
         ),
         flush=True,

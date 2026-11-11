@@ -1,0 +1,512 @@
+{
+  "phase": "Preparation before any H1 model predictions",
+  "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "calendar": {
+    "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+    "sha256": "5d1a310521fb36faaedcbb6a2456d2debc7d860e78a8039c01fe60512fde758a",
+    "development_exactly_reproduced": true,
+    "rows": {
+      "train": 347040,
+      "val": 175680,
+      "H1": 175200
+    },
+    "target_missing": {
+      "H1": 247,
+      "train": 771,
+      "val": 247
+    },
+    "split": "H1"
+  },
+  "observed_weather": {
+    "AZPS": {
+      "station_id": "USW00023183",
+      "expected_hours": 8760,
+      "observed_hours": 8643,
+      "missing_pct": 1.3356164383561644,
+      "lcd_missing_pct": 1.3356164383561644,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "BPAT": {
+      "station_id": "USW00024229",
+      "expected_hours": 8760,
+      "observed_hours": 8651,
+      "missing_pct": 1.2442922374429224,
+      "lcd_missing_pct": 1.2442922374429224,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "CISO": {
+      "station_id": "USW00023234",
+      "expected_hours": 8760,
+      "observed_hours": 8651,
+      "missing_pct": 1.2442922374429224,
+      "lcd_missing_pct": 1.2442922374429224,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "CPLE": {
+      "station_id": "USW00013722",
+      "expected_hours": 8760,
+      "observed_hours": 8637,
+      "missing_pct": 1.404109589041096,
+      "lcd_missing_pct": 1.404109589041096,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 1.004566210045662
+    },
+    "DUK": {
+      "station_id": "USW00013881",
+      "expected_hours": 8760,
+      "observed_hours": 8647,
+      "missing_pct": 1.2899543378995433,
+      "lcd_missing_pct": 1.2899543378995433,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "ERCO": {
+      "station_id": "USW00012960",
+      "expected_hours": 8760,
+      "observed_hours": 8647,
+      "missing_pct": 1.2899543378995433,
+      "lcd_missing_pct": 1.2899543378995433,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "FPC": {
+      "station_id": "USW00012842",
+      "expected_hours": 8760,
+      "observed_hours": 8646,
+      "missing_pct": 1.3013698630136987,
+      "lcd_missing_pct": 1.3013698630136987,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "FPL": {
+      "station_id": "USW00012839",
+      "expected_hours": 8760,
+      "observed_hours": 8652,
+      "missing_pct": 1.2328767123287672,
+      "lcd_missing_pct": 1.2328767123287672,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 1.004566210045662
+    },
+    "ISNE": {
+      "station_id": "USW00014739",
+      "expected_hours": 8760,
+      "observed_hours": 8633,
+      "missing_pct": 1.4497716894977168,
+      "lcd_missing_pct": 1.4497716894977168,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 1.004566210045662
+    },
+    "LGEE": {
+      "station_id": "USW00093821",
+      "expected_hours": 8760,
+      "observed_hours": 8654,
+      "missing_pct": 1.2100456621004567,
+      "lcd_missing_pct": 1.2100456621004567,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "MISO": {
+      "station_id": "USW00094846",
+      "expected_hours": 8760,
+      "observed_hours": 8644,
+      "missing_pct": 1.3242009132420092,
+      "lcd_missing_pct": 1.3242009132420092,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "NEVP": {
+      "station_id": "USW00023169",
+      "expected_hours": 8760,
+      "observed_hours": 8651,
+      "missing_pct": 1.2442922374429224,
+      "lcd_missing_pct": 1.2442922374429224,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 1.004566210045662
+    },
+    "NYIS": {
+      "station_id": "USW00094728",
+      "expected_hours": 8760,
+      "observed_hours": 8609,
+      "missing_pct": 1.7237442922374429,
+      "lcd_missing_pct": 1.7237442922374429,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 1.004566210045662
+    },
+    "PACE": {
+      "station_id": "USW00024127",
+      "expected_hours": 8760,
+      "observed_hours": 8647,
+      "missing_pct": 1.2899543378995433,
+      "lcd_missing_pct": 1.2899543378995433,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "PJM": {
+      "station_id": "USW00013739",
+      "expected_hours": 8760,
+      "observed_hours": 8655,
+      "missing_pct": 1.1986301369863013,
+      "lcd_missing_pct": 1.1986301369863013,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "PSCO": {
+      "station_id": "USW00003017",
+      "expected_hours": 8760,
+      "observed_hours": 8648,
+      "missing_pct": 1.2785388127853883,
+      "lcd_missing_pct": 1.2785388127853883,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 1.004566210045662
+    },
+    "SOCO": {
+      "station_id": "USW00013874",
+      "expected_hours": 8760,
+      "observed_hours": 8652,
+      "missing_pct": 1.2328767123287672,
+      "lcd_missing_pct": 1.2328767123287672,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "SRP": {
+      "station_id": "USW00023183",
+      "expected_hours": 8760,
+      "observed_hours": 8643,
+      "missing_pct": 1.3356164383561644,
+      "lcd_missing_pct": 1.3356164383561644,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 0.9931506849315069
+    },
+    "SWPP": {
+      "station_id": "USW00013985",
+      "expected_hours": 8760,
+      "observed_hours": 8623,
+      "missing_pct": 1.5639269406392695,
+      "lcd_missing_pct": 2.7054794520547945,
+      "isd_filled_hours": 100,
+      "remaining_missing_pct": 1.0844748858447488
+    },
+    "TVA": {
+      "station_id": "USW00013897",
+      "expected_hours": 8760,
+      "observed_hours": 8647,
+      "missing_pct": 1.2899543378995433,
+      "lcd_missing_pct": 1.2899543378995433,
+      "isd_filled_hours": 0,
+      "remaining_missing_pct": 1.004566210045662
+    }
+  },
+  "hrrr_coverage": {
+    "AZPS": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "BPAT": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "CISO": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "CPLE": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "DUK": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "ERCO": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "FPC": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "FPL": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "ISNE": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "LGEE": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "MISO": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "NEVP": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "NYIS": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "PACE": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "PJM": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "PSCO": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "SOCO": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "SRP": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "SWPP": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    },
+    "TVA": {
+      "origins": 365,
+      "fallback_origins": 0,
+      "missing_origins": 0
+    }
+  },
+  "hrrr_rows": 175200,
+  "late_hrrr_rows": 0,
+  "duplicate_hrrr_rows": 0,
+  "cohort": {
+    "split": "H1",
+    "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+    "development_exactly_reproduced": true,
+    "rows": {
+      "dfin_wobs": {
+        "AZPS": 8673,
+        "BPAT": 8673,
+        "CISO": 8529,
+        "CPLE": 8622,
+        "DUK": 8623,
+        "ERCO": 8553,
+        "FPC": 8623,
+        "FPL": 8642,
+        "ISNE": 8668,
+        "LGEE": 8673,
+        "MISO": 8627,
+        "NEVP": 8640,
+        "NYIS": 8668,
+        "PACE": 8673,
+        "PJM": 8623,
+        "PSCO": 8670,
+        "SOCO": 8672,
+        "SRP": 8667,
+        "SWPP": 8641,
+        "TVA": 8672
+      },
+      "dfin_wfcst": {
+        "AZPS": 8673,
+        "BPAT": 8673,
+        "CISO": 8529,
+        "CPLE": 8622,
+        "DUK": 8623,
+        "ERCO": 8553,
+        "FPC": 8623,
+        "FPL": 8642,
+        "ISNE": 8668,
+        "LGEE": 8673,
+        "MISO": 8627,
+        "NEVP": 8640,
+        "NYIS": 8668,
+        "PACE": 8673,
+        "PJM": 8623,
+        "PSCO": 8670,
+        "SOCO": 8672,
+        "SRP": 8667,
+        "SWPP": 8641,
+        "TVA": 8672
+      },
+      "dfin_wnone": {
+        "AZPS": 8673,
+        "BPAT": 8673,
+        "CISO": 8529,
+        "CPLE": 8622,
+        "DUK": 8623,
+        "ERCO": 8553,
+        "FPC": 8623,
+        "FPL": 8642,
+        "ISNE": 8668,
+        "LGEE": 8673,
+        "MISO": 8627,
+        "NEVP": 8640,
+        "NYIS": 8668,
+        "PACE": 8673,
+        "PJM": 8623,
+        "PSCO": 8670,
+        "SOCO": 8672,
+        "SRP": 8667,
+        "SWPP": 8641,
+        "TVA": 8672
+      },
+      "dfout_wobs": {
+        "AZPS": 8673,
+        "BPAT": 8673,
+        "CISO": 8529,
+        "CPLE": 8622,
+        "DUK": 8623,
+        "ERCO": 8553,
+        "FPC": 8623,
+        "FPL": 8642,
+        "ISNE": 8668,
+        "LGEE": 8673,
+        "MISO": 8627,
+        "NEVP": 8640,
+        "NYIS": 8668,
+        "PACE": 8673,
+        "PJM": 8623,
+        "PSCO": 8670,
+        "SOCO": 8672,
+        "SRP": 8667,
+        "SWPP": 8641,
+        "TVA": 8672
+      },
+      "dfout_wfcst": {
+        "AZPS": 8673,
+        "BPAT": 8673,
+        "CISO": 8529,
+        "CPLE": 8622,
+        "DUK": 8623,
+        "ERCO": 8553,
+        "FPC": 8623,
+        "FPL": 8642,
+        "ISNE": 8668,
+        "LGEE": 8673,
+        "MISO": 8627,
+        "NEVP": 8640,
+        "NYIS": 8668,
+        "PACE": 8673,
+        "PJM": 8623,
+        "PSCO": 8670,
+        "SOCO": 8672,
+        "SRP": 8667,
+        "SWPP": 8641,
+        "TVA": 8672
+      },
+      "dfout_wnone": {
+        "AZPS": 8673,
+        "BPAT": 8673,
+        "CISO": 8529,
+        "CPLE": 8622,
+        "DUK": 8623,
+        "ERCO": 8553,
+        "FPC": 8623,
+        "FPL": 8642,
+        "ISNE": 8668,
+        "LGEE": 8673,
+        "MISO": 8627,
+        "NEVP": 8640,
+        "NYIS": 8668,
+        "PACE": 8673,
+        "PJM": 8623,
+        "PSCO": 8670,
+        "SOCO": 8672,
+        "SRP": 8667,
+        "SWPP": 8641,
+        "TVA": 8672
+      },
+      "legacy_rowshift": {
+        "AZPS": 8673,
+        "BPAT": 8673,
+        "CISO": 8529,
+        "CPLE": 8622,
+        "DUK": 8623,
+        "ERCO": 8553,
+        "FPC": 8623,
+        "FPL": 8642,
+        "ISNE": 8668,
+        "LGEE": 8673,
+        "MISO": 8627,
+        "NEVP": 8640,
+        "NYIS": 8668,
+        "PACE": 8673,
+        "PJM": 8623,
+        "PSCO": 8670,
+        "SOCO": 8672,
+        "SRP": 8667,
+        "SWPP": 8641,
+        "TVA": 8672
+      },
+      "primary_coverage": {
+        "AZPS": 8760,
+        "BPAT": 8760,
+        "CISO": 8664,
+        "CPLE": 8710,
+        "DUK": 8710,
+        "ERCO": 8664,
+        "FPC": 8710,
+        "FPL": 8754,
+        "ISNE": 8756,
+        "LGEE": 8760,
+        "MISO": 8714,
+        "NEVP": 8728,
+        "NYIS": 8756,
+        "PACE": 8760,
+        "PJM": 8710,
+        "PSCO": 8758,
+        "SOCO": 8760,
+        "SRP": 8754,
+        "SWPP": 8760,
+        "TVA": 8760
+      }
+    },
+    "cohort_sha256": {
+      "dfin_wobs.parquet": "44016f36cca60c26438e5d3ce214f91f4e48ab788d32ed878ce3789a8365b511",
+      "dfin_wfcst.parquet": "44016f36cca60c26438e5d3ce214f91f4e48ab788d32ed878ce3789a8365b511",
+      "dfin_wnone.parquet": "44016f36cca60c26438e5d3ce214f91f4e48ab788d32ed878ce3789a8365b511",
+      "dfout_wobs.parquet": "44016f36cca60c26438e5d3ce214f91f4e48ab788d32ed878ce3789a8365b511",
+      "dfout_wfcst.parquet": "44016f36cca60c26438e5d3ce214f91f4e48ab788d32ed878ce3789a8365b511",
+      "dfout_wnone.parquet": "44016f36cca60c26438e5d3ce214f91f4e48ab788d32ed878ce3789a8365b511",
+      "legacy_rowshift.parquet": "0f73341fa77d083b26c7646b0c1390a79b2b6c005c746bd605ef77c7acc60868",
+      "primary_coverage.parquet": "fe2fc981a6f1bba480e4c5ba49af31c489e6476495b7d8e6cd5cde56caccc5db",
+      "cold_start.parquet": "c53d8f21595d3ebbf9923f08d74fd5e7cbc1574ce2e6ba805ba611d988236cc4"
+    },
+    "sources": {
+      "outputs\\holdout\\H1\\data\\calendar.parquet": "5d1a310521fb36faaedcbb6a2456d2debc7d860e78a8039c01fe60512fde758a",
+      "outputs\\holdout\\H1\\data\\observed_weather.parquet": "249ead6a0f76b0c8e3b6820ee600ab4481443095fad053c890efcd4f74685153",
+      "outputs\\holdout\\H1\\data\\hrrr.parquet": "d7407da645d77af7e286989e45e55a039e0e2c90987545160f8c70ee9a0e8f14"
+    }
+  },
+  "data_sha256": {
+    "calendar.parquet": "5d1a310521fb36faaedcbb6a2456d2debc7d860e78a8039c01fe60512fde758a",
+    "hrrr.parquet": "d7407da645d77af7e286989e45e55a039e0e2c90987545160f8c70ee9a0e8f14",
+    "observed_weather.parquet": "249ead6a0f76b0c8e3b6820ee600ab4481443095fad053c890efcd4f74685153"
+  },
+  "note": "Observed-weather real-supplement count is stored in the legacy isd_filled_hours field; SWPP fills in this build came from same-station GHCNh."
+}

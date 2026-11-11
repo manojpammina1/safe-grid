@@ -15,9 +15,11 @@ from safegrid.data.holdout import require_holdout_authorization
 from safegrid.data.noaa import BA_REPORTING_TIMEZONE
 from safegrid.evaluation.cluster_stats import ba_bootstrap
 from safegrid.evaluation.df_quality import forecast_quality_flags
+from safegrid.evaluation.frozen_models import file_sha256
 from safegrid.evaluation.leakage import per_ba_metrics
 from safegrid.evaluation.registered_analysis import cold_start_ratios, registered_hypotheses
 from scripts.analyze_cold_start import read_metrics
+from scripts.run_cold_start import variant_name
 from scripts.run_leakage_audit import ROOT
 
 
@@ -25,9 +27,19 @@ def summarize_leakage(base, calendar, split):
     source = pd.read_parquet(
         calendar, columns=["ba_id", "timestamp", "split", "demand", "demand_forecast"]
     )
+    all_common = pd.read_parquet(base / "cohort/cold_start.parquet", columns=["ba_id", "split"])
+    coverage = source.groupby(["ba_id", "split"]).size().rename("calendar_hours").to_frame()
+    coverage["missing_or_nonpositive_targets"] = (
+        source.demand.isna().groupby([source.ba_id, source.split]).sum()
+    )
+    coverage["common_eligible_hours"] = all_common.groupby(["ba_id", "split"]).size()
+    coverage["unusable_common_pct"] = 100 * (
+        1 - coverage.common_eligible_hours / coverage.calendar_hours
+    )
     flags = forecast_quality_flags(source, BA_REPORTING_TIMEZONE)
     tables = base / "tables"
     tables.mkdir(parents=True, exist_ok=True)
+    coverage.to_csv(tables / "common_cohort_coverage.csv")
     flags.to_csv(tables / "df_quality_days.csv", index=False)
     flags[flags.flagged].groupby(["ba_id", "split"]).size().unstack(fill_value=0).to_csv(
         tables / "df_quality_counts.csv"
@@ -310,6 +322,157 @@ def summarize_primary_coverage(base):
         .reset_index()
     )
     grouped.to_csv(base / "tables/primary_coverage_per_ba.csv", index=False)
+    means = pd.read_parquet(base / "cohort/dfout_wfcst.parquet")
+    means = means.loc[means.split == "train"].groupby("ba_id").demand.mean()
+    paired = []
+    for arm in ARMS:
+        for seed in range(1 if arm.endswith("lgbm") else 5):
+            part = Path("dfout_wfcst") / arm / f"seed{seed}"
+            before = pd.read_parquet(base / "main" / part / "predictions.parquet")
+            after = pd.read_parquet(base / "primary_coverage" / part / "predictions.parquet")
+            shared = before[["ba_id", "target_utc", "y", "yhat"]].merge(
+                after[["ba_id", "target_utc", "y", "yhat"]],
+                on=["ba_id", "target_utc"],
+                suffixes=("_main", "_expanded"),
+                validate="one_to_one",
+            )
+            if len(shared) != len(before):
+                raise ValueError("Primary eligibility must include all common scoring rows")
+            np.testing.assert_array_equal(shared.y_main, shared.y_expanded)
+            for ba, rows in shared.groupby("ba_id"):
+                paired.append(
+                    {
+                        "arm": arm,
+                        "seed": seed,
+                        "ba_id": ba,
+                        "main_nmae_shared": float(
+                            (rows.y_main - rows.yhat_main).abs().mean() / means[ba]
+                        ),
+                        "expanded_nmae_shared_main_normalizer": float(
+                            (rows.y_main - rows.yhat_expanded).abs().mean() / means[ba]
+                        ),
+                    }
+                )
+    paired = pd.DataFrame(paired)
+    paired.to_csv(base / "tables/primary_shared_per_ba_seed.csv", index=False)
+    paired = (
+        paired.groupby(["arm", "ba_id"])[
+            ["main_nmae_shared", "expanded_nmae_shared_main_normalizer"]
+        ]
+        .mean()
+        .reset_index()
+    )
+    paired["expanded_over_main_shared_error"] = (
+        paired.expanded_nmae_shared_main_normalizer / paired.main_nmae_shared
+    )
+    paired.to_csv(base / "tables/primary_shared_per_ba.csv", index=False)
+
+
+def summarize_hybrid_control(folder, protocol, split):
+    """Fixed 50/50 pooled control; no new fit, choice, p-value or hypothesis."""
+    cold = protocol["cold_start"]
+    records, proofs = [], []
+    for ba in cold["target_bas"]:
+        for date in cold[f"{split}_onboarding"]:
+            for seed in cold["seeds"]:
+                for k in cold["k_days"]:
+                    root = folder / ba / date / f"seed{seed}/k{k}"
+                    frames, paths = {}, {}
+                    for arm in ["local_lgbm", "pool_ft", "avg_local_fed"]:
+                        variant = variant_name(cold["selected_adaptation"]["settings"].get(arm, {}))
+                        path = root / arm / variant / "predictions.parquet"
+                        if not path.is_file():
+                            raise ValueError("The frozen hybrid-control component is missing")
+                        paths[arm] = path
+                        frames[arm] = pd.read_parquet(path)
+                    local, pool, fed = (
+                        frames[a] for a in ["local_lgbm", "pool_ft", "avg_local_fed"]
+                    )
+                    for other in [pool, fed]:
+                        pd.testing.assert_frame_equal(
+                            local[["ba_id", "target_utc", "origin_utc", "y"]],
+                            other[["ba_id", "target_utc", "origin_utc", "y"]],
+                        )
+                    derived = local.copy()
+                    derived["yhat"] = (local.yhat + pool.yhat) / 2
+                    path = (
+                        folder
+                        / "controls"
+                        / ba
+                        / date
+                        / f"seed{seed}/k{k}/local_pooled_predictions.parquet"
+                    )
+                    if path.exists():
+                        pd.testing.assert_frame_equal(pd.read_parquet(path), derived)
+                    else:
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        derived.to_parquet(path, index=False)
+                    records.append(
+                        {
+                            "ba_id": ba,
+                            "onboarding": date,
+                            "seed": seed,
+                            "k": k,
+                            "local": float((local.y - local.yhat).abs().mean()),
+                            "pool_hybrid": float((derived.y - derived.yhat).abs().mean()),
+                            "fed_hybrid": float((fed.y - fed.yhat).abs().mean()),
+                        }
+                    )
+                    proofs.append(
+                        {
+                            "path": str(path.resolve().relative_to(ROOT)),
+                            "sha256": file_sha256(path),
+                            "sources": {
+                                arm: {
+                                    "path": str(p.resolve().relative_to(ROOT)),
+                                    "sha256": file_sha256(p),
+                                }
+                                for arm, p in paths.items()
+                            },
+                        }
+                    )
+    frame = pd.DataFrame(records)
+    frame.to_csv(folder / "hybrid_control_per_fold.csv", index=False)
+    grouped = frame.groupby(["ba_id", "k", "onboarding"])[
+        ["local", "pool_hybrid", "fed_hybrid"]
+    ].mean()
+    summaries, paired = [], []
+    for k in cold["k_days"]:
+        value = grouped.xs(k, level="k")
+        for name, ratios in {
+            "fed_hybrid/pool_hybrid": value.fed_hybrid / value.pool_hybrid,
+            "pool_hybrid/local_best_error": value.pool_hybrid / value.local,
+            "local_best/pool_hybrid_gain": value.local / value.pool_hybrid,
+        }.items():
+            by_ba = ratios.groupby(level="ba_id").mean()
+            paired.extend(
+                {"ba_id": ba, "k": k, "quantity": name, "ratio": v} for ba, v in by_ba.items()
+            )
+            summaries.append(
+                {
+                    "k": k,
+                    "quantity": name,
+                    **ba_bootstrap(by_ba),
+                    "harm_share": float(
+                        (by_ba < 0.98).mean() if name.endswith("gain") else (by_ba > 1.02).mean()
+                    ),
+                }
+            )
+    pd.DataFrame(paired).to_csv(folder / "hybrid_control_per_ba.csv", index=False)
+    pd.DataFrame(summaries).to_csv(folder / "hybrid_control_summary.csv", index=False)
+    (folder / "hybrid_control_proof.json").write_text(
+        json.dumps(
+            {
+                "split": split,
+                "files": proofs,
+                "role": (
+                    "Registered secondary descriptive 50/50 local/pooled control; "
+                    "no fits or changed primary choices"
+                ),
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":
@@ -329,3 +492,4 @@ if __name__ == "__main__":
     summarize_leakage(args.leakage, args.data / "calendar.parquet", args.split)
     summarize_primary_coverage(args.leakage)
     summarize_cold_start(args.cold_start / args.split, args.leakage, protocol, args.split)
+    summarize_hybrid_control(args.cold_start / args.split, protocol, args.split)

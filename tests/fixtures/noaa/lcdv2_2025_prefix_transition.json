@@ -1,0 +1,30 @@
+{
+  "source_url": "https://www.ncei.noaa.gov/oa/local-climatological-data/v2/access/2025/LCD_USW00023183_2025.csv",
+  "raw_sha256": "37d24bb18c1d3056b7d1c87d31f73f38ddc2e72be2adeb1febdf001b8e520486",
+  "rows": [
+    {
+      "DATE": "2025-03-09T00:51:00",
+      "HourlyDryBulbTemperature": 12.2,
+      "REM": "MET09603/09/25 01:51:01 METAR KPHX 090851Z 09007KT 10SM CLR 12/06 A3025 RMK AO2 SLP236 T01220056 53001",
+      "expected_utc": "2025-03-09T08:00:00+00:00"
+    },
+    {
+      "DATE": "2025-08-24T00:51:00",
+      "HourlyDryBulbTemperature": 36.7,
+      "REM": "MET10108/24/25 00:51:02 METAR KPHX 240751Z 27010KT 10SM FEW250 37/18 A2981 RMK AO2 SLP072 T03670178 $ (ANH)",
+      "expected_utc": "2025-08-24T07:00:00+00:00"
+    },
+    {
+      "DATE": "2025-08-26T00:51:00",
+      "HourlyDryBulbTemperature": 26.7,
+      "REM": "MET090METAR KPHX 260751Z 15004KT 10SM FEW110 BKN160 BKN240 27/21 A2995 RMK AO2 SLP121 T02670206=",
+      "expected_utc": "2025-08-26T07:00:00+00:00"
+    },
+    {
+      "DATE": "2025-11-02T00:51:00",
+      "HourlyDryBulbTemperature": 20.0,
+      "REM": "MET083METAR KPHX 020651Z 10004KT 10SM CLR 20/06 A3002 RMK AO2 SLP151 T02000061 403110167=",
+      "expected_utc": "2025-11-02T06:00:00+00:00"
+    }
+  ]
+}
