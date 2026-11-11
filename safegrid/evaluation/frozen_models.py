@@ -43,3 +43,16 @@ def file_sha256(path: Path) -> str:
 
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def verify_registered_inputs(root: Path, protocol: dict) -> None:
+    """Check the approved receipts and frozen source before opening new targets."""
+    import hashlib
+
+    for name, expected in protocol["receipts_sha256"].items():
+        if file_sha256(root / name) != expected:
+            raise ValueError(f"Registered input changed: {name}")
+    for name, expected in protocol["source_sha256_lf_normalized"].items():
+        actual = hashlib.sha256((root / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        if actual != expected:
+            raise ValueError(f"Frozen source changed: {name}")

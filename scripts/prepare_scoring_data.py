@@ -18,7 +18,7 @@ from safegrid.data.eia930_v5 import calendar_features, utc_calendar
 from safegrid.data.holdout import require_holdout_authorization
 from safegrid.data.hrrr import fetch_origin, station_locations
 from safegrid.data.noaa import BA_REPORTING_TIMEZONE, join_weather_to_load
-from safegrid.evaluation.frozen_models import file_sha256
+from safegrid.evaluation.frozen_models import file_sha256, verify_registered_inputs
 from safegrid.features.temporal import add_temporal_features
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +32,7 @@ def authorize(args):
 
 
 def build_calendar(args, protocol):
+    verify_registered_inputs(ROOT, protocol)
     folder = args.output
     output = folder / "calendar.parquet"
     if output.is_file():
@@ -124,9 +125,21 @@ def build_weather(args, protocol):
     end = pd.Timestamp(last) - pd.Timedelta(days=1)
     days = pd.date_range(start, end).strftime("%Y%m%d").tolist()
     if not output.exists():
+        # Do not mistake a blocked worker network for missing archive observations.
+        import requests
+
+        probe = requests.get(
+            "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/"
+            f"hrrr.{days[0]}/conus/hrrr.t12z.wrfsfcf18.grib2.idx",
+            timeout=35,
+        )
+        probe.raise_for_status()
         reports = []
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = {pool.submit(fetch_origin, day, ROOT, locations, grid): day for day in days}
+            futures = {
+                pool.submit(fetch_origin, day, ROOT, locations, grid, args.retry_missing): day
+                for day in days
+            }
             for number, future in enumerate(as_completed(futures), 1):
                 report = future.result()
                 reports.append(report)
@@ -186,6 +199,7 @@ if __name__ == "__main__":
     parser.add_argument("--freeze", type=Path, default=ROOT / "configs/freeze_b.json")
     parser.add_argument("--h1-receipt", type=Path)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--retry-missing", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     protocol = authorize(args)

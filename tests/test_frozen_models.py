@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from safegrid.evaluation.frozen_models import predict_frozen
+from safegrid.evaluation.frozen_models import predict_frozen, verify_registered_inputs
 from safegrid.federated.scaling import ResidualScaler
 from safegrid.models.fed_residual_mlp import FedResidualMLP
 
@@ -38,3 +38,20 @@ def test_frozen_prediction_refuses_missing_ba_weights():
     rows = pd.DataFrame({"ba_id": ["UNKNOWN"], "x": [1.0]})
     with pytest.raises(KeyError):
         predict_frozen({"kind": "tree", "features": ["x"], "arm": "local_lgbm", "models": {}}, rows)
+
+
+def test_approved_input_hashes_detect_changed_data_and_accept_lf_source(tmp_path):
+    import hashlib
+
+    source = tmp_path / "source.py"
+    source.write_bytes(b"x = 1\r\n")
+    data = tmp_path / "data.txt"
+    data.write_bytes(b"fixed-data")
+    protocol = {
+        "receipts_sha256": {"data.txt": hashlib.sha256(data.read_bytes()).hexdigest()},
+        "source_sha256_lf_normalized": {"source.py": hashlib.sha256(b"x = 1\n").hexdigest()},
+    }
+    verify_registered_inputs(tmp_path, protocol)
+    data.write_bytes(b"changed-data")
+    with pytest.raises(ValueError, match="Registered input changed"):
+        verify_registered_inputs(tmp_path, protocol)
