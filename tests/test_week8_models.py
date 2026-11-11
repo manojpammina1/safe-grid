@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from unittest.mock import MagicMock, patch
+import sys
+from types import ModuleType
+from unittest.mock import MagicMock
 
 import numpy as np
 import pandas as pd
-import pytest
 
 
 def _panel(n_bas: int = 2, n_hours: int = 200) -> pd.DataFrame:
@@ -28,9 +29,14 @@ def _panel(n_bas: int = 2, n_hours: int = 200) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-@patch("neuralforecast.NeuralForecast")
-@patch("neuralforecast.models.NHITS")
-def test_nhits_fit_predict_smoke(_nhits_cls, nf_cls):
+def test_nhits_fit_predict_smoke(monkeypatch):
+    # Patching a dotted attribute imports the real optional native package first.
+    # Supply module doubles before importing the adapter under test.
+    package, models = ModuleType("neuralforecast"), ModuleType("neuralforecast.models")
+    nf_cls = package.NeuralForecast = MagicMock()
+    models.NHITS = MagicMock()
+    monkeypatch.setitem(sys.modules, "neuralforecast", package)
+    monkeypatch.setitem(sys.modules, "neuralforecast.models", models)
     from safegrid.models.nhits import NHITSSmokeForecaster
 
     nf = MagicMock()
@@ -56,8 +62,10 @@ def test_nhits_fit_predict_smoke(_nhits_cls, nf_cls):
     assert nf.fit.called
 
 
-@patch("chronos.ChronosPipeline")
-def test_chronos_zero_shot_predict(pipeline_cls):
+def test_chronos_zero_shot_predict(monkeypatch):
+    package = ModuleType("chronos")
+    pipeline_cls = package.ChronosPipeline = MagicMock()
+    monkeypatch.setitem(sys.modules, "chronos", package)
     from safegrid.models.chronos import ChronosZeroShotForecaster
 
     pipeline = MagicMock()

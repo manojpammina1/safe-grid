@@ -74,6 +74,8 @@ def run_fl_inprocess(
     dp_config: DPFedAvgConfig | None = None,
     compression_config: CompressionConfig | None = None,
     after_round: Callable[[int, list[np.ndarray], dict[str, list[np.ndarray]]], bool] | None = None,
+    initial_parameters: list[np.ndarray] | None = None,
+    initial_local_params: dict[str, list[np.ndarray]] | None = None,
 ) -> tuple[list[np.ndarray], dict[str, Any], dict[str, list[np.ndarray] | None]]:
     """Run FL without Ray; returns global parameters and round metadata."""
     rng = np.random.default_rng(seed)
@@ -88,8 +90,12 @@ def run_fl_inprocess(
         hidden=hidden,
         device=device,
     )
-    global_params = template.get_parameters()
-    local_params_by_ba: dict[str, list[np.ndarray]] = {}
+    if initial_parameters is not None:
+        template.set_parameters(initial_parameters)
+    global_params = [p.copy() for p in template.get_parameters()]
+    local_params_by_ba = {
+        ba: [p.copy() for p in params] for ba, params in (initial_local_params or {}).items()
+    }
     rounds_meta: list[dict[str, Any]] = []
     mode = "ditto" if strategy.lower() == "ditto" else "federated"
     dp = dp_config or DPFedAvgConfig(enabled=False)

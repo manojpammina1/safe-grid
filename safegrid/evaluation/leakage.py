@@ -5,7 +5,10 @@ import pandas as pd
 
 
 def per_ba_metrics(
-    predictions: pd.DataFrame, train_means: dict[str, float], timezones: dict[str, str]
+    predictions: pd.DataFrame,
+    train_means: dict[str, float],
+    timezones: dict[str, str],
+    train_seasonal_mae: dict[str, float] | None = None,
 ) -> dict:
     result = {}
     for ba, rows in predictions.groupby("ba_id"):
@@ -13,7 +16,11 @@ def per_ba_metrics(
         error = np.abs(y - rows["yhat"].to_numpy())
         if not np.isfinite(error).all() or train_means[ba] <= 0:
             raise ValueError(f"{ba} has invalid predictions or a training denominator")
-        reference = np.abs(y - rows["seasonal_naive"].to_numpy()).mean()
+        reference = (
+            train_seasonal_mae[ba]
+            if train_seasonal_mae is not None
+            else np.abs(y - rows["seasonal_naive"].to_numpy()).mean()
+        )
         local = pd.to_datetime(rows["target_utc"], utc=True).dt.tz_convert(timezones[ba])
         work = rows.assign(day=local.dt.date)
         daily = work.groupby("day")
