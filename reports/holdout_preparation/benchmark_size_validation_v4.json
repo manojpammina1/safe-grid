@@ -1,0 +1,55 @@
+{
+  "archive_bytes": 312810460,
+  "archive_files": 229,
+  "archive_sha256": "f16bb2106e088f933d6cd4fb427d04c4303985f3232dfee3851172fa9c949d12",
+  "default_zenodo_limit_bytes": 50000000000,
+  "default_zenodo_max_files": 100,
+  "groups": {
+    "analysis": {
+      "bytes": 4230076,
+      "files": 21
+    },
+    "baselines": {
+      "bytes": 306521922,
+      "files": 163
+    },
+    "data": {
+      "bytes": 8772638,
+      "files": 3
+    },
+    "evidence": {
+      "bytes": 103997,
+      "files": 8
+    },
+    "indexes": {
+      "bytes": 2051682,
+      "files": 4
+    },
+    "origins": {
+      "bytes": 450524,
+      "files": 1
+    },
+    "references": {
+      "bytes": 6839,
+      "files": 8
+    },
+    "root_metadata": {
+      "bytes": 109272,
+      "files": 9
+    },
+    "scorer": {
+      "bytes": 39389,
+      "files": 10
+    },
+    "stats": {
+      "bytes": 15944,
+      "files": 2
+    }
+  },
+  "limits_source": "https://help.zenodo.org/docs/deposit/manage-files/",
+  "limits_verified_date": "2026-11-11",
+  "proposed_upload_files": 1,
+  "published_or_uploaded": false,
+  "uncompressed_bytes": 322302283,
+  "within_default_volume_limit": true
+}

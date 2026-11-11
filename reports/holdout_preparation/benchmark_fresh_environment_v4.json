@@ -1,0 +1,7 @@
+{
+  "all_installed_modules_match_release_bytes": true,
+  "research_training_packages_absent": true,
+  "scorer": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\outputs\\benchmark_fresh_env_v1\\Lib\\site-packages\\safegrid_bench\\__init__.py",
+  "version": "0.1.1",
+  "baseline_self_harm_share": 0
+}

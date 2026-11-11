@@ -1,0 +1,2123 @@
+{
+  "status": "passed",
+  "scope": "All released per-BA baseline/cold-fold metrics and main leakage, paired cold-start and registered holdout hypothesis tables; no model fitting. Budget/provenance tables are checksum-verified metadata, not remeasured training or network traffic.",
+  "checksum_files_verified": 228,
+  "baseline_entries": 75,
+  "relative_tolerance": 1e-12,
+  "absolute_tolerance": 1e-12,
+  "entries": [
+    {
+      "path": "baselines/val/common/dfin_wobs/local_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 5.684341886080802e-14,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wobs",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.02905200164389165,
+        "median_mae": 269.5136406825412,
+        "median_mase": 0.26488241395854517,
+        "median_daily_peak_mae": 309.5661431834762,
+        "median_peak_timing_error_h": 1.1653005464480874,
+        "harm_share_vs_local_lgbm": 0.0,
+        "harm_share_gt2pct_vs_local_lgbm": 0.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wobs/pooled_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wobs",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.0293566480791007,
+        "median_mae": 291.4369609224009,
+        "median_mase": 0.2841424648754197,
+        "median_daily_peak_mae": 354.3095133775092,
+        "median_peak_timing_error_h": 1.1750692417097088,
+        "harm_share_vs_local_lgbm": 0.9,
+        "harm_share_gt2pct_vs_local_lgbm": 0.65
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wobs/local.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wobs",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.028883718398797883,
+        "median_mae": 242.26731556839593,
+        "median_mase": 0.2735341725721928,
+        "median_daily_peak_mae": 306.5483123454934,
+        "median_peak_timing_error_h": 1.127065831100616,
+        "harm_share_vs_local_lgbm": 0.45,
+        "harm_share_gt2pct_vs_local_lgbm": 0.25
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wobs/centralized.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wobs",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03379568089307841,
+        "median_mae": 316.1420840439524,
+        "median_mase": 0.32794265773059433,
+        "median_daily_peak_mae": 360.2829284924527,
+        "median_peak_timing_error_h": 1.2149743426729032,
+        "harm_share_vs_local_lgbm": 0.95,
+        "harm_share_gt2pct_vs_local_lgbm": 0.85
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wobs/fedavg.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 9.094947017729282e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wobs",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03564114546465148,
+        "median_mae": 319.5872911861197,
+        "median_mase": 0.3589226148526801,
+        "median_daily_peak_mae": 372.35403809517356,
+        "median_peak_timing_error_h": 1.303764169263424,
+        "harm_share_vs_local_lgbm": 0.95,
+        "harm_share_gt2pct_vs_local_lgbm": 0.9
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wobs/ditto.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wobs",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.029431653254164067,
+        "median_mae": 255.6469419571672,
+        "median_mase": 0.28318201747248684,
+        "median_daily_peak_mae": 318.8700161959956,
+        "median_peak_timing_error_h": 1.0960590648320543,
+        "harm_share_vs_local_lgbm": 0.8,
+        "harm_share_gt2pct_vs_local_lgbm": 0.55
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wobs/seasonal_naive.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wobs",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.0965111394441967,
+        "median_mae": 1382.2524018320055,
+        "median_mase": 1.061868588262596,
+        "median_daily_peak_mae": 1523.1147540983607,
+        "median_peak_timing_error_h": 2.787314275391772,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wobs/eia_df.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wobs",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03574920124271243,
+        "median_mae": 417.67264723373,
+        "median_mase": 0.41039733751338153,
+        "median_daily_peak_mae": 473.26066912539517,
+        "median_peak_timing_error_h": 1.2349726775956285,
+        "harm_share_vs_local_lgbm": 0.9,
+        "harm_share_gt2pct_vs_local_lgbm": 0.85
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wfcst/local_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 5.684341886080802e-14,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.030486856076463332,
+        "median_mae": 274.58529396168126,
+        "median_mase": 0.2842680039970661,
+        "median_daily_peak_mae": 335.44616687997234,
+        "median_peak_timing_error_h": 1.1762295081967213,
+        "harm_share_vs_local_lgbm": 0.0,
+        "harm_share_gt2pct_vs_local_lgbm": 0.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wfcst/pooled_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.030346549504684787,
+        "median_mae": 307.53777075639636,
+        "median_mase": 0.29175193430421065,
+        "median_daily_peak_mae": 364.8408341611266,
+        "median_peak_timing_error_h": 1.244876113481548,
+        "harm_share_vs_local_lgbm": 0.7,
+        "harm_share_gt2pct_vs_local_lgbm": 0.55
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wfcst/local.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.029619743855958718,
+        "median_mae": 251.5755238135045,
+        "median_mase": 0.2816234929571474,
+        "median_daily_peak_mae": 343.5231966158295,
+        "median_peak_timing_error_h": 1.1119204395804005,
+        "harm_share_vs_local_lgbm": 0.35,
+        "harm_share_gt2pct_vs_local_lgbm": 0.2
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wfcst/centralized.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03512148072053484,
+        "median_mae": 318.23328146649715,
+        "median_mase": 0.344626876913538,
+        "median_daily_peak_mae": 379.8251211822552,
+        "median_peak_timing_error_h": 1.226713825885171,
+        "harm_share_vs_local_lgbm": 0.8,
+        "harm_share_gt2pct_vs_local_lgbm": 0.7
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wfcst/fedavg.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.036859294172927916,
+        "median_mae": 324.5287771694567,
+        "median_mase": 0.36862863457024686,
+        "median_daily_peak_mae": 382.7128423913566,
+        "median_peak_timing_error_h": 1.360655737704918,
+        "harm_share_vs_local_lgbm": 0.9,
+        "harm_share_gt2pct_vs_local_lgbm": 0.75
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wfcst/ditto.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 5.684341886080802e-14,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.030689189258729512,
+        "median_mae": 269.238771308729,
+        "median_mase": 0.2881339483496913,
+        "median_daily_peak_mae": 351.09558932391946,
+        "median_peak_timing_error_h": 1.1586152611900764,
+        "harm_share_vs_local_lgbm": 0.6,
+        "harm_share_gt2pct_vs_local_lgbm": 0.45
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wfcst/seasonal_naive.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.0965111394441967,
+        "median_mae": 1382.2524018320055,
+        "median_mase": 1.061868588262596,
+        "median_daily_peak_mae": 1523.1147540983607,
+        "median_peak_timing_error_h": 2.787314275391772,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wfcst/eia_df.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03574920124271243,
+        "median_mae": 417.67264723373,
+        "median_mase": 0.41039733751338153,
+        "median_daily_peak_mae": 473.26066912539517,
+        "median_peak_timing_error_h": 1.2349726775956285,
+        "harm_share_vs_local_lgbm": 0.85,
+        "harm_share_gt2pct_vs_local_lgbm": 0.85
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wnone/local_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wnone",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.030933196968463014,
+        "median_mae": 275.0578528824266,
+        "median_mase": 0.29330784270239857,
+        "median_daily_peak_mae": 354.86435594650777,
+        "median_peak_timing_error_h": 1.1738079197544726,
+        "harm_share_vs_local_lgbm": 0.0,
+        "harm_share_gt2pct_vs_local_lgbm": 0.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wnone/pooled_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wnone",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03108712646688249,
+        "median_mae": 310.15056036742027,
+        "median_mase": 0.3048970079250123,
+        "median_daily_peak_mae": 369.6168920751391,
+        "median_peak_timing_error_h": 1.2005962489150535,
+        "harm_share_vs_local_lgbm": 0.65,
+        "harm_share_gt2pct_vs_local_lgbm": 0.5
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wnone/local.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wnone",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.030184153695592245,
+        "median_mae": 262.5874071963235,
+        "median_mase": 0.28517540838743316,
+        "median_daily_peak_mae": 356.4180580014088,
+        "median_peak_timing_error_h": 1.1236387993279142,
+        "harm_share_vs_local_lgbm": 0.2,
+        "harm_share_gt2pct_vs_local_lgbm": 0.1
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wnone/centralized.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wnone",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.0351178996480415,
+        "median_mae": 323.61497494724824,
+        "median_mase": 0.3519703981461589,
+        "median_daily_peak_mae": 379.9192372564839,
+        "median_peak_timing_error_h": 1.2692528344156337,
+        "harm_share_vs_local_lgbm": 0.75,
+        "harm_share_gt2pct_vs_local_lgbm": 0.7
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wnone/fedavg.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 5.684341886080802e-14,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wnone",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03614899845746766,
+        "median_mae": 326.670999935498,
+        "median_mase": 0.35744577231484365,
+        "median_daily_peak_mae": 408.27760391429905,
+        "median_peak_timing_error_h": 1.289953529206969,
+        "harm_share_vs_local_lgbm": 0.85,
+        "harm_share_gt2pct_vs_local_lgbm": 0.75
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wnone/ditto.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wnone",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03145028422001225,
+        "median_mae": 271.48197944876983,
+        "median_mase": 0.29507347147221186,
+        "median_daily_peak_mae": 365.2899927691684,
+        "median_peak_timing_error_h": 1.114595916019557,
+        "harm_share_vs_local_lgbm": 0.7,
+        "harm_share_gt2pct_vs_local_lgbm": 0.4
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wnone/seasonal_naive.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wnone",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.0965111394441967,
+        "median_mae": 1382.2524018320055,
+        "median_mase": 1.061868588262596,
+        "median_daily_peak_mae": 1523.1147540983607,
+        "median_peak_timing_error_h": 2.787314275391772,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfin_wnone/eia_df.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfin_wnone",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03574920124271243,
+        "median_mae": 417.67264723373,
+        "median_mase": 0.41039733751338153,
+        "median_daily_peak_mae": 473.26066912539517,
+        "median_peak_timing_error_h": 1.2349726775956285,
+        "harm_share_vs_local_lgbm": 0.75,
+        "harm_share_gt2pct_vs_local_lgbm": 0.7
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wobs/local_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wobs",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03614880591147783,
+        "median_mae": 467.4438126585968,
+        "median_mase": 0.3998650840083047,
+        "median_daily_peak_mae": 508.9705157958704,
+        "median_peak_timing_error_h": 1.573291414027996,
+        "harm_share_vs_local_lgbm": 0.0,
+        "harm_share_gt2pct_vs_local_lgbm": 0.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wobs/pooled_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wobs",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03774457148853511,
+        "median_mae": 535.8766878254193,
+        "median_mase": 0.42728734352219877,
+        "median_daily_peak_mae": 581.3147656367946,
+        "median_peak_timing_error_h": 1.7564750355565537,
+        "harm_share_vs_local_lgbm": 0.9,
+        "harm_share_gt2pct_vs_local_lgbm": 0.75
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wobs/local.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wobs",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.0389833377910311,
+        "median_mae": 483.63308968071465,
+        "median_mase": 0.42551396689649784,
+        "median_daily_peak_mae": 530.3240659467342,
+        "median_peak_timing_error_h": 1.5436537165955535,
+        "harm_share_vs_local_lgbm": 0.8,
+        "harm_share_gt2pct_vs_local_lgbm": 0.7
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wobs/centralized.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wobs",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.04325908351755198,
+        "median_mae": 558.9969244352669,
+        "median_mase": 0.47901640182419725,
+        "median_daily_peak_mae": 640.6888471759734,
+        "median_peak_timing_error_h": 1.702066210045662,
+        "harm_share_vs_local_lgbm": 0.95,
+        "harm_share_gt2pct_vs_local_lgbm": 0.95
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wobs/fedavg.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wobs",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.055835984177449394,
+        "median_mae": 631.8456007030961,
+        "median_mase": 0.588479664992998,
+        "median_daily_peak_mae": 815.3683797396067,
+        "median_peak_timing_error_h": 1.8370816962471208,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wobs/ditto.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wobs",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.039141678148629185,
+        "median_mae": 490.78889053979515,
+        "median_mase": 0.42858983231384107,
+        "median_daily_peak_mae": 551.5723431308306,
+        "median_peak_timing_error_h": 1.4977266262444793,
+        "harm_share_vs_local_lgbm": 0.95,
+        "harm_share_gt2pct_vs_local_lgbm": 0.85
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wobs/seasonal_naive.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wobs",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.0965111394441967,
+        "median_mae": 1382.2524018320055,
+        "median_mase": 1.061868588262596,
+        "median_daily_peak_mae": 1523.1147540983607,
+        "median_peak_timing_error_h": 2.787314275391772,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wobs/eia_df.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wobs",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03574920124271243,
+        "median_mae": 417.67264723373,
+        "median_mase": 0.41039733751338153,
+        "median_daily_peak_mae": 473.26066912539517,
+        "median_peak_timing_error_h": 1.2349726775956285,
+        "harm_share_vs_local_lgbm": 0.5,
+        "harm_share_gt2pct_vs_local_lgbm": 0.5
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wfcst/local_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.842170943040401e-14,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03945387981822747,
+        "median_mae": 538.76291330914,
+        "median_mase": 0.4140994070770282,
+        "median_daily_peak_mae": 568.993626017631,
+        "median_peak_timing_error_h": 1.5473430678910132,
+        "harm_share_vs_local_lgbm": 0.0,
+        "harm_share_gt2pct_vs_local_lgbm": 0.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wfcst/pooled_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.04164696265066535,
+        "median_mae": 577.0349232668198,
+        "median_mase": 0.43982926944829825,
+        "median_daily_peak_mae": 613.3234961208342,
+        "median_peak_timing_error_h": 1.789617486338798,
+        "harm_share_vs_local_lgbm": 0.8,
+        "harm_share_gt2pct_vs_local_lgbm": 0.7
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wfcst/local.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.042786343793296634,
+        "median_mae": 564.4827121440376,
+        "median_mase": 0.4571935924296137,
+        "median_daily_peak_mae": 620.0327375234801,
+        "median_peak_timing_error_h": 1.6243169398907105,
+        "harm_share_vs_local_lgbm": 0.8,
+        "harm_share_gt2pct_vs_local_lgbm": 0.75
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wfcst/centralized.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 1.8189894035458565e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.04462791219843333,
+        "median_mae": 609.9701213508715,
+        "median_mase": 0.4946442248467483,
+        "median_daily_peak_mae": 659.4878586065574,
+        "median_peak_timing_error_h": 1.8050038386849117,
+        "harm_share_vs_local_lgbm": 0.95,
+        "harm_share_gt2pct_vs_local_lgbm": 0.95
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wfcst/fedavg.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.05808402088891519,
+        "median_mae": 687.7372667550686,
+        "median_mase": 0.6049111415896109,
+        "median_daily_peak_mae": 867.8470044078723,
+        "median_peak_timing_error_h": 1.961310572189857,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wfcst/ditto.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.04274643692171298,
+        "median_mae": 569.2069018757429,
+        "median_mase": 0.4576018325754747,
+        "median_daily_peak_mae": 626.6058004077015,
+        "median_peak_timing_error_h": 1.5191256830601092,
+        "harm_share_vs_local_lgbm": 0.95,
+        "harm_share_gt2pct_vs_local_lgbm": 0.95
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wfcst/seasonal_naive.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.0965111394441967,
+        "median_mae": 1382.2524018320055,
+        "median_mase": 1.061868588262596,
+        "median_daily_peak_mae": 1523.1147540983607,
+        "median_peak_timing_error_h": 2.787314275391772,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wfcst/eia_df.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03574920124271243,
+        "median_mae": 417.67264723373,
+        "median_mase": 0.41039733751338153,
+        "median_daily_peak_mae": 473.26066912539517,
+        "median_peak_timing_error_h": 1.2349726775956285,
+        "harm_share_vs_local_lgbm": 0.4,
+        "harm_share_gt2pct_vs_local_lgbm": 0.4
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wnone/local_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wnone",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.04921371406084547,
+        "median_mae": 751.584462485134,
+        "median_mase": 0.5408246671493787,
+        "median_daily_peak_mae": 804.6501589592779,
+        "median_peak_timing_error_h": 2.021857923497268,
+        "harm_share_vs_local_lgbm": 0.0,
+        "harm_share_gt2pct_vs_local_lgbm": 0.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wnone/pooled_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wnone",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.049069319126987504,
+        "median_mae": 769.6133829074879,
+        "median_mase": 0.5474433458403564,
+        "median_daily_peak_mae": 795.3189355999518,
+        "median_peak_timing_error_h": 2.1174863387978142,
+        "harm_share_vs_local_lgbm": 0.75,
+        "harm_share_gt2pct_vs_local_lgbm": 0.35
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wnone/local.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 7.275957614183426e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wnone",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.053002167065998855,
+        "median_mae": 784.7266838498172,
+        "median_mase": 0.5586680382765803,
+        "median_daily_peak_mae": 778.4562626739669,
+        "median_peak_timing_error_h": 2.087158469945355,
+        "harm_share_vs_local_lgbm": 0.85,
+        "harm_share_gt2pct_vs_local_lgbm": 0.5
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wnone/centralized.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wnone",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.05769902459837224,
+        "median_mae": 795.7252716872904,
+        "median_mase": 0.6083146951879712,
+        "median_daily_peak_mae": 775.4125566993255,
+        "median_peak_timing_error_h": 2.0351593806921677,
+        "harm_share_vs_local_lgbm": 0.95,
+        "harm_share_gt2pct_vs_local_lgbm": 0.95
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wnone/fedavg.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wnone",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.06021980818449596,
+        "median_mae": 815.676541065232,
+        "median_mase": 0.6144424018548529,
+        "median_daily_peak_mae": 856.7409190360315,
+        "median_peak_timing_error_h": 1.9988980716253444,
+        "harm_share_vs_local_lgbm": 0.9,
+        "harm_share_gt2pct_vs_local_lgbm": 0.8
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wnone/ditto.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 7.275957614183426e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wnone",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.052878736634221685,
+        "median_mae": 783.4428746783292,
+        "median_mase": 0.5653227963087059,
+        "median_daily_peak_mae": 780.1646132172132,
+        "median_peak_timing_error_h": 2.0311475409836066,
+        "harm_share_vs_local_lgbm": 0.9,
+        "harm_share_gt2pct_vs_local_lgbm": 0.5
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wnone/seasonal_naive.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wnone",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.0965111394441967,
+        "median_mae": 1382.2524018320055,
+        "median_mase": 1.061868588262596,
+        "median_daily_peak_mae": 1523.1147540983607,
+        "median_peak_timing_error_h": 2.787314275391772,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/common/dfout_wnone/eia_df.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "dfout_wnone",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03574920124271243,
+        "median_mae": 417.67264723373,
+        "median_mase": 0.41039733751338153,
+        "median_daily_peak_mae": 473.26066912539517,
+        "median_peak_timing_error_h": 1.2349726775956285,
+        "harm_share_vs_local_lgbm": 0.3,
+        "harm_share_gt2pct_vs_local_lgbm": 0.3
+      }
+    },
+    {
+      "path": "baselines/val/common/legacy_rowshift/local_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "legacy_rowshift",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.02871920365561117,
+        "median_mae": 270.63222201774823,
+        "median_mase": 0.26386614737423664,
+        "median_daily_peak_mae": 310.60596917821454,
+        "median_peak_timing_error_h": 1.1841050605683234,
+        "harm_share_vs_local_lgbm": 0.0,
+        "harm_share_gt2pct_vs_local_lgbm": 0.0
+      }
+    },
+    {
+      "path": "baselines/val/common/legacy_rowshift/pooled_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.842170943040401e-14,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "legacy_rowshift",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.02895846207890212,
+        "median_mae": 289.1099297430241,
+        "median_mase": 0.2835941345215399,
+        "median_daily_peak_mae": 349.181114170424,
+        "median_peak_timing_error_h": 1.1584449588282169,
+        "harm_share_vs_local_lgbm": 0.9,
+        "harm_share_gt2pct_vs_local_lgbm": 0.65
+      }
+    },
+    {
+      "path": "baselines/val/common/legacy_rowshift/local.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "legacy_rowshift",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.02702189164560012,
+        "median_mae": 245.15561699985625,
+        "median_mase": 0.2684602643705374,
+        "median_daily_peak_mae": 312.7529543683828,
+        "median_peak_timing_error_h": 1.147346412173187,
+        "harm_share_vs_local_lgbm": 0.35,
+        "harm_share_gt2pct_vs_local_lgbm": 0.3
+      }
+    },
+    {
+      "path": "baselines/val/common/legacy_rowshift/centralized.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 5.684341886080802e-14,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "legacy_rowshift",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.033966108603139776,
+        "median_mae": 315.274293096856,
+        "median_mase": 0.3300728510443167,
+        "median_daily_peak_mae": 358.8319749146204,
+        "median_peak_timing_error_h": 1.1798813254015106,
+        "harm_share_vs_local_lgbm": 0.95,
+        "harm_share_gt2pct_vs_local_lgbm": 0.8
+      }
+    },
+    {
+      "path": "baselines/val/common/legacy_rowshift/fedavg.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "legacy_rowshift",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03569874911918697,
+        "median_mae": 320.5151182643485,
+        "median_mase": 0.35884106946017885,
+        "median_daily_peak_mae": 372.3228040091019,
+        "median_peak_timing_error_h": 1.33572912432823,
+        "harm_share_vs_local_lgbm": 0.95,
+        "harm_share_gt2pct_vs_local_lgbm": 0.95
+      }
+    },
+    {
+      "path": "baselines/val/common/legacy_rowshift/ditto.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "legacy_rowshift",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.028878009270335837,
+        "median_mae": 255.24124872184424,
+        "median_mase": 0.2820840771921003,
+        "median_daily_peak_mae": 320.89159889429646,
+        "median_peak_timing_error_h": 1.1470785109854666,
+        "harm_share_vs_local_lgbm": 0.8,
+        "harm_share_gt2pct_vs_local_lgbm": 0.55
+      }
+    },
+    {
+      "path": "baselines/val/common/legacy_rowshift/seasonal_naive.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "legacy_rowshift",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.0965111394441967,
+        "median_mae": 1382.2524018320055,
+        "median_mase": 1.061868588262596,
+        "median_daily_peak_mae": 1523.1147540983607,
+        "median_peak_timing_error_h": 2.787314275391772,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/common/legacy_rowshift/eia_df.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 2.2737367544323206e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "common",
+        "cell": "legacy_rowshift",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03574920124271243,
+        "median_mae": 417.67264723373,
+        "median_mase": 0.41039733751338153,
+        "median_daily_peak_mae": 473.26066912539517,
+        "median_peak_timing_error_h": 1.2349726775956285,
+        "harm_share_vs_local_lgbm": 0.9,
+        "harm_share_gt2pct_vs_local_lgbm": 0.85
+      }
+    },
+    {
+      "path": "baselines/val/primary/dfout_wfcst/local_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "primary",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.03953446102919671,
+        "median_mae": 538.7228758252058,
+        "median_mase": 0.41408899852221054,
+        "median_daily_peak_mae": 575.4289859447316,
+        "median_peak_timing_error_h": 1.4959016393442623,
+        "harm_share_vs_local_lgbm": 0.0,
+        "harm_share_gt2pct_vs_local_lgbm": 0.0
+      }
+    },
+    {
+      "path": "baselines/val/primary/dfout_wfcst/pooled_lgbm.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "primary",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.04166740315582125,
+        "median_mae": 579.2165452334873,
+        "median_mase": 0.4384894799506448,
+        "median_daily_peak_mae": 612.7007990310693,
+        "median_peak_timing_error_h": 1.7595628415300546,
+        "harm_share_vs_local_lgbm": 0.8,
+        "harm_share_gt2pct_vs_local_lgbm": 0.7
+      }
+    },
+    {
+      "path": "baselines/val/primary/dfout_wfcst/local.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "primary",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.043066850439558504,
+        "median_mae": 557.4989924434418,
+        "median_mase": 0.4446758841972047,
+        "median_daily_peak_mae": 629.1319333269296,
+        "median_peak_timing_error_h": 1.5724043715846996,
+        "harm_share_vs_local_lgbm": 0.9,
+        "harm_share_gt2pct_vs_local_lgbm": 0.8
+      }
+    },
+    {
+      "path": "baselines/val/primary/dfout_wfcst/centralized.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "primary",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.04445995219010318,
+        "median_mae": 605.5247658673838,
+        "median_mase": 0.4887319360481449,
+        "median_daily_peak_mae": 656.3581150742828,
+        "median_peak_timing_error_h": 1.742468979259125,
+        "harm_share_vs_local_lgbm": 0.95,
+        "harm_share_gt2pct_vs_local_lgbm": 0.95
+      }
+    },
+    {
+      "path": "baselines/val/primary/dfout_wfcst/fedavg.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 3.637978807091713e-12,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "primary",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.05821708147680227,
+        "median_mae": 694.6738136066047,
+        "median_mase": 0.5990392495036401,
+        "median_daily_peak_mae": 874.4207941107412,
+        "median_peak_timing_error_h": 1.9736954302528074,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/primary/dfout_wfcst/ditto.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "primary",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 5,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.04343413758837161,
+        "median_mae": 581.1276454536628,
+        "median_mase": 0.4641931617948099,
+        "median_daily_peak_mae": 625.3036615757343,
+        "median_peak_timing_error_h": 1.6284153005464481,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 0.95
+      }
+    },
+    {
+      "path": "baselines/val/primary/dfout_wfcst/seasonal_naive.parquet",
+      "per_ba_rows": 20,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": null,
+      "summary": {
+        "split": "val",
+        "cohort": "primary",
+        "cell": "dfout_wfcst",
+        "quality_screened": false,
+        "seeds": 1,
+        "n_bas": 20,
+        "aggregation": "mean metric across seeds within BA, then BA median",
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "median_nmae": 0.09566420496715457,
+        "median_mae": 1382.6469265986586,
+        "median_mase": 1.0563044365546659,
+        "median_daily_peak_mae": 1524.1038251366122,
+        "median_peak_timing_error_h": 2.7862472227226327,
+        "harm_share_vs_local_lgbm": 1.0,
+        "harm_share_gt2pct_vs_local_lgbm": 1.0
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/local_lgbm.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": 9.094947017729282e-13,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.061292814950528934,
+            "median_mae": 765.8210400986056,
+            "median_mase": 0.7467551118194937,
+            "median_daily_peak_mae": 801.9253795869424,
+            "median_peak_timing_error_h": 2.078530844155844,
+            "harm_share_vs_local_lgbm": 0.0,
+            "harm_share_gt2pct_vs_local_lgbm": 0.0
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.0561494118142681,
+            "median_mae": 724.3841451357466,
+            "median_mase": 0.6595655256516169,
+            "median_daily_peak_mae": 790.2770382568785,
+            "median_peak_timing_error_h": 1.9486066017316017,
+            "harm_share_vs_local_lgbm": 0.0,
+            "harm_share_gt2pct_vs_local_lgbm": 0.0
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.0380389345688684,
+            "median_mae": 533.4189297660381,
+            "median_mase": 0.40170433111538995,
+            "median_daily_peak_mae": 544.4186287245974,
+            "median_peak_timing_error_h": 1.4441964285714286,
+            "harm_share_vs_local_lgbm": 0.0,
+            "harm_share_gt2pct_vs_local_lgbm": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/local_mlp.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 9.094947017729282e-13,
+      "max_abs_cold_fold_difference": 9.094947017729282e-13,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.07651064445850594,
+            "median_mae": 1061.0692635558653,
+            "median_mase": 0.8946207478061041,
+            "median_daily_peak_mae": 1099.7226434417355,
+            "median_peak_timing_error_h": 2.0971861471861475,
+            "harm_share_vs_local_lgbm": 0.95,
+            "harm_share_gt2pct_vs_local_lgbm": 0.9
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.08085260114753193,
+            "median_mae": 1020.4875135159191,
+            "median_mase": 0.8308764358046132,
+            "median_daily_peak_mae": 1120.5153839606744,
+            "median_peak_timing_error_h": 1.9775162337662338,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 1.0
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.04215111337195486,
+            "median_mae": 565.1688442062964,
+            "median_mase": 0.45373725183389824,
+            "median_daily_peak_mae": 603.6376408168248,
+            "median_peak_timing_error_h": 1.5558576839826839,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/pool_zs.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 7.275957614183426e-12,
+      "max_abs_cold_fold_difference": 7.275957614183426e-12,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.10009226617029163,
+            "median_mae": 1700.4676539887682,
+            "median_mase": 1.129264735901613,
+            "median_daily_peak_mae": 2490.51394353429,
+            "median_peak_timing_error_h": 2.9464285714285716,
+            "harm_share_vs_local_lgbm": 0.95,
+            "harm_share_gt2pct_vs_local_lgbm": 0.95
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.13265540286777466,
+            "median_mae": 2144.558825583161,
+            "median_mase": 1.3324159000475109,
+            "median_daily_peak_mae": 3064.5281590053014,
+            "median_peak_timing_error_h": 2.813974056603773,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 0.95
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.04890110907883332,
+            "median_mae": 576.1493111839609,
+            "median_mase": 0.5328878900414217,
+            "median_daily_peak_mae": 626.8708990187872,
+            "median_peak_timing_error_h": 1.665922619047619,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/pool_ft.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 1.8189894035458565e-12,
+      "max_abs_cold_fold_difference": 1.4551915228366852e-11,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.06090825637437834,
+            "median_mae": 1030.4478046367653,
+            "median_mase": 0.6894981967719016,
+            "median_daily_peak_mae": 1251.4603086265136,
+            "median_peak_timing_error_h": 2.193452380952381,
+            "harm_share_vs_local_lgbm": 0.55,
+            "harm_share_gt2pct_vs_local_lgbm": 0.55
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.06762617567928983,
+            "median_mae": 1099.600444333099,
+            "median_mase": 0.7021515840967198,
+            "median_daily_peak_mae": 1342.3832160441339,
+            "median_peak_timing_error_h": 2.03125,
+            "harm_share_vs_local_lgbm": 0.9,
+            "harm_share_gt2pct_vs_local_lgbm": 0.85
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.04071245142534323,
+            "median_mae": 539.6574977542434,
+            "median_mase": 0.4244678056317716,
+            "median_daily_peak_mae": 564.633528936477,
+            "median_peak_timing_error_h": 1.5438988095238093,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 0.75
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/fed_zs.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 1.4551915228366852e-11,
+      "max_abs_cold_fold_difference": 2.9103830456733704e-11,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.12632778828618174,
+            "median_mae": 2109.356042255651,
+            "median_mase": 1.368288458340548,
+            "median_daily_peak_mae": 3363.1284015416877,
+            "median_peak_timing_error_h": 2.986607142857143,
+            "harm_share_vs_local_lgbm": 0.95,
+            "harm_share_gt2pct_vs_local_lgbm": 0.95
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.24788177697097538,
+            "median_mae": 3239.060231069643,
+            "median_mase": 2.3760300079390513,
+            "median_daily_peak_mae": 5392.4975503170135,
+            "median_peak_timing_error_h": 3.2880444437637832,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 1.0
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.058265541676790475,
+            "median_mae": 650.6533615190688,
+            "median_mase": 0.5923855831957292,
+            "median_daily_peak_mae": 833.685783022926,
+            "median_peak_timing_error_h": 1.897818500216299,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/fed_ft.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 9.094947017729282e-13,
+      "max_abs_cold_fold_difference": 3.637978807091713e-12,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.057359045581943574,
+            "median_mae": 986.8683609006316,
+            "median_mase": 0.7181063701960142,
+            "median_daily_peak_mae": 1290.5301319339585,
+            "median_peak_timing_error_h": 1.996279761904762,
+            "harm_share_vs_local_lgbm": 0.55,
+            "harm_share_gt2pct_vs_local_lgbm": 0.55
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.07236318080196989,
+            "median_mae": 1182.6926619946403,
+            "median_mase": 0.7499113648062501,
+            "median_daily_peak_mae": 1494.9461126674792,
+            "median_peak_timing_error_h": 2.0049783549783546,
+            "harm_share_vs_local_lgbm": 0.85,
+            "harm_share_gt2pct_vs_local_lgbm": 0.85
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.04096589054105631,
+            "median_mae": 541.8543946434638,
+            "median_mase": 0.4141863601848442,
+            "median_daily_peak_mae": 558.5912097749256,
+            "median_peak_timing_error_h": 1.5379464285714288,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 0.75
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/fed_prox_ft.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 1.8189894035458565e-12,
+      "max_abs_cold_fold_difference": 3.637978807091713e-12,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.05705171747899791,
+            "median_mae": 973.916705563281,
+            "median_mase": 0.7205030453104297,
+            "median_daily_peak_mae": 1282.0468547689256,
+            "median_peak_timing_error_h": 2.0266098484848483,
+            "harm_share_vs_local_lgbm": 0.55,
+            "harm_share_gt2pct_vs_local_lgbm": 0.55
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.07342892381685628,
+            "median_mae": 1263.203040372951,
+            "median_mase": 0.7634499375869377,
+            "median_daily_peak_mae": 1529.4427947205381,
+            "median_peak_timing_error_h": 1.9948467813051147,
+            "harm_share_vs_local_lgbm": 0.85,
+            "harm_share_gt2pct_vs_local_lgbm": 0.85
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.04054422345677582,
+            "median_mae": 526.4933263044481,
+            "median_mase": 0.4258506876548919,
+            "median_daily_peak_mae": 552.6802244640533,
+            "median_peak_timing_error_h": 1.4486607142857144,
+            "harm_share_vs_local_lgbm": 0.8,
+            "harm_share_gt2pct_vs_local_lgbm": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/ditto_join.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 1.8189894035458565e-12,
+      "max_abs_cold_fold_difference": 7.275957614183426e-12,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.0620302832843285,
+            "median_mae": 1073.172432650648,
+            "median_mase": 0.7097949852891741,
+            "median_daily_peak_mae": 1324.3024908612533,
+            "median_peak_timing_error_h": 2.1533955627705628,
+            "harm_share_vs_local_lgbm": 0.6,
+            "harm_share_gt2pct_vs_local_lgbm": 0.6
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.10046613817448123,
+            "median_mae": 1524.787546768216,
+            "median_mase": 0.9968662782770504,
+            "median_daily_peak_mae": 1895.1658550674651,
+            "median_peak_timing_error_h": 2.0282738095238093,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 1.0
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.040454787305451864,
+            "median_mae": 528.5663824873639,
+            "median_mase": 0.41403440177984935,
+            "median_daily_peak_mae": 562.7106446765717,
+            "median_peak_timing_error_h": 1.4799107142857142,
+            "harm_share_vs_local_lgbm": 0.65,
+            "harm_share_gt2pct_vs_local_lgbm": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/seasonal_naive.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": 9.094947017729282e-13,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.09118147839265527,
+            "median_mae": 1331.341938264505,
+            "median_mase": 1.1051449240799198,
+            "median_daily_peak_mae": 1354.3995535714284,
+            "median_peak_timing_error_h": 2.4478643408478313,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 1.0
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.09355250226350997,
+            "median_mae": 1331.341938264505,
+            "median_mase": 1.0693958440756888,
+            "median_daily_peak_mae": 1354.3995535714284,
+            "median_peak_timing_error_h": 2.4478643408478313,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 1.0
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.09279618089594162,
+            "median_mae": 1331.341938264505,
+            "median_mase": 1.006539010814696,
+            "median_daily_peak_mae": 1354.3995535714284,
+            "median_peak_timing_error_h": 2.4478643408478313,
+            "harm_share_vs_local_lgbm": 1.0,
+            "harm_share_gt2pct_vs_local_lgbm": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/eia_df.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 9.094947017729282e-13,
+      "max_abs_cold_fold_difference": 4.547473508864641e-13,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.032235993461565825,
+            "median_mae": 379.6504708686165,
+            "median_mase": 0.42073687157663076,
+            "median_daily_peak_mae": 437.6177759740259,
+            "median_peak_timing_error_h": 1.1464691558441558,
+            "harm_share_vs_local_lgbm": 0.3,
+            "harm_share_gt2pct_vs_local_lgbm": 0.3
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.03219758019723545,
+            "median_mae": 379.6504708686165,
+            "median_mase": 0.38370114833755675,
+            "median_daily_peak_mae": 437.6177759740259,
+            "median_peak_timing_error_h": 1.1464691558441558,
+            "harm_share_vs_local_lgbm": 0.25,
+            "harm_share_gt2pct_vs_local_lgbm": 0.25
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.032066539935144904,
+            "median_mae": 379.6504708686165,
+            "median_mase": 0.37089083560548736,
+            "median_daily_peak_mae": 437.6177759740259,
+            "median_peak_timing_error_h": 1.1464691558441558,
+            "harm_share_vs_local_lgbm": 0.5,
+            "harm_share_gt2pct_vs_local_lgbm": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/avg_local_fed.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": 3.637978807091713e-12,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.0540582965556794,
+            "median_mae": 958.7244791720893,
+            "median_mase": 0.6388563554307197,
+            "median_daily_peak_mae": 1246.7938207109598,
+            "median_peak_timing_error_h": 1.9232007575757575,
+            "harm_share_vs_local_lgbm": 0.3,
+            "harm_share_gt2pct_vs_local_lgbm": 0.25
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.055790033371018816,
+            "median_mae": 923.1935933463393,
+            "median_mase": 0.6095380081396052,
+            "median_daily_peak_mae": 1163.026036843739,
+            "median_peak_timing_error_h": 1.8742559523809523,
+            "harm_share_vs_local_lgbm": 0.45,
+            "harm_share_gt2pct_vs_local_lgbm": 0.4
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.03845741968898707,
+            "median_mae": 512.8719006221985,
+            "median_mase": 0.3871432478161524,
+            "median_daily_peak_mae": 519.6090531319827,
+            "median_peak_timing_error_h": 1.3523403679653678,
+            "harm_share_vs_local_lgbm": 0.2,
+            "harm_share_gt2pct_vs_local_lgbm": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "path": "baselines/val/cold_start/avg_local_pool.parquet",
+      "per_ba_rows": 60,
+      "max_abs_metric_difference": 4.547473508864641e-13,
+      "max_abs_cold_fold_difference": 3.637978807091713e-12,
+      "summary": {
+        "task": "cold_start",
+        "split": "val",
+        "seeds": 3,
+        "numerical_ratio_tie_tolerance": 1e-12,
+        "aggregation": "Mean seed metrics within BA/date; paired error ratios before averaging dates; BA medians within k",
+        "histories": [
+          {
+            "k": 30,
+            "n_bas": 20,
+            "median_nmae": 0.055462441990840154,
+            "median_mae": 907.9991862022434,
+            "median_mase": 0.6336540504256148,
+            "median_daily_peak_mae": 1199.9916867816273,
+            "median_peak_timing_error_h": 1.994047619047619,
+            "harm_share_vs_local_lgbm": 0.25,
+            "harm_share_gt2pct_vs_local_lgbm": 0.25
+          },
+          {
+            "k": 90,
+            "n_bas": 20,
+            "median_nmae": 0.05681642780638177,
+            "median_mae": 876.6079038641693,
+            "median_mase": 0.6036169564033094,
+            "median_daily_peak_mae": 1075.7139367088769,
+            "median_peak_timing_error_h": 1.896577380952381,
+            "harm_share_vs_local_lgbm": 0.35,
+            "harm_share_gt2pct_vs_local_lgbm": 0.3
+          },
+          {
+            "k": 365,
+            "n_bas": 20,
+            "median_nmae": 0.03833754666100897,
+            "median_mae": 512.0017897371872,
+            "median_mase": 0.3878235040738729,
+            "median_daily_peak_mae": 523.1770282997926,
+            "median_peak_timing_error_h": 1.3723079004329004,
+            "harm_share_vs_local_lgbm": 0.25,
+            "harm_share_gt2pct_vs_local_lgbm": 0.2
+          }
+        ]
+      }
+    }
+  ],
+  "analysis_tables": [
+    {
+      "path": "analysis/val/leakage/per_ba_seed.csv",
+      "rows": 6720,
+      "columns_verified": [
+        "nmae",
+        "mae",
+        "mase",
+        "daily_peak_mae",
+        "peak_timing_error_h",
+        "n"
+      ]
+    },
+    {
+      "path": "analysis/val/leakage/per_ba.csv",
+      "rows": 2240,
+      "columns_verified": [
+        "nmae",
+        "mae",
+        "mase",
+        "daily_peak_mae",
+        "peak_timing_error_h"
+      ]
+    },
+    {
+      "path": "analysis/val/leakage/leakage_ladder.csv",
+      "rows": 112,
+      "columns_verified": [
+        "median",
+        "ci_lower",
+        "ci_upper",
+        "harm_share_vs_local_lgbm",
+        "harm_share_gt2pct_vs_local_lgbm",
+        "median_mase",
+        "median_daily_peak_mae",
+        "median_peak_timing_error_h"
+      ]
+    },
+    {
+      "path": "analysis/val/leakage/effects.csv",
+      "rows": 96,
+      "columns_verified": [
+        "median",
+        "ci_lower",
+        "ci_upper"
+      ]
+    },
+    {
+      "path": "analysis/val/leakage/claim_inflation.csv",
+      "rows": 336,
+      "columns_verified": [
+        "pooled_improvement_pct",
+        "median_ba_improvement_pct",
+        "bas_beating_df",
+        "n_bas"
+      ]
+    },
+    {
+      "path": "analysis/val/cold_start/per_ba_ratios.csv",
+      "rows": 60,
+      "columns_verified": [
+        "TG",
+        "FC",
+        "PE",
+        "NFB"
+      ]
+    },
+    {
+      "path": "analysis/val/cold_start/decomposition.csv",
+      "rows": 45,
+      "columns_verified": [
+        "median",
+        "ci_lower",
+        "ci_upper",
+        "harm_share"
+      ]
+    },
+    {
+      "path": "analysis/val/cold_start/hybrid_control_summary.csv",
+      "rows": 9,
+      "columns_verified": [
+        "median",
+        "ci_lower",
+        "ci_upper",
+        "harm_share"
+      ]
+    }
+  ]
+}

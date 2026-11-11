@@ -1,0 +1,11 @@
+{
+  "scope": "Current Paper B host only; does not authenticate the original three-dataset experiments",
+  "cpu": "AMD Ryzen 9 3950X 16-Core Processor",
+  "logical_cpus": 32,
+  "physical_ram_gib": 47.913970947265625,
+  "os": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "experiment_device": "CPU",
+  "worker_threads": 1,
+  "cold_start_workers": 24
+}

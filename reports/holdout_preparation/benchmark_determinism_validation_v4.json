@@ -1,0 +1,11 @@
+{
+  "exports": [
+    "benchmark_validation_prototype_v4",
+    "benchmark_validation_prototype_v5"
+  ],
+  "files": 228,
+  "identical_checksums": true,
+  "manifest_sha256": "952788f08a2b11b13f67427664f0bade1d5960d1c97fd4065d0535051d627551",
+  "unchanged_data_prediction_metric_files_from_v2": 202,
+  "precision_fix_scope": "Standalone harm-threshold numerical ties only; no prediction, metric, choice or hypothesis definition changed"
+}

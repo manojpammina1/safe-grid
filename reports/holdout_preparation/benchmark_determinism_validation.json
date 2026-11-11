@@ -1,0 +1,10 @@
+{
+  "exports": [
+    "benchmark_validation_prototype_v2",
+    "benchmark_validation_prototype_v3"
+  ],
+  "files": 228,
+  "identical_checksums": true,
+  "manifest_sha256": "52ba5784a1cd446b1b03073820390a889ce5a444c482f15d7ebdf8f733c66c09",
+  "scope": "2022-2024 development only; no holdout data exported"
+}
