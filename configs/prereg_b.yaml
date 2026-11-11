@@ -1,0 +1,2669 @@
+study: 'SAFE-GRID Paper B: operator-scale input-timing and cold-start evaluation'
+version: draft-1
+created_at_utc: '2026-11-11T14:59:22.786533+00:00'
+author_approval: 'PENDING: approve this exact SHA-256 before any holdout target access'
+source_commit_before_prereg: b9524b75865f875c19ff324a69ddeaf34d8c18be
+execution_environment:
+  utc: '2026-11-11T13:14:03.037068+00:00'
+  python: 3.11.9
+  platform: Windows-10-10.0.26200-SP0
+  processor: AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD
+  logical_cpus: 32
+  packages:
+    numpy: 2.3.5
+    pandas: 2.3.3
+    pyarrow: 18.1.0
+    torch: 2.6.0+cu124
+    lightgbm: 4.6.0
+    scikit-learn: 1.7.2
+    scipy: 1.17.1
+    eccodes: 2.50.0
+    requests: 2.34.2
+    omegaconf: 2.3.0
+    PyYAML: 6.0.3
+    matplotlib: 3.10.9
+    pytest: 9.0.3
+  execution:
+    device: cpu
+    torch_threads_per_worker: 1
+    OMP_NUM_THREADS: '1'
+    MKL_NUM_THREADS: '1'
+    OPENBLAS_NUM_THREADS: '1'
+  note: Package versions and execution settings only; no environment credentials collected
+execution_mode: single-host in-process federated simulation on public BA data
+development_scope: 2024 validation selection only; no registered 2025 or 2026-Jan-Oct BA holdout targets
+  accessed. An unsolicited public November-2026 US aggregate search snippet was seen during unit checking,
+  outside the study period/cohort; no model selection/scoring used it. See the explicit exposure receipt.
+archive:
+  record: 23856424
+  version: 99.0.0
+  url: https://zenodo.org/records/23856424
+  md5:
+    2022half1: a8dbd4c9aebf0d1790bc933eca10e24a
+    2022half2: 85a8f92bcfa2c3e8ac41f009cf3b06da
+    2023half1: 1b4acef4e1ec596cf92e7658f9be64c7
+    2023half2: 1de4e47693426671123bb08ec0d33995
+    2024half1: 2a33ced450649e0126a5dd40f48d1081
+    2024half2: 97a78ba1c3c5401b1f3881c0616bf295
+    2025half1: 44e8f0a994c413571e2c18bb23771455
+    2025half2: 48cf49085d90c80c60d9fd38a65caa49
+    2026half1: 8492870c863e2c2203c2f1a96fead5af
+    2026half2: fb29a12d00cf994b85c3604751f8cc27
+splits:
+  train:
+  - '2022-01-08'
+  - '2023-12-31'
+  val:
+  - '2024-01-01'
+  - '2024-12-31'
+  H1:
+  - '2025-01-01'
+  - '2025-12-31'
+  H2:
+  - '2026-01-01'
+  - '2026-10-31'
+bas: &id001
+- AZPS
+- BPAT
+- CISO
+- CPLE
+- DUK
+- ERCO
+- FPC
+- FPL
+- ISNE
+- LGEE
+- MISO
+- NEVP
+- NYIS
+- PACE
+- PJM
+- PSCO
+- SOCO
+- SRP
+- SWPP
+- TVA
+reporting_timezones:
+  AZPS: America/Phoenix
+  BPAT: America/Los_Angeles
+  CISO: America/Los_Angeles
+  CPLE: America/New_York
+  DUK: America/New_York
+  ERCO: America/Chicago
+  FPC: America/New_York
+  FPL: America/New_York
+  ISNE: America/New_York
+  LGEE: Etc/GMT+5
+  MISO: Etc/GMT+5
+  NEVP: America/Los_Angeles
+  NYIS: America/New_York
+  PACE: America/Denver
+  PJM: America/New_York
+  PSCO: America/Denver
+  SOCO: America/Chicago
+  SRP: America/Phoenix
+  SWPP: America/Chicago
+  TVA: America/Chicago
+stations:
+  AZPS:
+    station_id: USW00023183
+    name: PHOENIX SKY HARBOR INTL AIRPORT
+    latitude: 33.428
+    longitude: -112.004
+  BPAT:
+    station_id: USW00024229
+    name: PORTLAND INTERNATIONAL AIRPORT
+    latitude: 45.596
+    longitude: -122.609
+  CISO:
+    station_id: USW00023234
+    name: SAN FRANCISCO INTERNATIONAL AIRPORT
+    latitude: 37.62
+    longitude: -122.366
+  CPLE:
+    station_id: USW00013722
+    name: RALEIGH-DURHAM INTERNATIONAL AP
+    latitude: 35.892
+    longitude: -78.782
+  DUK:
+    station_id: USW00013881
+    name: CHARLOTTE/DOUGLAS INTERNATIONAL AP
+    latitude: 35.223
+    longitude: -80.954
+  ERCO:
+    station_id: USW00012960
+    name: G BUSH INTERCONTINENTAL AP/HOUSTON AP
+    latitude: 29.984
+    longitude: -95.361
+  FPC:
+    station_id: USW00012842
+    name: TAMPA INTERNATIONAL AIRPORT
+    latitude: 27.963
+    longitude: -82.54
+  FPL:
+    station_id: USW00012839
+    name: MIAMI INTERNATIONAL AIRPORT
+    latitude: 25.788
+    longitude: -80.317
+  ISNE:
+    station_id: USW00014739
+    name: GEN E L LOGAN INTERNATIONAL AIRPORT
+    latitude: 42.361
+    longitude: -71.01
+  LGEE:
+    station_id: USW00093821
+    name: LOUISVILLE INTL-STANDIFORD FIELD AP
+    latitude: 38.177
+    longitude: -85.731
+  MISO:
+    station_id: USW00094846
+    name: CHICAGO O'HARE INTERNATIONAL AIRPORT
+    latitude: 41.96
+    longitude: -87.932
+  NEVP:
+    station_id: USW00023169
+    name: MCCARRAN INTERNATIONAL AIRPORT
+    latitude: 36.072
+    longitude: -115.163
+  NYIS:
+    station_id: USW00094728
+    name: CENTRAL PARK
+    latitude: 40.779
+    longitude: -73.969
+  PACE:
+    station_id: USW00024127
+    name: SALT LAKE CITY INTERNATIONAL AIRPORT
+    latitude: 40.771
+    longitude: -111.965
+  PJM:
+    station_id: USW00013739
+    name: PHILADELPHIA INTERNATIONAL AIRPORT
+    latitude: 39.873
+    longitude: -75.227
+  PSCO:
+    station_id: USW00003017
+    name: DENVER INTERNATIONAL AIRPORT
+    latitude: 39.847
+    longitude: -104.656
+  SOCO:
+    station_id: USW00013874
+    name: HARTSFIELD-JACKSON ATLANTA INTL AP
+    latitude: 33.63
+    longitude: -84.442
+  SRP:
+    station_id: USW00023183
+    name: PHOENIX SKY HARBOR INTL AIRPORT
+    latitude: 33.428
+    longitude: -112.004
+  SWPP:
+    station_id: USW00013985
+    name: DODGE CITY REGIONAL AIRPORT
+    latitude: 37.771
+    longitude: -99.969
+  TVA:
+    station_id: USW00013897
+    name: NASHVILLE INTERNATIONAL AIRPORT
+    latitude: 36.111
+    longitude: -86.688
+station_approval: All eight changes explicitly approved by the author in this chat
+station_source: https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv
+task:
+  origin: local midnight starting the target day; prior day is D
+  horizon: all hourly intervals of local D+1 (23/24/25 hours across DST)
+  timestamps: UTC interval start; BA reporting clock determines local day/split
+  target_units: MW, matching Demand (MW) in the pinned 2022 BALANCE CSV header
+  publication_delay_hours_after_interval_end: 1
+  demand_vintage_limit: Publication lag is a modeled availability rule. Historical demand vintages are
+    not reconstructed; the pinned retrospective release is used.
+  latest_demand_interval_start: origin minus 2 hours
+  demand_lags_hours:
+  - 24
+  - 48
+  - 168
+  lag_lookup: exact UTC offsets and origin availability; 24/48 missing values use 168
+  target_cleaning: missing/nonpositive demand becomes NaN; no new outlier deletion
+  default_residual_base: demand_lag_168
+  holiday_calendar: pandas USFederalHolidayCalendar
+  degree_hour_base_f: 65.0
+coverage:
+  ba_exclusion: more than 5% missing reported UTC timestamps in any split
+  holdout_target_value_completeness: UNKNOWN until approved scoring; timestamp audit only
+  observed_weather: real approved stations only; fail above 2% missing temperature
+  proxy_fallback: false
+  comparison_rows: identical BA/UTC rows usable in all seven cells and comparators
+  target_imputation: false
+  empty_ba_rule: halt and report; never silently omit a BA from the registered cohort
+hrrr:
+  bucket: noaa-hrrr-bdp-pds
+  path: hrrr.YYYYMMDD/conus/hrrr.tHHz.wrfsfcfFF.grib2
+  variable: TMP:2 m above ground
+  primary_cycle_utc: 12
+  fallback_cycle_utc: 6
+  fallback: earlier 06Z on D only, whole BA-origin; never observations/later cycles
+  extraction: nearest approved station grid cell; logged .idx byte ranges
+  validity: issue_time <= origin and archive LastModified <= origin for every used row
+  availability_evidence:
+    cycles:
+    - cycle: 6
+      n: 204
+      median_h: 1.3477777777777775
+      p99_h: 1.7083277777777777
+      max_h: 3.0169444444444444
+    - cycle: 12
+      n: 204
+      median_h: 1.3518055555555555
+      p99_h: 3.277555555555554
+      max_h: 3.783611111111111
+    ba_cutoffs_12z:
+      AZPS:
+        late_files: 0
+        minimum_margin_h: 15.216388888888888
+      BPAT:
+        late_files: 0
+        minimum_margin_h: 15.216388888888888
+      CISO:
+        late_files: 0
+        minimum_margin_h: 15.216388888888888
+      CPLE:
+        late_files: 0
+        minimum_margin_h: 12.216388888888888
+      DUK:
+        late_files: 0
+        minimum_margin_h: 12.216388888888888
+      ERCO:
+        late_files: 0
+        minimum_margin_h: 13.216388888888888
+      FPC:
+        late_files: 0
+        minimum_margin_h: 12.216388888888888
+      FPL:
+        late_files: 0
+        minimum_margin_h: 12.216388888888888
+      ISNE:
+        late_files: 0
+        minimum_margin_h: 12.216388888888888
+      LGEE:
+        late_files: 0
+        minimum_margin_h: 13.216388888888888
+      MISO:
+        late_files: 0
+        minimum_margin_h: 13.216388888888888
+      NEVP:
+        late_files: 0
+        minimum_margin_h: 15.216388888888888
+      NYIS:
+        late_files: 0
+        minimum_margin_h: 12.216388888888888
+      PACE:
+        late_files: 0
+        minimum_margin_h: 14.216388888888888
+      PJM:
+        late_files: 0
+        minimum_margin_h: 12.216388888888888
+      PSCO:
+        late_files: 0
+        minimum_margin_h: 14.216388888888888
+      SOCO:
+        late_files: 0
+        minimum_margin_h: 13.216388888888888
+      SRP:
+        late_files: 0
+        minimum_margin_h: 15.216388888888888
+      SWPP:
+        late_files: 0
+        minimum_margin_h: 13.216388888888888
+      TVA:
+        late_files: 0
+        minimum_margin_h: 13.216388888888888
+  availability_limit: archive LastModified is a conservative proxy, not historical ingestion SLA
+  missing_origins: report each BA; halt for author review above 2% instead of changing the primary cell
+leakage:
+  primary_cell: dfout_wfcst
+  cells:
+    dfin_wobs:
+      name: dfin_wobs
+      weather: observed
+      residual_base: demand_forecast
+      lag_mode: timestamp
+      allowed_columns:
+      - hour_sin
+      - hour_cos
+      - dow_sin
+      - dow_cos
+      - month_sin
+      - month_cos
+      - is_weekend
+      - is_holiday
+      - demand_lag_24
+      - demand_lag_48
+      - demand_lag_168
+      - demand_forecast
+      - temp_f
+      - hdh
+      - cdh
+    dfin_wfcst:
+      name: dfin_wfcst
+      weather: forecast
+      residual_base: demand_forecast
+      lag_mode: timestamp
+      allowed_columns:
+      - hour_sin
+      - hour_cos
+      - dow_sin
+      - dow_cos
+      - month_sin
+      - month_cos
+      - is_weekend
+      - is_holiday
+      - demand_lag_24
+      - demand_lag_48
+      - demand_lag_168
+      - demand_forecast
+      - temp_fcst_f
+      - hdh_fcst
+      - cdh_fcst
+    dfin_wnone:
+      name: dfin_wnone
+      weather: none
+      residual_base: demand_forecast
+      lag_mode: timestamp
+      allowed_columns:
+      - hour_sin
+      - hour_cos
+      - dow_sin
+      - dow_cos
+      - month_sin
+      - month_cos
+      - is_weekend
+      - is_holiday
+      - demand_lag_24
+      - demand_lag_48
+      - demand_lag_168
+      - demand_forecast
+    dfout_wobs:
+      name: dfout_wobs
+      weather: observed
+      residual_base: demand_lag_168
+      lag_mode: timestamp
+      allowed_columns:
+      - hour_sin
+      - hour_cos
+      - dow_sin
+      - dow_cos
+      - month_sin
+      - month_cos
+      - is_weekend
+      - is_holiday
+      - demand_lag_24
+      - demand_lag_48
+      - demand_lag_168
+      - temp_f
+      - hdh
+      - cdh
+    dfout_wfcst:
+      name: dfout_wfcst
+      weather: forecast
+      residual_base: demand_lag_168
+      lag_mode: timestamp
+      allowed_columns:
+      - hour_sin
+      - hour_cos
+      - dow_sin
+      - dow_cos
+      - month_sin
+      - month_cos
+      - is_weekend
+      - is_holiday
+      - demand_lag_24
+      - demand_lag_48
+      - demand_lag_168
+      - temp_fcst_f
+      - hdh_fcst
+      - cdh_fcst
+    dfout_wnone:
+      name: dfout_wnone
+      weather: none
+      residual_base: demand_lag_168
+      lag_mode: timestamp
+      allowed_columns:
+      - hour_sin
+      - hour_cos
+      - dow_sin
+      - dow_cos
+      - month_sin
+      - month_cos
+      - is_weekend
+      - is_holiday
+      - demand_lag_24
+      - demand_lag_48
+      - demand_lag_168
+    legacy_rowshift:
+      name: legacy_rowshift
+      weather: observed
+      residual_base: demand_forecast
+      lag_mode: rowshift
+      allowed_columns:
+      - hour_sin
+      - hour_cos
+      - dow_sin
+      - dow_cos
+      - month_sin
+      - month_cos
+      - is_weekend
+      - is_holiday
+      - demand_lag_24
+      - demand_lag_48
+      - demand_lag_168
+      - demand_forecast
+      - temp_f
+      - hdh
+      - cdh
+  interpretation: DF-in and observed-weather cells are availability-oracle diagnostics only
+  neural_seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  tree_seeds:
+  - 0
+  arms:
+  - local_lgbm
+  - pooled_lgbm
+  - local
+  - centralized
+  - fedavg
+  - ditto
+  comparators:
+  - seasonal_naive
+  - eia_df
+  eia_reference: late-available operator forecast, not available at the model origin
+  selection: separately per cell/arm, seed 0, median BA validation nMAE; stable grid order breaks ties
+  grid:
+    lr:
+    - 0.001
+    - 0.003
+    - 0.005
+    - 0.01
+    ditto_lambda:
+    - 0.01
+    - 0.1
+    - 1.0
+    lgbm_leaves:
+    - 31
+    - 63
+  neural_budget:
+    max_rounds: 10
+    epochs_per_round: 3
+    batch_size: 256
+    lr: 0.01
+    patience: 3
+    ditto_lambda: 0.1
+    ditto_personal_epochs: 1
+    hidden:
+    - 64
+    - 32
+    device: cpu
+  neural_architecture: 14 primary inputs; 64/32 ReLU hidden layers, scalar residual; train-fit per-BA
+    z-scaling
+  lightgbm:
+    objective: quantile
+    quantile: 0.5
+    trees: 500
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    n_jobs: 1
+  selected_settings:
+    dfin_wfcst:
+      centralized:
+        lr: 0.005
+      ditto:
+        ditto_lambda: 0.01
+        lr: 0.01
+      fedavg:
+        lr: 0.01
+      local:
+        lr: 0.005
+      local_lgbm:
+        leaves: 63
+      pooled_lgbm:
+        leaves: 63
+    dfin_wnone:
+      centralized:
+        lr: 0.001
+      ditto:
+        ditto_lambda: 0.01
+        lr: 0.003
+      fedavg:
+        lr: 0.001
+      local:
+        lr: 0.001
+      local_lgbm:
+        leaves: 31
+      pooled_lgbm:
+        leaves: 63
+    dfin_wobs:
+      centralized:
+        lr: 0.005
+      ditto:
+        ditto_lambda: 0.01
+        lr: 0.01
+      fedavg:
+        lr: 0.01
+      local:
+        lr: 0.001
+      local_lgbm:
+        leaves: 31
+      pooled_lgbm:
+        leaves: 63
+    dfout_wfcst:
+      centralized:
+        lr: 0.005
+      ditto:
+        ditto_lambda: 0.01
+        lr: 0.01
+      fedavg:
+        lr: 0.01
+      local:
+        lr: 0.01
+      local_lgbm:
+        leaves: 31
+      pooled_lgbm:
+        leaves: 63
+    dfout_wnone:
+      centralized:
+        lr: 0.005
+      ditto:
+        ditto_lambda: 0.1
+        lr: 0.001
+      fedavg:
+        lr: 0.01
+      local:
+        lr: 0.001
+      local_lgbm:
+        leaves: 31
+      pooled_lgbm:
+        leaves: 63
+    dfout_wobs:
+      centralized:
+        lr: 0.01
+      ditto:
+        ditto_lambda: 0.01
+        lr: 0.003
+      fedavg:
+        lr: 0.01
+      local:
+        lr: 0.003
+      local_lgbm:
+        leaves: 31
+      pooled_lgbm:
+        leaves: 63
+    legacy_rowshift:
+      centralized:
+        lr: 0.003
+      ditto:
+        ditto_lambda: 0.01
+        lr: 0.01
+      fedavg:
+        lr: 0.01
+      local:
+        lr: 0.01
+      local_lgbm:
+        leaves: 31
+      pooled_lgbm:
+        leaves: 63
+  frozen_checkpoints:
+  - cell: dfin_wobs
+    arm: local
+    seed: 0
+    unit: epochs
+    selected:
+      AZPS: 3
+      BPAT: 5
+      CISO: 5
+      CPLE: 7
+      DUK: 12
+      ERCO: 2
+      FPC: 6
+      FPL: 6
+      ISNE: 9
+      LGEE: 1
+      MISO: 4
+      NEVP: 7
+      NYIS: 9
+      PACE: 6
+      PJM: 14
+      PSCO: 2
+      SOCO: 3
+      SRP: 1
+      SWPP: 4
+      TVA: 1
+  - cell: dfin_wobs
+    arm: local
+    seed: 1
+    unit: epochs
+    selected:
+      AZPS: 8
+      BPAT: 3
+      CISO: 13
+      CPLE: 6
+      DUK: 7
+      ERCO: 2
+      FPC: 4
+      FPL: 7
+      ISNE: 9
+      LGEE: 1
+      MISO: 4
+      NEVP: 15
+      NYIS: 7
+      PACE: 6
+      PJM: 9
+      PSCO: 4
+      SOCO: 6
+      SRP: 1
+      SWPP: 2
+      TVA: 1
+  - cell: dfin_wobs
+    arm: local
+    seed: 2
+    unit: epochs
+    selected:
+      AZPS: 6
+      BPAT: 8
+      CISO: 8
+      CPLE: 5
+      DUK: 9
+      ERCO: 2
+      FPC: 8
+      FPL: 4
+      ISNE: 6
+      LGEE: 1
+      MISO: 6
+      NEVP: 11
+      NYIS: 6
+      PACE: 7
+      PJM: 7
+      PSCO: 5
+      SOCO: 2
+      SRP: 3
+      SWPP: 1
+      TVA: 1
+  - cell: dfin_wobs
+    arm: local
+    seed: 3
+    unit: epochs
+    selected:
+      AZPS: 8
+      BPAT: 5
+      CISO: 6
+      CPLE: 6
+      DUK: 8
+      ERCO: 3
+      FPC: 4
+      FPL: 6
+      ISNE: 9
+      LGEE: 1
+      MISO: 9
+      NEVP: 10
+      NYIS: 4
+      PACE: 3
+      PJM: 9
+      PSCO: 4
+      SOCO: 4
+      SRP: 2
+      SWPP: 5
+      TVA: 1
+  - cell: dfin_wobs
+    arm: local
+    seed: 4
+    unit: epochs
+    selected:
+      AZPS: 5
+      BPAT: 8
+      CISO: 9
+      CPLE: 8
+      DUK: 6
+      ERCO: 1
+      FPC: 2
+      FPL: 7
+      ISNE: 9
+      LGEE: 1
+      MISO: 6
+      NEVP: 10
+      NYIS: 5
+      PACE: 5
+      PJM: 8
+      PSCO: 6
+      SOCO: 2
+      SRP: 1
+      SWPP: 2
+      TVA: 2
+  - cell: dfin_wobs
+    arm: centralized
+    seed: 0
+    unit: epochs
+    selected: 1
+  - cell: dfin_wobs
+    arm: centralized
+    seed: 1
+    unit: epochs
+    selected: 1
+  - cell: dfin_wobs
+    arm: centralized
+    seed: 2
+    unit: epochs
+    selected: 3
+  - cell: dfin_wobs
+    arm: centralized
+    seed: 3
+    unit: epochs
+    selected: 7
+  - cell: dfin_wobs
+    arm: centralized
+    seed: 4
+    unit: epochs
+    selected: 3
+  - cell: dfin_wobs
+    arm: fedavg
+    seed: 0
+    unit: rounds
+    selected: 5
+  - cell: dfin_wobs
+    arm: fedavg
+    seed: 1
+    unit: rounds
+    selected: 2
+  - cell: dfin_wobs
+    arm: fedavg
+    seed: 2
+    unit: rounds
+    selected: 7
+  - cell: dfin_wobs
+    arm: fedavg
+    seed: 3
+    unit: rounds
+    selected: 2
+  - cell: dfin_wobs
+    arm: fedavg
+    seed: 4
+    unit: rounds
+    selected: 2
+  - cell: dfin_wobs
+    arm: ditto
+    seed: 0
+    unit: rounds
+    selected: 1
+  - cell: dfin_wobs
+    arm: ditto
+    seed: 1
+    unit: rounds
+    selected: 7
+  - cell: dfin_wobs
+    arm: ditto
+    seed: 2
+    unit: rounds
+    selected: 3
+  - cell: dfin_wobs
+    arm: ditto
+    seed: 3
+    unit: rounds
+    selected: 4
+  - cell: dfin_wobs
+    arm: ditto
+    seed: 4
+    unit: rounds
+    selected: 2
+  - cell: dfin_wfcst
+    arm: local
+    seed: 0
+    unit: epochs
+    selected:
+      AZPS: 2
+      BPAT: 4
+      CISO: 7
+      CPLE: 4
+      DUK: 7
+      ERCO: 3
+      FPC: 3
+      FPL: 3
+      ISNE: 3
+      LGEE: 3
+      MISO: 2
+      NEVP: 5
+      NYIS: 4
+      PACE: 8
+      PJM: 2
+      PSCO: 2
+      SOCO: 3
+      SRP: 2
+      SWPP: 6
+      TVA: 4
+  - cell: dfin_wfcst
+    arm: local
+    seed: 1
+    unit: epochs
+    selected:
+      AZPS: 4
+      BPAT: 5
+      CISO: 3
+      CPLE: 3
+      DUK: 2
+      ERCO: 1
+      FPC: 2
+      FPL: 4
+      ISNE: 3
+      LGEE: 2
+      MISO: 3
+      NEVP: 4
+      NYIS: 2
+      PACE: 6
+      PJM: 5
+      PSCO: 1
+      SOCO: 1
+      SRP: 2
+      SWPP: 6
+      TVA: 1
+  - cell: dfin_wfcst
+    arm: local
+    seed: 2
+    unit: epochs
+    selected:
+      AZPS: 9
+      BPAT: 1
+      CISO: 9
+      CPLE: 2
+      DUK: 1
+      ERCO: 2
+      FPC: 2
+      FPL: 4
+      ISNE: 2
+      LGEE: 2
+      MISO: 4
+      NEVP: 8
+      NYIS: 2
+      PACE: 5
+      PJM: 4
+      PSCO: 3
+      SOCO: 5
+      SRP: 1
+      SWPP: 2
+      TVA: 1
+  - cell: dfin_wfcst
+    arm: local
+    seed: 3
+    unit: epochs
+    selected:
+      AZPS: 5
+      BPAT: 3
+      CISO: 5
+      CPLE: 3
+      DUK: 2
+      ERCO: 1
+      FPC: 2
+      FPL: 4
+      ISNE: 2
+      LGEE: 12
+      MISO: 8
+      NEVP: 5
+      NYIS: 5
+      PACE: 3
+      PJM: 5
+      PSCO: 4
+      SOCO: 1
+      SRP: 1
+      SWPP: 2
+      TVA: 1
+  - cell: dfin_wfcst
+    arm: local
+    seed: 4
+    unit: epochs
+    selected:
+      AZPS: 5
+      BPAT: 4
+      CISO: 3
+      CPLE: 1
+      DUK: 5
+      ERCO: 1
+      FPC: 5
+      FPL: 4
+      ISNE: 3
+      LGEE: 1
+      MISO: 3
+      NEVP: 2
+      NYIS: 2
+      PACE: 2
+      PJM: 3
+      PSCO: 2
+      SOCO: 4
+      SRP: 2
+      SWPP: 1
+      TVA: 1
+  - cell: dfin_wfcst
+    arm: centralized
+    seed: 0
+    unit: epochs
+    selected: 1
+  - cell: dfin_wfcst
+    arm: centralized
+    seed: 1
+    unit: epochs
+    selected: 6
+  - cell: dfin_wfcst
+    arm: centralized
+    seed: 2
+    unit: epochs
+    selected: 2
+  - cell: dfin_wfcst
+    arm: centralized
+    seed: 3
+    unit: epochs
+    selected: 3
+  - cell: dfin_wfcst
+    arm: centralized
+    seed: 4
+    unit: epochs
+    selected: 5
+  - cell: dfin_wfcst
+    arm: fedavg
+    seed: 0
+    unit: rounds
+    selected: 9
+  - cell: dfin_wfcst
+    arm: fedavg
+    seed: 1
+    unit: rounds
+    selected: 4
+  - cell: dfin_wfcst
+    arm: fedavg
+    seed: 2
+    unit: rounds
+    selected: 3
+  - cell: dfin_wfcst
+    arm: fedavg
+    seed: 3
+    unit: rounds
+    selected: 2
+  - cell: dfin_wfcst
+    arm: fedavg
+    seed: 4
+    unit: rounds
+    selected: 2
+  - cell: dfin_wfcst
+    arm: ditto
+    seed: 0
+    unit: rounds
+    selected: 1
+  - cell: dfin_wfcst
+    arm: ditto
+    seed: 1
+    unit: rounds
+    selected: 3
+  - cell: dfin_wfcst
+    arm: ditto
+    seed: 2
+    unit: rounds
+    selected: 6
+  - cell: dfin_wfcst
+    arm: ditto
+    seed: 3
+    unit: rounds
+    selected: 5
+  - cell: dfin_wfcst
+    arm: ditto
+    seed: 4
+    unit: rounds
+    selected: 2
+  - cell: dfin_wnone
+    arm: local
+    seed: 0
+    unit: epochs
+    selected:
+      AZPS: 7
+      BPAT: 3
+      CISO: 4
+      CPLE: 5
+      DUK: 1
+      ERCO: 8
+      FPC: 8
+      FPL: 5
+      ISNE: 10
+      LGEE: 1
+      MISO: 7
+      NEVP: 7
+      NYIS: 4
+      PACE: 5
+      PJM: 8
+      PSCO: 4
+      SOCO: 2
+      SRP: 1
+      SWPP: 3
+      TVA: 1
+  - cell: dfin_wnone
+    arm: local
+    seed: 1
+    unit: epochs
+    selected:
+      AZPS: 7
+      BPAT: 3
+      CISO: 12
+      CPLE: 1
+      DUK: 2
+      ERCO: 3
+      FPC: 8
+      FPL: 2
+      ISNE: 7
+      LGEE: 1
+      MISO: 3
+      NEVP: 7
+      NYIS: 5
+      PACE: 5
+      PJM: 10
+      PSCO: 6
+      SOCO: 5
+      SRP: 2
+      SWPP: 3
+      TVA: 1
+  - cell: dfin_wnone
+    arm: local
+    seed: 2
+    unit: epochs
+    selected:
+      AZPS: 8
+      BPAT: 3
+      CISO: 3
+      CPLE: 3
+      DUK: 4
+      ERCO: 6
+      FPC: 7
+      FPL: 9
+      ISNE: 12
+      LGEE: 1
+      MISO: 8
+      NEVP: 8
+      NYIS: 10
+      PACE: 8
+      PJM: 7
+      PSCO: 5
+      SOCO: 7
+      SRP: 1
+      SWPP: 3
+      TVA: 1
+  - cell: dfin_wnone
+    arm: local
+    seed: 3
+    unit: epochs
+    selected:
+      AZPS: 4
+      BPAT: 4
+      CISO: 7
+      CPLE: 3
+      DUK: 1
+      ERCO: 3
+      FPC: 8
+      FPL: 2
+      ISNE: 7
+      LGEE: 1
+      MISO: 12
+      NEVP: 14
+      NYIS: 7
+      PACE: 7
+      PJM: 7
+      PSCO: 3
+      SOCO: 4
+      SRP: 3
+      SWPP: 3
+      TVA: 1
+  - cell: dfin_wnone
+    arm: local
+    seed: 4
+    unit: epochs
+    selected:
+      AZPS: 19
+      BPAT: 3
+      CISO: 5
+      CPLE: 2
+      DUK: 1
+      ERCO: 6
+      FPC: 4
+      FPL: 5
+      ISNE: 7
+      LGEE: 1
+      MISO: 5
+      NEVP: 6
+      NYIS: 2
+      PACE: 11
+      PJM: 15
+      PSCO: 3
+      SOCO: 5
+      SRP: 1
+      SWPP: 1
+      TVA: 1
+  - cell: dfin_wnone
+    arm: centralized
+    seed: 0
+    unit: epochs
+    selected: 3
+  - cell: dfin_wnone
+    arm: centralized
+    seed: 1
+    unit: epochs
+    selected: 3
+  - cell: dfin_wnone
+    arm: centralized
+    seed: 2
+    unit: epochs
+    selected: 1
+  - cell: dfin_wnone
+    arm: centralized
+    seed: 3
+    unit: epochs
+    selected: 1
+  - cell: dfin_wnone
+    arm: centralized
+    seed: 4
+    unit: epochs
+    selected: 1
+  - cell: dfin_wnone
+    arm: fedavg
+    seed: 0
+    unit: rounds
+    selected: 4
+  - cell: dfin_wnone
+    arm: fedavg
+    seed: 1
+    unit: rounds
+    selected: 5
+  - cell: dfin_wnone
+    arm: fedavg
+    seed: 2
+    unit: rounds
+    selected: 8
+  - cell: dfin_wnone
+    arm: fedavg
+    seed: 3
+    unit: rounds
+    selected: 3
+  - cell: dfin_wnone
+    arm: fedavg
+    seed: 4
+    unit: rounds
+    selected: 3
+  - cell: dfin_wnone
+    arm: ditto
+    seed: 0
+    unit: rounds
+    selected: 5
+  - cell: dfin_wnone
+    arm: ditto
+    seed: 1
+    unit: rounds
+    selected: 1
+  - cell: dfin_wnone
+    arm: ditto
+    seed: 2
+    unit: rounds
+    selected: 3
+  - cell: dfin_wnone
+    arm: ditto
+    seed: 3
+    unit: rounds
+    selected: 6
+  - cell: dfin_wnone
+    arm: ditto
+    seed: 4
+    unit: rounds
+    selected: 1
+  - cell: dfout_wobs
+    arm: local
+    seed: 0
+    unit: epochs
+    selected:
+      AZPS: 3
+      BPAT: 2
+      CISO: 7
+      CPLE: 6
+      DUK: 6
+      ERCO: 5
+      FPC: 4
+      FPL: 8
+      ISNE: 3
+      LGEE: 7
+      MISO: 7
+      NEVP: 3
+      NYIS: 4
+      PACE: 3
+      PJM: 7
+      PSCO: 2
+      SOCO: 3
+      SRP: 4
+      SWPP: 3
+      TVA: 2
+  - cell: dfout_wobs
+    arm: local
+    seed: 1
+    unit: epochs
+    selected:
+      AZPS: 6
+      BPAT: 3
+      CISO: 8
+      CPLE: 7
+      DUK: 5
+      ERCO: 5
+      FPC: 2
+      FPL: 8
+      ISNE: 7
+      LGEE: 4
+      MISO: 4
+      NEVP: 5
+      NYIS: 8
+      PACE: 7
+      PJM: 4
+      PSCO: 4
+      SOCO: 8
+      SRP: 2
+      SWPP: 2
+      TVA: 18
+  - cell: dfout_wobs
+    arm: local
+    seed: 2
+    unit: epochs
+    selected:
+      AZPS: 3
+      BPAT: 2
+      CISO: 4
+      CPLE: 10
+      DUK: 10
+      ERCO: 6
+      FPC: 3
+      FPL: 7
+      ISNE: 4
+      LGEE: 3
+      MISO: 2
+      NEVP: 7
+      NYIS: 9
+      PACE: 3
+      PJM: 2
+      PSCO: 2
+      SOCO: 7
+      SRP: 3
+      SWPP: 4
+      TVA: 2
+  - cell: dfout_wobs
+    arm: local
+    seed: 3
+    unit: epochs
+    selected:
+      AZPS: 8
+      BPAT: 3
+      CISO: 6
+      CPLE: 6
+      DUK: 7
+      ERCO: 5
+      FPC: 5
+      FPL: 4
+      ISNE: 5
+      LGEE: 3
+      MISO: 4
+      NEVP: 9
+      NYIS: 7
+      PACE: 6
+      PJM: 8
+      PSCO: 3
+      SOCO: 8
+      SRP: 5
+      SWPP: 10
+      TVA: 8
+  - cell: dfout_wobs
+    arm: local
+    seed: 4
+    unit: epochs
+    selected:
+      AZPS: 9
+      BPAT: 4
+      CISO: 4
+      CPLE: 9
+      DUK: 5
+      ERCO: 3
+      FPC: 3
+      FPL: 4
+      ISNE: 5
+      LGEE: 7
+      MISO: 4
+      NEVP: 12
+      NYIS: 7
+      PACE: 4
+      PJM: 12
+      PSCO: 3
+      SOCO: 5
+      SRP: 5
+      SWPP: 4
+      TVA: 3
+  - cell: dfout_wobs
+    arm: centralized
+    seed: 0
+    unit: epochs
+    selected: 9
+  - cell: dfout_wobs
+    arm: centralized
+    seed: 1
+    unit: epochs
+    selected: 6
+  - cell: dfout_wobs
+    arm: centralized
+    seed: 2
+    unit: epochs
+    selected: 10
+  - cell: dfout_wobs
+    arm: centralized
+    seed: 3
+    unit: epochs
+    selected: 5
+  - cell: dfout_wobs
+    arm: centralized
+    seed: 4
+    unit: epochs
+    selected: 8
+  - cell: dfout_wobs
+    arm: fedavg
+    seed: 0
+    unit: rounds
+    selected: 4
+  - cell: dfout_wobs
+    arm: fedavg
+    seed: 1
+    unit: rounds
+    selected: 9
+  - cell: dfout_wobs
+    arm: fedavg
+    seed: 2
+    unit: rounds
+    selected: 1
+  - cell: dfout_wobs
+    arm: fedavg
+    seed: 3
+    unit: rounds
+    selected: 7
+  - cell: dfout_wobs
+    arm: fedavg
+    seed: 4
+    unit: rounds
+    selected: 8
+  - cell: dfout_wobs
+    arm: ditto
+    seed: 0
+    unit: rounds
+    selected: 9
+  - cell: dfout_wobs
+    arm: ditto
+    seed: 1
+    unit: rounds
+    selected: 5
+  - cell: dfout_wobs
+    arm: ditto
+    seed: 2
+    unit: rounds
+    selected: 4
+  - cell: dfout_wobs
+    arm: ditto
+    seed: 3
+    unit: rounds
+    selected: 6
+  - cell: dfout_wobs
+    arm: ditto
+    seed: 4
+    unit: rounds
+    selected: 1
+  - cell: dfout_wfcst
+    arm: local
+    seed: 0
+    unit: epochs
+    selected:
+      AZPS: 3
+      BPAT: 8
+      CISO: 4
+      CPLE: 4
+      DUK: 5
+      ERCO: 5
+      FPC: 10
+      FPL: 3
+      ISNE: 1
+      LGEE: 7
+      MISO: 3
+      NEVP: 3
+      NYIS: 3
+      PACE: 2
+      PJM: 7
+      PSCO: 3
+      SOCO: 2
+      SRP: 1
+      SWPP: 2
+      TVA: 5
+  - cell: dfout_wfcst
+    arm: local
+    seed: 1
+    unit: epochs
+    selected:
+      AZPS: 2
+      BPAT: 3
+      CISO: 4
+      CPLE: 6
+      DUK: 5
+      ERCO: 4
+      FPC: 5
+      FPL: 7
+      ISNE: 3
+      LGEE: 4
+      MISO: 2
+      NEVP: 6
+      NYIS: 4
+      PACE: 2
+      PJM: 3
+      PSCO: 3
+      SOCO: 2
+      SRP: 3
+      SWPP: 9
+      TVA: 3
+  - cell: dfout_wfcst
+    arm: local
+    seed: 2
+    unit: epochs
+    selected:
+      AZPS: 2
+      BPAT: 4
+      CISO: 3
+      CPLE: 6
+      DUK: 2
+      ERCO: 2
+      FPC: 5
+      FPL: 6
+      ISNE: 3
+      LGEE: 6
+      MISO: 8
+      NEVP: 2
+      NYIS: 3
+      PACE: 5
+      PJM: 1
+      PSCO: 2
+      SOCO: 2
+      SRP: 5
+      SWPP: 2
+      TVA: 6
+  - cell: dfout_wfcst
+    arm: local
+    seed: 3
+    unit: epochs
+    selected:
+      AZPS: 5
+      BPAT: 9
+      CISO: 3
+      CPLE: 7
+      DUK: 6
+      ERCO: 5
+      FPC: 1
+      FPL: 4
+      ISNE: 3
+      LGEE: 7
+      MISO: 3
+      NEVP: 7
+      NYIS: 3
+      PACE: 9
+      PJM: 5
+      PSCO: 8
+      SOCO: 4
+      SRP: 6
+      SWPP: 6
+      TVA: 3
+  - cell: dfout_wfcst
+    arm: local
+    seed: 4
+    unit: epochs
+    selected:
+      AZPS: 1
+      BPAT: 4
+      CISO: 5
+      CPLE: 6
+      DUK: 3
+      ERCO: 6
+      FPC: 8
+      FPL: 5
+      ISNE: 2
+      LGEE: 4
+      MISO: 2
+      NEVP: 5
+      NYIS: 5
+      PACE: 2
+      PJM: 3
+      PSCO: 3
+      SOCO: 5
+      SRP: 2
+      SWPP: 4
+      TVA: 8
+  - cell: dfout_wfcst
+    arm: centralized
+    seed: 0
+    unit: epochs
+    selected: 9
+  - cell: dfout_wfcst
+    arm: centralized
+    seed: 1
+    unit: epochs
+    selected: 10
+  - cell: dfout_wfcst
+    arm: centralized
+    seed: 2
+    unit: epochs
+    selected: 7
+  - cell: dfout_wfcst
+    arm: centralized
+    seed: 3
+    unit: epochs
+    selected: 10
+  - cell: dfout_wfcst
+    arm: centralized
+    seed: 4
+    unit: epochs
+    selected: 22
+  - cell: dfout_wfcst
+    arm: fedavg
+    seed: 0
+    unit: rounds
+    selected: 9
+  - cell: dfout_wfcst
+    arm: fedavg
+    seed: 1
+    unit: rounds
+    selected: 2
+  - cell: dfout_wfcst
+    arm: fedavg
+    seed: 2
+    unit: rounds
+    selected: 1
+  - cell: dfout_wfcst
+    arm: fedavg
+    seed: 3
+    unit: rounds
+    selected: 4
+  - cell: dfout_wfcst
+    arm: fedavg
+    seed: 4
+    unit: rounds
+    selected: 2
+  - cell: dfout_wfcst
+    arm: ditto
+    seed: 0
+    unit: rounds
+    selected: 10
+  - cell: dfout_wfcst
+    arm: ditto
+    seed: 1
+    unit: rounds
+    selected: 9
+  - cell: dfout_wfcst
+    arm: ditto
+    seed: 2
+    unit: rounds
+    selected: 6
+  - cell: dfout_wfcst
+    arm: ditto
+    seed: 3
+    unit: rounds
+    selected: 9
+  - cell: dfout_wfcst
+    arm: ditto
+    seed: 4
+    unit: rounds
+    selected: 3
+  - cell: dfout_wnone
+    arm: local
+    seed: 0
+    unit: epochs
+    selected:
+      AZPS: 11
+      BPAT: 6
+      CISO: 8
+      CPLE: 7
+      DUK: 12
+      ERCO: 5
+      FPC: 7
+      FPL: 7
+      ISNE: 6
+      LGEE: 8
+      MISO: 13
+      NEVP: 6
+      NYIS: 4
+      PACE: 4
+      PJM: 7
+      PSCO: 8
+      SOCO: 10
+      SRP: 14
+      SWPP: 16
+      TVA: 10
+  - cell: dfout_wnone
+    arm: local
+    seed: 1
+    unit: epochs
+    selected:
+      AZPS: 4
+      BPAT: 12
+      CISO: 17
+      CPLE: 7
+      DUK: 9
+      ERCO: 9
+      FPC: 9
+      FPL: 3
+      ISNE: 5
+      LGEE: 6
+      MISO: 13
+      NEVP: 6
+      NYIS: 7
+      PACE: 15
+      PJM: 5
+      PSCO: 3
+      SOCO: 7
+      SRP: 11
+      SWPP: 5
+      TVA: 9
+  - cell: dfout_wnone
+    arm: local
+    seed: 2
+    unit: epochs
+    selected:
+      AZPS: 12
+      BPAT: 7
+      CISO: 11
+      CPLE: 8
+      DUK: 8
+      ERCO: 4
+      FPC: 6
+      FPL: 7
+      ISNE: 3
+      LGEE: 7
+      MISO: 15
+      NEVP: 8
+      NYIS: 12
+      PACE: 13
+      PJM: 11
+      PSCO: 7
+      SOCO: 8
+      SRP: 7
+      SWPP: 8
+      TVA: 9
+  - cell: dfout_wnone
+    arm: local
+    seed: 3
+    unit: epochs
+    selected:
+      AZPS: 7
+      BPAT: 11
+      CISO: 8
+      CPLE: 9
+      DUK: 11
+      ERCO: 4
+      FPC: 6
+      FPL: 8
+      ISNE: 4
+      LGEE: 8
+      MISO: 10
+      NEVP: 5
+      NYIS: 6
+      PACE: 9
+      PJM: 7
+      PSCO: 5
+      SOCO: 6
+      SRP: 8
+      SWPP: 5
+      TVA: 10
+  - cell: dfout_wnone
+    arm: local
+    seed: 4
+    unit: epochs
+    selected:
+      AZPS: 7
+      BPAT: 12
+      CISO: 13
+      CPLE: 8
+      DUK: 6
+      ERCO: 7
+      FPC: 3
+      FPL: 13
+      ISNE: 4
+      LGEE: 7
+      MISO: 8
+      NEVP: 12
+      NYIS: 7
+      PACE: 6
+      PJM: 6
+      PSCO: 14
+      SOCO: 6
+      SRP: 14
+      SWPP: 11
+      TVA: 10
+  - cell: dfout_wnone
+    arm: centralized
+    seed: 0
+    unit: epochs
+    selected: 6
+  - cell: dfout_wnone
+    arm: centralized
+    seed: 1
+    unit: epochs
+    selected: 2
+  - cell: dfout_wnone
+    arm: centralized
+    seed: 2
+    unit: epochs
+    selected: 6
+  - cell: dfout_wnone
+    arm: centralized
+    seed: 3
+    unit: epochs
+    selected: 3
+  - cell: dfout_wnone
+    arm: centralized
+    seed: 4
+    unit: epochs
+    selected: 2
+  - cell: dfout_wnone
+    arm: fedavg
+    seed: 0
+    unit: rounds
+    selected: 4
+  - cell: dfout_wnone
+    arm: fedavg
+    seed: 1
+    unit: rounds
+    selected: 2
+  - cell: dfout_wnone
+    arm: fedavg
+    seed: 2
+    unit: rounds
+    selected: 2
+  - cell: dfout_wnone
+    arm: fedavg
+    seed: 3
+    unit: rounds
+    selected: 9
+  - cell: dfout_wnone
+    arm: fedavg
+    seed: 4
+    unit: rounds
+    selected: 1
+  - cell: dfout_wnone
+    arm: ditto
+    seed: 0
+    unit: rounds
+    selected: 7
+  - cell: dfout_wnone
+    arm: ditto
+    seed: 1
+    unit: rounds
+    selected: 5
+  - cell: dfout_wnone
+    arm: ditto
+    seed: 2
+    unit: rounds
+    selected: 7
+  - cell: dfout_wnone
+    arm: ditto
+    seed: 3
+    unit: rounds
+    selected: 7
+  - cell: dfout_wnone
+    arm: ditto
+    seed: 4
+    unit: rounds
+    selected: 4
+  - cell: legacy_rowshift
+    arm: local
+    seed: 0
+    unit: epochs
+    selected:
+      AZPS: 2
+      BPAT: 1
+      CISO: 7
+      CPLE: 2
+      DUK: 5
+      ERCO: 2
+      FPC: 1
+      FPL: 5
+      ISNE: 2
+      LGEE: 4
+      MISO: 2
+      NEVP: 8
+      NYIS: 3
+      PACE: 7
+      PJM: 8
+      PSCO: 5
+      SOCO: 5
+      SRP: 1
+      SWPP: 1
+      TVA: 5
+  - cell: legacy_rowshift
+    arm: local
+    seed: 1
+    unit: epochs
+    selected:
+      AZPS: 3
+      BPAT: 5
+      CISO: 4
+      CPLE: 3
+      DUK: 5
+      ERCO: 1
+      FPC: 4
+      FPL: 1
+      ISNE: 5
+      LGEE: 3
+      MISO: 6
+      NEVP: 6
+      NYIS: 4
+      PACE: 8
+      PJM: 4
+      PSCO: 2
+      SOCO: 2
+      SRP: 3
+      SWPP: 6
+      TVA: 1
+  - cell: legacy_rowshift
+    arm: local
+    seed: 2
+    unit: epochs
+    selected:
+      AZPS: 3
+      BPAT: 2
+      CISO: 4
+      CPLE: 2
+      DUK: 3
+      ERCO: 2
+      FPC: 3
+      FPL: 2
+      ISNE: 3
+      LGEE: 6
+      MISO: 2
+      NEVP: 6
+      NYIS: 2
+      PACE: 4
+      PJM: 3
+      PSCO: 1
+      SOCO: 2
+      SRP: 1
+      SWPP: 6
+      TVA: 4
+  - cell: legacy_rowshift
+    arm: local
+    seed: 3
+    unit: epochs
+    selected:
+      AZPS: 2
+      BPAT: 1
+      CISO: 5
+      CPLE: 6
+      DUK: 3
+      ERCO: 5
+      FPC: 5
+      FPL: 5
+      ISNE: 1
+      LGEE: 7
+      MISO: 4
+      NEVP: 5
+      NYIS: 2
+      PACE: 9
+      PJM: 5
+      PSCO: 1
+      SOCO: 3
+      SRP: 4
+      SWPP: 4
+      TVA: 2
+  - cell: legacy_rowshift
+    arm: local
+    seed: 4
+    unit: epochs
+    selected:
+      AZPS: 5
+      BPAT: 2
+      CISO: 6
+      CPLE: 2
+      DUK: 5
+      ERCO: 3
+      FPC: 3
+      FPL: 2
+      ISNE: 3
+      LGEE: 2
+      MISO: 2
+      NEVP: 5
+      NYIS: 3
+      PACE: 1
+      PJM: 5
+      PSCO: 5
+      SOCO: 1
+      SRP: 3
+      SWPP: 1
+      TVA: 1
+  - cell: legacy_rowshift
+    arm: centralized
+    seed: 0
+    unit: epochs
+    selected: 7
+  - cell: legacy_rowshift
+    arm: centralized
+    seed: 1
+    unit: epochs
+    selected: 1
+  - cell: legacy_rowshift
+    arm: centralized
+    seed: 2
+    unit: epochs
+    selected: 2
+  - cell: legacy_rowshift
+    arm: centralized
+    seed: 3
+    unit: epochs
+    selected: 7
+  - cell: legacy_rowshift
+    arm: centralized
+    seed: 4
+    unit: epochs
+    selected: 3
+  - cell: legacy_rowshift
+    arm: fedavg
+    seed: 0
+    unit: rounds
+    selected: 6
+  - cell: legacy_rowshift
+    arm: fedavg
+    seed: 1
+    unit: rounds
+    selected: 2
+  - cell: legacy_rowshift
+    arm: fedavg
+    seed: 2
+    unit: rounds
+    selected: 2
+  - cell: legacy_rowshift
+    arm: fedavg
+    seed: 3
+    unit: rounds
+    selected: 2
+  - cell: legacy_rowshift
+    arm: fedavg
+    seed: 4
+    unit: rounds
+    selected: 2
+  - cell: legacy_rowshift
+    arm: ditto
+    seed: 0
+    unit: rounds
+    selected: 1
+  - cell: legacy_rowshift
+    arm: ditto
+    seed: 1
+    unit: rounds
+    selected: 3
+  - cell: legacy_rowshift
+    arm: ditto
+    seed: 2
+    unit: rounds
+    selected: 4
+  - cell: legacy_rowshift
+    arm: ditto
+    seed: 3
+    unit: rounds
+    selected: 8
+  - cell: legacy_rowshift
+    arm: ditto
+    seed: 4
+    unit: rounds
+    selected: 2
+  full_history_local_best: local_lgbm
+  holdout_fit_policy: original 2022-2023 training rows only; replay frozen per-seed checkpoints, no
+    holdout early stopping or refitting on validation labels
+  common_seasonal_reference: exact timestamp-based 168-hour demand, including legacy-cell scoring/MASE;
+    legacy model inputs retain row shifts
+cold_start:
+  primary_cell: dfout_wfcst
+  target_bas: *id001
+  donors: all 19 other BAs, target always absent
+  k_days:
+  - 30
+  - 90
+  - 365
+  seeds:
+  - 0
+  - 1
+  - 2
+  window_local_days: 56
+  validation_onboarding:
+  - '2024-01-01'
+  - '2024-04-01'
+  - '2024-07-01'
+  - '2024-10-01'
+  H1_onboarding:
+  - '2025-01-01'
+  - '2025-04-01'
+  - '2025-07-01'
+  - '2025-10-01'
+  H2_onboarding:
+  - '2026-01-01'
+  - '2026-04-01'
+  - '2026-07-01'
+  history: exact k local calendar days, only published raw observations; first seven days warm target
+    lags
+  donor_cutoff: published donor data from 2022 through onboarding minus 2 hours
+  target_scaling: fitted only on k-day usable target fitting rows
+  zero_shot_definition: No model-weight updates, but supervised target normalization uses the available
+    k-day fitting history; not zero target observations
+  window_updates: rolling daily published demand inputs; no refit during the 56-day window
+  config:
+    primary_cell: dfout_wfcst
+    history_days:
+    - 30
+    - 90
+    - 365
+    onboarding_dates:
+    - '2024-01-01'
+    - '2024-04-01'
+    - '2024-07-01'
+    - '2024-10-01'
+    window_days: 56
+    seeds:
+    - 0
+    - 1
+    - 2
+    publication_lag_hours: 1
+    fine_tune_epochs:
+    - 1
+    - 3
+    fine_tune_lr:
+    - 0.001
+    - 0.01
+    fine_tune_selection: shared_median_per_ba_joint_pool_fed
+    proximal_selection: lambda_only_at_shared_fine_tune_budget
+    proximal_strengths:
+    - 0.01
+    - 0.1
+    - 1.0
+    local_mlp_epochs:
+    - 1
+    - 3
+    - 10
+    local_lgbm_leaves:
+    - 31
+    - 63
+    local_lgbm_min_child:
+    - 20
+    - 50
+    ditto_join_rounds: 5
+    bootstrap_resamples: 10000
+    bootstrap_seed: 2026
+  donor_profile:
+    hidden:
+    - 64
+    - 32
+    batch_size: 256
+    epochs_per_round: 3
+    local_lr: 0.01
+    pool_lr: 0.005
+    fed_lr: 0.01
+    pool_budget: 9
+    fed_budget: 9
+    ditto_lambda: 0.01
+    cohort_sha256: 10eff8e8a650ee452ed2d475ad3365db2235ff7e313dda7d57d5b96424af0319
+    training_source_sha256: 7951db56d5886bc766bf2c57c5ef6d823b67f65dea63f594438e80841f12b668
+  selected_adaptation:
+    settings:
+      local_lgbm:
+        leaves: 31
+        min_child: 20
+      local_mlp:
+        epochs: 10
+      pool_ft:
+        epochs: 3
+        lr: 0.01
+      fed_ft:
+        epochs: 3
+        lr: 0.01
+      fed_prox_ft:
+        epochs: 3
+        lr: 0.01
+        strength: 0.01
+    selection: median BA nMAE across all dates/k; pool_ft and fed_ft share epochs/LR selected jointly
+      across both arms; proximal lambda selected at that same adaptation budget
+    shared_ft_candidates:
+    - settings:
+        epochs: 3
+        lr: 0.01
+      median_joint_nmae: 0.05982498109397373
+    - settings:
+        epochs: 1
+        lr: 0.01
+      median_joint_nmae: 0.062077643713672914
+    - settings:
+        epochs: 3
+        lr: 0.001
+      median_joint_nmae: 0.08722780490586252
+    - settings:
+        epochs: 1
+        lr: 0.001
+      median_joint_nmae: 0.10404481738379526
+    split: val
+    seed: 0
+    candidates:
+    - arm: local_lgbm
+      variant: leaves31_min_child20
+      median_nmae: 0.053349438531275495
+    - arm: local_lgbm
+      variant: leaves31_min_child50
+      median_nmae: 0.05344106123537477
+    - arm: local_lgbm
+      variant: leaves63_min_child50
+      median_nmae: 0.05370963703043443
+    - arm: local_lgbm
+      variant: leaves63_min_child20
+      median_nmae: 0.05386340849592888
+    - arm: local_mlp
+      variant: epochs10
+      median_nmae: 0.07127355542036241
+    - arm: local_mlp
+      variant: epochs3
+      median_nmae: 0.07457696585309576
+    - arm: local_mlp
+      variant: epochs1
+      median_nmae: 0.08442690267034231
+    - arm: pool_ft
+      variant: epochs1_lr0.01
+      median_nmae: 0.05923537861818434
+    - arm: pool_ft
+      variant: epochs3_lr0.01
+      median_nmae: 0.06024862671240981
+    - arm: pool_ft
+      variant: epochs3_lr0.001
+      median_nmae: 0.06510629702813545
+    - arm: pool_ft
+      variant: epochs1_lr0.001
+      median_nmae: 0.07821895332160236
+    - arm: fed_ft
+      variant: epochs3_lr0.01
+      median_nmae: 0.05560867049907523
+    - arm: fed_ft
+      variant: epochs1_lr0.01
+      median_nmae: 0.06644246753245645
+    - arm: fed_ft
+      variant: epochs3_lr0.001
+      median_nmae: 0.10105597167585346
+    - arm: fed_ft
+      variant: epochs1_lr0.001
+      median_nmae: 0.12547649222357835
+    - arm: fed_prox_ft
+      variant: epochs3_lr0.01_strength0.01
+      median_nmae: 0.05519149338751266
+    - arm: fed_prox_ft
+      variant: epochs1_lr0.01_strength0.01
+      median_nmae: 0.06635510085474665
+    - arm: fed_prox_ft
+      variant: epochs3_lr0.01_strength0.1
+      median_nmae: 0.06755673181233376
+    - arm: fed_prox_ft
+      variant: epochs1_lr0.01_strength0.1
+      median_nmae: 0.07086880400655812
+    - arm: fed_prox_ft
+      variant: epochs3_lr0.01_strength1.0
+      median_nmae: 0.09813642913035645
+    - arm: fed_prox_ft
+      variant: epochs1_lr0.01_strength1.0
+      median_nmae: 0.10056062228964266
+    - arm: fed_prox_ft
+      variant: epochs3_lr0.001_strength0.01
+      median_nmae: 0.10132872933541087
+    - arm: fed_prox_ft
+      variant: epochs3_lr0.001_strength0.1
+      median_nmae: 0.10794792557557678
+    - arm: fed_prox_ft
+      variant: epochs3_lr0.001_strength1.0
+      median_nmae: 0.1152240521540123
+    - arm: fed_prox_ft
+      variant: epochs1_lr0.001_strength0.01
+      median_nmae: 0.12549234194849848
+    - arm: fed_prox_ft
+      variant: epochs1_lr0.001_strength0.1
+      median_nmae: 0.12569724827745096
+    - arm: fed_prox_ft
+      variant: epochs1_lr0.001_strength1.0
+      median_nmae: 0.1272205960364371
+  local_best: local_lgbm
+  choices_by_k:
+    '30':
+      best_personalized: fed_prox_ft
+      best_federated: avg_local_fed
+    '90':
+      best_personalized: fed_prox_ft
+      best_federated: avg_local_fed
+    '365':
+      best_personalized: ditto_join
+      best_federated: avg_local_fed
+  ratios:
+    TG: local_best/pool_ft
+    FC: fed_ft/pool_ft
+    PE: fed_ft/selected_personalized
+    NFB: local_best/selected_federated_or_hybrid
+  ratio_aggregation: Mean nMAE over seeds within BA/k/onboarding/arm; form paired ratios at each onboarding;
+    mean ratios within BA across onboarding dates; median and bootstrap across BAs
+  H3_aggregation: mean within BA across k, then paired BA inference
+  gain_harm: ratio strictly below 0.98; FC diagnostic harm strictly above 1.02
+  selection_scope: one global choice per k, never per target; shared pool/fed adaptation epochs and
+    LR
+  compute_limit: report unequal realized selected donor budgets; FC is a protocol comparison, not isolated
+    causality
+primary_coverage_sensitivity:
+  status: secondary descriptive; main and cold-start choices unchanged
+  cohort: all positive-target/exact-seasonal-reference rows usable by dfout_wfcst, without EIA-forecast
+    or observed-weather missingness conditions
+  hyperparameters: fixed to the main dfout_wfcst choices; no new grid
+  neural_seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  tree_seeds:
+  - 0
+  comparators:
+  - seasonal_naive
+  eia_reference: omitted on this cohort because it can be missing; never filter deployable rows for
+    it
+  validation_selection: same early-stopping caps on the expanded validation cohort
+  frozen_checkpoints:
+  - arm: local
+    seed: 0
+    unit: epochs
+    selected:
+      AZPS: 5
+      BPAT: 2
+      CISO: 3
+      CPLE: 3
+      DUK: 5
+      ERCO: 6
+      FPC: 3
+      FPL: 8
+      ISNE: 3
+      LGEE: 6
+      MISO: 3
+      NEVP: 7
+      NYIS: 4
+      PACE: 13
+      PJM: 2
+      PSCO: 4
+      SOCO: 2
+      SRP: 3
+      SWPP: 2
+      TVA: 1
+  - arm: local
+    seed: 1
+    unit: epochs
+    selected:
+      AZPS: 2
+      BPAT: 6
+      CISO: 4
+      CPLE: 3
+      DUK: 3
+      ERCO: 2
+      FPC: 5
+      FPL: 6
+      ISNE: 3
+      LGEE: 2
+      MISO: 2
+      NEVP: 8
+      NYIS: 2
+      PACE: 2
+      PJM: 7
+      PSCO: 7
+      SOCO: 4
+      SRP: 2
+      SWPP: 8
+      TVA: 1
+  - arm: local
+    seed: 2
+    unit: epochs
+    selected:
+      AZPS: 6
+      BPAT: 2
+      CISO: 8
+      CPLE: 4
+      DUK: 4
+      ERCO: 1
+      FPC: 5
+      FPL: 6
+      ISNE: 1
+      LGEE: 3
+      MISO: 3
+      NEVP: 4
+      NYIS: 7
+      PACE: 7
+      PJM: 4
+      PSCO: 5
+      SOCO: 4
+      SRP: 5
+      SWPP: 3
+      TVA: 5
+  - arm: local
+    seed: 3
+    unit: epochs
+    selected:
+      AZPS: 2
+      BPAT: 6
+      CISO: 3
+      CPLE: 2
+      DUK: 9
+      ERCO: 3
+      FPC: 2
+      FPL: 4
+      ISNE: 5
+      LGEE: 7
+      MISO: 7
+      NEVP: 3
+      NYIS: 4
+      PACE: 1
+      PJM: 2
+      PSCO: 3
+      SOCO: 5
+      SRP: 11
+      SWPP: 3
+      TVA: 1
+  - arm: local
+    seed: 4
+    unit: epochs
+    selected:
+      AZPS: 5
+      BPAT: 1
+      CISO: 8
+      CPLE: 7
+      DUK: 5
+      ERCO: 5
+      FPC: 3
+      FPL: 4
+      ISNE: 3
+      LGEE: 6
+      MISO: 8
+      NEVP: 11
+      NYIS: 5
+      PACE: 5
+      PJM: 3
+      PSCO: 1
+      SOCO: 7
+      SRP: 9
+      SWPP: 2
+      TVA: 1
+  - arm: centralized
+    seed: 0
+    unit: epochs
+    selected: 12
+  - arm: centralized
+    seed: 1
+    unit: epochs
+    selected: 5
+  - arm: centralized
+    seed: 2
+    unit: epochs
+    selected: 11
+  - arm: centralized
+    seed: 3
+    unit: epochs
+    selected: 8
+  - arm: centralized
+    seed: 4
+    unit: epochs
+    selected: 18
+  - arm: fedavg
+    seed: 0
+    unit: rounds
+    selected: 7
+  - arm: fedavg
+    seed: 1
+    unit: rounds
+    selected: 2
+  - arm: fedavg
+    seed: 2
+    unit: rounds
+    selected: 1
+  - arm: fedavg
+    seed: 3
+    unit: rounds
+    selected: 7
+  - arm: fedavg
+    seed: 4
+    unit: rounds
+    selected: 9
+  - arm: ditto
+    seed: 0
+    unit: rounds
+    selected: 2
+  - arm: ditto
+    seed: 1
+    unit: rounds
+    selected: 1
+  - arm: ditto
+    seed: 2
+    unit: rounds
+    selected: 4
+  - arm: ditto
+    seed: 3
+    unit: rounds
+    selected: 3
+  - arm: ditto
+    seed: 4
+    unit: rounds
+    selected: 2
+  holdout_metrics: full-primary-eligible nMAE plus shared-row ratio with main training denominator;
+    no extra confirmatory hypothesis
+  cold_start_repeated_on_this_cohort: false
+  interpretation: coverage/fitting protocol sensitivity, not an isolated causal mask effect
+hybrid_combination_control:
+  role: secondary descriptive control; not a new confirmatory hypothesis or selection candidate
+  protocol:
+    scope: Exploratory validation-only addition before preregistration; no primary choices or hypotheses
+      changed
+    reason: The only positive cold-start screen uses local+federated averaging. Compare to an equally
+      weighted local+pooled control before attributing benefit to federation.
+    weights:
+    - 0.5
+    - 0.5
+    new_model_fits: 0
+    rows: 720
+    source: Existing selected local_lgbm, pool_ft and avg_local_fed predictions, whose hashes are in
+      the validation-verification receipt
+    aggregation: mean MAE across seeds per BA/k/date, form paired error ratios, mean dates within BA,
+      median/10000-resample CI across BAs
+    inference: Descriptive only, no p value or new pass/fail criterion; not added to best-federated
+      selection
+  holdout_policy: compute the same 50/50 local-LightGBM/pooled-FT combination; compare to the frozen
+    federated hybrid on identical rows
+metrics:
+  nmae: MAE / BA mean training load; cold start uses mean legal raw k-day history
+  mase: MAE / mean training absolute exact-168-hour seasonal error
+  daily_peak_mae: mean absolute difference of daily maximum MW within BA local days
+  peak_timing_error_hours: absolute elapsed UTC hours between within-local-day peak instants; earliest
+    timestamp breaks ties
+  full_history_aggregation: mean metric across seeds within BA, then BA median
+  intervals: paired BA percentile bootstrap, 10000 resamples, seed 2026
+  quality_sensitivity: with and without invalid EIA forecast BA-days or daily MAE >5 times that BA's
+    median noninvalid training daily EIA MAE; flags never used for fitting/selection
+  claim_inflation: pooled-MAE percentage, median per-BA ratio percentage and number of BAs beating EIA,
+    all labeled separately
+hypotheses:
+  H1:
+    quantity: Ditto / frozen full-history local_best BA nMAE
+    median_max: 0.98
+    upper_ci_below: 1.0
+    any_error_harm_max_BAs: 4
+    any_error_harm: ratio strictly above 1.0
+  H2_at_30_and_90:
+    quantity: local_best / selected federated-or-hybrid arm (NFB)
+    median_min: 1.05
+    lower_ci_above: 1.0
+    gain_harm_max_BAs: 4
+  H3:
+    quantity: fed_ft/pool_ft, mean within BA across dates and k
+    median_max: 1.03
+    upper_ci_below: 1.05
+  multiplicity:
+    method: Holm
+    alpha: 0.05
+    family:
+    - H1
+    - H2@30
+    - H2@90
+    - H3
+    tests: 'one-sided paired Wilcoxon of log ratios: H1 <0, H2 >0, H3 log(FC/1.05)<0; criteria and CI
+      must also pass'
+  validation_inference: descriptive after selection only; no confirmatory claims
+  H2_amendment_for_explicit_author_review:
+    v4_original: FedAvg-fine-tuned / local-LightGBM median <=0.95, upper CI <1, harm <=4/20 at k30/90
+    latest_CS4_primary: NFB >=1.05, lower CI >1, gain harm <=4/20; selected global federated-or-hybrid
+      arm
+    treatment: Latest CS.4 definition is primary in this DRAFT; retain original fixed-arm v4 definition
+      as secondary. Author approval of this exact draft must explicitly cover this amendment.
+  H4_descriptive: per-BA error ratios to EIA with/without quality flags; k365 cold start, BA characteristics,
+    bytes and timing
+holdout_sealing:
+  required_approval: freeze JSON approved=true and prereg_sha256 equal the SHA-256 of this exact file
+  H2_requirement: H1 completion receipt with split=H1, status=complete and matching prereg hash
+  order:
+  - H1 2025 single scoring pass
+  - H2 2026-01 through 2026-10 single scoring pass
+  development_runners: currently reject non-validation even after guard; separately configure approved
+    scoring execution before opening holdout targets
+  no_adaptive_changes: no model, threshold, exclusion, feature or headline selection based on holdout
+    outcomes
+claim_limits:
+- No first/new-algorithm/general-new-decomposition claim; follow lit_review/claims_final.md
+- No holdout generalization claim from validation selection
+- No headline EIA-improvement percentage unless median ratio <1 in BOTH H1 and H2, labeled by cell and
+  aggregation
+- No formal privacy, DP, economic savings or completed benchmark-release claim
+- No operational utility deployment or metered production network claim
+- If the selected cold-start arm is the hybrid, label its local-plus-federated composition
+receipts_sha256:
+  outputs/leakage/cohort/manifest.json: 921c3571540512f4995d8b45c9b5d223f9b70f5089ba9971e49f407d031a5f89
+  outputs/leakage/tables/frozen_settings.json: c7957d5a0aa91ebe623f255c1afadfddc86c5702286e8589a57cdda27c45d5bf
+  outputs/leakage/tables/per_ba_seed.csv: f613f5d78d87b4ba386f548ff47be68fd086cc877d243e8e6b1f878a0e07e485
+  outputs/leakage/tables/training_budgets.csv: a0c023c74ec28f7c7cdbd948da81647701301c5c4e2080a3c1ad0a932b4d47fa
+  outputs/leakage/tables/effects.csv: e6d7cadff7786e6038102daf060d7473bfe45e2e27b80876052bb37725503532
+  outputs/leakage/tables/common_cohort_coverage.csv: 41277afbdc8f2a36faf0dcfaa8f66e972bb8c7e0e5123c9ed68b44e12d56597a
+  outputs/leakage_primary_sensitivity/cohort/manifest.json: 23efd6ecc651ad79c26a8dec20d83fe9a9b3df043c2cca2b930d23fb9cbe8b88
+  outputs/leakage_primary_sensitivity/sensitivity_design.json: d0cb18c87030ef54b844e85ddd8cb87cd3982ee8285af286f8cf255dff5d777a
+  outputs/leakage_primary_sensitivity/summary.csv: 25625265098ebe044b83730d59b57fc9f9434068916cba61be59c34b7d0a35dd
+  outputs/leakage_primary_sensitivity/cohort_drop_reasons.csv: fc85b24b2f262381210b8dc7208a3782946601b189ca24b0c7d055c31c8c9ba7
+  outputs/cold_start/val/selected_settings.json: 7db883831f3bc2ffb52aa528e8c351d99c2f805f8383042181496786c621991b
+  outputs/cold_start/val/frozen_choices.json: b6432bfea24e0c9ab933f07522da5fb0b425f2b9fe328784e4284dcdf61bfb45
+  outputs/cold_start/val/per_ba.csv: c5417763632d16a632ac651871d476cc8643ef7d5b9fd45ea318c2f271a469b5
+  outputs/cold_start/val/per_ba_ratios.csv: 23109c6033b24d10973606ae584a2a590eae7a42e34165b6c5ddd02e798bef21
+  outputs/cold_start/val/decomposition.csv: ab792b41668180b5833e954df897fa72ca8427abe36218d1ad3a236513edc214
+  outputs/cold_start/val/v4_original_secondary.csv: 8ab6c265f8534b051d77c9e55078bb7ed93b1430b7f8f7bee6a50282ec62d505
+  outputs/cold_start/val/bytes.csv: 19f175ee92164a666dd9f09c9f0d064d0ac9d3a814a5cb60267ff5baaa035eb0
+  outputs/cold_start/val/donor_budgets.csv: 0e44f2a549e1ecf210ff69d2b675ffddc42085ff5f082a30ccd8542d04e1b55a
+  outputs/cold_start/val/hybrid_control_protocol.json: c57ffda36e311a153b3db2793681be728387efcdb1f30d04188cc9492fa82a6b
+  outputs/cold_start/val/hybrid_control_summary.csv: 0b2157016c0887d2850db36a1b71facd5131344ab06124013ffc55137f9964ad
+  outputs/cold_start/profile.json: 0b8fde49f7dbc715cf3a95ad8f21395501d56e865d5512fbca78f18706d36db8
+  outputs/cold_start_gate/val/gate_summary.json: 303971fa269db11e31585af7d859381dd767710376999ab6f0991cacf19cb7cd
+  lit_review/claims_final.md: 1c59bb0d3679caed4b8297dd35aa94670d61535220f7232300cc69c3555feb47
+  lit_review/novelty_matrix.md: 68211ceb76e47fc8efa0cc3de19568fb0a620c1b872f19824d74d69302f46d48
+  lit_review/screening_counts.json: 674eeeeb4f41555a89a5835cc8d22c8d98065b9422afbdb61db5ca79cd8efc1d
+  data/raw/hrrr/stations.json: 9632414d2e206504652ee3c4bf866e02eef182ba251aa1ca95af9b9eeff1dfc7
+  data/raw/hrrr/grid_locations.json: 53460cb15d52125ad77afb8f90d12eb8969b5baf4be764359857103e73404978
+  data/raw/hrrr/availability_summary.json: c513c675ce6de021f1f9b4a17e908cc0755484b6f5acb1a42126acf0d860145d
+  data/processed/eia930_v5_hrrr_forecasts.coverage.json: 2b67e72575f0537ea89f61e1744a19ccda397b426a0b2e77dada0128ca575cb2
+  outputs/results_integrity_20261111.json: 2cb0441822b73a59c78a78390804e93b47ca3f7ba6f1196deaf7222893891577
+  outputs/novelty_environment.json: e62fc4e22ea885ae9f9a7df8b5f8997188de4bdd6bc530bcf7ac0a1343526044
+  outputs/validation_verification.json: b3836307164449c3bc3a8afcdf45f3acb87d159d1223b988bb726510fa1c4130
+  outputs/unit_check_and_exposure_log.json: be3fe92846e4c66bfcbc535c44de97093ce96a7d9681147d790b98fcf5018626
+  reports/validation_b/SOURCE_MANIFEST.json: 9f33038ef66be166234dc4c15670966f991f5254b62f3809fde2fe3db68b3d4d
+  data/processed/eia930_v5_t0_development.parquet: d5cb8d86fd4534aa6c2564fd7d4e08f22d890e01d87b2ab81c82eb83183358f4
+  data/processed/eia930_v5_weather_approved.parquet: de524274f54f50596fe0c350a9b1a46f341862eb1d9a429bbb32032397592811
+  data/processed/eia930_v5_hrrr_forecasts.parquet: cb951e387efb855bbc2ca4b7bffff2777baee55e92954b5591bc37e405c91d2c
+  configs/tiers/dfin_wobs.yaml: efa5aac3ad804e2b2fb93823f8e152004a21739f9949fb388b146a02b6b23359
+  configs/tiers/dfin_wfcst.yaml: 42b49dcdf1a818901245b60c42668eed1ff7c07c53823fa2e7120fa4ff9cc410
+  configs/tiers/dfin_wnone.yaml: 44c2f2227bc369ef565e0ae08623e1c5622fdc79edf1e705a99cb1c2e0025346
+  configs/tiers/dfout_wobs.yaml: 91b0c98de37bbb70960b828ed8af7cde7563f7780146b490ff37b58682c84307
+  configs/tiers/dfout_wfcst.yaml: 3742edc35d63e3e24488da7b19b39baced2aa9ce08362fb4626946a971f9d2d5
+  configs/tiers/dfout_wnone.yaml: 191e52e7771b2c2998bea639cec320960249ccc4221c301be9f0dd678a88d043
+  configs/tiers/legacy_rowshift.yaml: 280267b915c3ff18dd720a05c4e4a2e4ed63057c6b74466e3043d1e988a69d7c
+  configs/data/eia930_v5.yaml: 90f3ad0150764bc65ffb5eaa0eff51675f444387b55ba3729f58bdfaac045945
+  configs/cold_start.yaml: c28e38838623c1fe86fe058710ccec003000319afefc0d4afb70046b7540291a
+  configs/experiments/eia930_v5_gate.yaml: 941529bc004e6e872e9831b673163e08e256e431fea9383769b0533c731b1d83
+source_sha256:
+  safegrid/data/holdout.py: e6a1b649ceac4906aa00dcc5823795a4e49c18695d5bb35a1a50ba5484a32a76
+  safegrid/data/eia930_v5.py: e89f162ce6bd7744bef06dad0f5e8d9afcf33acf02a803548b78aa60db62a75a
+  safegrid/data/leakage.py: 965a665e33877de0169aaf563c60ca66473a1f11d6df5fcbeb4d27a96a36b670
+  safegrid/config/leakage_protocol.py: 00cc2d16012ffb815d39b9e8a3e3bcc5f42918be084a9ef043570cb99e3501e0
+  safegrid/config/forecast_task.py: d549beca547f8eabed73bf5352d3f6c1772505e3c8ce3b2b4fcd8acb1834f0f6
+  safegrid/data/eia930_bulk.py: f54785251016f2057932ccf8d92a720888b711d8633800f2ce623b68aaa39f4a
+  safegrid/data/hrrr.py: 042097e10e9b48808028bce4aa19fdf54781fc4111146709673e702362eb170f
+  safegrid/features/lags.py: 9e9fded491f071852840bedcbfb109f7a0b81e5f3b7c1446aaefe7ebb166676f
+  safegrid/features/weather.py: f168b4b3ebd8c32684814ef82464c8cf8c242a0cc8c09fe31303b3690cd2651c
+  safegrid/features/temporal.py: 898892382145358501e79c7107e8a4c7724959b4d20736ca0f24730175a2d508
+  safegrid/data/noaa.py: 35514b1f53f4e43fc868e402f9e1b143a334ad0ede0dc15fa6cb3aecb49d9a11
+  safegrid/federated/cold_start.py: 46e7b43209728a5d95b9f28e49e843672a8ac7fdd7147772fa2004244779eb61
+  safegrid/federated/factorial.py: 5ebde7970b6dcc84cf0d4335ebbe554a2f207612270af3abd6e7465d373e2432
+  safegrid/federated/validation.py: 473ac0eaf75ca1bdc731d4c1fd3668df21aa46bd1415f671c89857dc6ed45c5d
+  safegrid/federated/flower_client.py: 4bc4601e9c69a052e5fb435f826742e4ff7b4579fa911f92d95e36b34982ba7e
+  safegrid/federated/loop.py: 6f381009cbdd6e03ab17478508ebbead5cd4abc680c8a06eb149e2a8fb9ae8b8
+  safegrid/federated/partitions.py: 33a202dbfa3a734b61a1ec7ce5844a1e9be7aa752994860dded6c23034850ea2
+  safegrid/federated/scaling.py: 230f0b2c2a5f8c8891e94052b5b80d728ab107943c07949c10f9ecdcd498ca46
+  safegrid/federated/runner.py: 1eaa201d63d85be07d4b0753a52b5ce34fbc5ba3e5c915e83310a3713187fd64
+  safegrid/training/seeds.py: 10820bc46ce5732877371b54f2750bf502fcc8d3d7d9c151edf4f4c21c2f1056
+  safegrid/training/resources.py: 2a746b7912b25c526f9a93d87ad429b28c7530cfd9597c4877dd6eb3a2901993
+  safegrid/models/fed_residual_mlp.py: 2ab6aec935a4c7591f8001361d65ea7c6f0c60d92acc500503d165f2cf2dd6eb
+  safegrid/models/lightgbm_model.py: 6e2c2de9dd63d11aa38258ff2331644e21d0821368349ad45e8a7bd13087f1f4
+  safegrid/evaluation/leakage.py: eb2fe2fbecf3a8ad6be4024a8430746f7f5cd143d4c6dd9e7c965814c431c600
+  safegrid/evaluation/cluster_stats.py: b5eeac1ff9911fd0b9d7892834231e7c64b430a50ba3fcc281c8df65193dad01
+  safegrid/evaluation/df_quality.py: 7ca7880a0bcee7b1e11ce1bbe98d5e6b3f1c826ba94d9cc4dbb89e321fb6c01f
+  scripts/run_leakage_audit.py: 3ea046cc8e2c143383b61fd207f86b5d0f88169488b1e4ac44ec5061166cc63e
+  scripts/run_cold_start.py: 148a4caaf681cb07b69931b37e1314c15ef94ab784cc6ed123015fe18532435c
+  scripts/analyze_leakage.py: 9a64c58748a28545c07b8f18262f716dbf5102a2185deb234ac084a85ee7c6a4
+  scripts/analyze_primary_coverage.py: cd7d3ab5719e2d96727af3e40a7a580373507147abb798ba1f7a810091b42716
+  scripts/analyze_cold_start.py: 024deee4ed70046b821be7050c1b12e99a58a0b4043ba539c3e6a8abcf4a6ee6
+  scripts/analyze_hybrid_control.py: b4754ed80dc7b3cef18906c269788522a2c37a87daca25744788e6e59839f8de
+  scripts/finalize_leakage_references.py: 82311d5b7d72b3e154596ef6e15a07caf0682b6df35d1e1b2c4d96eef6e035a7
+  scripts/verify_validation_outputs.py: 2738f6be9c0830b239becc95629c55fe2a4e832f60cd3d922b5e94f9fc8c7105
+  scripts/draft_prereg_b.py: 6a5bf3028d5a4b200de249585a9d1a1b6d100a6c6d824f8f829628a70f2417f2
+source_sha256_lf_normalized:
+  safegrid/data/holdout.py: e6a1b649ceac4906aa00dcc5823795a4e49c18695d5bb35a1a50ba5484a32a76
+  safegrid/data/eia930_v5.py: e89f162ce6bd7744bef06dad0f5e8d9afcf33acf02a803548b78aa60db62a75a
+  safegrid/data/leakage.py: 965a665e33877de0169aaf563c60ca66473a1f11d6df5fcbeb4d27a96a36b670
+  safegrid/config/leakage_protocol.py: 00cc2d16012ffb815d39b9e8a3e3bcc5f42918be084a9ef043570cb99e3501e0
+  safegrid/config/forecast_task.py: b9adb11d56305763adc172db1da0b41efd4bd3b98a2aaf4462cf67ca74ecc0bf
+  safegrid/data/eia930_bulk.py: 91899f2c13a2a00d30a4dc4da8778254feb0af94439ecd2ade95d30dc59a4f00
+  safegrid/data/hrrr.py: 042097e10e9b48808028bce4aa19fdf54781fc4111146709673e702362eb170f
+  safegrid/features/lags.py: 40c88c823c86ed76e18ea81802a05c265971291eed1c2baf849d32cc25d8e040
+  safegrid/features/weather.py: 5e5b64305007fb11e27627441a15d94f81c40fcf724d99ec48d0fbcff5ad0ce2
+  safegrid/features/temporal.py: 3198a9b5c6cb394dab84cc0190da2db08fae232d94acd49ad5df7d0168e7eef0
+  safegrid/data/noaa.py: bc7736a09c667fa1f93a7022177382180ff297b79913938330e60251580b4d91
+  safegrid/federated/cold_start.py: 46e7b43209728a5d95b9f28e49e843672a8ac7fdd7147772fa2004244779eb61
+  safegrid/federated/factorial.py: 5ebde7970b6dcc84cf0d4335ebbe554a2f207612270af3abd6e7465d373e2432
+  safegrid/federated/validation.py: 473ac0eaf75ca1bdc731d4c1fd3668df21aa46bd1415f671c89857dc6ed45c5d
+  safegrid/federated/flower_client.py: 11db39ce4f30884e0b72028395065cb98a51623388f390361c9aa0eb7c2f2f9a
+  safegrid/federated/loop.py: 49714299814894701b73ef14b986f7a2df86d6ad7f37235f5344921d1e90e174
+  safegrid/federated/partitions.py: 7446beea278f146eb49dfc94521c9bca78d7bfad44cc232a4ef2bf3a8141919d
+  safegrid/federated/scaling.py: 4a4d543f3850dc3091662f8ece2367f214af187d3d0c540bd61528b50c97f7b8
+  safegrid/federated/runner.py: 1eaa201d63d85be07d4b0753a52b5ce34fbc5ba3e5c915e83310a3713187fd64
+  safegrid/training/seeds.py: 3e59afbeb9cd175ec61d4712614af9e964f169f91d2b553857ad2ae12eca25b0
+  safegrid/training/resources.py: 2a746b7912b25c526f9a93d87ad429b28c7530cfd9597c4877dd6eb3a2901993
+  safegrid/models/fed_residual_mlp.py: dd16e27dbe485aca32152d1481663413c11eaf901acbd2d647e1b487a44edc7d
+  safegrid/models/lightgbm_model.py: a8cc90174b959077d47867b1d3b51e7220b08ae2383e4e54dd9aadae78c9986f
+  safegrid/evaluation/leakage.py: eb2fe2fbecf3a8ad6be4024a8430746f7f5cd143d4c6dd9e7c965814c431c600
+  safegrid/evaluation/cluster_stats.py: b5eeac1ff9911fd0b9d7892834231e7c64b430a50ba3fcc281c8df65193dad01
+  safegrid/evaluation/df_quality.py: 7ca7880a0bcee7b1e11ce1bbe98d5e6b3f1c826ba94d9cc4dbb89e321fb6c01f
+  scripts/run_leakage_audit.py: 3ea046cc8e2c143383b61fd207f86b5d0f88169488b1e4ac44ec5061166cc63e
+  scripts/run_cold_start.py: 148a4caaf681cb07b69931b37e1314c15ef94ab784cc6ed123015fe18532435c
+  scripts/analyze_leakage.py: 9a64c58748a28545c07b8f18262f716dbf5102a2185deb234ac084a85ee7c6a4
+  scripts/analyze_primary_coverage.py: cd7d3ab5719e2d96727af3e40a7a580373507147abb798ba1f7a810091b42716
+  scripts/analyze_cold_start.py: 024deee4ed70046b821be7050c1b12e99a58a0b4043ba539c3e6a8abcf4a6ee6
+  scripts/analyze_hybrid_control.py: b4754ed80dc7b3cef18906c269788522a2c37a87daca25744788e6e59839f8de
+  scripts/finalize_leakage_references.py: 82311d5b7d72b3e154596ef6e15a07caf0682b6df35d1e1b2c4d96eef6e035a7
+  scripts/verify_validation_outputs.py: 2738f6be9c0830b239becc95629c55fe2a4e832f60cd3d922b5e94f9fc8c7105
+  scripts/draft_prereg_b.py: 180e6761274da316c37e5489225d80235619e64afb83f5d336337a9ad15c39c7
+source_hash_conventions: source_sha256 records exact local source bytes, including pre-existing CRLF;
+  source_sha256_lf_normalized supports the repository's LF checkouts. The source ZIP preserves exact
+  raw bytes. Data/receipt hashes always use raw bytes.
+source_snapshot:
+  path: reports/validation_b/prereg_b_source_snapshot.zip
+  sha256: 4e7145a8fcd7e3fb193de6f9dffcdf521ad1dc06d99dd2ab44634737794bd64c
