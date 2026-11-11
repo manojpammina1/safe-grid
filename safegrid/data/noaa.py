@@ -11,6 +11,7 @@ Falls back to NCEI ``global-hourly`` JSON API if LCD download fails.
 
 from __future__ import annotations
 
+import gzip
 import io
 import time
 from pathlib import Path
@@ -31,6 +32,7 @@ LCD_V2_URL = (
     "https://www.ncei.noaa.gov/oa/local-climatological-data/v2/access/{year}/LCD_{ghcn}_{year}.csv"
 )
 LCD_TEMP_COL = "HourlyDryBulbTemperature"
+ISD_ARCHIVE_URL = "https://www.ncei.noaa.gov/pub/data/noaa/{year}/{usaf}-{wban}-{year}.gz"
 
 # 5-digit WBAN codes for anchor airports per BA (EIA Grid Monitor respondent).
 BA_STATION_WBAN: dict[str, str] = {
@@ -42,10 +44,10 @@ BA_STATION_WBAN: dict[str, str] = {
     "ISNE": "14739",  # Boston Logan
     "SWPP": "13985",  # Kansas City Intl
     "TVA": "13897",  # Nashville
-    "DUK": "13724",  # Charlotte
+    "DUK": "13881",  # Charlotte Douglas, author-approved 2026-11-10
     "SOCO": "13874",  # Atlanta Hartsfield
     "AECI": "13985",  # Kansas City (same region as SWPP)
-    "PACE": "24157",  # Spokane (existing anchor)
+    "PACE": "24127",  # Salt Lake City, author-approved 2026-11-10
     "PACW": "24233",  # Portland
     "FPL": "12839",  # Miami
     "FPC": "12842",  # Tampa
@@ -56,7 +58,7 @@ BA_STATION_WBAN: dict[str, str] = {
     "SC": "13721",  # Columbia SC
 }
 
-# Proposed in Final Plan v4 §5.1. These mappings require author approval.
+# Approved by the author on 2026-11-10. Publication configs enable this set.
 PROPOSED_BA_STATION_WBAN = {
     "BPAT": "24229",
     "CPLE": "13722",
@@ -108,6 +110,11 @@ LCD_TIMEZONE_BY_WBAN.update({
     "13874": "America/New_York",     # Atlanta for SOCO
     "24157": "America/Los_Angeles",  # Spokane for PACE
     "23183": "America/Los_Angeles",  # Phoenix CSV clock for AZPS
+    "93821": "America/New_York",     # Louisville station civil clock
+    "24229": "America/Los_Angeles",
+    "13722": "America/New_York",
+    "23169": "America/Los_Angeles",
+    "03017": "America/Denver",
 })
 
 # ISD station id = 6-digit USAF + 5-digit WBAN (Integrated Surface Database).
@@ -121,8 +128,15 @@ WBAN_TO_USAF: dict[str, str] = {
     "13985": "724460",
     "13897": "723270",
     "13724": "723140",
+    "13881": "723140",
     "13874": "722190",
     "24157": "725724",
+    "24127": "725720",
+    "24229": "726980",
+    "13722": "723060",
+    "93821": "724230",
+    "23169": "723860",
+    "03017": "725650",
     "24233": "726980",
     "12839": "722020",
     "12842": "722110",
@@ -193,6 +207,20 @@ def _lcd_timestamp_utc(raw: pd.DataFrame) -> pd.Series:
     return date + clock
 
 
+def parse_isd_hourly_temperature(content: bytes) -> pd.DataFrame:
+    """Parse UTC and QC-passed temperature from the documented ISD fixed fields."""
+    records = []
+    for row in gzip.decompress(content).decode("ascii").splitlines():
+        if len(row) < 93 or row[92] not in "01459" or row[87:92] == "+9999":
+            continue
+        records.append((row[15:27], int(row[87:92]) / 10))
+    frame = pd.DataFrame(records, columns=["timestamp", "temp_c"])
+    frame["timestamp"] = pd.to_datetime(frame["timestamp"], format="%Y%m%d%H%M", utc=True)
+    frame["temp_f"] = frame["temp_c"] * 9 / 5 + 32
+    frame["timestamp"] = frame["timestamp"].dt.floor("h")
+    return frame[["timestamp", "temp_f"]].drop_duplicates("timestamp")
+
+
 # Back-compat alias
 BA_WEATHER_STATIONS: dict[str, str] = dict(BA_STATION_ISD)
 wban_to_ncei_station = wban_to_isd_station
@@ -260,6 +288,24 @@ class NOAAClient:
         self.prefer_lcd = prefer_lcd
         self.session = requests.Session()
         self.session.headers["token"] = self.token
+
+    def _fetch_isd_year(self, wban: str, year: int, cache_dir: Path) -> pd.DataFrame:
+        usaf = WBAN_TO_USAF.get(wban)
+        if not usaf:
+            raise ValueError(f"UNKNOWN verified ISD identifier for WBAN {wban}")
+        filename = f"{usaf}-{wban}-{year}.gz"
+        path = cache_dir / filename
+        if path.exists():
+            content = path.read_bytes()
+        else:
+            url = ISD_ARCHIVE_URL.format(year=year, usaf=usaf, wban=wban)
+            response = self.session.get(url, timeout=self.timeout)
+            response.raise_for_status()
+            content = response.content
+        result = parse_isd_hourly_temperature(content)
+        if not path.exists():
+            path.write_bytes(content)
+        return result
 
     def _fetch_lcd_year(
         self, ghcn_id: str, year: int, cache_dir: Path, as_utc: bool = False
@@ -369,13 +415,16 @@ class NOAAClient:
         clock = f"{lcd_timezone or 'native'}_{reporting_timezone or 'native'}".replace("/", "-")
         # Legacy combined caches contain indistinguishable local and UTC timestamps.
         basis = "utc" if as_utc else "local"
-        cache_file = cache / f"wx_{basis}_{key}_{source}_{clock}_{start}_{end}.parquet"
+        period = f"{start}_{end}".replace(":", "")
+        cache_file = cache / f"wx_{basis}_{key}_{source}_{clock}_{period}.parquet"
         if cache_file.exists():
             return pd.read_parquet(cache_file)
 
         output_timezone = "UTC" if as_utc else None
         start_ts = pd.Timestamp(start, tz=output_timezone)
-        end_ts = pd.Timestamp(end, tz=output_timezone) + pd.Timedelta(hours=23)
+        end_ts = pd.Timestamp(end, tz=output_timezone)
+        if len(end) == 10:
+            end_ts += pd.Timedelta(hours=23)
         bounds = pd.DatetimeIndex([start_ts, end_ts])
         if not as_utc:
             bounds = bounds.tz_localize(reporting_timezone)
@@ -450,6 +499,7 @@ def join_weather_to_load(
     allow_proxy_fallback: bool = False,
     *,
     enable_proposed_stations: bool = False,
+    coverage_report: dict | None = None,
 ) -> pd.DataFrame:
     """Join observed weather and reject inadequate coverage or proxy requests."""
     if allow_proxy_fallback:
@@ -471,8 +521,6 @@ def join_weather_to_load(
         raise ValueError("Proposed NOAA stations require original EIA UTC timestamps")
     if as_utc:
         out[key] = pd.to_datetime(out[key], utc=True)
-    start = out[key].min().strftime("%Y-%m-%d")
-    end = out[key].max().strftime("%Y-%m-%d")
 
     client = NOAAClient(
         request_delay_sec=min(request_delay_sec, 0.5),
@@ -486,6 +534,8 @@ def join_weather_to_load(
         wban = wban_map[ba]
         ghcn = f"USW000{wban.zfill(5)}"
         reporting_timezone = BA_REPORTING_TIMEZONE[ba]
+        start = sub[key].min().tz_localize(None).isoformat()
+        end = sub[key].max().tz_localize(None).isoformat()
         wx = client.fetch_hourly_temp_f(
             ghcn,
             start,
@@ -495,13 +545,31 @@ def join_weather_to_load(
             as_utc=as_utc,
         )
         observed = sub[key].map(wx.set_index("timestamp")["temp_f"])
+        primary_missing = observed.isna()
+        if primary_missing.mean() > 0.02 and as_utc:
+            years = sorted(sub.loc[primary_missing, key].dt.year.unique())
+            supplements = [client._fetch_isd_year(wban, int(year), Path("data/raw/noaa"))
+                           for year in years]
+            supplement = pd.concat(supplements).drop_duplicates("timestamp").set_index("timestamp")
+            observed = observed.fillna(sub[key].map(supplement["temp_f"]))
         missing_fraction = observed.isna().mean()
+        if coverage_report is not None:
+            coverage_report[ba] = {
+                "station_id": ghcn,
+                "expected_hours": len(sub),
+                "observed_hours": int(observed.notna().sum()),
+                "missing_pct": float(100 * missing_fraction),
+                "lcd_missing_pct": float(100 * primary_missing.mean()),
+                "isd_filled_hours": int((primary_missing & observed.notna()).sum()),
+            }
         if missing_fraction > 0.02:
             raise ValueError(f"NOAA {ba} ({ghcn}) has {missing_fraction:.2%} missing weather (>2%)")
         last_observation = sub[key].where(observed.notna()).ffill()
         sub["temp_f"] = observed.ffill().where(
             sub[key] - last_observation <= pd.Timedelta(hours=max_gap_hours)
         )
+        if coverage_report is not None:
+            coverage_report[ba]["remaining_missing_pct"] = float(100 * sub["temp_f"].isna().mean())
         logger.info("NOAA %s (%s): %s/%s observed hours", ba, ghcn, observed.count(), len(sub))
         temp_frames.append(sub)
         if request_delay_sec > 0:

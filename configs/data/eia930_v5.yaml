@@ -29,4 +29,4 @@ splits:
 max_missing_hour_pct: 5.0
 demand_publication_lag_hours: 1
 noaa_allow_proxy: false
-noaa_enable_proposed_stations: false
+noaa_enable_proposed_stations: true

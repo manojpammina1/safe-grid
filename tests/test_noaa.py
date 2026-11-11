@@ -1,5 +1,6 @@
 """Offline regressions for NOAA's source-specific clocks."""
 
+import gzip
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -9,9 +10,25 @@ import pytest
 import requests
 
 from safegrid.data.eia930_bulk import BA_COL, LOCAL_TIME_COL, _normalize_balance_chunk
-from safegrid.data.noaa import BA_REPORTING_TIMEZONE, NOAAClient, join_weather_to_load
+from safegrid.data.noaa import (
+    BA_REPORTING_TIMEZONE,
+    NOAAClient,
+    join_weather_to_load,
+    parse_isd_hourly_temperature,
+)
 
 FIXTURES = Path(__file__).parent / "data"
+
+
+def test_archived_isd_temperature_uses_utc_and_quality_flags():
+    raw = (FIXTURES / "isd_tampa_2024.txt").read_bytes()
+    parsed = parse_isd_hourly_temperature(gzip.compress(raw))
+    assert parsed.loc[0, "timestamp"] == pd.Timestamp("2024-01-01T00:00Z")
+    assert parsed.loc[0, "temp_f"] == pytest.approx(60.08)
+    assert pd.Timestamp("2024-02-05T00:00Z") in set(parsed["timestamp"])
+    bad_row = raw.splitlines()[0]
+    flagged = bad_row[:92] + b"3" + bad_row[93:]
+    assert parse_isd_hourly_temperature(gzip.compress(flagged)).empty
 
 
 def test_proposed_station_stays_disabled_and_proxy_is_rejected():
@@ -20,6 +37,28 @@ def test_proposed_station_stays_disabled_and_proxy_is_rejected():
         join_weather_to_load(load)
     with pytest.raises(ValueError, match="Synthetic weather is prohibited"):
         join_weather_to_load(load, allow_proxy_fallback=True)
+
+
+def test_exact_utc_weather_interval_stays_in_the_source_civil_year(tmp_path, monkeypatch):
+    client = NOAAClient(token="test", request_delay_sec=0)
+    requested_years = []
+    expected = pd.DataFrame({
+        "timestamp": pd.to_datetime(["2024-12-31T23:00Z", "2025-01-01T00:00Z"]),
+        "temp_f": [30.0, 31.0],
+    })
+
+    def year(ghcn, value, cache, as_utc):
+        assert ghcn == "USW00013881" and as_utc
+        requested_years.append(value)
+        return expected.copy()
+
+    monkeypatch.setattr(client, "_fetch_lcd_year", year)
+    actual = client.fetch_hourly_temp_f(
+        "USW00013881", "2024-12-31T23:00:00", "2025-01-01T00:00:00", tmp_path,
+        reporting_timezone="America/New_York", lcd_timezone="America/New_York", as_utc=True,
+    )
+    assert requested_years == [2024]
+    pd.testing.assert_frame_equal(actual, expected)
 
 
 def test_weather_build_fails_on_low_coverage(tmp_path, monkeypatch):
@@ -62,7 +101,10 @@ def test_real_dst_rows_join_on_the_metar_utc_instant(ba, tmp_path, monkeypatch):
         )
 
     monkeypatch.setattr(requests.Session, "get", get)
-    actual = join_weather_to_load(load, request_delay_sec=0, allow_proxy_fallback=False)
+    actual = join_weather_to_load(
+        load, ba_station_map={ba: raw_weather["STATION"].iloc[0][-5:]},
+        request_delay_sec=0, allow_proxy_fallback=False,
+    )
     assert len(actual) == 8 and actual["timestamp_utc"].is_unique
     assert set(actual["timestamp_utc"]) == set(metar_hour)
     np.testing.assert_allclose(

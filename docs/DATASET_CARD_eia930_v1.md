@@ -56,10 +56,10 @@ Hourly dry-bulb temperature (`temp_f`, °F) from **NCEI LCD v2** yearly CSVs
 | ISNE | 14739 | USW00014739 |
 | SWPP | 13985 | USW00013985 |
 | TVA | 13897 | USW00013897 |
-| DUK | 13724 | USW00013724 |
+| DUK (Charlotte Douglas) | 13881 | USW00013881 |
 | SOCO | 13874 | USW00013874 |
 | AECI | 13985 | USW00013985 |
-| PACE (existing Spokane anchor) | 24157 | USW00024157 |
+| PACE (Salt Lake City) | 24127 | USW00024127 |
 | PACW | 24233 | USW00024233 |
 | FPL | 12839 | USW00012839 |
 | FPC | 12842 | USW00012842 |
@@ -68,6 +68,12 @@ Hourly dry-bulb temperature (`temp_f`, °F) from **NCEI LCD v2** yearly CSVs
 | BANC | 23230 | USW00023230 |
 | PSEI | 24233 | USW00024233 |
 | SC | 13721 | USW00013721 |
+| BPAT (Portland International) | 24229 | USW00024229 |
+| CPLE (Raleigh–Durham) | 13722 | USW00013722 |
+| LGEE (Louisville International) | 93821 | USW00093821 |
+| NEVP (Las Vegas) | 23169 | USW00023169 |
+| PSCO (Denver International) | 03017 | USW00003017 |
+| SRP (Phoenix Sky Harbor) | 23183 | USW00023183 |
 
 **v1 limitation:** single station per BA (no 1–3 station distance weighting).
 
@@ -76,16 +82,23 @@ unmapped BAs and missing weather with a seasonal proxy, so non-null temperature
 does not establish observational coverage. New builds reject synthetic weather,
 unmapped BAs, and any BA with over 2% unmatched weather hours.
 
-BPAT, CPLE, LGEE, NEVP, PSCO, and SRP have proposed station mappings controlled
-by `noaa_enable_proposed_stations`, which defaults to false. The verified
-Salt Lake City alternative for PACE is WBAN `24127` and GHCN `USW00024127`.
-The existing PACE mapping still uses Spokane. [NCEI station record](https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00024127/detail)
+The author approved these six station additions and the DUK and PACE
+replacements on 2026-11-10. Publication data configurations enable
+`noaa_enable_proposed_stations`. Charlotte Douglas replaces Atlantic City,
+which the earlier code had incorrectly labelled Charlotte. Salt Lake City
+replaces Spokane for PACE. The Global Hourly fallback identifiers are checked
+against NOAA's station inventory. [NOAA station inventory](https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv)
 
 ## Gap handling
 
 - Missing hours flagged in validation report when >1% of expected hours absent
 - NOAA observations join on the original EIA UTC hour when available. Short
   weather gaps may carry forward the previous observation for at most three hours.
+- When the LCD METAR subset exceeds 2% unmatched hours, the same station's
+  annual ISD archive supplies additional observations before the coverage check.
+  UTC timestamps and temperatures come from the fixed-width mandatory fields.
+  Quality flags 0, 1, 4, 5, and 9 are accepted under NOAA's passed-check definitions.
+  Coverage reports record the number of ISD observations used. [ISD format](https://www.ncei.noaa.gov/pub/data/noaa/isd-format-document.pdf)
 
 ## Validation
 

@@ -13,7 +13,7 @@ join_weather: true
 noaa_request_delay_sec: 0.5
 noaa_chunk_months: true
 noaa_allow_proxy: false
-noaa_enable_proposed_stations: false
+noaa_enable_proposed_stations: true
 
 source: bulk_csv
 cache_dir: data/raw/eia930
