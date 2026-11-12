@@ -1,0 +1,176 @@
+{
+  "split": "H1",
+  "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "verified_prediction_files": 8831,
+  "files": [
+    {
+      "source": "outputs/holdout/H1/completion.json",
+      "copy": "reports/holdout_b/H1/completion.json",
+      "sha256": "ada8c3698eff707b2b67c69188cfd3973e2e9dbd8728c7c7abb35cc11ca4642f",
+      "source_sha256": "e1d5f97d2a12dc48d9331f706dc98b7c3da2ecdc8c32749dc6e742887a502cc1"
+    },
+    {
+      "source": "outputs/holdout/H1/data/target_access.json",
+      "copy": "reports/holdout_b/H1/data/target_access.json",
+      "sha256": "d4f6b70eb727848ef8d635806b9adce36bcd0516121c6c4cb0b5d387e8ddee2b",
+      "source_sha256": "674c00aaabc4de6fee5feb0a8c1ec3b5c0710e40cfd744c67fd7de2818b886c3"
+    },
+    {
+      "source": "outputs/holdout/H1/data/calendar_receipt.json",
+      "copy": "reports/holdout_b/H1/data/calendar_receipt.json",
+      "sha256": "056f04a4828b5a223adc78984c0b294aa9b20c3c85984928b5a79987b0f4dee4",
+      "source_sha256": "d3cc2f57bc24a8b420721c312e08062d79b6fe16f3caa12d2ad5bd19be18559a"
+    },
+    {
+      "source": "outputs/holdout/H1/data/hrrr_coverage.json",
+      "copy": "reports/holdout_b/H1/data/hrrr_coverage.json",
+      "sha256": "7636a4c41ddc660c99a8093b21b4f8ca6ab0d452ddcfaf487f80f8f21afbeea1",
+      "source_sha256": "ac6aea1b0223355b3a1c9deac2d30019757dae9775c24f0b9e3bed735b8c83e8"
+    },
+    {
+      "source": "outputs/holdout/H1/data/observed_weather_coverage.json",
+      "copy": "reports/holdout_b/H1/data/observed_weather_coverage.json",
+      "sha256": "3cc9147fbf7d1663bdaea92c4ec8f888f8e1221576090f7efe065ba034fd14fb",
+      "source_sha256": "3a59f6b6cda1dcaeb946097da03042bf02ae0c7e524f6290e958416aa3a86d4f"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/claim_inflation.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/claim_inflation.csv",
+      "sha256": "9d5098f92a11d748d5a36fe1f1eff6240522d73741c46c7072ebe486f060b300",
+      "source_sha256": "fd455c476afde98e5829c93a87eec6a164b6b5852eab7f5a4364d4f2a1f72d51"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/common_cohort_coverage.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/common_cohort_coverage.csv",
+      "sha256": "4dedc21667be287063d3baf5db99f66b63f6de394a826a46029a30769a72b236",
+      "source_sha256": "9c8d1b141b558fb0120edb864e61d233f57513563f359612e108768af14140a3"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/df_quality_counts.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/df_quality_counts.csv",
+      "sha256": "95c8f60e2a902b3c81db0624e9e92e85092d1b9312dacdf18ae9381a8fe878c9",
+      "source_sha256": "d97b9667ca37e0eea4aef338d0c1fb5af980acf05c616ec7321c5ca1d21bb6e4"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/df_quality_days.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/df_quality_days.csv",
+      "sha256": "c2243fbcedf19e4e053be62343df1a86e5c9b84aa05b07942ba75a0dc7f62fb6",
+      "source_sha256": "1339e321e03c3edb66bf408783df75ec038fe2d16d71038ed59c5463d2bbce4a"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/effects.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/effects.csv",
+      "sha256": "1309b91be00dedd54a161ea60bb1d65bb340acd21142f4889b3d6ea3eb432b47",
+      "source_sha256": "4508d30cdd618f843591380fdc6a20780ff3126e38e9e40dfc39ab98064eeead"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/leakage_ladder.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/leakage_ladder.csv",
+      "sha256": "76d99089a35e997e4a0c541cd2a44bfa1d7683f33acae2d13a43a052f0af4cec",
+      "source_sha256": "391342d026c85337d6898eae6e4bba0bc1ecf9123a702ed2b6929f3ea95efbaa"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/per_ba.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/per_ba.csv",
+      "sha256": "580afeea2f16c7612fe8bdfc8070c334517ea32075d64ed9c4bc3fef3a829c1a",
+      "source_sha256": "c98dc59562a681595a35010d949cb40c163fd512533207f061070cd1ac41d133"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/per_ba_seed.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/per_ba_seed.csv",
+      "sha256": "b35cc4ba33a258950c7e04de31dee63f23db33ac8d8bde684037b2d7e9d698e5",
+      "source_sha256": "bd0f454c76468d57f5d111c8b16f4d2ce08e6fb6d52b76065364f96dbddc8c57"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/primary_coverage_per_ba.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/primary_coverage_per_ba.csv",
+      "sha256": "04b7005442942893192b89934ec2440c82eaab8e28b0ef9030e655de1e73cf7f",
+      "source_sha256": "d0dd1c0841f9ff696213577c3c7dc0c7d8cb4ad9394fdc7966853c45e59db639"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/primary_coverage_per_ba_seed.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/primary_coverage_per_ba_seed.csv",
+      "sha256": "7fc7ab2d519a0e83748afcc7daf146dbfd5f8a2a26f441cd1565080e808c225c",
+      "source_sha256": "b5753702084f3e22a4ce2a23ce25b690aca1e23a82c46353a4b0981bcaab7eb7"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/primary_shared_per_ba.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/primary_shared_per_ba.csv",
+      "sha256": "ca7ff3d3945c79e62e813743b2b4dc85e4bedeb6be1741cab8dcec639bb06607",
+      "source_sha256": "4445aa4a25abd36253e5f3d360992c375ee09a3abb405921d99329cf5c52658a"
+    },
+    {
+      "source": "outputs/holdout/H1/leakage/tables/primary_shared_per_ba_seed.csv",
+      "copy": "reports/holdout_b/H1/leakage/tables/primary_shared_per_ba_seed.csv",
+      "sha256": "692925c41324325856606ed0a2af7b2d145ef0797177f4eb55e9551f3d016874",
+      "source_sha256": "e2bae472096b58406464589b9b627a8edd2365c5902e3d43853281d6541f7afe"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/compute_and_metrics.csv",
+      "copy": "reports/holdout_b/H1/cold_start/H1/compute_and_metrics.csv",
+      "sha256": "82c01f0c3805a57c27f6c58b0735f608d0827a08563e613b03be161c67a403ad",
+      "source_sha256": "307593103075e7ad00f1111bf890cb35123e90bafd93f44f4313595484d68cde"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/decomposition.csv",
+      "copy": "reports/holdout_b/H1/cold_start/H1/decomposition.csv",
+      "sha256": "6530e362a20dc5e0ac18d8e199fcac1c737ab1693f463f4c9636d3e02aace23a",
+      "source_sha256": "512dde057d628912b16e2bd8ca5756ae4bc7a1e5aaba257a996d190bf909d46e"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/donor_budgets.csv",
+      "copy": "reports/holdout_b/H1/cold_start/H1/donor_budgets.csv",
+      "sha256": "ee1cfde6d4e3eab158da544795f0e79584cf96353d5126bfc610feee9e42bc58",
+      "source_sha256": "379a5ede09affe1f92b297eb9da8bfbd581b907445cd7ce787a80ec292643b96"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/hybrid_control_per_ba.csv",
+      "copy": "reports/holdout_b/H1/cold_start/H1/hybrid_control_per_ba.csv",
+      "sha256": "b17139f34424eb1a16b2f56338c33489e72005868dac17dde834db78bdf6b838",
+      "source_sha256": "cd83e7f80e8cfd34360796e67b9e102a7774fe13a7ce494843e4f68775c66838"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/hybrid_control_per_fold.csv",
+      "copy": "reports/holdout_b/H1/cold_start/H1/hybrid_control_per_fold.csv",
+      "sha256": "5999c462fe15771a331f84c302080e948e4bd3e6079a58ccb805fcbfc30e2979",
+      "source_sha256": "eb588b121900d2642fc105fc4e55dca2ac801a8e9eab66dd94bd191a88eda156"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/hybrid_control_summary.csv",
+      "copy": "reports/holdout_b/H1/cold_start/H1/hybrid_control_summary.csv",
+      "sha256": "c53756d973d4381111ec6551a2583cc308e764a36b0150c275ce66d8c0f266c4",
+      "source_sha256": "4dc0f8ac4608b5c7502e8d654d6e06fca2742df38ee50eea8b4e9eccc9e90d2d"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/hypotheses.csv",
+      "copy": "reports/holdout_b/H1/cold_start/H1/hypotheses.csv",
+      "sha256": "618281b1dc1f3f59e6dfc22f8a24c9c8b44b3968c70f69011cda96c28102234e",
+      "source_sha256": "6d5fe1990563ec41ff2d7e71ab9355c251597b54c67609991c33f632c0db7db6"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/per_ba.csv",
+      "copy": "reports/holdout_b/H1/cold_start/H1/per_ba.csv",
+      "sha256": "c33cf0443df0c1abf20b22d72c6a027ce2a695ec351757fdbf54288e4b1011d6",
+      "source_sha256": "facb7aea24cf1c06b568f44b0bb10e774d075157860f4d8237d8efecaef0ae3e"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/per_ba_ratios.csv",
+      "copy": "reports/holdout_b/H1/cold_start/H1/per_ba_ratios.csv",
+      "sha256": "6f417fab7755e49104919a09cd70d57a9d489fd7b030a85d8ec9013f9160c150",
+      "source_sha256": "242ad72001f642c96109a479a31b00fc8b09946c341f4c7d3e0a91373f8c87d5"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/v4_original_secondary.csv",
+      "copy": "reports/holdout_b/H1/cold_start/H1/v4_original_secondary.csv",
+      "sha256": "26dc05bbcc6f28d148a61c4472cad333913c427403bebf1b7b762eaecd8322f9",
+      "source_sha256": "920ef352a4b067f58fd2d85dd402bf117519115e4c90e5f81ab064844ce0b975"
+    },
+    {
+      "source": "outputs/holdout/H1/cold_start/H1/compute_summary.json",
+      "copy": "reports/holdout_b/H1/cold_start/H1/compute_summary.json",
+      "sha256": "3a4bdb707e62a44816b552b4c88306c1d12ba186c9c81bb436f25d64dcd4f383",
+      "source_sha256": "b2cd7a36e46062a242044ea618c272d69c872fb57c2e3c31bcffe9af2177d2d6"
+    }
+  ],
+  "portable_text_encoding": "UTF-8; CRLF normalized to LF in copies; source hashes retain original runtime bytes"
+}

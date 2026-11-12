@@ -1,0 +1,3 @@
+k,quantity,median,ci_lower,ci_upper,n_bas,resamples,seed,any_error_harmed_BAs,v4_secondary_practical_pass
+30,fed_ft/local_lgbm,1.0553334599772741,0.9054372549226567,1.2178315642435886,20,10000,2026,12,False
+90,fed_ft/local_lgbm,1.2149636748993242,1.0842974801966192,1.4726176071847787,20,10000,2026,18,False

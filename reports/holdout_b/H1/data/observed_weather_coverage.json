@@ -1,0 +1,182 @@
+{
+  "AZPS": {
+    "station_id": "USW00023183",
+    "expected_hours": 8760,
+    "observed_hours": 8643,
+    "missing_pct": 1.3356164383561644,
+    "lcd_missing_pct": 1.3356164383561644,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "BPAT": {
+    "station_id": "USW00024229",
+    "expected_hours": 8760,
+    "observed_hours": 8651,
+    "missing_pct": 1.2442922374429224,
+    "lcd_missing_pct": 1.2442922374429224,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "CISO": {
+    "station_id": "USW00023234",
+    "expected_hours": 8760,
+    "observed_hours": 8651,
+    "missing_pct": 1.2442922374429224,
+    "lcd_missing_pct": 1.2442922374429224,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "CPLE": {
+    "station_id": "USW00013722",
+    "expected_hours": 8760,
+    "observed_hours": 8637,
+    "missing_pct": 1.404109589041096,
+    "lcd_missing_pct": 1.404109589041096,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 1.004566210045662
+  },
+  "DUK": {
+    "station_id": "USW00013881",
+    "expected_hours": 8760,
+    "observed_hours": 8647,
+    "missing_pct": 1.2899543378995433,
+    "lcd_missing_pct": 1.2899543378995433,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "ERCO": {
+    "station_id": "USW00012960",
+    "expected_hours": 8760,
+    "observed_hours": 8647,
+    "missing_pct": 1.2899543378995433,
+    "lcd_missing_pct": 1.2899543378995433,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "FPC": {
+    "station_id": "USW00012842",
+    "expected_hours": 8760,
+    "observed_hours": 8646,
+    "missing_pct": 1.3013698630136987,
+    "lcd_missing_pct": 1.3013698630136987,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "FPL": {
+    "station_id": "USW00012839",
+    "expected_hours": 8760,
+    "observed_hours": 8652,
+    "missing_pct": 1.2328767123287672,
+    "lcd_missing_pct": 1.2328767123287672,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 1.004566210045662
+  },
+  "ISNE": {
+    "station_id": "USW00014739",
+    "expected_hours": 8760,
+    "observed_hours": 8633,
+    "missing_pct": 1.4497716894977168,
+    "lcd_missing_pct": 1.4497716894977168,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 1.004566210045662
+  },
+  "LGEE": {
+    "station_id": "USW00093821",
+    "expected_hours": 8760,
+    "observed_hours": 8654,
+    "missing_pct": 1.2100456621004567,
+    "lcd_missing_pct": 1.2100456621004567,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "MISO": {
+    "station_id": "USW00094846",
+    "expected_hours": 8760,
+    "observed_hours": 8644,
+    "missing_pct": 1.3242009132420092,
+    "lcd_missing_pct": 1.3242009132420092,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "NEVP": {
+    "station_id": "USW00023169",
+    "expected_hours": 8760,
+    "observed_hours": 8651,
+    "missing_pct": 1.2442922374429224,
+    "lcd_missing_pct": 1.2442922374429224,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 1.004566210045662
+  },
+  "NYIS": {
+    "station_id": "USW00094728",
+    "expected_hours": 8760,
+    "observed_hours": 8609,
+    "missing_pct": 1.7237442922374429,
+    "lcd_missing_pct": 1.7237442922374429,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 1.004566210045662
+  },
+  "PACE": {
+    "station_id": "USW00024127",
+    "expected_hours": 8760,
+    "observed_hours": 8647,
+    "missing_pct": 1.2899543378995433,
+    "lcd_missing_pct": 1.2899543378995433,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "PJM": {
+    "station_id": "USW00013739",
+    "expected_hours": 8760,
+    "observed_hours": 8655,
+    "missing_pct": 1.1986301369863013,
+    "lcd_missing_pct": 1.1986301369863013,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "PSCO": {
+    "station_id": "USW00003017",
+    "expected_hours": 8760,
+    "observed_hours": 8648,
+    "missing_pct": 1.2785388127853883,
+    "lcd_missing_pct": 1.2785388127853883,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 1.004566210045662
+  },
+  "SOCO": {
+    "station_id": "USW00013874",
+    "expected_hours": 8760,
+    "observed_hours": 8652,
+    "missing_pct": 1.2328767123287672,
+    "lcd_missing_pct": 1.2328767123287672,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "SRP": {
+    "station_id": "USW00023183",
+    "expected_hours": 8760,
+    "observed_hours": 8643,
+    "missing_pct": 1.3356164383561644,
+    "lcd_missing_pct": 1.3356164383561644,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 0.9931506849315069
+  },
+  "SWPP": {
+    "station_id": "USW00013985",
+    "expected_hours": 8760,
+    "observed_hours": 8623,
+    "missing_pct": 1.5639269406392695,
+    "lcd_missing_pct": 2.7054794520547945,
+    "isd_filled_hours": 100,
+    "remaining_missing_pct": 1.0844748858447488
+  },
+  "TVA": {
+    "station_id": "USW00013897",
+    "expected_hours": 8760,
+    "observed_hours": 8647,
+    "missing_pct": 1.2899543378995433,
+    "lcd_missing_pct": 1.2899543378995433,
+    "isd_filled_hours": 0,
+    "remaining_missing_pct": 1.004566210045662
+  }
+}

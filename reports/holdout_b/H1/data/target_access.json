@@ -1,0 +1,9 @@
+{
+  "split": "H1",
+  "status": "authorized_data_preparation_started",
+  "utc": "2026-11-11T19:15:03.868681+00:00",
+  "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "approval_sha256": "376bf6baabfb418542491a80614c7349762ba71a45fe2d3b681f646c45558c33",
+  "code_commit": "cb67249147de373df565e8ed4a8ddf44f5307998",
+  "selection": "frozen; no target-based model selection is permitted"
+}

@@ -1,0 +1,16 @@
+{
+  "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "sha256": "5d1a310521fb36faaedcbb6a2456d2debc7d860e78a8039c01fe60512fde758a",
+  "development_exactly_reproduced": true,
+  "rows": {
+    "train": 347040,
+    "val": 175680,
+    "H1": 175200
+  },
+  "target_missing": {
+    "H1": 247,
+    "train": 771,
+    "val": 247
+  },
+  "split": "H1"
+}
