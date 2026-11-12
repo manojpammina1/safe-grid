@@ -1,0 +1,16 @@
+{
+  "baseline_entries": 225,
+  "analysis_tables_reproduced": 28,
+  "summary_metrics_equal_at_six_decimals": 1485,
+  "cli_h1_nmae": 0.044152848567834864,
+  "baseline_self_harm_share": 0,
+  "malformed_cli_exit_code": 2,
+  "relative_and_absolute_metric_tolerance": 1e-12,
+  "research_packages_absent": true,
+  "all_figures_visually_checked": 6,
+  "doi": "UNKNOWN: authenticated Zenodo session required",
+  "authors": "UNKNOWN: final author confirmation required",
+  "public_release": false,
+  "zip_crc_check_passed": true,
+  "all_six_pdf_figures_visually_checked": true
+}

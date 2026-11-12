@@ -1,0 +1,20 @@
+{
+  "python": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\outputs\\benchmark_full_env_v1\\Scripts\\python.exe",
+  "scorer": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\outputs\\benchmark_full_env_v1\\Lib\\site-packages\\safegrid_bench\\__init__.py",
+  "packages": {
+    "safegrid-bench": "0.1.2",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "pyarrow": "18.1.0",
+    "PyYAML": "6.0.3",
+    "scipy": "1.17.1",
+    "tzdata": "2026.2",
+    "pytz": "2026.2",
+    "python-dateutil": "2.9.0.post0",
+    "six": "1.17.0"
+  },
+  "research_packages_absent": true,
+  "installed_modules_match_release_bytes": true,
+  "runtime_versions_match_approved_plan": true,
+  "reproduction_workers": 24
+}

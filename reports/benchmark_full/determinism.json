@@ -1,0 +1,11 @@
+{
+  "exports": [
+    "outputs/benchmark_full_candidate_v3",
+    "outputs/benchmark_full_candidate_v4"
+  ],
+  "files": 633,
+  "identical_checksums": true,
+  "checksum_manifest_sha256": "4039f03841c6da013cdb64e03b68ffc291bf410bc49ab5fc6224c8a0db36b354",
+  "code_commit": "41e84eb",
+  "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23"
+}
