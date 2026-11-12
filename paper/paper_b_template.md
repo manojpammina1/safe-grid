@@ -2,21 +2,18 @@
 
 ## Abstract
 
-Load-forecasting comparisons depend on which inputs could have been known at
-the forecast origin. We evaluate operator-forecast inputs, realized versus
-archived forecast weather, and row-based versus timestamp-based lags across
-20 U.S. balancing authorities. A seven-cell audit compares local and pooled
-LightGBM, local and pooled residual MLPs, FedAvg and corrected Ditto, with
-seasonal-naive and operator-forecast references. Selection uses 2024 only;
-the approved local analysis plan is frozen before access to 2025 targets,
-followed by a guarded 2026 robustness evaluation. Leave-one-authority-out
-onboarding evaluates 30, 90 and 365 days of target history and fixed local,
-pooled, federated and personalized adaptations. {{ABSTRACT_RESULTS}}
-The contribution is an auditable operator-scale evaluation of input timing
-and transfer, rather than a new optimization algorithm. EIA forecast comparisons
-use unequal information sets, and the federation is a single-host simulation
-on public data. A private benchmark candidate supports standalone scoring;
-a public DOI and distribution approval remain pending.
+Day-ahead load forecasting requires an explicit information cutoff. We audit
+operator-forecast inputs, observed versus archived forecast weather, and lag
+definitions across 20 U.S. balancing authorities. Seven input conditions compare
+local and pooled LightGBM/MLPs, FedAvg and corrected Ditto. Selection uses 2024;
+an approved local plan is frozen before 2025 evaluation and guarded 2026
+robustness testing. Leave-one-authority-out onboarding uses 30, 90 and 365 days
+of target history. The selected hybrid averages local LightGBM and fine-tuned
+FedAvg forecasts. {{ABSTRACT_RESULTS}}
+The contribution is an auditable empirical evaluation rather than a new
+optimizer. Operator forecasts have potentially later information, federation
+is simulated on public data, and a private standalone-scoring benchmark candidate
+awaits publication approval and a DOI.
 
 ## Introduction
 
@@ -84,7 +81,8 @@ including 23/25-hour daylight-saving days where applicable. Stored timestamps
 are UTC interval starts. A modeled one-hour delay after interval end means
 that an interval start must be at least two hours before origin to be usable.
 Timestamp lags use this constraint. The study does not reconstruct historical
-as-published demand vintages; retrospectively revised demand is a limitation.
+as-published demand or operator-forecast vintages; retrospective revisions are
+a limitation.
 
 The EIA day-ahead forecast is a reference with potentially later information
 than this midnight cutoff. It is excluded from primary model inputs. Forecast
@@ -179,8 +177,9 @@ availability of historical public data limits what a local seal can establish.
 The full evidence report supplies every authority's error ratios, all seven
 cells, quality-screened results, uncertainty intervals, original secondary
 criteria, training budgets and coverage counts. Figures show the fixed
-LightGBM timing ladder, cold-start gain/harm, pooled-hybrid control and paired
-authority results. Validation is descriptive after selection; no setting or
+LightGBM timing ladder, cold-start gain/harm, pooled-hybrid control, paired
+authority results, EIA quality screening and the timing contrasts. Validation
+is descriptive after selection; no setting or
 cohort is changed in response to the held-out results.
 
 ## Discussion and limitations

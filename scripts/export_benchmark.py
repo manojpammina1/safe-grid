@@ -460,6 +460,7 @@ class Release:
             if not original:
                 for receipt in [
                     "completion.json",
+                    "verification.json",
                     "data/target_access.json",
                     "data/calendar_receipt.json",
                     "data/hrrr_coverage.json",

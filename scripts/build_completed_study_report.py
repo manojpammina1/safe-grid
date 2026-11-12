@@ -78,16 +78,13 @@ def manuscript(tables, folder):
     for split in ["H1", "H2"]:
         table = tables[split]
         primary = table["ladder"].query("cell == 'dfout_wfcst' and screen == 'all'")
-        lookup = primary.set_index("arm")
         net = table["decomposition"].query("quantity == 'NFB'").set_index("k")
         row = net.loc[30]
         abstract.append(
-            f"{split} median full-history nMAE is {lookup.loc['local_lgbm', 'median']:.4f} "
-            f"for local LightGBM and {lookup.loc['ditto', 'median']:.4f} for Ditto. "
-            f"At 30 days, the frozen selected-arm local/federated error ratio is "
+            f"At 30 days in {split}, the selected hybrid's local/model error ratio is "
             f"{row['median']:.4f} (95% BA interval {row.ci_lower:.4f}–{row.ci_upper:.4f}); "
             f"{int(round(row.harm_share * row.n_bas))} of {int(row.n_bas)} BAs are harmed "
-            "by more than 2% under the registered gain-ratio definition."
+            "under the registered gain-ratio threshold of 0.98."
         )
         full.append(
             primary.assign(split=split)[
@@ -118,6 +115,17 @@ def manuscript(tables, folder):
             .query("quantity == 'fed_hybrid/pool_hybrid'")
             .assign(split=split)[["split", "k", "median", "ci_lower", "ci_upper", "harm_share"]]
         )
+    combined_hypotheses = pd.concat(hypotheses)
+    for hypothesis, description in [("H1", "Full-history Ditto"), ("H2@90", "90-day cold start")]:
+        if not combined_hypotheses.query("hypothesis == @hypothesis").confirmatory_pass.any():
+            abstract.append(f"{description} criteria fail in both years.")
+    comparison = pd.concat(controls).query("k == 30")
+    if ((comparison.ci_lower <= 1) & (comparison.ci_upper >= 1)).all():
+        abstract.append(
+            "A secondary local/pooled hybrid has similar median accuracy; "
+            "its paired comparison intervals include one in both years, "
+            "so federation-specific superiority is not established."
+        )
     body = [
         "Table 1. Common-cohort full-history primary cell. nMAE medians and 95% BA intervals; "
         "harm share is any higher error than local LightGBM.",
@@ -132,7 +140,7 @@ def manuscript(tables, folder):
         "Table 3. Registered hypotheses with Holm-adjusted p-values and practical criteria. "
         "H1 is primary; H2 repeats these fixed comparisons for robustness.",
         "",
-        markdown(pd.concat(hypotheses)),
+        markdown(combined_hypotheses),
         "",
         "Table 4. Secondary federated-hybrid / pooled-hybrid error ratio. "
         "Harm share uses a ratio >1.02; this is descriptive.",
@@ -145,6 +153,8 @@ def manuscript(tables, folder):
         (2, "cold_start_gain_and_harm", "Cold start net benefit and harm across target histories"),
         (3, "fixed_pooled_hybrid_control", "Fixed local and pooled hybrid control"),
         (4, "paired_ba_results", "Paired authority outcomes with frozen choices"),
+        (5, "per_ba_ratio_vs_df", "Later information operator forecast comparison"),
+        (6, "timing_effects", "Paired input timing contrasts for local LightGBM"),
     ]:
         body += [f"![Figure {number}. {caption}](figures/{name}.png)", ""]
     rendered = template.replace("{{ABSTRACT_RESULTS}}", " ".join(abstract))
@@ -158,6 +168,10 @@ def figures(tables, folder):
     plt.rcParams.update(
         {"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42}
     )
+    order = [split for split in ["val", "H1", "H2"] if split in tables]
+    held = [split for split in ["H1", "H2"] if split in tables]
+    if not held:
+        raise ValueError("Holdout figure previews require at least one completed holdout")
     cells = [
         "legacy_rowshift",
         "dfin_wobs",
@@ -177,7 +191,7 @@ def figures(tables, folder):
         "DF out / none",
     ]
     fig, ax = plt.subplots(figsize=(9, 4.8))
-    for offset, split in enumerate(["val", "H1", "H2"]):
+    for offset, split in enumerate(order):
         rows = tables[split]["ladder"].query("arm == 'local_lgbm' and screen == 'all'")
         rows = rows.set_index("cell").loc[cells]
         y = np.arange(len(cells)) + (offset - 1) * 0.18
@@ -231,7 +245,7 @@ def figures(tables, folder):
         ax.legend()
     save_figure(fig, folder, "cold_start_gain_and_harm")
     fig, ax = plt.subplots(figsize=(7, 4))
-    for offset, split in enumerate(["val", "H1", "H2"]):
+    for offset, split in enumerate(order):
         source = tables[split]["hybrid"]
         label = "fed_hybrid_over_pooled_hybrid" if split == "val" else "fed_hybrid/pool_hybrid"
         data = source.loc[source.quantity == label].sort_values("k")
@@ -254,7 +268,7 @@ def figures(tables, folder):
     ax.legend()
     save_figure(fig, folder, "fixed_pooled_hybrid_control")
     fig, axes = plt.subplots(1, 2, figsize=(10, 6))
-    for offset, split in enumerate(["H1", "H2"]):
+    for offset, split in enumerate(held):
         full = tables[split]["per_ba"].query("cell == 'dfout_wfcst' and screen == 'all'")
         full = full.pivot(index="ba_id", columns="arm", values="nmae").sort_index()
         paired = tables[split]["ratios"].query("k == 30").set_index("ba_id").loc[full.index]
@@ -268,6 +282,52 @@ def figures(tables, folder):
     axes[0].set(xlabel="Ditto error / local LightGBM error", title="Full history")
     axes[1].set(xlabel="Local error / selected federated error", title="Cold start at 30 days")
     save_figure(fig, folder, "paired_ba_results")
+    fig, ax = plt.subplots(figsize=(9, 6))
+    for offset, split in enumerate(held):
+        for screened, marker in [(False, "o"), (True, "x")]:
+            screen = "quality_screened" if screened else "all"
+            values = tables[split]["per_ba"].query("cell == 'dfout_wfcst' and screen == @screen")
+            values = values.pivot(index="ba_id", columns="arm", values="nmae").sort_index()
+            y = np.arange(len(values)) + (offset - 0.5) * 0.25 + (0.08 if screened else 0)
+            ax.plot(
+                values.local_lgbm / values.eia_df,
+                y,
+                marker,
+                color=COLORS[split],
+                label=f"{split} / {screen}",
+            )
+    ax.axvline(1, color="black", lw=0.8)
+    ax.set(
+        yticks=np.arange(len(values)),
+        yticklabels=values.index,
+        xlabel="Local LightGBM error / EIA forecast error",
+        title="Later-information EIA reference with and without quality flags",
+    )
+    ax.legend()
+    save_figure(fig, folder, "per_ba_ratio_vs_df")
+    fig, ax = plt.subplots(figsize=(9, 5))
+    for offset, split in enumerate(held):
+        data = tables[split]["effects"].query("arm == 'local_lgbm' and screen == 'all'")
+        data = data.sort_values("effect")
+        y = np.arange(len(data)) + (offset - 0.5) * 0.2
+        ax.errorbar(
+            data["median"],
+            y,
+            xerr=np.array([data["median"] - data.ci_lower, data.ci_upper - data["median"]]),
+            fmt="o",
+            capsize=3,
+            color=COLORS[split],
+            label=split,
+        )
+    ax.axvline(1, color="black", lw=0.8)
+    ax.set(
+        yticks=np.arange(len(data)),
+        yticklabels=data.effect,
+        xlabel="Paired error ratio with 95% BA bootstrap interval",
+        title="Timing contrasts for the fixed local LightGBM reference",
+    )
+    ax.legend()
+    save_figure(fig, folder, "timing_effects")
 
 
 def main(args):
@@ -303,6 +363,17 @@ def main(args):
         "Validation is descriptive after selection. H1 is the primary evaluation; H2 is "
         "the specified later-year robustness assessment. There was no holdout-driven tuning.",
         "",
+        "The full isolated suite passed 171 tests with zero failures and two existing NumPy "
+        "horizon warnings after the joined-origin verifier correction. Test log: "
+        + evidence_link(ROOT / "reports/holdout_preparation/pytest_final.txt"),
+        "",
+        "An initial verification attempt stopped on duplicate renamed origin columns. The "
+        "corrected checker additionally asserts that weather/task origins agree; predictions "
+        "and model settings were unchanged. H2 remained sealed until H1 verification passed.",
+        "",
+        "Standalone validation acceptance evidence: "
+        + evidence_link(ROOT / "reports/holdout_preparation/BENCHMARK_VALIDATION.md"),
+        "",
     ]
     for split, table in tables.items():
         lines += [f"## {split}", "", "### Full history in DF out and forecast weather", ""]
@@ -322,6 +393,47 @@ def main(args):
             ),
             "",
             evidence_link(table["leakage"] / "tables/leakage_ladder.csv"),
+            "",
+            "### All leakage cells and timing effects",
+            "",
+            markdown(
+                table["ladder"]
+                .query("screen == 'all'")
+                .pivot(index="cell", columns="arm", values="median")
+                .reset_index()
+            ),
+            "",
+            "Fixed local LightGBM contrasts; ratios use the stated numerator/denominator:",
+            "",
+            markdown(
+                table["effects"].query("arm == 'local_lgbm' and screen == 'all'")[
+                    ["effect", "numerator", "denominator", "median", "ci_lower", "ci_upper"]
+                ]
+            ),
+            "",
+            "All arm and quality-screened timing contrasts: "
+            + evidence_link(table["leakage"] / "tables/effects.csv"),
+            "",
+            "### Operator forecast claim inflation",
+            "",
+            markdown(
+                pd.read_csv(table["leakage"] / "tables/claim_inflation.csv").query(
+                    "arm == 'local_lgbm'"
+                )[
+                    [
+                        "cell",
+                        "screen",
+                        "pooled_improvement_pct",
+                        "median_ba_improvement_pct",
+                        "bas_beating_df",
+                        "n_bas",
+                    ]
+                ]
+            ),
+            "",
+            "These percentages use a potentially later-information comparator, not a "
+            "matched-cutoff superiority test. Remaining arms: "
+            + evidence_link(table["leakage"] / "tables/claim_inflation.csv"),
             "",
             "### Cold start decomposition",
             "",
@@ -381,7 +493,51 @@ def main(args):
                 evidence_link(table["cold"] / "compute_summary.json"),
                 "",
             ]
+            donor = pd.read_csv(table["cold"] / "donor_budgets.csv")
+            budget = (
+                donor.groupby("family")
+                .agg(
+                    banks=("target", "size"),
+                    donor_rows_summed_over_banks=("donor_rows", "sum"),
+                    gradient_steps=("gradient_steps", "sum"),
+                    model_payload_bytes=("model_bytes", "median"),
+                    computed_pretraining_bytes=("pretraining_bytes", "sum"),
+                    stored_fit_task_seconds=("fit_seconds_this_run", "sum"),
+                )
+                .reset_index()
+            )
+            lines += [
+                "### Donor training budgets",
+                "",
+                markdown(budget),
+                "",
+                "Banks are distinct target/date/seed/family fits within the split. "
+                "Rows summed over banks are repeated fitting inputs, not unique dataset rows. "
+                "Stored concurrent task durations are not elapsed wall time, and shared "
+                "cache fits must not be counted again across phases. Payload bytes are "
+                "computed simulation traffic, not a measured network transfer.",
+                "",
+            ]
     lines += [
+        "## Literature screening and closest verified reports",
+        "",
+        "Search counts retain blocked/unknown source counts rather than inventing them. "
+        "The bounded review is not an exhaustive systematic search.",
+        "",
+        "```json",
+        (ROOT / "lit_review/screening_counts.json").read_text(encoding="utf-8").strip(),
+        "```",
+        "",
+        (ROOT / "lit_review/novelty_matrix.md").read_text(encoding="utf-8"),
+        "",
+        "Logged dated queries and hit counts: " + evidence_link(ROOT / "lit_review/query_log.csv"),
+        "",
+        "Screening decisions: " + evidence_link(ROOT / "lit_review/screening_log.csv"),
+        "",
+        "Full-text extraction: " + evidence_link(ROOT / "lit_review/extraction.csv"),
+        "",
+        "Allowed claim sentences and limits: " + evidence_link(ROOT / "lit_review/claims_final.md"),
+        "",
         "## Interpretation limits and author actions",
         "",
         "The comparator EIA forecast can use later information. Observed weather and DF-in "
@@ -396,6 +552,9 @@ def main(args):
         "Computed model payloads are not metered network traffic. Cached donor fit times "
         "must be deduplicated by model/input identity before summing across phases.",
         "",
+        "Full-history validation-selected training steps and budgets: "
+        + evidence_link(ROOT / "outputs/leakage/tables/training_budgets.csv"),
+        "",
         "The original three-dataset CNN/GRU manuscript is a different experiment. Its "
         "Table 4/5 run provenance and Random Forest SHAP attribution remain author queries; "
         "these hourly experiments cannot authenticate those reported values.",
@@ -408,7 +567,7 @@ def main(args):
         "",
         "```text",
         subprocess.check_output(
-            ["git", "log", "--format=%h %s", "99f2370..HEAD"], cwd=ROOT, text=True
+            ["git", "log", "--format=%H %s", "--name-only", "99f2370..HEAD"], cwd=ROOT, text=True
         ).strip(),
         "```",
         "",
@@ -421,7 +580,7 @@ def main(args):
             {
                 "output": str(args.output),
                 "prereg_sha256": file_sha256(prereg),
-                "figures": 4,
+                "figures": 6,
                 "visual_qa": "PENDING",
             }
         ),

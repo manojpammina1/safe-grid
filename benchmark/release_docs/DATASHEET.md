@@ -30,7 +30,8 @@ The demand/forecast input archive is PUDL Raw EIA Form 930, v99.0.0,
 [Zenodo record 23856424](https://doi.org/10.5281/zenodo.23856424).
 Its metadata and source MD5s are retained. That DOI identifies the input archive,
 not this benchmark. These are retrospectively downloaded/revised demand values;
-the original historical demand-release vintages were not reconstructed.
+the original historical demand-release and operator-forecast vintages were not
+reconstructed.
 
 Observed temperatures come from NCEI LCD with verified UTC METAR instants, with
 same-station ISD/GHCNh supplementation when needed. These are oracle inputs at

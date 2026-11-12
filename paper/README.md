@@ -1,33 +1,34 @@
-# LaTeX manuscript
+# SAFE GRID manuscript sources
 
-Source: `safegrid.tex` + `references.bib`
+The current hourly study is **Paper B**, separate from the original three-dataset
+CNN/attention/GRU manuscript and the daily re-evaluation (Paper A).
 
-## Prerequisites
+`paper_b_template.md` describes the approved MLP/LightGBM study. After both
+overall holdout completion receipts exist, generate the evidence report,
+manuscript and scientific figures from the repository root:
 
-- LaTeX distribution (TeX Live, MiKTeX, or MacTeX)
-- Figures must exist: run `python scripts/build_paper.py` first (populates `results/phase7/figures/`)
-
-## Compile (from this directory)
-
-```powershell
-cd paper
-pdflatex safegrid
-bibtex safegrid
-pdflatex safegrid
-pdflatex safegrid
+```text
+python -m scripts.build_completed_study_report --output reports/completed_b_NEW
 ```
 
-Output: `paper/safegrid.pdf`
+Use a new output directory; existing reports are preserved. The builder refuses
+incomplete or unauthorized holdouts. It reads frozen tables rather than fitting
+or selecting models. Inspect every generated figure before delivery.
 
-## Figure paths
+The literature's verified metadata and full-text screening evidence live in
+`lit_review/`; `references.bib` retains the verified bibliography. Final author
+metadata, venue formatting, source-licence approval, benchmark DOI reservation
+and public-release consent remain author decisions.
 
-Figures are referenced as `../results/phase7/figures/*.png` relative to `paper/`.
-If you move the `.tex` file, update `\includegraphics` paths accordingly.
+The supplied original Word article has unresolved experimental provenance and
+explanation-model issues. See `reports/manuscript_review/` for the response audit
+and actionable author queries. Paper B results do not authenticate its Table 4/5
+values, PSO experiment, pruning benefit or Random Forest SHAP figure.
 
-## Before submission
+## Historical draft
 
-- Replace **Authors TBD** / **Affiliations TBD** in `safegrid.tex`
-- Confirm venue template (IEEE, Elsevier, etc.) and restyle if needed
-- Add DM+HLN table if venue requires full significance appendix
-
-See `docs/PHASE7_CHECKLIST.md` for remaining tasks.
+`safegrid.tex` is the older Phase 7 draft and does not describe the corrected,
+approved Paper B evaluation. Its old headline/economic/privacy claims are not
+current study findings. It is retained for provenance. Do not run
+`scripts/build_paper.py` for this revision: it removes and recreates the existing
+`results/phase7` directory, which this task expressly protects.
