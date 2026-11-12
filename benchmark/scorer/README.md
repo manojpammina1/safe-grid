@@ -4,6 +4,11 @@ Install this local directory with `python -m pip install ./scorer` from an expor
 release. The scorer does not import the SAFE-GRID training package or require
 Torch, LightGBM, source API credentials or Internet access during scoring.
 
+Recompute every released baseline and analysis table with independent CPU jobs:
+`python -m safegrid_bench.reproduce --root . --out ../reproduction.json --workers 8`.
+Workers return metrics in registry order; each uses one Arrow compute/I/O thread.
+No model fitting or selection occurs during reproduction.
+
 ```text
 safegrid-bench validate baselines/local_lgbm_h1.parquet --split h1_2025
 safegrid-bench score baselines/local_lgbm_h1.parquet --split h1_2025 --per-ba per_ba.csv
