@@ -200,6 +200,39 @@ def reproduce_analyses(benchmark, full, cold):
             )
         )
         if split != "val":
+            fold = core.groupby(["ba_id", "k", "onboarding", "arm"]).nmae.mean().unstack("arm")
+            secondary = []
+            for k in [30, 90]:
+                value = (
+                    (fold.fed_ft / fold.local_lgbm).xs(k, level="k").groupby(level="ba_id").mean()
+                )
+                interval = ba_bootstrap(value)
+                harmed = int((value > 1).sum())
+                secondary.append(
+                    {
+                        "k": k,
+                        **interval,
+                        "any_error_harmed_BAs": harmed,
+                        "v4_secondary_practical_pass": interval["median"] <= 0.95
+                        and interval["ci_upper"] < 1
+                        and harmed <= 4,
+                    }
+                )
+            verified.append(
+                compare_table(
+                    benchmark,
+                    f"{folder}/cold_start/v4_original_secondary.csv",
+                    pd.DataFrame(secondary),
+                    ["k"],
+                    [
+                        "median",
+                        "ci_lower",
+                        "ci_upper",
+                        "any_error_harmed_BAs",
+                        "v4_secondary_practical_pass",
+                    ],
+                )
+            )
             primary = per_ba.loc[
                 (per_ba.cell == protocol["leakage"]["primary_cell"]) & (per_ba.screen == "all")
             ]
