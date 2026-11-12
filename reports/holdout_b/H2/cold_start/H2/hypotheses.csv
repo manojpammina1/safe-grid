@@ -1,0 +1,5 @@
+hypothesis,median,ci_lower,ci_upper,n_bas,resamples,seed,harmed_bas,p_raw,practical_pass,p_holm,confirmatory_pass,split,role
+H1,1.0667815520703696,1.0378321420332217,1.1248046964742824,20,10000,2026,18.0,0.9999866485595703,False,1.0,False,H2,prespecified temporal robustness; same frozen choices
+H2@30,1.1408867526791957,1.0897241264431556,1.1592167761954082,20,10000,2026,1.0,2.86102294921875e-06,True,1.1444091796875e-05,True,H2,prespecified temporal robustness; same frozen choices
+H2@90,0.9873219900577523,0.9435837504214932,1.0375365850670515,20,10000,2026,10.0,0.7270622253417969,False,1.0,False,H2,prespecified temporal robustness; same frozen choices
+H3,1.017259646379256,0.9794322433207504,1.0424933745155827,20,10000,2026,,0.0107421875,True,0.0322265625,True,H2,prespecified temporal robustness; same frozen choices

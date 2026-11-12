@@ -1,0 +1,5 @@
+{
+  "unique_donor_fit_seconds": 70471.21728500005,
+  "selected_adaptation_seconds": 93355.52176530022,
+  "accounting": "Measured concurrent task durations, not wall time; donor fits counted once. Payload bytes computed, not metered. Failed unlogged compute UNKNOWN."
+}

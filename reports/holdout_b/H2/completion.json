@@ -1,0 +1,26 @@
+{
+  "split": "H2",
+  "status": "complete",
+  "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "completed_at_utc": "2026-11-12T00:42:57.589696+00:00",
+  "code_commit": "688709e18f7f65f92e69e4e9f69e77761f6d3236",
+  "first_target_access": {
+    "split": "H2",
+    "status": "authorized_data_preparation_started",
+    "utc": "2026-11-11T22:41:39.378689+00:00",
+    "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+    "approval_sha256": "376bf6baabfb418542491a80614c7349762ba71a45fe2d3b681f646c45558c33",
+    "code_commit": "688709e18f7f65f92e69e4e9f69e77761f6d3236",
+    "selection": "frozen; no target-based model selection is permitted"
+  },
+  "verification_sha256": "e0f3772256a524e77c4e87fee8a7e4ca0c5ed6fb4659f6485a632bc84233981a",
+  "analysis_sha256": {
+    "outputs\\holdout\\H2\\leakage\\tables\\effects.csv": "ba744d410b3271db57477d8a2798b4c1c81499bc130c67999e74ea163b1acbbb",
+    "outputs\\holdout\\H2\\leakage\\tables\\leakage_ladder.csv": "501e07efcc7fbf1a548cc2cbd0f4ac4ba22e6a4894132c8c14d64e27eb01ccdb",
+    "outputs\\holdout\\H2\\leakage\\tables\\claim_inflation.csv": "c751c4c0a56f336c1bff261ed912952a25501fd78da79c820fcc02ec9f9951cb",
+    "outputs\\holdout\\H2\\cold_start\\H2\\hypotheses.csv": "2cd7e88e9a4ab7a04418a5f44b4146644bd71b505f85e74530e4aef85085b6a9",
+    "outputs\\holdout\\H2\\cold_start\\H2\\decomposition.csv": "0a04ec7b58a907d1c1244049660a9935ede7b7d3de8495f4a11ca4e8b923622a"
+  },
+  "prediction_files": 6671,
+  "settings_changed_after_holdout_access": false
+}

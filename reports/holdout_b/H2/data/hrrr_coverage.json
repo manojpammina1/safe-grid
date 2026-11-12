@@ -1,0 +1,102 @@
+{
+  "AZPS": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "BPAT": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "CISO": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "CPLE": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "DUK": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "ERCO": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "FPC": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "FPL": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "ISNE": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "LGEE": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "MISO": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "NEVP": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "NYIS": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "PACE": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "PJM": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "PSCO": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "SOCO": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "SRP": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "SWPP": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  },
+  "TVA": {
+    "origins": 304,
+    "fallback_origins": 0,
+    "missing_origins": 0
+  }
+}
