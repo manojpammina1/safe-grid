@@ -1,0 +1,56 @@
+{
+  "source_visually_inspected_report": "reports/completed_b_20261111_v2",
+  "six_PNG_files_byte_identical": true,
+  "six_PDF_files_identical_except_creation_timestamp": true,
+  "all_content_and_layout_matches_visually_inspected_figures": true,
+  "files": [
+    {
+      "path": "reports/completed_b_20261111_v3/figures/cold_start_gain_and_harm.png",
+      "sha256": "7ff4b922df1249c5a9358b4b716a86fb229f2cd85658967237b489fbc79f2331"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/fixed_pooled_hybrid_control.png",
+      "sha256": "503e0d2f54496b415590c46320970da9baa90b3b18716d6f584a6ca430d619e7"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/leakage_ladder.png",
+      "sha256": "0c08bd588b8d1b2b1086b9b19e290a2cd393bec3f089c1b7d2a6765953bfb0dd"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/paired_ba_results.png",
+      "sha256": "4cdeb5be2cca65b7107743bd1b7ece58ab0559e785a91fd87054a8ca1fde5fa4"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/per_ba_ratio_vs_df.png",
+      "sha256": "b3befc7ccdb3a65b2a5ff7d18606075a371f12437d925dcf8bb9c19dba7baa35"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/timing_effects.png",
+      "sha256": "3916e8e2b23b5cfb4e6c4074c30df1cb3123b77bc954ba7297a2d40e70f9e9dc"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/cold_start_gain_and_harm.pdf",
+      "sha256": "dfb524363777bf66b653cead87e44104b7e63aed85d67c3dcc718ab74d041b78"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/fixed_pooled_hybrid_control.pdf",
+      "sha256": "6e98fe4148f81d8e890057e3fc2713bff393ac3b126af2cf14a4facb803ae74d"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/leakage_ladder.pdf",
+      "sha256": "1e6ce1ff437d0a123b79abe372106f2cf4d5971141fc240465501f8fca12e054"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/paired_ba_results.pdf",
+      "sha256": "8a1ad2fd08bbfe74b41118995a67f80fb695e547639098b577a2a375f4f1969e"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/per_ba_ratio_vs_df.pdf",
+      "sha256": "945e401ef61da71818a9017f1cc4126f01360a5351f2fae7d13fb8a0bcf8f87d"
+    },
+    {
+      "path": "reports/completed_b_20261111_v3/figures/timing_effects.pdf",
+      "sha256": "b7731c9fd7425a8c621e175ffeed1e8a8ff0894ef011f5232efdfca6828c3c20"
+    }
+  ]
+}

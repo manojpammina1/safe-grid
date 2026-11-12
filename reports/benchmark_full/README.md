@@ -27,9 +27,9 @@ Scoring needs no network after installation. Pip build intermediates must stay o
 
 [Private ZIP](<C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/outputs/SAFE-GRID-DA20-private-candidate-v1.zip>)
 
-[Paper B draft](<C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/completed_b_20261111_v2/PAPER_B.md>)
+[Paper B draft](<C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/completed_b_20261111_v3/PAPER_B.md>)
 
-[Full scientific summary](<C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/completed_b_20261111_v2/SUMMARY.md>)
+[Full scientific summary](<C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/completed_b_20261111_v3/SUMMARY.md>)
 
 Final authors/order/affiliations, venue, benchmark name, source-licence sign-off and repository-owner public-release consent remain pending. Zenodo showed Log in in the inspected session, so draft DOI reservation is UNKNOWN pending authenticated access. The input archive DOI 10.5281/zenodo.23856424 is not a benchmark DOI.
 
