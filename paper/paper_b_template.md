@@ -123,6 +123,19 @@ The underlying algorithms follow
 [McMahan et al.](https://proceedings.mlr.press/v54/mcmahan17a.html) and
 [Li et al.](https://proceedings.mlr.press/v139/li21h.html).
 
+The primary MLP has 14 inputs, 64/32-unit ReLU hidden layers and a scalar
+residual output, with training-fitted per-BA z-scaling of features and residual
+targets, Adam and batch size 256.
+The shared maximum exposure is 30 epochs per BA: up to ten FedAvg rounds with
+three local epochs; Ditto divides each round into two global-pass and one
+personal-pass epoch. Validation selects the actual stopping checkpoint, so
+realized steps differ. Primary learning rates are 0.01 for local/FedAvg/Ditto
+and 0.005 for pooled MLP; Ditto's selected penalty is 0.01. Primary LightGBM
+uses the median quantile objective, 500 trees, learning rate 0.05 and column
+sampling fraction 0.8, with 31 local or 63 pooled leaves. The pooled tree has
+a BA indicator. All cell-specific settings and per-seed checkpoints accompany
+the frozen plan rather than being selected again on a holdout.
+
 Cold start holds out one target authority from all 19 donors. Target history
 is the preceding k=30/90/365 local days subject to publication timing. Actual
 available history hours and usable fitting targets are reported separately:
@@ -140,6 +153,16 @@ references. Zero-shot means no target weight updates, while its normalization
 still uses the labeled target history. Adaptation settings are shared rules
 chosen on 2024 rather than target-specific holdout tuning. A fixed 50/50
 local/pooled fine-tuned average is a secondary descriptive control.
+
+The frozen cold-start donor budgets are nine pooled epochs at learning rate
+0.005 and nine FedAvg rounds of three local epochs at 0.01. Shared fine-tuning
+uses three epochs at 0.01; the proximal strength is 0.01. Local MLP uses ten
+epochs at 0.01, and local LightGBM selects 31 leaves/minimum child size 20.
+These distinct realized donor budgets limit a causal federation-cost claim.
+Experiments use CPU execution on an AMD Ryzen 9 3950X (16 cores/32 threads),
+47.9 GiB physical RAM, Windows build 26200, Python 3.11.9, PyTorch 2.6.0+cu124
+and LightGBM 4.6.0. Independent fits use up to 24 workers with one numerical
+thread per worker. The CUDA-enabled library build does not imply GPU training.
 
 ## Metrics and analysis plan
 
@@ -170,6 +193,20 @@ use the specified practical thresholds and Holm adjustment. H2 repeats the
 frozen analysis as temporal robustness, not a new selection stage. The
 availability of historical public data limits what a local seal can establish.
 
+The full-history personalized-FL criterion requires median Ditto/local-best
+error ratio at most 0.98, upper CI below 1 and at most four BAs with any error
+increase. At k=30 and k=90, the primary cold-start criterion requires median
+NFB at least 1.05, lower CI above 1 and at most four BAs with gain ratio below
+0.98. The federation-cost criterion requires median FC at most 1.03 and upper
+CI below 1.05. One-sided paired Wilcoxon tests use log error ratios below zero
+for full history, log gain ratios above zero for cold start, and log(FC/1.05)
+below zero for the noninferiority comparison. Holm correction covers all four
+tests at alpha=0.05; a confirmatory pass requires both adjusted significance
+and all practical criteria. These hypothesis labels are distinct from the
+year-based split labels. The original fixed-arm secondary rule requires
+FedAvg-fine-tuned/local-LightGBM median error ratio at most 0.95, upper CI below
+1 and at most four BAs with any error increase.
+
 ## Results
 
 {{RESULT_TABLES}}
@@ -191,6 +228,8 @@ pipelines on common rows; they are not randomized causal effects. An observed
 weather advantage is an oracle difference, not a forecast-time benefit.
 Single-point weather represents large service territories imperfectly, and
 BA bootstrap does not eliminate spatial/economic dependence among authorities.
+H2 covers only January–October and three onboarding dates, so cross-year changes
+also reflect different seasonal coverage rather than temporal drift alone.
 
 Cold-start gains can reflect sharing, fine-tuning or averaging. The pooled
 hybrid control is essential when judging whether federation contributes a

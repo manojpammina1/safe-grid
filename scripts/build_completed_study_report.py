@@ -74,7 +74,7 @@ def save_figure(fig, folder, name):
 
 def manuscript(tables, folder):
     template = (ROOT / "paper/paper_b_template.md").read_text(encoding="utf-8")
-    abstract, full, cold, hypotheses, controls = [], [], [], [], []
+    abstract, full, cold, hypotheses, controls, secondary = [], [], [], [], [], []
     for split in ["H1", "H2"]:
         table = tables[split]
         primary = table["ladder"].query("cell == 'dfout_wfcst' and screen == 'all'")
@@ -115,6 +115,19 @@ def manuscript(tables, folder):
             .query("quantity == 'fed_hybrid/pool_hybrid'")
             .assign(split=split)[["split", "k", "median", "ci_lower", "ci_upper", "harm_share"]]
         )
+        secondary.append(
+            pd.read_csv(table["cold"] / "v4_original_secondary.csv").assign(split=split)[
+                [
+                    "split",
+                    "k",
+                    "median",
+                    "ci_lower",
+                    "ci_upper",
+                    "any_error_harmed_BAs",
+                    "v4_secondary_practical_pass",
+                ]
+            ]
+        )
     combined_hypotheses = pd.concat(hypotheses)
     for hypothesis, description in [("H1", "Full-history Ditto"), ("H2@90", "90-day cold start")]:
         if not combined_hypotheses.query("hypothesis == @hypothesis").confirmatory_pass.any():
@@ -146,6 +159,11 @@ def manuscript(tables, folder):
         "Harm share uses a ratio >1.02; this is descriptive.",
         "",
         markdown(pd.concat(controls)),
+        "",
+        "Table 5. Original fixed FedAvg fine-tuned/local-LightGBM criterion, retained as "
+        "secondary. Ratios above one indicate higher error than local training.",
+        "",
+        markdown(pd.concat(secondary)),
         "",
     ]
     for number, name, caption in [
