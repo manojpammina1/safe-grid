@@ -1,4 +1,7 @@
-# SAFE GRID Paper B review package
+# Safe-Grid review package
+
+Manuscript: **Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load
+Forecasting**. The prefix is unnumbered. Paper B remains the internal study ID.
 
 This package supports independent review of the completed hourly EIA-930 study
 and its literature positioning. It is a research review package, not a journal
@@ -10,7 +13,10 @@ Contacts and the author-supplied ownership statement are recorded in
 [authors.yaml](../../paper/authors.yaml). Affiliations and corresponding-author
 designation remain unconfirmed.
 
-[Draft PR #1](https://github.com/sai-kalyani-22/SAFE-GRID/pull/1) and [private draft release](https://github.com/sai-kalyani-22/SAFE-GRID/releases/tag/untagged-14ec1b2e25451401cbb3) are uploaded. Both archives and both checksum files have matching GitHub/local SHA-256 values. See [commits](COMMITS.md).
+The review branch is `feature/phase-2-review`. The [draft pull request #2](https://github.com/sai-kalyani-22/SAFE-GRID/pull/2)
+and [private draft release](https://github.com/sai-kalyani-22/SAFE-GRID/releases/tag/untagged-14ec1b2e25451401cbb3)
+provide the review materials. Exact uploaded assets and server-verified hashes
+are in the [upload receipt](github_upload.json). See [commits](COMMITS.md).
 
 ## Start here
 
@@ -65,6 +71,12 @@ archive has not been silently repackaged. The separate review-evidence ZIP
 contains these updates, literature evidence, manuscript, figures and portable
 tables. The code and small evidence are on the review branch; large data and
 prediction files are release attachments, outside Git history.
+
+The current review addendum is `Safe-Grid-review-evidence-20261116-v2.zip`, with
+the unnumbered title and current branch links. Earlier archives retain their
+original bytes. [Manuscript citation](../../paper/manuscript_citation.bib) and
+[title metadata](../../paper/manuscript_metadata.json) describe this paper;
+the benchmark working name remains SAFE-GRID-DA20.
 
 The GitHub repository is private. Draft-release assets require repository write
 access to view; no collaborator invitations or permission changes were made.

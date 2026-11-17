@@ -102,7 +102,9 @@ def portable_links(text):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     manuscript = (BASE / "PAPER_B.md").read_text(encoding="utf-8")
-    title, remainder = manuscript.split("\n", 1)
+    metadata = json.loads((ROOT / "paper/manuscript_metadata.json").read_text(encoding="utf-8"))
+    _, remainder = manuscript.split("\n", 1)
+    title = "# " + metadata["title"]
     byline = "\n\nSai Kalyani Rachapalli; Siddhartha Patnala; Manoj Pammina\n\n"
     byline += "Affiliations and corresponding author: UNKNOWN pending author confirmation.\n"
     manuscript = title + byline + remainder

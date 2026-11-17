@@ -1,4 +1,4 @@
-# Input timing and cold start transfer in day ahead balancing authority load forecasting
+# Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load Forecasting
 
 ## Abstract
 

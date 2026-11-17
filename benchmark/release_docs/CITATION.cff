@@ -17,3 +17,17 @@ authors:
   - family-names: Pammina
     given-names: Manoj
     email: manoj.pammina.jobs@gmail.com
+preferred-citation:
+  type: article
+  title: 'Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load Forecasting'
+  authors:
+    - family-names: Rachapalli
+      given-names: Sai Kalyani
+      email: rsaikalyani@ieee.org
+    - family-names: Patnala
+      given-names: Siddhartha
+      email: sid.patnala@ieee.org
+    - family-names: Pammina
+      given-names: Manoj
+      email: manoj.pammina.jobs@gmail.com
+  notes: 'Unpublished manuscript for private author review; journal and manuscript DOI are UNKNOWN.'

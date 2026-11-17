@@ -1,0 +1,16 @@
+{
+  "title": "Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load Forecasting",
+  "series_number": null,
+  "branch": "feature/phase-2-review",
+  "manuscript_body_unchanged": true,
+  "numerical_report_byte_unchanged": true,
+  "protected_results_unchanged": 34,
+  "prereg_sha256_unchanged": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "pdf_pages": 11,
+  "pdf_sha256": "248ed76834459e1856072b0a95f461c5467078e5237efc6de47e190b4d0801d7",
+  "helper_lint": "passed",
+  "experiments_refit_or_rescored": false,
+  "full_test_suite_rerun_for_title_change": false,
+  "previous_full_suite_passed": 171,
+  "existing_commits_rewritten": false
+}

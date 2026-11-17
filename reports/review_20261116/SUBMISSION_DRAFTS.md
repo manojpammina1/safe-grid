@@ -4,8 +4,8 @@
 
 Dear Editor,
 
-Please consider our manuscript “Input timing and cold start transfer in day ahead
-balancing authority load forecasting.” We examine how operator-forecast inputs,
+Please consider our manuscript “Safe-Grid: Input Timing and Cold-Start Transfer
+in Day-Ahead Load Forecasting.” We examine how operator-forecast inputs,
 weather information and lag definitions alter forecasting comparisons across
 20 U.S. balancing authorities, and compare local, pooled and federated transfer
 under limited target history. The contribution is an auditable empirical

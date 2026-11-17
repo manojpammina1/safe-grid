@@ -1,11 +1,11 @@
 {
-  "status": "completed and server checksums verified",
+  "status": "Existing uploads verified; updated title addendum being packaged",
   "repository": "sai-kalyani-22/SAFE-GRID",
   "repository_private_verified": true,
-  "branch": "codex/literature-review-evidence-20261116",
+  "branch": "feature/phase-2-review",
   "pull_request": {
-    "number": 1,
-    "html_url": "https://github.com/sai-kalyani-22/SAFE-GRID/pull/1",
+    "number": 2,
+    "html_url": "https://github.com/sai-kalyani-22/SAFE-GRID/pull/2",
     "draft": true,
     "state": "open"
   },
@@ -106,5 +106,6 @@
   "permissions_or_collaborators_changed": false,
   "zenodo_doi": "UNKNOWN: inspected IAB menu still shows Log in on 2026-11-16",
   "editorial_source_image_sha256": "0bf2db0f2c1eddc2e2ed19922206fc08a28336aedc62dcd729fa55b7c2af23fb",
-  "immutable_experiment_archive_author_metadata": "Historical v1 placeholders superseded by paper/authors.yaml and benchmark/release_docs/CITATION.cff on the review branch"
+  "immutable_experiment_archive_author_metadata": "Historical v1 placeholders superseded by paper/authors.yaml and benchmark/release_docs/CITATION.cff on the review branch",
+  "manuscript_title": "Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load Forecasting"
 }

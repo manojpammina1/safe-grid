@@ -1,4 +1,7 @@
-# SAFE GRID operator scale load forecasting research
+# Safe-Grid research
+
+Current manuscript: **Safe-Grid: Input Timing and Cold-Start Transfer in
+Day-Ahead Load Forecasting**.
 
 The current Paper B study audits input timing and limited-history transfer across
 20 U.S. balancing authorities. Start with the [2026-11-16 review package](reports/review_20261116/README.md)

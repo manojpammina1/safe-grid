@@ -1,4 +1,10 @@
-# SAFE GRID manuscript sources
+# Safe-Grid manuscript sources
+
+The publication title is **Safe-Grid: Input Timing and Cold-Start Transfer in
+Day-Ahead Load Forecasting**. The series prefix has no number. The canonical
+title is in `manuscript_metadata.json`; `manuscript_citation.bib` cites the
+unpublished review manuscript. The active [manuscript and PDF](../reports/review_20261116/README.md)
+use this title. Internal Paper A/B identifiers remain experiment identifiers.
 
 The current hourly study is **Paper B**, separate from the original three-dataset
 CNN/attention/GRU manuscript and the daily re-evaluation (Paper A).

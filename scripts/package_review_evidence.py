@@ -6,6 +6,7 @@ canonical Git bytes, records its source commit, and checks every archive entry.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import io
 import json
@@ -18,12 +19,17 @@ ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "outputs/review_upload_20261116"
 RECEIPT_URL = (
     "https://github.com/sai-kalyani-22/SAFE-GRID/blob/"
-    "codex/literature-review-evidence-20261116/reports/review_20261116/github_upload.json"
+    "feature/phase-2-review/reports/review_20261116/github_upload.json"
 )
 
 
 def main():
-    dest = DEST / "SAFE-GRID-review-evidence-20261116.zip"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--archive-name", default="SAFE-GRID-review-evidence-20261116.zip")
+    args = parser.parse_args()
+    if Path(args.archive_name).name != args.archive_name or not args.archive_name.endswith(".zip"):
+        parser.error("--archive-name must be a ZIP filename without a directory")
+    dest = DEST / args.archive_name
     if dest.exists():
         raise FileExistsError("Preserve prior archives; choose a new version")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
@@ -38,6 +44,10 @@ def main():
         "reports/completed_b_20261111_v3/figures",
         "lit_review",
         "paper/authors.yaml",
+        "paper/manuscript_metadata.json",
+        "paper/manuscript_citation.bib",
+        "paper/README.md",
+        "paper/paper_b_template.md",
         "paper/references.bib",
         "benchmark/scorer",
         "benchmark/release_docs",
@@ -57,13 +67,16 @@ def main():
                 continue
             if "/cache/" in member.name or "/searches/" in member.name:
                 raise ValueError("Third-party literature cache must not be redistributed")
-            if member.name.endswith("/github_upload.json"):
-                continue  # Process receipts follow upload; their final Git URL is stable.
+            if member.name.startswith("reports/review_20261116/") and member.name.rsplit("/", 1)[
+                -1
+            ] in {"github_upload.json", "review_package.json"}:
+                continue  # Current archive/upload receipts follow packaging and upload.
             data = tar.extractfile(member).read()
             if member.name.startswith("reports/review_20261116/") and member.name.endswith(".md"):
                 data = data.replace(b"](github_upload.json)", ("](" + RECEIPT_URL + ")").encode())
             contents[member.name] = data
     metadata = {
+        "manuscript_title": json.loads(contents["paper/manuscript_metadata.json"])["title"],
         "source_commit": commit,
         "repository": "https://github.com/sai-kalyani-22/SAFE-GRID",
         "review_date": "2026-11-16",
@@ -110,7 +123,12 @@ def main():
         "all_entry_sha256_verified": True,
         "third_party_full_texts_included": False,
     }
-    (DEST / "review_package.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    receipt = (
+        DEST / "review_package.json"
+        if args.archive_name == parser.get_default("archive_name")
+        else dest.with_suffix(".json")
+    )
+    receipt.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(record, indent=2))
 
 

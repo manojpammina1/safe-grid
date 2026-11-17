@@ -57,13 +57,18 @@ def checked(response):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument(
-        "action", choices=["inspect", "draft-release", "upload-asset", "create-pr", "release-info"]
+        "action",
+        choices=[
+            "inspect", "draft-release", "upload-asset", "create-pr", "release-info",
+            "update-pr", "update-release",
+        ],
     )
     p.add_argument("--tag")
     p.add_argument("--branch")
     p.add_argument("--title")
     p.add_argument("--body-file", type=Path)
     p.add_argument("--release-id", type=int)
+    p.add_argument("--pr-number", type=int)
     p.add_argument("--asset", type=Path)
     p.add_argument("--base", default="1.0.0")
     p.add_argument("--receipt-file", type=Path)
@@ -154,6 +159,36 @@ def main():
             )
         )
         emit({k: pr.get(k) for k in ["number", "html_url", "draft", "state"]})
+    elif a.action == "update-pr":
+        if not all([a.pr_number, a.title, a.body_file]):
+            p.error("update-pr requires --pr-number, --title, --body-file")
+        endpoint = url + f"/pulls/{a.pr_number}"
+        current = checked(s.get(endpoint, timeout=30))
+        if not current.get("draft") or current.get("state") != "open":
+            raise RuntimeError("Only an open draft review PR may be updated")
+        pr = checked(
+            s.patch(
+                endpoint,
+                json={"title": a.title, "body": a.body_file.read_text(encoding="utf-8")},
+                timeout=60,
+            )
+        )
+        emit({k: pr.get(k) for k in ["number", "html_url", "draft", "state", "title"]})
+    elif a.action == "update-release":
+        if not all([a.release_id, a.title, a.body_file]):
+            p.error("update-release requires --release-id, --title, --body-file")
+        endpoint = url + f"/releases/{a.release_id}"
+        current = checked(s.get(endpoint, timeout=30))
+        if not current.get("draft"):
+            raise RuntimeError("Only a draft review release may be updated")
+        release = checked(
+            s.patch(
+                endpoint,
+                json={"name": a.title, "body": a.body_file.read_text(encoding="utf-8")},
+                timeout=60,
+            )
+        )
+        emit({k: release.get(k) for k in ["id", "html_url", "draft", "tag_name", "name"]})
     elif a.action == "release-info":
         if not a.release_id:
             p.error("release-info requires --release-id")

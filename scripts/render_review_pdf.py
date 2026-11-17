@@ -181,9 +181,7 @@ def main():
         rightMargin=0.65 * inch,
         topMargin=0.6 * inch,
         bottomMargin=0.6 * inch,
-        title=(
-            "Input timing and cold start transfer in day ahead balancing authority load forecasting"
-        ),
+        title=lines[0].removeprefix("# "),
         author="Sai Kalyani Rachapalli; Siddhartha Patnala; Manoj Pammina",
     ).build(story, onFirstPage=footer, onLaterPages=footer)
     print(output)
