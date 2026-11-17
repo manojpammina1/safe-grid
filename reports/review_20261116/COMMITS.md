@@ -1,0 +1,47 @@
+# Review branch commits
+
+This list includes the completed development work previously held locally and the current author/literature/review additions. The final upload-receipt commit follows this snapshot.
+
+```text
+3c67f1743acc5d096e98737bee7507d8c6943445 Package canonical review evidence separately from immutable experiment data
+77287b72c2a24f56f23a3f04a689df8fa9b92c56 Prepare author review manuscript PDF editorial mapping and reproducibility index
+940726f294472fa7c5f050f07b6753d758cb2bb1 Resolve targeted literature overlaps and narrow Paper B novelty claims
+5abe6930aae3b707c3bb8472e4eadc11b827110f Record confirmed author order contacts and self-funded research
+3e0f0f6e4223a03f5234f0a2711826b32a861410 Finalize reproducible manuscript methods and preserved secondary tables
+d8fe990444a3a4317a5af043c71b6b5484291b58 Specify approved decision thresholds and expose original secondary results
+2d0a478dac7215cd40b0331012d7c9f970d1eaa1 Deliver completed Paper B draft and verified private benchmark acceptance
+41e84ebad530d545e4c012dd5525ca5db7cc2009 Reproduce the preserved original fixed-arm secondary criteria
+9a891b5e49c9fe6738ca29d2774384f716a90726 Report completed timing audit and both hybrid-control holdouts
+be873442661495dfdc861d9f45dc8286c3378ac6 Run standalone benchmark reproduction in bounded CPU worker pools
+fc428636e34d6281f8e6861225728e0a22853660 Record verified 2026 robustness and real-weather coverage evidence
+5e256756aa7bad2ed042ec02e9a9adc454028d88 Record verified 2025 scoring and frozen cold-start findings
+688709e18f7f65f92e69e4e9f69e77761f6d3236 Verify joined forecast origins without duplicate key columns
+74bb668ddd82bdfc2826022a2f3092b7df49fde0 Record isolated scorer reproduction and 170-test validation evidence
+d594aac14b2e7f7702f0385dbf719c8b2a300c5e Prepare evidence-bound Paper B writing and audit original manuscript claims
+08b5222cb70b1ff44e0f696db3d2c33995394034 Treat scorer CSV round-trip differences as numerical ties
+c5e731484b62229a52d9107f5cd8eaf960261dd8 Overlap guarded H2 January donor fitting with weather downloads
+cd157ad92a2e77e7b77b3c5cbd9b7f2d0ed4a4cb Package verified benchmark exports with deterministic ZIP and size evidence
+9a3ab79f9d6111d5d8d0b80583fca372cb4ba4bd Draft benchmark datasheet and source licence notices for author review
+da6bd8ab458996727a0d28ce60055e3bba28c6de Reproduce benchmark metrics and paired analyses without training code
+df3b14007d157dedfd2a0e6559ec1b490f75fdac Add deterministic benchmark export behind completed-holdout guards
+ed5f4167de53cf6ecd4c05442c359ff5ea09f265 Add standalone benchmark scorer with strict coverage validation
+5fb6d20e506def12c2ee81bc6bbc30bf112ac6c1 Verify registered analyses and repair modern NOAA observation decoding
+cb67249147de373df565e8ed4a8ddf44f5307998 Implement approved holdout scoring with frozen models and choices
+46c6047ce5b5ae3404cc51cf60d762164e193c01 Prepare approved scoring calendars and real weather behind holdout guard
+4f344a03cb77d08fc07bea4f17ff9a9dc4ddba5b Recover frozen validation models before sealed scoring
+133378b5314c91ede927099803731df988f1ce3c Record author approval of exact Paper B preregistration
+99f237029f5ef576beb024efc5597b1928e94b91 Draft frozen Paper B preregistration for author approval
+b9524b75865f875c19ff324a69ddeaf34d8c18be Complete seven-cell leakage and cold-start validation
+62a2912438b946ef40ab8b2d949dbd2ab469c6e2 Implement publication-aware cold-start validation and gate
+7bd529ab695adc8256125f63995176f69721582f Build and verify forecast-time-valid HRRR weather pipeline
+e330f819ed256ceb6d8324498181c8b47ac83be1 Verify novelty literature and narrow manuscript claims
+5ff07db67cce3faed93411a17d9e0416d01c67f0 Add guarded leakage tiers and common-row validation predictions
+841c815206698b72cafa28bd45b865b6eca21bdb Enable the approved stations and verify development weather coverage
+45d3f5772164bb99be4ce0ee1d6b0e8b9775d7f7 Run the six-arm T0 gate on 2024 validation
+2b4476994df0d1a4bf4aeebd9d29ea29536af2d8 Build the sealed Paper B UTC protocol and match neural budgets
+07b96adccb0f95311e9e46095df9f9dc3c4fb1b4 Gate proposed stations and reject synthetic weather
+9dde983e698e93145f510dd04f4108bf45bdc43b Join NOAA and EIA weather by verified UTC instants
+0c463aa4c6fbee18e5a6f29c5e5e9b6238be3577 Tune each neural arm on median per-BA validation nMAE
+ce5daeba1b477c0e2b91833cf50021deb458ca55 Upload the global Ditto copy and retain local personalization
+d7a4f5b848242cf78e00f188ea17b1d5d2d42fb6 Normalize repository text to LF
+```

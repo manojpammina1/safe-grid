@@ -10,6 +10,8 @@ Contacts and the author-supplied ownership statement are recorded in
 [authors.yaml](../../paper/authors.yaml). Affiliations and corresponding-author
 designation remain unconfirmed.
 
+[Draft PR #1](https://github.com/sai-kalyani-22/SAFE-GRID/pull/1) and [private draft release](https://github.com/sai-kalyani-22/SAFE-GRID/releases/tag/untagged-14ec1b2e25451401cbb3) are uploaded. Both archives and both checksum files have matching GitHub/local SHA-256 values. See [commits](COMMITS.md).
+
 ## Start here
 
 | Review question | Evidence |

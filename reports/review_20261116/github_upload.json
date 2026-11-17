@@ -1,8 +1,110 @@
 {
-  "status": "preparing authorized upload",
+  "status": "completed and server checksums verified",
   "repository": "sai-kalyani-22/SAFE-GRID",
   "repository_private_verified": true,
   "branch": "codex/literature-review-evidence-20261116",
+  "pull_request": {
+    "number": 1,
+    "html_url": "https://github.com/sai-kalyani-22/SAFE-GRID/pull/1",
+    "draft": true,
+    "state": "open"
+  },
+  "release": {
+    "id": 447901538,
+    "draft": true,
+    "tag_name": "review-paper-b-20261116",
+    "html_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/tag/untagged-14ec1b2e25451401cbb3",
+    "assets": [
+      {
+        "name": "SAFE-GRID-DA20-private-candidate-v1.zip",
+        "size": 887819059,
+        "state": "uploaded",
+        "digest": "sha256:a2cafa63843913b6db0421d6e0d9ee588093edcbad1fe98b02161c16454c8964",
+        "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/SAFE-GRID-DA20-private-candidate-v1.zip"
+      },
+      {
+        "name": "SAFE-GRID-DA20-private-candidate-v1.zip.sha256",
+        "size": 106,
+        "state": "uploaded",
+        "digest": "sha256:a9b7fd746500610ff26921eae7ca36eab8cf8def957a3e8adac45cb4951ddd69",
+        "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/SAFE-GRID-DA20-private-candidate-v1.zip.sha256"
+      },
+      {
+        "name": "SAFE-GRID-review-evidence-20261116.zip",
+        "size": 4697403,
+        "state": "uploaded",
+        "digest": "sha256:ae7ea93827f29343e65b428bc59983d4a6b8c6a8d983cfd33de5e4d0dd02b903",
+        "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/SAFE-GRID-review-evidence-20261116.zip"
+      },
+      {
+        "name": "SAFE-GRID-review-evidence-20261116.zip.sha256",
+        "size": 106,
+        "state": "uploaded",
+        "digest": "sha256:4bb303f3c84262fa7a9cc2ccbb8428d92212c8b41240a5fe21fa22a3dc53b58c",
+        "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/SAFE-GRID-review-evidence-20261116.zip.sha256"
+      }
+    ]
+  },
+  "asset_receipts": [
+    {
+      "id": 757153956,
+      "name": "SAFE-GRID-DA20-private-candidate-v1.zip",
+      "size": 887819059,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/SAFE-GRID-DA20-private-candidate-v1.zip",
+      "digest": "sha256:a2cafa63843913b6db0421d6e0d9ee588093edcbad1fe98b02161c16454c8964",
+      "local_sha256": "a2cafa63843913b6db0421d6e0d9ee588093edcbad1fe98b02161c16454c8964",
+      "size_matches": true,
+      "server_sha256_matches": true
+    },
+    {
+      "id": 757168253,
+      "name": "SAFE-GRID-review-evidence-20261116.zip",
+      "size": 4697403,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/SAFE-GRID-review-evidence-20261116.zip",
+      "digest": "sha256:ae7ea93827f29343e65b428bc59983d4a6b8c6a8d983cfd33de5e4d0dd02b903",
+      "local_sha256": "ae7ea93827f29343e65b428bc59983d4a6b8c6a8d983cfd33de5e4d0dd02b903",
+      "size_matches": true,
+      "server_sha256_matches": true
+    },
+    {
+      "id": 757170327,
+      "name": "SAFE-GRID-DA20-private-candidate-v1.zip.sha256",
+      "size": 106,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/SAFE-GRID-DA20-private-candidate-v1.zip.sha256",
+      "digest": "sha256:a9b7fd746500610ff26921eae7ca36eab8cf8def957a3e8adac45cb4951ddd69",
+      "local_sha256": "a9b7fd746500610ff26921eae7ca36eab8cf8def957a3e8adac45cb4951ddd69",
+      "size_matches": true,
+      "server_sha256_matches": true
+    },
+    {
+      "id": 757170569,
+      "name": "SAFE-GRID-review-evidence-20261116.zip.sha256",
+      "size": 106,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/SAFE-GRID-review-evidence-20261116.zip.sha256",
+      "digest": "sha256:4bb303f3c84262fa7a9cc2ccbb8428d92212c8b41240a5fe21fa22a3dc53b58c",
+      "local_sha256": "4bb303f3c84262fa7a9cc2ccbb8428d92212c8b41240a5fe21fa22a3dc53b58c",
+      "size_matches": true,
+      "server_sha256_matches": true
+    }
+  ],
+  "review_package": {
+    "source_commit": "3c67f1743acc5d096e98737bee7507d8c6943445",
+    "archive": "SAFE-GRID-review-evidence-20261116.zip",
+    "bytes": 4697403,
+    "sha256": "ae7ea93827f29343e65b428bc59983d4a6b8c6a8d983cfd33de5e4d0dd02b903",
+    "files": 231,
+    "crc_passed": true,
+    "all_entry_sha256_verified": true,
+    "third_party_full_texts_included": false
+  },
   "public_release": false,
-  "note": "This file is replaced by verified API receipts after the branch and assets are uploaded."
+  "journal_submission": false,
+  "permissions_or_collaborators_changed": false,
+  "zenodo_doi": "UNKNOWN: inspected IAB menu still shows Log in on 2026-11-16",
+  "editorial_source_image_sha256": "0bf2db0f2c1eddc2e2ed19922206fc08a28336aedc62dcd729fa55b7c2af23fb",
+  "immutable_experiment_archive_author_metadata": "Historical v1 placeholders superseded by paper/authors.yaml and benchmark/release_docs/CITATION.cff on the review branch"
 }
