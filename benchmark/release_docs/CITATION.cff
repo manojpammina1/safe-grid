@@ -1,9 +1,19 @@
 cff-version: 1.2.0
-message: 'PRIVATE DRAFT: final author list and benchmark DOI are UNKNOWN; do not cite as a published deposit.'
+message: 'REVIEW DRAFT: author order supplied on 2026-11-16; benchmark DOI is UNKNOWN. Do not cite as a published deposit.'
 title: 'SAFE-GRID-DA20: operator-scale input-timing and cold-start evaluation (working name)'
 type: dataset
 version: draft-1
 abstract: >-
-  Private author-review candidate. Final author names/order/affiliations,
-  release date, DOI and repository-owner distribution consent are pending.
+  Private author-review candidate. Author names and order are confirmed.
+  Affiliations, release date, DOI and public distribution consent are pending.
   The DOI 10.5281/zenodo.23856424 identifies the input archive, not this dataset.
+authors:
+  - family-names: Rachapalli
+    given-names: Sai Kalyani
+    email: rsaikalyani@ieee.org
+  - family-names: Patnala
+    given-names: Siddhartha
+    email: sid.patnala@ieee.org
+  - family-names: Pammina
+    given-names: Manoj
+    email: manoj.pammina.jobs@gmail.com

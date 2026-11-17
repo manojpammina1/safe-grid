@@ -1,0 +1,33 @@
+recorded_date: '2026-11-16'
+source: Author details supplied by Manoj Pammina in this research chat
+authors:
+  - name: Sai Kalyani Rachapalli
+    given_names: Sai Kalyani
+    family_name: Rachapalli
+    role: First and lead author
+    email: rsaikalyani@ieee.org
+    affiliation: 'UNKNOWN: institution department city and country not supplied'
+    orcid: 'UNKNOWN: not supplied'
+  - name: Siddhartha Patnala
+    given_names: Siddhartha
+    family_name: Patnala
+    role: Coauthor
+    email: sid.patnala@ieee.org
+    affiliation: 'UNKNOWN: institution department city and country not supplied'
+    orcid: 'UNKNOWN: not supplied'
+  - name: Manoj Pammina
+    given_names: Manoj
+    family_name: Pammina
+    role: Coauthor
+    email: manoj.pammina.jobs@gmail.com
+    affiliation: 'UNKNOWN: institution department city and country not supplied'
+    orcid: 'UNKNOWN: not supplied'
+corresponding_author: 'UNKNOWN: lead authorship is confirmed but corresponding responsibility is not explicitly designated'
+funding_statement: This research was self-funded.
+conflicts_of_interest: 'UNKNOWN: declarations from all authors required'
+credit_contributions: 'UNKNOWN: author-approved contribution roles required'
+ownership_reported_by_requester: The full research is owned by Sai Kalyani Rachapalli.
+ownership_limit: This records the supplied ownership statement and does not amend existing source licences or third-party rights.
+github_review_upload_authorized: true
+public_release_consent: 'UNKNOWN: this instruction authorizes review upload to the existing private repository'
+target_journal: 'UNKNOWN: TNNLS was suggested by the prior editor; author requests a scope and impact comparison before final selection'
