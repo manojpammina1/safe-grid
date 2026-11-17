@@ -1,0 +1,13 @@
+{
+  "pytest_exit_code": 0,
+  "pytest_passed": 171,
+  "pytest_failed": 0,
+  "warnings": 2,
+  "new_helpers_lint": "passed",
+  "protected_results_count": 34,
+  "protected_results_unchanged": true,
+  "approved_prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "prereg_unchanged": true,
+  "manuscript_numerical_table_lines_unchanged": true,
+  "new_training_or_scoring": false
+}

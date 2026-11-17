@@ -1,7 +1,13 @@
-# Safe-Grid v2 — IEEE TSG Load Forecasting Research
+# SAFE GRID operator scale load forecasting research
 
-Privacy-preserving federated electricity load forecasting across U.S. balancing authorities.  
-**Core thesis:** accuracy, privacy, communication, and fairness trade-offs — benchmarked against modern point, probabilistic, and zero-shot baselines.
+The current Paper B study audits input timing and limited-history transfer across
+20 U.S. balancing authorities. Start with the [2026-11-16 review package](reports/review_20261116/README.md)
+for the manuscript, verified results, literature overlaps and reproduction evidence.
+The work establishes no formal privacy guarantee or general federation superiority.
+
+The development commands and phase descriptions below include older experiments
+and prototypes. They are not the completed Paper B protocol; use its approved
+configs and review evidence when assessing that study.
 
 Apache 2.0 · PyTorch · Flower · Hydra · Optuna
 
