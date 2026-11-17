@@ -1,5 +1,5 @@
 {
-  "status": "Existing uploads verified; updated title addendum being packaged",
+  "status": "Completed title and branch update; all six server asset checksums verified",
   "repository": "sai-kalyani-22/SAFE-GRID",
   "repository_private_verified": true,
   "branch": "feature/phase-2-review",
@@ -7,12 +7,13 @@
     "number": 2,
     "html_url": "https://github.com/sai-kalyani-22/SAFE-GRID/pull/2",
     "draft": true,
-    "state": "open"
+    "state": "open",
+    "title": "Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load Forecasting"
   },
   "release": {
     "id": 447901538,
     "draft": true,
-    "tag_name": "review-paper-b-20261116",
+    "tag_name": "untagged-14ec1b2e25451401cbb3",
     "html_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/tag/untagged-14ec1b2e25451401cbb3",
     "assets": [
       {
@@ -28,6 +29,20 @@
         "state": "uploaded",
         "digest": "sha256:a9b7fd746500610ff26921eae7ca36eab8cf8def957a3e8adac45cb4951ddd69",
         "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/SAFE-GRID-DA20-private-candidate-v1.zip.sha256"
+      },
+      {
+        "name": "Safe-Grid-review-evidence-20261116-v2.zip",
+        "size": 4711334,
+        "state": "uploaded",
+        "digest": "sha256:6cee36213d74c74c65cf836af8374ae60a5539587aaaeb7f8e1fdebb3b2120d4",
+        "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/Safe-Grid-review-evidence-20261116-v2.zip"
+      },
+      {
+        "name": "Safe-Grid-review-evidence-20261116-v2.zip.sha256",
+        "size": 109,
+        "state": "uploaded",
+        "digest": "sha256:c6e74f09ecbe3321ebb614f49f582febc95aeeec489662c1072b7389933a1377",
+        "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/Safe-Grid-review-evidence-20261116-v2.zip.sha256"
       },
       {
         "name": "SAFE-GRID-review-evidence-20261116.zip",
@@ -89,14 +104,36 @@
       "local_sha256": "4bb303f3c84262fa7a9cc2ccbb8428d92212c8b41240a5fe21fa22a3dc53b58c",
       "size_matches": true,
       "server_sha256_matches": true
+    },
+    {
+      "id": 757245227,
+      "name": "Safe-Grid-review-evidence-20261116-v2.zip",
+      "size": 4711334,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/Safe-Grid-review-evidence-20261116-v2.zip",
+      "digest": "sha256:6cee36213d74c74c65cf836af8374ae60a5539587aaaeb7f8e1fdebb3b2120d4",
+      "local_sha256": "6cee36213d74c74c65cf836af8374ae60a5539587aaaeb7f8e1fdebb3b2120d4",
+      "size_matches": true,
+      "server_sha256_matches": true
+    },
+    {
+      "id": 757245197,
+      "name": "Safe-Grid-review-evidence-20261116-v2.zip.sha256",
+      "size": 109,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID/releases/download/untagged-14ec1b2e25451401cbb3/Safe-Grid-review-evidence-20261116-v2.zip.sha256",
+      "digest": "sha256:c6e74f09ecbe3321ebb614f49f582febc95aeeec489662c1072b7389933a1377",
+      "local_sha256": "c6e74f09ecbe3321ebb614f49f582febc95aeeec489662c1072b7389933a1377",
+      "size_matches": true,
+      "server_sha256_matches": true
     }
   ],
   "review_package": {
-    "source_commit": "3c67f1743acc5d096e98737bee7507d8c6943445",
-    "archive": "SAFE-GRID-review-evidence-20261116.zip",
-    "bytes": 4697403,
-    "sha256": "ae7ea93827f29343e65b428bc59983d4a6b8c6a8d983cfd33de5e4d0dd02b903",
-    "files": 231,
+    "source_commit": "d8a7f6d51ebd62344c64c9d358cf5d1728369b29",
+    "archive": "Safe-Grid-review-evidence-20261116-v2.zip",
+    "bytes": 4711334,
+    "sha256": "6cee36213d74c74c65cf836af8374ae60a5539587aaaeb7f8e1fdebb3b2120d4",
+    "files": 237,
     "crc_passed": true,
     "all_entry_sha256_verified": true,
     "third_party_full_texts_included": false
@@ -107,5 +144,25 @@
   "zenodo_doi": "UNKNOWN: inspected IAB menu still shows Log in on 2026-11-16",
   "editorial_source_image_sha256": "0bf2db0f2c1eddc2e2ed19922206fc08a28336aedc62dcd729fa55b7c2af23fb",
   "immutable_experiment_archive_author_metadata": "Historical v1 placeholders superseded by paper/authors.yaml and benchmark/release_docs/CITATION.cff on the review branch",
-  "manuscript_title": "Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load Forecasting"
+  "manuscript_title": "Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load Forecasting",
+  "review_package_history": [
+    {
+      "source_commit": "3c67f1743acc5d096e98737bee7507d8c6943445",
+      "archive": "SAFE-GRID-review-evidence-20261116.zip",
+      "bytes": 4697403,
+      "sha256": "ae7ea93827f29343e65b428bc59983d4a6b8c6a8d983cfd33de5e4d0dd02b903",
+      "files": 231,
+      "crc_passed": true,
+      "all_entry_sha256_verified": true,
+      "third_party_full_texts_included": false
+    }
+  ],
+  "superseded_pull_requests": [
+    {
+      "number": 1,
+      "state": "closed",
+      "reason": "Source branch renamed as requested"
+    }
+  ],
+  "existing_commits_rewritten": false
 }

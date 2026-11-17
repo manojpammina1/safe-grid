@@ -1,9 +1,9 @@
 {
-  "source_commit": "3c67f1743acc5d096e98737bee7507d8c6943445",
-  "archive": "SAFE-GRID-review-evidence-20261116.zip",
-  "bytes": 4697403,
-  "sha256": "ae7ea93827f29343e65b428bc59983d4a6b8c6a8d983cfd33de5e4d0dd02b903",
-  "files": 231,
+  "source_commit": "d8a7f6d51ebd62344c64c9d358cf5d1728369b29",
+  "archive": "Safe-Grid-review-evidence-20261116-v2.zip",
+  "bytes": 4711334,
+  "sha256": "6cee36213d74c74c65cf836af8374ae60a5539587aaaeb7f8e1fdebb3b2120d4",
+  "files": 237,
   "crc_passed": true,
   "all_entry_sha256_verified": true,
   "third_party_full_texts_included": false

@@ -29,6 +29,7 @@ are in the [upload receipt](github_upload.json). See [commits](COMMITS.md).
 | What changed after the TKDE rejection? | [Editorial decision mapping](EDITORIAL_DECISION.md) |
 | Which venue fits and what author details are missing? | [Journal assessment](JOURNAL_ASSESSMENT.md), [submission text drafts](SUBMISSION_DRAFTS.md) |
 | Were settings or original results changed? | [Validation receipt](validation.json), [test log](pytest.txt), [PDF layout check](pdf_qa.json) |
+| What changed for the title and branch rename? | [Title-update integrity checks](title_update.json), [manuscript citation](../../paper/manuscript_citation.bib) |
 | Where are the uploaded assets and exact hashes? | [GitHub upload receipt](github_upload.json) and [artifact index](EVIDENCE_INDEX.md) |
 
 ## Findings and reproducibility

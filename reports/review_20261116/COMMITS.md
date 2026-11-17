@@ -3,6 +3,8 @@
 This list includes the completed development work previously held locally and the current author/literature/review additions. The final upload-receipt commit follows this snapshot.
 
 ```text
+d8a7f6d51ebd62344c64c9d358cf5d1728369b29 Use the unnumbered Safe-Grid title and feature review branch
+573e2d9f60379f62043e5708308ded4774a09dea Record verified private GitHub review uploads and checksum receipts
 3c67f1743acc5d096e98737bee7507d8c6943445 Package canonical review evidence separately from immutable experiment data
 77287b72c2a24f56f23a3f04a689df8fa9b92c56 Prepare author review manuscript PDF editorial mapping and reproducibility index
 940726f294472fa7c5f050f07b6753d758cb2bb1 Resolve targeted literature overlaps and narrow Paper B novelty claims
