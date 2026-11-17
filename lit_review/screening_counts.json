@@ -1,19 +1,18 @@
 {
-  "query_log_rows": 53,
+  "query_log_rows": 71,
   "screening_records_after_version_deduplication": 744,
   "screening_decisions": {
-    "candidate_pending_manual": 281,
+    "access_blocked_required_seed": 1,
     "exclude": 1,
-    "included": 34,
-    "pending_full_text": 1,
-    "title_triage_not_prioritized": 427
+    "included": 38,
+    "title_screened_context_not_selected": 704
   },
-  "included_full_text_reports": 34,
-  "included_study_families": 33,
-  "energy_reports": 30,
+  "included_full_text_reports": 38,
+  "included_study_families": 37,
+  "energy_reports": 34,
   "methodological_seeds": 4,
   "backward_pre2017_timing_exceptions": 1,
-  "verified_bibliography_entries": 43,
+  "verified_bibliography_entries": 49,
   "unverified_bibliography_entries": 0,
-  "limitations": "OpenAlex fallback and explicit seeds; inaccessible databases and pending records prevent an exhaustive systematic-review or priority claim."
+  "limitations": "Bounded targeted review using OpenAlex fallback and explicit seeds. Title-screened context records are not full-text exclusions. Unavailable databases and an access-blocked required seed prevent an exhaustive systematic-review or priority claim."
 }

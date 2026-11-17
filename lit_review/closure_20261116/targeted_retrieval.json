@@ -1,0 +1,143 @@
+[
+  {
+    "key": "surge_model_card",
+    "url": "https://huggingface.co/Tylerbry1/surge-fm-v3/resolve/92e3f180d8bad6864ce1d24ec4f05ac5d2f0f309/README.md",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://huggingface.co/api/resolve-cache/models/Tylerbry1/surge-fm-v3/92e3f180d8bad6864ce1d24ec4f05ac5d2f0f309/README.md?%2FTylerbry1%2Fsurge-fm-v3%2Fresolve%2F92e3f180d8bad6864ce1d24ec4f05ac5d2f0f309%2FREADME.md=&etag=%22cae6fc83d509661986d032684890f228d5a8c485%22",
+    "content_type": "text/plain; charset=utf-8",
+    "bytes": 6583,
+    "cache_path": "lit_review/cache/closure_20261116/surge_model_card.source",
+    "sha256": "5746b91490f25a2f29493ee7d0ef901f5f029b1cffabcb4d4e5a803cc58b4d1e"
+  },
+  {
+    "key": "surge_commit",
+    "url": "https://huggingface.co/api/models/Tylerbry1/surge-fm-v3/revision/92e3f180d8bad6864ce1d24ec4f05ac5d2f0f309",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://huggingface.co/api/models/Tylerbry1/surge-fm-v3/revision/92e3f180d8bad6864ce1d24ec4f05ac5d2f0f309",
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 1217,
+    "cache_path": "lit_review/cache/closure_20261116/surge_commit.source",
+    "sha256": "839d778ad01a815163bd21457c99acf37eb4a09a3ac65e083a605a6a451db080"
+  },
+  {
+    "key": "surge_repo",
+    "url": "https://api.github.com/repos/tylergibbs1/surge",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://api.github.com/repos/tylergibbs1/surge",
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 5400,
+    "cache_path": "lit_review/cache/closure_20261116/surge_repo.source",
+    "sha256": "8b30841505ed46b381fbfc59c2a7d55aaf8416b0507e6931a5dffc00867a7e98"
+  },
+  {
+    "key": "tang_crossref",
+    "url": "https://api.crossref.org/works/10.1016/j.apenergy.2023.120860",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://api.crossref.org/works/10.1016/j.apenergy.2023.120860",
+    "content_type": "application/json",
+    "bytes": 20794,
+    "cache_path": "lit_review/cache/closure_20261116/tang_crossref.source",
+    "sha256": "65bd62a3640832a810b5eaefd35b5d898e1049015fba99329a51e47a026c900b"
+  },
+  {
+    "key": "tang_openalex",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1016/j.apenergy.2023.120860",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://api.openalex.org/works/https://doi.org/10.1016/j.apenergy.2023.120860",
+    "content_type": "application/json",
+    "bytes": 17224,
+    "cache_path": "lit_review/cache/closure_20261116/tang_openalex.source",
+    "sha256": "8e668bcf141e4317936eb8d8fba89121c79f91121c8a428c19755a3082605e70"
+  },
+  {
+    "key": "tang_semantic",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.apenergy.2023.120860?fields=title,authors,year,openAccessPdf,url",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.apenergy.2023.120860?fields=title,authors,year,openAccessPdf,url",
+    "content_type": "application/json",
+    "bytes": 561,
+    "cache_path": "lit_review/cache/closure_20261116/tang_semantic.source",
+    "sha256": "ac07b4307a36659d0d1be94c9b13ad31236da62d015d407e0c22a8f936a2e16a"
+  },
+  {
+    "key": "tang_publisher",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0306261923002246",
+    "checked_date": "2026-11-16",
+    "status": 403,
+    "final_url": "https://www.sciencedirect.com/science/article/pii/S0306261923002246",
+    "content_type": "text/html; charset=UTF-8",
+    "bytes": 832978
+  },
+  {
+    "key": "battery_eia_record",
+    "url": "https://zenodo.org/api/records/24037820",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://zenodo.org/api/records/24049915",
+    "content_type": "application/json",
+    "bytes": 6111,
+    "cache_path": "lit_review/cache/closure_20261116/battery_eia_record.source",
+    "sha256": "37fe11562871374768883e92c939d08d8ee1163b1426e34ac7b2f1348dd5c93e"
+  },
+  {
+    "key": "portfolio_record",
+    "url": "https://zenodo.org/api/records/23335491",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://zenodo.org/api/records/23335492",
+    "content_type": "application/json",
+    "bytes": 7446,
+    "cache_path": "lit_review/cache/closure_20261116/portfolio_record.source",
+    "sha256": "0f3d6d8212b960758ba6a6441585e21b8f454861fa37a0921ef3c9677531803a"
+  },
+  {
+    "key": "kaljevic_arxiv",
+    "url": "https://arxiv.org/abs/2610.07232",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://arxiv.org/abs/2610.07232",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 42575,
+    "cache_path": "lit_review/cache/closure_20261116/kaljevic_arxiv.source",
+    "sha256": "3d02e74c70433b11e53f554dbd2dcaf72df55dbfee78f1754432f85c28c6fb59"
+  },
+  {
+    "key": "hertel_arxiv",
+    "url": "https://arxiv.org/abs/2607.15705",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://arxiv.org/abs/2607.15705",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 43168,
+    "cache_path": "lit_review/cache/closure_20261116/hertel_arxiv.source",
+    "sha256": "12dad404061309446e966ae4b9e6fe1211be74a2f164f5861d8786ebb17f24a4"
+  },
+  {
+    "key": "pendyala_arxiv",
+    "url": "https://arxiv.org/abs/2609.06656",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://arxiv.org/abs/2609.06656",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 45393,
+    "cache_path": "lit_review/cache/closure_20261116/pendyala_arxiv.source",
+    "sha256": "c70ebebfa4270af2bd6665bb7213ab8ec55e423b39bda6e51964fb4335a75125"
+  },
+  {
+    "key": "national_transfer_arxiv",
+    "url": "https://arxiv.org/abs/2310.15555",
+    "checked_date": "2026-11-16",
+    "status": 200,
+    "final_url": "https://arxiv.org/abs/2310.15555",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 42100,
+    "cache_path": "lit_review/cache/closure_20261116/national_transfer_arxiv.source",
+    "sha256": "142558fd6062f36a03511c97444bb1b036491b791d6e10dc51ce3c29db23c656"
+  }
+]

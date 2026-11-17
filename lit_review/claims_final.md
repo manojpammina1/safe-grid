@@ -1,67 +1,41 @@
-# Allowed claim sentences
+# Supported contribution statements after the literature extension
 
-These sentences describe the verified scope of the planned study. They do not
-assert a positive effect, state-of-the-art performance, priority, or a completed
-benchmark release. Outcome sentences must be filled from the approved sealed
-evaluation, not inferred from validation selection.
+Updated 2026-11-16 after the approved H1/H2 evaluations. This extension changes literature positioning only. The approved plan, models, cohort, predictions, thresholds and hypothesis outcomes remain unchanged.
 
-## Abstract
+## Abstract and introduction
 
-“We evaluate how operator-forecast inputs, observed versus archived forecast
-weather, and row-based versus timestamp-based lags change load-forecasting
-comparisons across 20 U.S. balancing authorities.”
+“We quantify how operator-forecast inputs, observed versus archived forecast weather, and row-based versus timestamp-based lags change forecasting comparisons across 20 U.S. balancing authorities.”
 
-“Using leave-one-balancing-authority-out onboarding with 30, 90 and 365 days of
-target history, we compare local learning, pooled transfer, federated transfer
-and personalization under a common input and evaluation protocol.”
+“Using donor-excluded onboarding with 30, 90 and 365 days of target history, we compare local, pooled, federated, personalized and fixed hybrid approaches under the specified hourly forecast protocol.”
 
-“We report paired per-BA error ratios and harm shares to distinguish transfer
-gains, federation costs and personalization effects.”
+“We report paired per-authority error ratios, uncertainty intervals and harm shares, and supply data, predictions and standalone scoring for reproduction.”
 
-## Introduction and positioning
+## Extension of previous work
 
-“Building- and household-level transfer, cold-start forecasting and
-personalization have established precedents, including BuildingsBench,
-Taik and Cherkaoui, Moon et al., and Ristovska et al.; this study extends those
-questions to the specified operator-scale onboarding and input-timing protocol.”
+“System-level covariate uncertainty, operator-scale transfer and multi-grid forecasting benchmarks have direct precedents. We extend these questions through a joint operator-forecast/weather/lag audit, archived HRRR availability evidence and controlled BA onboarding comparisons.”
 
-“Following system-load work on forecast-weather uncertainty by Fay and Ringwood,
-we extend the observed-versus-forecast-weather comparison to a factorial BA-scale
-evaluation that includes federated arms and operator-forecast inputs.”
+“Kaljevic et al. compare absent, perfect and synthetically uncertain future covariates; Hertel et al. provide a cross-grid benchmark; Pendyala et al. test short-context utility forecasting; and Tzortzis et al. exclude target countries from source pretraining. These general ideas are not introduced by SAFE-GRID.”
 
-“The contribution is an auditable empirical comparison under this protocol;
-FedAvg, Ditto, few-shot transfer, and the general separation of federation and
-personalization effects are not introduced here.”
+“The surge-fm-v3 model card directly precedes BA weather-timing and positional-lag auditing. Chang's EIA-930 replication deposit describes operator-comparator and demand-definition audits. Neither artifact's numerical results are independently reproduced here.”
 
-## Claims withheld
+“FedAvg, Ditto, few-shot transfer, averaging and separating transfer/federation/personalization effects are established. The contribution is the specific auditable protocol and empirical findings.”
 
-- Any unconditional “first” or “novel decomposition” claim.
-- The previous headline 25.3% improvement without its exact recomputed
-  denominator, aggregation, comparator and input tier.
-- “Federated learning preserves privacy” as a formal guarantee for this
-  implementation. Parameter exchange alone does not provide that guarantee.
-- Any claim of holdout generalization based on the 2024 selection experiments.
-- A completed, citable benchmark release until standalone reproduction and the
-  author-approved release steps are completed.
+## Outcome wording
 
-## Decision and search limits
+“The selected 30-day hybrid satisfies the approved criteria in both evaluated years; the 90-day and full-history Ditto criteria fail. A fixed local/pooled hybrid has similar accuracy, leaving federation-specific superiority unestablished.”
 
-The specified weather decision rule was triggered by the verified Fay and
-Ringwood full text. The cold-start/decomposition framing was narrowed because
-of verified building-level precedents. No verified full text in this bounded
-review demonstrated the entire BA/utility onboarding plus archived-weather
-availability protocol; this is a statement about the inspected sample, not an
-absence theorem or priority claim.
+H1 is the primary evaluation; H2 is the specified robustness repeat. Validation-selected findings are descriptive. The locally approved plan is not an externally timestamped public preregistration.
 
-Tang et al. (2023), DOI 10.1016/j.apenergy.2023.120860, is a required unresolved
-seed. Metadata match the publisher, but detailed eligibility and protocol
-features are UNKNOWN because its full text could not be obtained. It is kept
-visible in the extraction table with `full_text_read=N` and is not used to claim
-that a competing method lacks any feature.
+## Unsupported claims
 
-OpenAlex supplied the retrievable search export. Semantic Scholar/arXiv API
-requests were rate-limited; publisher/Scholar endpoints did not yield the
-requested complete exports; institutional databases were unavailable. Counts
-are logged as UNKNOWN where appropriate. Pending records are not counted as
-exclusions. The evidence does not support calling this an exhaustive systematic
-review.
+- First BA audit, first operator cold start, first open load benchmark, novel general decomposition or a new optimizer.
+- General state of the art, federation superiority or statistical equivalence from an interval merely including one.
+- Matched-information superiority over potentially later-information EIA forecasts, or a causal federation effect with unequal realized budgets.
+- Formal privacy, measured network savings, economic benefit or field deployment.
+- A public benchmark DOI or final publication before a real deposit.
+
+## Review boundary and access limitation
+
+There are 38 fully inspected reports in 37 study families, including 34 energy reports and four methodological seeds. All 744 search-map records received title screening; 704 are context not selected for full-text inclusion, not full-text exclusions. Two primary external artifacts were inspected separately. This is not an exhaustive systematic review.
+
+The required Tang seed (10.1016/j.apenergy.2023.120860) remains inaccessible: publisher HTTP403, OpenAlex closed, Semantic Scholar no open PDF. Its detailed protocol is UNKNOWN. It supports neither absence claims nor assertions that competitors lack a feature. Conservative extension wording removes dependence on an absence claim; it does not turn an inaccessible source into a completed reading.

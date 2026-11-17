@@ -1,0 +1,842 @@
+[
+  {
+    "key": "W2597866042",
+    "title": "Deep Learning for Household Load Forecasting—A Novel Pooling Deep RNN",
+    "doi_or_url": "https://doi.org/10.1109/tsg.2017.2686012",
+    "publication_date_indexed": "2017-03-23",
+    "attempts": [
+      {
+        "url": "https://purehost.bath.ac.uk/ws/files/173742908/Deep_Learning_for_Household_Load_Forecasting_A_Novel_Pooling_Deep_RNN_Final.pdf",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://purehost.bath.ac.uk/ws/files/173742908/Deep_Learning_for_Household_Load_Forecasting_A_Novel_Pooling_Deep_RNN_Final.pdf",
+        "content_type": "application/pdf",
+        "bytes": 1449451,
+        "cache_path": "lit_review/cache/closure_20261116/W2597866042.pdf",
+        "sha256": "3b7ab73fcb1bf75fbd7ed1430a9d004d004b95702ec11b643a6d130289a86148"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1109/tsg.2017.2686012",
+      "checked_date": "2026-11-16",
+      "status": 429,
+      "final_url": "https://api.crossref.org/works/10.1109/tsg.2017.2686012",
+      "content_type": null,
+      "bytes": 0
+    }
+  },
+  {
+    "key": "W3125822518",
+    "title": "Individualized Short-Term Electric Load Forecasting With Deep Neural Network Based Transfer Learning and Meta Learning",
+    "doi_or_url": "https://doi.org/10.1109/access.2021.3053317",
+    "publication_date_indexed": "2021-01-01",
+    "attempts": [
+      {
+        "url": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09330546.pdf",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09330546.pdf",
+        "content_type": "application/pdf",
+        "bytes": 2239430,
+        "cache_path": "lit_review/cache/closure_20261116/W3125822518.pdf",
+        "sha256": "76960603a2496b6696f4b073084108df4dde191d663d9bea85980544c5382711"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1109/access.2021.3053317",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1109/access.2021.3053317",
+      "content_type": "application/json",
+      "bytes": 7194,
+      "cache_path": "lit_review/cache/closure_20261116/W3125822518.crossref.json",
+      "sha256": "5b7845ad04700261cb6674533407e82108c06ea283bd3808a598281f11ff0eb6"
+    }
+  },
+  {
+    "key": "W4224312993",
+    "title": "Deep Federated Adaptation: An Adaptative Residential Load Forecasting Approach with Federated Learning",
+    "doi_or_url": "https://doi.org/10.3390/s22093264",
+    "publication_date_indexed": "2022-04-24",
+    "attempts": [
+      {
+        "url": "https://www.mdpi.com/1424-8220/22/9/3264/pdf?version=1650862900",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://www.mdpi.com/1424-8220/22/9/3264/pdf?version=1650862900",
+        "content_type": "text/html",
+        "bytes": 414
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.3390/s22093264",
+      "checked_date": "2026-11-16",
+      "status": 429,
+      "final_url": "https://api.crossref.org/works/10.3390/s22093264",
+      "content_type": null,
+      "bytes": 0
+    }
+  },
+  {
+    "key": "W4284978044",
+    "title": "How good are TSO load and renewable generation forecasts: Learning curves, challenges, and the road ahead",
+    "doi_or_url": "https://doi.org/10.1016/j.apenergy.2022.119565",
+    "publication_date_indexed": "2022-07-08",
+    "attempts": [
+      {
+        "url": "https://lirias.kuleuven.be/retrieve/d4e0320a-92c6-409a-b024-fdd2e8e8e551",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://lirias.kuleuven.be/retrieve/d4e0320a-92c6-409a-b024-fdd2e8e8e551",
+        "content_type": "application/pdf",
+        "bytes": 3883035,
+        "cache_path": "lit_review/cache/closure_20261116/W4284978044.pdf",
+        "sha256": "c3a83331d7e5a7edf4647dc98a3fad86b09fc2bd8cd1951ac829fcfe6f9e023b"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1016/j.apenergy.2022.119565",
+      "checked_date": "2026-11-16",
+      "status": 429,
+      "final_url": "https://api.crossref.org/works/10.1016/j.apenergy.2022.119565",
+      "content_type": null,
+      "bytes": 0
+    }
+  },
+  {
+    "key": "W4312085358",
+    "title": "Short-term electricity load forecasting—A systematic approach from system level to secondary substations",
+    "doi_or_url": "https://doi.org/10.1016/j.apenergy.2022.120493",
+    "publication_date_indexed": "2022-12-19",
+    "attempts": [
+      {
+        "url": "https://escholarship.org/content/qt0s14445q/qt0s14445q.pdf",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://escholarship.org/content/qt0s14445q/qt0s14445q.pdf",
+        "content_type": "text/html",
+        "bytes": 919
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1016/j.apenergy.2022.120493",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1016/j.apenergy.2022.120493",
+      "content_type": "application/json",
+      "bytes": 27092,
+      "cache_path": "lit_review/cache/closure_20261116/W4312085358.crossref.json",
+      "sha256": "10b6e068bb5f48cbb45f0f643c4dcdf699bf0b7429ba6e6566e7debc5bac658d"
+    }
+  },
+  {
+    "key": "W4382701698",
+    "title": "Deep4Ener: Energy Demand forecasting for Unseen Consumers with Scarce Data Using a Single Deep Learning Model",
+    "doi_or_url": "https://doi.org/10.1145/3607120.3607122",
+    "publication_date_indexed": "2023-03-01",
+    "attempts": [
+      {
+        "url": "https://dl.acm.org/doi/pdf/10.1145/3607120.3607122",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://dl.acm.org/doi/pdf/10.1145/3607120.3607122",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 5653
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1145/3607120.3607122",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1145/3607120.3607122",
+      "content_type": "application/json",
+      "bytes": 12122,
+      "cache_path": "lit_review/cache/closure_20261116/W4382701698.crossref.json",
+      "sha256": "0b2f8418b0b949142b59f667c167b16b39466fb6df1ccf3e5b12e32b7f096f79"
+    }
+  },
+  {
+    "key": "W4386030298",
+    "title": "Research on Load Forecasting of Novel Power System Based on Efficient Federated Transfer Learning",
+    "doi_or_url": "https://doi.org/10.3390/en16166070",
+    "publication_date_indexed": "2023-08-19",
+    "attempts": [
+      {
+        "url": "https://www.mdpi.com/1996-1073/16/16/6070/pdf?version=1692438303",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://www.mdpi.com/1996-1073/16/16/6070/pdf?version=1692438303",
+        "content_type": "text/html",
+        "bytes": 415
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.3390/en16166070",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.3390/en16166070",
+      "content_type": "application/json",
+      "bytes": 12709,
+      "cache_path": "lit_review/cache/closure_20261116/W4386030298.crossref.json",
+      "sha256": "bc4ea2005327b74240d268984ff5a28d23d86e5ba3e0e9ba9687825f23ab82d9"
+    }
+  },
+  {
+    "key": "W4386758828",
+    "title": "A comparative assessment of deep learning models for day-ahead load forecasting: Investigating key accuracy drivers",
+    "doi_or_url": "https://doi.org/10.1016/j.segan.2023.101171",
+    "publication_date_indexed": "2023-09-15",
+    "attempts": [
+      {
+        "url": "https://arxiv.org/pdf/2302.12168",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://arxiv.org/pdf/2302.12168",
+        "content_type": "application/pdf",
+        "bytes": 5424050,
+        "cache_path": "lit_review/cache/closure_20261116/W4386758828.pdf",
+        "sha256": "c3d94600924f921f93940eadf1a2f1c7680c7ff6d3380366e632ce0a9e7d9940"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1016/j.segan.2023.101171",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1016/j.segan.2023.101171",
+      "content_type": "application/json",
+      "bytes": 26565,
+      "cache_path": "lit_review/cache/closure_20261116/W4386758828.crossref.json",
+      "sha256": "1117307b532a3f60b40dbfedf26b4fa4ebc89bd5083900457b9f5dfed75ff1a4"
+    }
+  },
+  {
+    "key": "W4390051002",
+    "title": "Transfer Learning for Day-Ahead Load Forecasting: A Case Study on European National Electricity Demand Time Series",
+    "doi_or_url": "https://doi.org/10.3390/math12010019",
+    "publication_date_indexed": "2023-12-21",
+    "attempts": [
+      {
+        "url": "https://www.mdpi.com/2227-7390/12/1/19/pdf?version=1703167774",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://www.mdpi.com/2227-7390/12/1/19/pdf?version=1703167774",
+        "content_type": "text/html",
+        "bytes": 412
+      },
+      {
+        "url": "https://arxiv.org/pdf/2310.15555",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://arxiv.org/pdf/2310.15555",
+        "content_type": "application/pdf",
+        "bytes": 4485030,
+        "cache_path": "lit_review/cache/closure_20261116/W4390051002.pdf",
+        "sha256": "2b69a89cb3fc0b6642ad8fb8b155e211886085b5bb8c3edb89b95346f93677b9"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.3390/math12010019",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.3390/math12010019",
+      "content_type": "application/json",
+      "bytes": 31442,
+      "cache_path": "lit_review/cache/closure_20261116/W4390051002.crossref.json",
+      "sha256": "9bd0824b06a70a07010c86b8768deaa34dbafdc9cc469d8862964812d53b44ca"
+    }
+  },
+  {
+    "key": "W4396941299",
+    "title": "Short-term Load Forecasting of Distribution Transformer Supply Zones Based on Federated Model-Agnostic Meta Learning",
+    "doi_or_url": "https://doi.org/10.1109/tpwrs.2024.3393017",
+    "publication_date_indexed": "2024-05-15",
+    "attempts": [],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1109/tpwrs.2024.3393017",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1109/tpwrs.2024.3393017",
+      "content_type": "application/json",
+      "bytes": 8401,
+      "cache_path": "lit_review/cache/closure_20261116/W4396941299.crossref.json",
+      "sha256": "f6711dbd34bec86f7dec20dd9f8936e9e7dd42fdceb2f227b4da4d96c22d807d"
+    },
+    "retrieval_status": "No open PDF URL in indexed locations; publisher/manual search required"
+  },
+  {
+    "key": "W4400112843",
+    "title": "Multi-Gradient-Descent Federated Learning With Parity for Cooperative Short-Term Load Forecasting",
+    "doi_or_url": "https://doi.org/10.1109/tpwrs.2024.3420811",
+    "publication_date_indexed": "2024-06-28",
+    "attempts": [],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1109/tpwrs.2024.3420811",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1109/tpwrs.2024.3420811",
+      "content_type": "application/json",
+      "bytes": 7288,
+      "cache_path": "lit_review/cache/closure_20261116/W4400112843.crossref.json",
+      "sha256": "06b1b583f150250bd3331f75b7141986f63899b3c03e5c983b63b89c39d7990b"
+    },
+    "retrieval_status": "No open PDF URL in indexed locations; publisher/manual search required"
+  },
+  {
+    "key": "W4401242579",
+    "title": "Advancing Electric Load Forecasting: Leveraging Federated Learning for Distributed, Non-Stationary, and Discontinuous Time Series",
+    "doi_or_url": "https://doi.org/10.3390/smartcities7040082",
+    "publication_date_indexed": "2024-07-28",
+    "attempts": [
+      {
+        "url": "https://www.mdpi.com/2624-6511/7/4/82/pdf?version=1722326940",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://www.mdpi.com/2624-6511/7/4/82/pdf?version=1722326940",
+        "content_type": "text/html",
+        "bytes": 411
+      },
+      {
+        "url": "https://www.preprints.org/frontend/manuscript/abcae95d982a753fc9dcdc7587a0c48b/download_pub",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://www.preprints.org/frontend/manuscript/abcae95d982a753fc9dcdc7587a0c48b/download_pub",
+        "content_type": "text/html",
+        "bytes": 452
+      },
+      {
+        "url": "https://www.db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00067822/2624-6511_7_2024_4_2065-2093.pdf",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://www.db-thueringen.de/rep-pow-challenge?redirect_uri=%2fservlets%2fMCRFileNodeServlet%2fdbt_derivate_00067822%2f2624-6511_7_2024_4_2065-2093.pdf",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 22613,
+        "failure": "response is not a PDF"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.3390/smartcities7040082",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.3390/smartcities7040082",
+      "content_type": "application/json",
+      "bytes": 16908,
+      "cache_path": "lit_review/cache/closure_20261116/W4401242579.crossref.json",
+      "sha256": "0cb1cfb955bcb7cbed495b3d4ead4c7ff28330f57d8bcb0e416b56107f6e3134"
+    }
+  },
+  {
+    "key": "W4402313467",
+    "title": "Affinity-Driven Transfer Learning for Load Forecasting",
+    "doi_or_url": "https://doi.org/10.3390/s24175802",
+    "publication_date_indexed": "2024-09-06",
+    "attempts": [
+      {
+        "url": "https://www.mdpi.com/1424-8220/24/17/5802/pdf?version=1725621336",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://www.mdpi.com/1424-8220/24/17/5802/pdf?version=1725621336",
+        "content_type": "text/html",
+        "bytes": 415
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11398216/pdf/sensors-24-05802.pdf",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11398216/pdf/sensors-24-05802.pdf",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 21467,
+        "failure": "response is not a PDF"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.3390/s24175802",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.3390/s24175802",
+      "content_type": "application/json",
+      "bytes": 16951,
+      "cache_path": "lit_review/cache/closure_20261116/W4402313467.crossref.json",
+      "sha256": "388fd2a260b5a7229087259fad567bf8553e4f5e3569ee9613f2a7287c0351c7"
+    }
+  },
+  {
+    "key": "W4404953507",
+    "title": "Federated Learning with LSTM Neural Network for Regional Load Forecasting",
+    "doi_or_url": "https://doi.org/10.1109/ichqp61174.2024.10768807",
+    "publication_date_indexed": "2024-10-15",
+    "attempts": [],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1109/ichqp61174.2024.10768807",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1109/ichqp61174.2024.10768807",
+      "content_type": "application/json",
+      "bytes": 4651,
+      "cache_path": "lit_review/cache/closure_20261116/W4404953507.crossref.json",
+      "sha256": "6ea62a0152c4538f6c416a0dc436599c76e5ed449f7604a35a80c0bf4a15af88"
+    },
+    "retrieval_status": "No open PDF URL in indexed locations; publisher/manual search required"
+  },
+  {
+    "key": "W4406947753",
+    "title": "A Cross-Regional Load Forecasting Method Based on a Pseudo-Distributed Federated Learning Strategy",
+    "doi_or_url": "https://doi.org/10.1109/access.2025.3536097",
+    "publication_date_indexed": "2025-01-01",
+    "attempts": [],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1109/access.2025.3536097",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1109/access.2025.3536097",
+      "content_type": "application/json",
+      "bytes": 7914,
+      "cache_path": "lit_review/cache/closure_20261116/W4406947753.crossref.json",
+      "sha256": "5e4bd948f89998b6f28dea681530d6dc10f9133ef02f779f0515f029c8066251"
+    },
+    "retrieval_status": "No open PDF URL in indexed locations; publisher/manual search required"
+  },
+  {
+    "key": "W4415139367",
+    "title": "Globalization for Scalable Short-term Load Forecasting",
+    "doi_or_url": "https://doi.org/10.48550/arxiv.2507.11729",
+    "publication_date_indexed": "2025-07-15",
+    "attempts": [
+      {
+        "url": "https://arxiv.org/pdf/2507.11729",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://arxiv.org/pdf/2507.11729",
+        "content_type": "application/pdf",
+        "bytes": 7874852,
+        "cache_path": "lit_review/cache/closure_20261116/W4415139367.pdf",
+        "sha256": "d5da2f19f6bace2f1ff0b6ef612f69d454c6f4e92d5e781a36bc2dc2110998d4"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.48550/arxiv.2507.11729",
+      "checked_date": "2026-11-16",
+      "status": 404,
+      "final_url": "https://api.crossref.org/works/10.48550/arxiv.2507.11729",
+      "content_type": "text/plain",
+      "bytes": 19
+    }
+  },
+  {
+    "key": "W7125596756",
+    "title": "Centralized sequential federated learning: single-server simulation for cross-region load forecasting",
+    "doi_or_url": "https://doi.org/10.1016/j.pmcj.2026.102176",
+    "publication_date_indexed": "2026-01-24",
+    "attempts": [],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1016/j.pmcj.2026.102176",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1016/j.pmcj.2026.102176",
+      "content_type": "application/json",
+      "bytes": 16808,
+      "cache_path": "lit_review/cache/closure_20261116/W7125596756.crossref.json",
+      "sha256": "09f76dc05d90431baf7daa2846f6bd0a1d6ada07f0c42443346be70c309c0e5a"
+    },
+    "retrieval_status": "No open PDF URL in indexed locations; publisher/manual search required"
+  },
+  {
+    "key": "W7127199006",
+    "title": "A Robust and Heterogeneity-Aware Federated Learning Framework With Knowledge Distillation for Cross-Regional Load Forecasting",
+    "doi_or_url": "https://doi.org/10.1109/tsg.2026.3660096",
+    "publication_date_indexed": "2026-02-02",
+    "attempts": [],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1109/tsg.2026.3660096",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1109/tsg.2026.3660096",
+      "content_type": "application/json",
+      "bytes": 8469,
+      "cache_path": "lit_review/cache/closure_20261116/W7127199006.crossref.json",
+      "sha256": "1289f4cb53b8f8fbe32cb0cb518b0a737362af3a3d0b3dfe9bb7abcdba82fca3"
+    },
+    "retrieval_status": "No open PDF URL in indexed locations; publisher/manual search required"
+  },
+  {
+    "key": "W7128037943",
+    "title": "Resilient Load Forecasting under Climate Change: Adaptive Conditional Neural Processes for Few-Shot Extreme Load Forecasting",
+    "doi_or_url": "https://doi.org/10.48550/arxiv.2602.04609",
+    "publication_date_indexed": "2026-02-04",
+    "attempts": [
+      {
+        "url": "https://arxiv.org/pdf/2602.04609",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://arxiv.org/pdf/2602.04609",
+        "content_type": "application/pdf",
+        "bytes": 1729765,
+        "cache_path": "lit_review/cache/closure_20261116/W7128037943.pdf",
+        "sha256": "be4c59938168df222d0d9f96f41737e47ae454435afb413fdd6bc3d238e8ea63"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.48550/arxiv.2602.04609",
+      "checked_date": "2026-11-16",
+      "status": 404,
+      "final_url": "https://api.crossref.org/works/10.48550/arxiv.2602.04609",
+      "content_type": "text/plain",
+      "bytes": 19
+    }
+  },
+  {
+    "key": "W7128737744",
+    "title": "Time Series Foundation Models for Energy Load Forecasting on Consumer Hardware: A Multi-Dimensional Zero-Shot Benchmark",
+    "doi_or_url": "https://doi.org/10.48550/arxiv.2602.10848",
+    "publication_date_indexed": "2026-02-11",
+    "attempts": [
+      {
+        "url": "https://arxiv.org/pdf/2602.10848",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://arxiv.org/pdf/2602.10848",
+        "content_type": "application/pdf",
+        "bytes": 4369388,
+        "cache_path": "lit_review/cache/closure_20261116/W7128737744.pdf",
+        "sha256": "e9db7c741de99b74d2b0c54c477af397cc6d9ec01babb4215adb7f55a670ba79"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.48550/arxiv.2602.10848",
+      "checked_date": "2026-11-16",
+      "status": 404,
+      "final_url": "https://api.crossref.org/works/10.48550/arxiv.2602.10848",
+      "content_type": "text/plain",
+      "bytes": 19
+    }
+  },
+  {
+    "key": "W7130317666",
+    "title": "A federated collaborative short-term industrial load forecasting method integrating meta-learning and differentiated privacy allocation",
+    "doi_or_url": "https://doi.org/10.3389/fenrg.2026.1778611",
+    "publication_date_indexed": "2026-02-18",
+    "attempts": [
+      {
+        "url": "https://public-pages-files-2025.frontiersin.org/journals/energy-research/articles/10.3389/fenrg.2026.1778611/pdf",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://public-pages-files-2025.frontiersin.org/journals/energy-research/articles/10.3389/fenrg.2026.1778611/pdf",
+        "content_type": "application/pdf",
+        "bytes": 2262113,
+        "cache_path": "lit_review/cache/closure_20261116/W7130317666.pdf",
+        "sha256": "d254e3366b0b150cbd4bec26425a6e584b25b0629a8770ee6861ed397763f430"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.3389/fenrg.2026.1778611",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.3389/fenrg.2026.1778611",
+      "content_type": "application/json",
+      "bytes": 13870,
+      "cache_path": "lit_review/cache/closure_20261116/W7130317666.crossref.json",
+      "sha256": "046d7a4d9f02baed7eb986d789ea531ee5ed624b51e5189220d2019cc82a324d"
+    }
+  },
+  {
+    "key": "W7132821997",
+    "title": "Fair Benchmarking in Short‐Term Load Forecasting",
+    "doi_or_url": "https://doi.org/10.1049/aie2.70011",
+    "publication_date_indexed": "2026-02-24",
+    "attempts": [
+      {
+        "url": "https://bura.brunel.ac.uk/bitstream/2438/32906/4/FullText.pdf",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://bura.brunel.ac.uk/bitstream/2438/32906/4/FullText.pdf",
+        "content_type": "application/pdf",
+        "bytes": 1567698,
+        "cache_path": "lit_review/cache/closure_20261116/W7132821997.pdf",
+        "sha256": "65acb243db78b1fca457e015c6fd970965461274643500d676bb34fb6f0351f8"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1049/aie2.70011",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1049/aie2.70011",
+      "content_type": "application/json",
+      "bytes": 9280,
+      "cache_path": "lit_review/cache/closure_20261116/W7132821997.crossref.json",
+      "sha256": "40c5f202645642e89b0ff0cadad433e9ce07db8c7a63f225ab15141eeda0c6bc"
+    }
+  },
+  {
+    "key": "W7157506359",
+    "title": "FETS Benchmark: Foundation Models Enable Scalable and Generalizable Energy Time Series Forecasting",
+    "doi_or_url": "https://doi.org/10.1016/j.egyai.2026.100867",
+    "publication_date_indexed": "2026-08-27",
+    "attempts": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S266654682600193X/pdf",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://www.sciencedirect.com/science/article/pii/S266654682600193X/pdf",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 832978
+      },
+      {
+        "url": "https://arxiv.org/pdf/2604.22328",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://arxiv.org/pdf/2604.22328",
+        "content_type": "application/pdf",
+        "bytes": 1415296,
+        "cache_path": "lit_review/cache/closure_20261116/W7157506359.pdf",
+        "sha256": "018b44723b70e65b42fa316df80e6b79d19680cd061966bf4a1a65c6a74f46a5"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1016/j.egyai.2026.100867",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1016/j.egyai.2026.100867",
+      "content_type": "application/json",
+      "bytes": 27341,
+      "cache_path": "lit_review/cache/closure_20261116/W7157506359.crossref.json",
+      "sha256": "04199d74ac40a594f6e4aced353dac5a11a60df135cb8b2b56edd751d00977b3"
+    }
+  },
+  {
+    "key": "W7159770060",
+    "title": "Explainable Load Forecasting with Covariate-Informed Time Series Foundation Models",
+    "doi_or_url": "https://doi.org/10.1145/3744255.3811724",
+    "publication_date_indexed": "2026-06-16",
+    "attempts": [
+      {
+        "url": "https://arxiv.org/pdf/2604.28149",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://arxiv.org/pdf/2604.28149",
+        "content_type": "application/pdf",
+        "bytes": 5217257,
+        "cache_path": "lit_review/cache/closure_20261116/W7159770060.pdf",
+        "sha256": "a4d78c7c1c8f1584ff92c6a8e894cc81d877792a4bd18eb52086a5f44c25050a"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1145/3744255.3811724",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1145/3744255.3811724",
+      "content_type": "application/json",
+      "bytes": 20860,
+      "cache_path": "lit_review/cache/closure_20261116/W7159770060.crossref.json",
+      "sha256": "761b7a39eb993023626abe825f0485656e5974db72db1850848edeb1ecd4106e"
+    }
+  },
+  {
+    "key": "W7163043080",
+    "title": "Heterogeneity-aware personalised federated learning for household energy forecasting on multi-source real-world smart meter data",
+    "doi_or_url": "https://doi.org/10.1038/s41598-026-53020-6",
+    "publication_date_indexed": "2026-06-01",
+    "attempts": [
+      {
+        "url": "https://www.nature.com/articles/s41598-026-53020-6_reference.pdf",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://www.nature.com/articles/s41598-026-53020-6_reference.pdf",
+        "content_type": "application/pdf",
+        "bytes": 1696425,
+        "cache_path": "lit_review/cache/closure_20261116/W7163043080.pdf",
+        "sha256": "8e78edd985fb015d4ca0e9d2c2002a5f8663992cc0d0669aea0576046bdbd995"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1038/s41598-026-53020-6",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1038/s41598-026-53020-6",
+      "content_type": "application/json",
+      "bytes": 16821,
+      "cache_path": "lit_review/cache/closure_20261116/W7163043080.crossref.json",
+      "sha256": "89b0f1a1c033bfd4b992a0cf9e7d100ef2d573c5ce80b0e9336f5ece0deb7e7a"
+    }
+  },
+  {
+    "key": "W7196978776",
+    "title": "The Impact of Covariates on Zero-Shot Building Energy Forecasting Using Chronos-2 Foundation Model",
+    "doi_or_url": "https://doi.org/10.3390/electronics15153474",
+    "publication_date_indexed": "2026-08-06",
+    "attempts": [],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.3390/electronics15153474",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.3390/electronics15153474",
+      "content_type": "application/json",
+      "bytes": 10908,
+      "cache_path": "lit_review/cache/closure_20261116/W7196978776.crossref.json",
+      "sha256": "464c589ffc7072274547e982d937d8eda4abf0357c67485eaf0038cb0996636a"
+    },
+    "retrieval_status": "No open PDF URL in indexed locations; publisher/manual search required"
+  },
+  {
+    "key": "W7204532260",
+    "title": "Client clustering versus personalization in federated residential load forecasting: A personalization-fair benchmark of accuracy and communication overhead",
+    "doi_or_url": "https://doi.org/10.1016/j.egyr.2026.109681",
+    "publication_date_indexed": "2026-08-28",
+    "attempts": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352484726006505/pdf",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://www.sciencedirect.com/science/article/pii/S2352484726006505/pdf",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 832978
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1016/j.egyr.2026.109681",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1016/j.egyr.2026.109681",
+      "content_type": "application/json",
+      "bytes": 15246,
+      "cache_path": "lit_review/cache/closure_20261116/W7204532260.crossref.json",
+      "sha256": "a601bd10365b01834ff967850062926ce6d4666a39ef3d5ea715b200dfae0e9a"
+    }
+  },
+  {
+    "key": "W7210283179",
+    "title": "Leakage, not decomposition: auditing decompose-then-split hybrids for short-term load forecasting",
+    "doi_or_url": "https://doi.org/10.2139/ssrn.7422299",
+    "publication_date_indexed": "2026-01-01",
+    "attempts": [
+      {
+        "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6f158337-fa6c-422d-aefd-fd203cde75a5-MECA.pdf?abstractid=7422299&mirid=1",
+        "checked_date": "2026-11-16",
+        "status": 403,
+        "final_url": "https://papers.ssrn.com/sol3/Delivery.cfm/6f158337-fa6c-422d-aefd-fd203cde75a5-MECA.pdf?abstractid=7422299&mirid=1",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 5954
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.2139/ssrn.7422299",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.2139/ssrn.7422299",
+      "content_type": "application/json",
+      "bytes": 14603,
+      "cache_path": "lit_review/cache/closure_20261116/W7210283179.crossref.json",
+      "sha256": "671b2d14a5a44d42c399efd740eec737493e53f03f63cc2d85272db9ff88520f"
+    }
+  },
+  {
+    "key": "W7212056036",
+    "title": "Assessing Covariate-Informed Grid Load Forecasting with a Time-Series Foundation Model",
+    "doi_or_url": "https://doi.org/10.1109/ijcnn69854.2026.11728686",
+    "publication_date_indexed": "2026-06-01",
+    "attempts": [
+      {
+        "url": "https://arxiv.org/pdf/2609.06656",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://arxiv.org/pdf/2609.06656",
+        "content_type": "application/pdf",
+        "bytes": 818868,
+        "cache_path": "lit_review/cache/closure_20261116/W7212056036.pdf",
+        "sha256": "d0d7c9a0940bbe05b65a41a39ca512c7862dda9ff40261a8eb7b2f33bf13d3a0"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1109/ijcnn69854.2026.11728686",
+      "checked_date": "2026-11-16",
+      "status": 200,
+      "final_url": "https://api.crossref.org/works/10.1109/ijcnn69854.2026.11728686",
+      "content_type": "application/json",
+      "bytes": 5982,
+      "cache_path": "lit_review/cache/closure_20261116/W7212056036.crossref.json",
+      "sha256": "7d9a1ddb581294e0dc930fc40605fd97e37bbbf2d96ff986bfe15202bf60025e"
+    }
+  },
+  {
+    "key": "W7214731402",
+    "title": "A Benchmark for Electrical Load Forecasting Across Grid Levels: Time-Series Transformers Outperform Established Methods",
+    "doi_or_url": "https://doi.org/10.48550/arxiv.2607.15705",
+    "publication_date_indexed": "2026-07-17",
+    "attempts": [
+      {
+        "url": "https://arxiv.org/pdf/2607.15705",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://arxiv.org/pdf/2607.15705",
+        "content_type": "application/pdf",
+        "bytes": 1220361,
+        "cache_path": "lit_review/cache/closure_20261116/W7214731402.pdf",
+        "sha256": "83a5c416479de6a0029f651678ba1c110831e1a046de3c88a0aae79b8bf9442a"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.48550/arxiv.2607.15705",
+      "checked_date": "2026-11-16",
+      "status": 404,
+      "final_url": "https://api.crossref.org/works/10.48550/arxiv.2607.15705",
+      "content_type": "text/plain",
+      "bytes": 19
+    }
+  },
+  {
+    "key": "W7220991361",
+    "title": "Benchmarking Time Series Foundation Models for Load Forecasting Under Covariate Uncertainty",
+    "doi_or_url": "https://doi.org/10.48550/arxiv.2610.07232",
+    "publication_date_indexed": "2026-10-05",
+    "attempts": [
+      {
+        "url": "https://arxiv.org/pdf/2610.07232",
+        "checked_date": "2026-11-16",
+        "status": 200,
+        "final_url": "https://arxiv.org/pdf/2610.07232",
+        "content_type": "application/pdf",
+        "bytes": 324456,
+        "cache_path": "lit_review/cache/closure_20261116/W7220991361.pdf",
+        "sha256": "70b0803e985e9af9a1cbb1b4a016554ad89b93995a80940c72392182d2959d1f"
+      }
+    ],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.48550/arxiv.2610.07232",
+      "checked_date": "2026-11-16",
+      "status": 404,
+      "final_url": "https://api.crossref.org/works/10.48550/arxiv.2610.07232",
+      "content_type": "text/plain",
+      "bytes": 19
+    }
+  },
+  {
+    "key": "W7221664309",
+    "title": "Short-Term Load Forecasting Benchmark: Supervised Research Portfolio",
+    "doi_or_url": "https://doi.org/10.5281/zenodo.23335491",
+    "publication_date_indexed": "2026-10-13",
+    "attempts": [],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.5281/zenodo.23335491",
+      "checked_date": "2026-11-16",
+      "status": 404,
+      "final_url": "https://api.crossref.org/works/10.5281/zenodo.23335491",
+      "content_type": "text/plain",
+      "bytes": 19
+    },
+    "retrieval_status": "No open PDF URL in indexed locations; publisher/manual search required"
+  },
+  {
+    "key": "W7225456787",
+    "title": "Replication package for \"Battery charging, demand statistics and the evaluation of U.S. day-ahead load forecasts\"",
+    "doi_or_url": "https://doi.org/10.5281/zenodo.24037820",
+    "publication_date_indexed": "2026-11-07",
+    "attempts": [],
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.5281/zenodo.24037820",
+      "checked_date": "2026-11-16",
+      "status": 404,
+      "final_url": "https://api.crossref.org/works/10.5281/zenodo.24037820",
+      "content_type": "text/plain",
+      "bytes": 19
+    },
+    "retrieval_status": "No open PDF URL in indexed locations; publisher/manual search required"
+  }
+]

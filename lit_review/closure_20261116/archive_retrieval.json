@@ -1,0 +1,11 @@
+{
+  "key": "battery_eia_archive",
+  "url": "https://zenodo.org/api/records/24049915/files/EP_EIA930_replication_v1.0.zip/content",
+  "checked_date": "2026-11-16",
+  "status": 200,
+  "final_url": "https://zenodo.org/api/records/24049915/files/EP_EIA930_replication_v1.0.zip/content",
+  "content_type": "application/octet-stream, application/octet-stream",
+  "bytes": 188918939,
+  "cache_path": "lit_review/cache/closure_20261116/EP_EIA930_replication_v1.0.zip",
+  "sha256": "2d9fe699781c639220e1a16a1211a074865e6ffef7fa95bb8390d26524f27474"
+}

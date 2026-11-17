@@ -1,5 +1,12 @@
 # Literature review protocol and limits
 
+Extension 2026-11-16: targeted full-text comparison adds Kaljevic, Hertel,
+Pendyala and Tzortzis, and separately examines the pinned surge model card and
+Chang's EIA-930 deposit/README. The entire existing search map received title
+screening, but contextual records not selected for full texts are not exclusions.
+See closure_20261116/README.md. The update follows completed H1/H2 scoring;
+it changes positioning, not frozen analyses or results.
+
 Review date: 2026-11-10 (America/New_York); timestamps in downloaded source logs
 may use UTC on 2026-11-11. Search window: 2017–2026. Requested foundational
 method/metric papers outside the energy-specific inclusion rule are retained

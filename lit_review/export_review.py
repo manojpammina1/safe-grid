@@ -88,7 +88,9 @@ def export():
         conference = any(
             word in venue for word in ("Proceedings", "Conference", "Advances in Neural")
         )
-        kind = "misc" if row["key"] == "eia930" else "inproceedings" if conference else "article"
+        kind = row.get("reference_type") or (
+            "misc" if row["key"] == "eia930" else "inproceedings" if conference else "article"
+        )
         fields = {
             "author": row["authors"],
             "title": "{" + row["title"] + "}",
@@ -134,8 +136,10 @@ def export():
         "verified_bibliography_entries": len(metadata),
         "unverified_bibliography_entries": 0,
         "limitations": (
-            "OpenAlex fallback and explicit seeds; inaccessible databases and pending records "
-            "prevent an exhaustive systematic-review or priority claim."
+            "Bounded targeted review using OpenAlex fallback and explicit seeds. Title-screened "
+            "context records are not full-text exclusions. Unavailable databases and an "
+            "access-blocked "
+            "required seed prevent an exhaustive systematic-review or priority claim."
         ),
     }
     (HERE / "screening_counts.json").write_text(json.dumps(summary, indent=2) + "\n")
