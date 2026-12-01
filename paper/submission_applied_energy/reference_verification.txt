@@ -1,0 +1,31 @@
+ADDITIONAL SUBMISSION REFERENCE CHECKS - 30 November 2026
+
+The existing bounded literature assessment and its counts are retained.
+These document-preparation checks do not change the study's selection record.
+
+LightGBM (Ke et al., 2017): the official NeurIPS abstract and paper were
+read through the conclusions. The citation supports the established tree
+algorithm used in the experiments. It was not added to the earlier 38-report
+related-work screen.
+https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html
+https://proceedings.neurips.cc/paper_files/paper/2017/file/6449f44a102fde848669bdd9eb6b76fa-Paper.pdf
+
+Tzortzis et al.: the publisher's formal journal citation is Mathematics,
+2024, 12(1), article 19. Its online publication date is 21 December 2023.
+The submission uses the formal issue year and does not rewrite historical
+literature-review metadata.
+https://doi.org/10.3390/math12010019
+
+Crossref metadata responses are retained in reference_metadata_crossref.json.
+HTTP 429 responses are recorded as failures, not fabricated metadata.
+Existing previously verified source metadata supplies those entries.
+
+The PUDL input archive metadata was read from the Zenodo API and is retained
+in input_archive_metadata.json. That DOI is for the upstream input, not for
+the new SAFE-GRID derived benchmark deposit.
+https://doi.org/10.5281/zenodo.23856424
+
+The derived benchmark citation was verified against the public v1.0.0
+GitHub release, including unauthenticated asset-download availability and
+the server-reported archive SHA-256. No DOI is assigned to that deposit.
+https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0

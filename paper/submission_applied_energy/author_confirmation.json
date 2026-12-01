@@ -1,0 +1,48 @@
+{
+  "authors": [
+    {
+      "name": "Sai Kalyani Rachapalli",
+      "email": "rsaikalyani@ieee.org",
+      "affiliation": "Independent Researcher, Belmont, NC 28012, United States",
+      "credit_roles": [
+        "Conceptualization",
+        "Methodology",
+        "Software",
+        "Data curation",
+        "Investigation",
+        "Formal analysis",
+        "Validation",
+        "Visualization",
+        "Writing - original draft",
+        "Writing - review and editing"
+      ]
+    },
+    {
+      "name": "Siddhartha Patnala",
+      "email": "sid.patnala@ieee.org",
+      "affiliation": "Independent Researcher, Oak Point, TX 75068, United States",
+      "credit_roles": [
+        "Formal analysis"
+      ]
+    },
+    {
+      "name": "Manoj Pammina",
+      "email": "manoj.pammina.jobs@gmail.com",
+      "affiliation": "Independent Researcher, Belmont, NC 28012, United States",
+      "credit_roles": [
+        "Software"
+      ]
+    }
+  ],
+  "corresponding_author": "Sai Kalyani Rachapalli, rsaikalyani@ieee.org",
+  "correspondence_basis": "Assigned to the requester-designated main author responsible for the overall paper; the designation was stated to the requester during preparation.",
+  "competing_interests_statement": "All authors declare that they have no competing financial interests or personal relationships related to this work.",
+  "all_authors_approved_final_version": true,
+  "not_under_consideration_elsewhere": true,
+  "prior_publication_or_preprint_overlap": "The requester confirms that the current hourly manuscript has not been submitted elsewhere. The earlier TKDE framework is a separate three-dataset study; research/review materials have also been shared on GitHub.",
+  "public_benchmark_release_approved": true,
+  "public_benchmark_repository_url": "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0",
+  "funding_statement": "This research was self-funded.",
+  "target_journal_confirmed": null,
+  "status": "Requester confirmed private research, author order and locations, all-author approval, no concurrent submission, no competing interests, and each author's contribution on 2026-11-30. CRediT roles translate those descriptions; corresponding responsibility is assigned to the main author as stated during preparation."
+}

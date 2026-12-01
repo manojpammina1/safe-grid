@@ -1,0 +1,42 @@
+{
+  "visual_review": "All rendered pages reviewed by the preparing agent",
+  "documents": [
+    {
+      "document": "Manuscript",
+      "pages": 19,
+      "pdf_sha256": "79ea5f114d5b44b4fef4750d57c8d00300f734e8a6b92ede251419a4e1251fdf",
+      "render_directory": "outputs/submission_20261130_work/qa/Manuscript/79ea5f114d5b"
+    },
+    {
+      "document": "Highlights",
+      "pages": 1,
+      "pdf_sha256": "33d78da54a13f301fd213902178adc0ca52e1511c9de4b3cdaa7334260b858fc",
+      "render_directory": "outputs/submission_20261130_work/qa/Highlights/33d78da54a13"
+    },
+    {
+      "document": "Cover_Letter",
+      "pages": 1,
+      "pdf_sha256": "efaf6fdfdbd1376dce84336eeb8be5a3294614ec452b41a593c3f8ee20699691",
+      "render_directory": "outputs/submission_20261130_work/qa/Cover_Letter/efaf6fdfdbd1"
+    },
+    {
+      "document": "Supplementary_Material",
+      "pages": 3,
+      "pdf_sha256": "d0994dbbae08e11f800c3d6e90a0abb31319dce5a4d9801623c99a3ae29ed787",
+      "render_directory": "outputs/submission_20261130_work/qa/Supplementary_Material/d0994dbbae08"
+    },
+    {
+      "document": "Graphical_Abstract",
+      "pages": 1,
+      "pdf_sha256": "eb705e98405f9009ed09c3a36c9485e5c2405af21d3a651a5d2dd4f6d7a21664",
+      "render_directory": "outputs/submission_20261130_work/qa/Graphical_Abstract/eb705e98405f"
+    }
+  ],
+  "layout_defects_remaining": 0,
+  "citation_keys_and_order_verified": 23,
+  "unresolved_placeholders": 0,
+  "frozen_results_hashes_verified": 34,
+  "prereg_hash_verified": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "all_scientific_inputs_hash_verified": true,
+  "new_training_or_scoring": false
+}

@@ -1,0 +1,16 @@
+{
+  "title": "PUDL Raw EIA Form 930 -- Hourly and Daily Balancing Authority Operations Report",
+  "version": "99.0.0",
+  "creators": [
+    {
+      "name": "Catalyst Cooperative",
+      "affiliation": "Catalyst Cooperative"
+    }
+  ],
+  "publication_date": "2026-11-01",
+  "doi": "10.5281/zenodo.23856424",
+  "license": {
+    "id": "other-pd"
+  },
+  "http_status": 200
+}

@@ -1,0 +1,604 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgtermes}
+\usepackage{amsmath,booktabs,graphicx,longtable,hyperref}
+\usepackage[section]{placeins}
+\usepackage{lineno}
+\hypersetup{hidelinks,pdftitle={Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load Forecasting},
+pdfauthor={Sai Kalyani Rachapalli; Siddhartha Patnala; Manoj Pammina}}
+\urlstyle{same}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{12pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\linespread{1.08}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\begin{document}
+\linenumbers
+\title{Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load Forecasting}
+\author{Sai Kalyani Rachapalli\textsuperscript{a} \and Siddhartha Patnala\textsuperscript{b} \and Manoj Pammina\textsuperscript{a}}
+\date{}
+\maketitle
+\noindent\textsuperscript{a} Independent Researcher, Belmont, NC 28012, United States\\
+\noindent\textsuperscript{b} Independent Researcher, Oak Point, TX 75068, United States\\
+\noindent Corresponding author: Sai Kalyani Rachapalli, rsaikalyani@ieee.org
+
+\begin{abstract}Reliable comparisons of day-ahead load forecasts require a stated information cutoff. We jointly audit operator-forecast inputs, weather availability and lag construction across 20 U.S. balancing authorities. Seven input conditions compare local and pooled tree and neural models, FedAvg and personalized federation. Training uses 2022-2023, selection uses 2024, primary evaluation uses 2025, and temporal robustness covers January-October 2026. Donor-excluded onboarding compares 30, 90 and 365 days of target history. With forecast weather, the paired local-LightGBM error ratio for including versus excluding the operator forecast is 0.682 in 2025 and 0.777 in 2026, illustrating the influence of a potentially later-information input. The selected equal-weight local-LightGBM/fine-tuned-FedAvg hybrid meets the registered 30-day criteria in both evaluations. Median local/hybrid error ratios are 1.121 (95\% authority-bootstrap interval 1.006-1.151) and 1.141 (1.090-1.159), with four and one authorities harmed under the registered threshold. The 90-day and full-history personalized-federation criteria fail. A fixed local/pooled hybrid has similar accuracy, leaving a federation-specific advantage unestablished. The contribution is a protocol-specific empirical evaluation with archived forecast-availability evidence, explicit harm reporting and standalone numerical reproduction. The findings support careful input-timing controls and evaluation of transfer alongside strong local and pooled alternatives.\end{abstract}
+\noindent\textbf{Keywords:} Load forecasting; Federated learning; Cold start; Weather forecasts; Data leakage; Reproducibility.
+
+\input{tables/metrics_macros.tex}
+\input{declarations.tex}
+\section{Introduction}
+Day-ahead load forecasting supports the preparation of electricity-system
+operations, but a comparison of forecasting methods is interpretable only when
+the information available to each method is explicit. An observed temperature
+for tomorrow's target hour can improve a retrospective prediction while being
+unavailable at the forecast origin. An operator's published demand forecast can
+also contain information arriving after a research model's chosen cutoff.
+Forecasting errors under these conditions answer different operational
+questions. A further ambiguity arises when missing rows or repeated civil
+hours cause a positional shift to differ from a fixed elapsed-time lag.
+
+These questions matter when evaluating federated learning. An apparent gain
+may arise from the input information, the strength of the local baseline,
+transfer from other authorities, target adaptation, or averaging predictions.
+A favorable comparison with one local neural model does not identify which
+mechanism accounts for the gain. Public aggregate data permit controlled
+simulation and reproducible comparisons, although such a simulation cannot
+demonstrate privacy or deployment benefits by itself.
+
+This study addresses two linked research questions. First, how do otherwise
+specified forecasting comparisons change across operator-forecast inclusion,
+weather information and lag construction? Second, when a target balancing
+authority has limited history, how do local, pooled, federated and personalized
+approaches compare, and does any benefit remain specific to federation after
+a pooled-hybrid control is introduced? We use 20 U.S. balancing authorities
+(BAs), preserving their reporting clocks and the actual hourly intervals in
+each target day.
+
+The contributions are an auditable seven-condition input-timing evaluation;
+an archived forecast-weather pipeline with explicit availability checks; and
+a donor-excluded onboarding comparison with paired authority-level
+uncertainty and harm reporting. A standalone scorer and preserved predictions
+support numerical reproduction. The work extends established forecasting and
+transfer methods. Its findings include failed registered criteria and a pooled
+control that constrains the interpretation of the selected hybrid.
+
+\section{Related work and contribution boundary}
+\subsection{Input information and system-load forecasting}
+Weather-forecast uncertainty in system-load forecasting has long been
+recognized. Fay and Ringwood examined how weather forecast errors influence
+short-term load predictions~\cite{fay2010}. More recently, Kaljevic et al.
+compared absent, perfectly known and synthetically uncertain future covariates
+on ISO and utility datasets, including an operator-forecast
+input~\cite{kaljevic2026}. Their perturbation design differs from using issued
+weather forecasts with archived availability evidence, but sensitivity to
+future covariates is an established question.
+
+Hertel et al. provide a forecasting benchmark across transmission, feeder and
+customer levels, including covariate ablations and model predictions, and
+acknowledge weather that may be unavailable at prediction
+time~\cite{hertel2026}. BuildingsBench provides an earlier large-scale
+building-load transfer benchmark~\cite{buildingsbench2023}. Open evaluation
+artifacts, tree baselines and comparisons across series are therefore
+precedents rather than priority claims of the present study.
+
+\subsection{Transfer, federation and limited target history}
+Tzortzis et al. exclude a target country from source pretraining and fine-tune
+a transferred multilayer perceptron~\cite{tzortzis2024}. Pendyala et al.
+examine short target contexts for utility and zone forecasting using a
+foundation model~\cite{pendyala2026}. Their day-based forecast horizons must
+be distinguished from the amount of training history available in an hourly
+day-ahead task. Moon et al. demonstrate donor-excluded tree-based cold start
+at building level~\cite{moon2020}. Target exclusion, fine-tuning and
+limited-history forecasting are established ideas.
+
+At household and building level, Widmer et al., Briggs et al. and Taik and
+Cherkaoui establish comparisons involving local models, federation,
+personalization and unseen clients~\cite{widmer2023,briggs2022,taik2020}.
+Barja-Martinez et al. examine personalized federation and limited target
+history, while Ristovska et al. study federated transfer under building cold
+start~\cite{barja2025,ristovska2026}. These precedents prevent treating the
+general separation of transfer, federation and personalization as a new
+concept. FedAvg and Ditto are used as established algorithms
+\cite{mcmahan2017,ditto2021}.
+
+Primary gray literature also limits priority claims. The pinned surge-fm-v3
+model card discusses BA weather timing, positional lags and duplicated
+rows~\cite{surge2026}. Chang's EIA-930 replication deposit describes
+operator-comparator and demand-definition checks~\cite{chang2026}. We
+inspected these artifacts without independently reproducing their numerical
+results; Chang's associated manuscript was not inspected. No first-BA-audit
+claim is made.
+
+The bounded literature assessment contains 38 inspected reports in 37 study
+families; its screening limits are documented in Supplementary Material.
+The targeted literature extension followed holdout scoring and changed no
+models, hypotheses or results. The contribution combines the seven-condition
+timing protocol, archived weather-availability evidence, donor-excluded BA
+onboarding and a pooled-hybrid control in one reproducible evaluation.
+
+\section{Data and forecast task}
+\subsection{Cohort, units and temporal splits}
+The load and operator-forecast inputs come from PUDL Raw EIA Form 930,
+version 99.0.0, Zenodo record 23856424~\cite{pudl2026}. The fixed cohort is
+AZPS, BPAT, CISO, CPLE, DUK, ERCO, FPC, FPL, ISNE, LGEE, MISO, NEVP, NYIS,
+PACE, PJM, PSCO, SOCO, SRP, SWPP and TVA. All 20 BAs are retained in both
+held-out evaluations. Demand is hourly mean power in megawatts (MW); absolute
+load errors consequently have units of MW rather than MWh.
+
+Training covers 8 January 2022 through 31 December 2023. The first seven days
+of 2022 supply lag warmup. Validation and model selection use 2024. The primary
+held-out evaluation is 2025, and the later-year robustness evaluation covers
+January through October 2026. We refer to these evaluations by year in the
+text. The labels H1 and H2 in the retained plots denote 2025 and 2026,
+respectively; they do not denote hypothesis numbers.
+
+\subsection{Forecast origin and demand availability}
+The forecast origin is midnight at the start of each target local day under
+the BA's verified reporting clock. Targets are the actual hourly intervals of
+that day, including 23- and 25-hour daylight-saving days where applicable.
+Stored timestamps identify UTC interval starts. Fixed-standard-time reporting
+exceptions are retained rather than replaced by an assumed regional clock.
+
+The primary protocol models a one-hour publication delay after the demand
+interval ends. An interval starting at UTC time $t$ is thus usable at origin
+$o$ only when $t+2\,\mathrm{h}\leq o$. Timestamp-based features enforce this
+constraint. If a 24- or 48-hour lag is unavailable, the legal 168-hour lag
+supplies its fallback; rows without the weekly anchor are excluded.
+Historical as-published demand and operator-forecast vintages are
+not reconstructed, so retrospective source revisions remain a limitation.
+The EIA day-ahead forecast may contain information published after the
+midnight cutoff. It is a reference comparator and a diagnostic input, and is
+excluded from the primary model inputs.
+
+\subsection{Weather provenance and availability}
+Forecast weather uses NOAA High-Resolution Rapid Refresh (HRRR)
+forecasts~\cite{hrrr}. The primary cycle is 12Z on the preceding source day,
+sampled at the nearest grid point to each approved station. An unavailable or
+late 12Z cycle can be replaced only by the earlier 06Z cycle. Issue time and
+archived object LastModified timestamps must precede the forecast origin.
+The availability assessment samples 408 objects across 2024--2026. Ten
+station-value spot checks match full GRIB decoding exactly. Object timestamps
+are archival availability evidence, not a historical ingestion-service
+guarantee.
+
+Observed weather uses NOAA/NCEI Local Climatological Data, with same-station
+ISD/GHCNh supplementation where needed~\cite{lcd,ghcnh}. Realized target-hour
+weather is explicitly an oracle diagnostic. Approved single-station anchors
+are retained throughout; AZPS and SRP deliberately share Phoenix. No synthetic
+weather or alternate station fills the forecast inputs.
+
+The 2026 matched LCD observations have approximately 72--73\% missingness in
+the scoring build. Same-station GHCNh observations supply 105,050 BA-hours;
+because Phoenix is shared, this is not a count of unique physical station
+observations. The exact cause of the low LCD match is unresolved. After
+supplementation, the largest per-BA missing fraction is 1.137766\% before
+bounded forward filling and 0.424949\% afterward, within the fixed 2\% rule.
+HRRR has zero missing and zero fallback BA-origins in both holdouts.
+
+\subsection{Missingness and evaluation coverage}
+Missing or nonpositive demand is retained as unavailable. The fixed exclusion
+rule is more than 5\% missing target hours for a BA in a split; weather uses
+a separate 2\% build threshold. Observed-weather forward filling is bounded
+at three hours. Coverage exclusions are documented rather than hidden through
+target interpolation.
+
+The main comparisons use a common eligible index across all seven input
+conditions. This avoids changing scoring targets between arms, but can
+exclude a primary-usable hour solely because an operator forecast or oracle
+observation is missing. An expanded primary-coverage sensitivity is therefore
+reported separately. Its fixed hyperparameters and own validation stopping
+protocol do not change the principal model or cold-start choices. A
+training-calibrated EIA quality screen is diagnostic and does not select the
+cohort or settings.
+
+\section{Experimental design}
+\subsection{Input conditions and forecasting arms}
+Table~\ref{tab:conditions} defines the seven information conditions. DF means
+the EIA demand forecast. The primary condition excludes DF, uses forecast
+weather and timestamp-based lags. The legacy condition deliberately retains
+the earlier row-shift construction as a diagnostic. Its contrast includes
+row dropping, duplicated civil-hour handling and unrestricted shifts, so it
+does not isolate daylight-saving time alone.
+\input{tables/conditions.tex}
+
+The six learned arms are local LightGBM, pooled LightGBM~\cite{ke2017lightgbm}, local multilayer
+perceptron (MLP), pooled MLP, FedAvg and Ditto. A weekly seasonal-naive model
+and the EIA forecast supply additional references. Local and pooled tree
+controls prevent a comparison restricted to potentially weak local neural
+models. The pooled LightGBM includes a BA indicator.
+
+The primary MLP has 14 inputs, hidden layers of 64 and 32 ReLU units, and a
+scalar residual output. Calendar features encode hour, weekday and month,
+together with weekend and holiday indicators. Load lags use 24, 48 and 168
+hours. Forecast-weather inputs are temperature and derived heating/cooling
+degree features, defined as $\max(0,65-T)$ and $\max(0,T-65)$ for temperature
+$T$ in degrees Fahrenheit. The residual anchor is the weekly naive forecast in DF-out
+conditions and the EIA forecast in DF-in diagnostics. Neural DF contrasts
+therefore change both the input and residual anchor.
+
+\subsection{Training and validation selection}
+Feature and residual-target scaling use the relevant fitting cohort only.
+Neural models use Adam with batch size 256. Full-history neural arms use five
+seeds (0--4); tree and comparator arms use seed 0. Each arm's hyperparameters and
+checkpoint are selected by its own median per-BA validation normalized mean
+absolute error, without a gate requiring favorable federation.
+
+The shared full-history maximum exposure is 30 epochs per BA. FedAvg uses up
+to ten rounds of three local epochs. Ditto allocates each round to two
+global-pass epochs and one personal-pass epoch. Global-pass weights are
+uploaded for aggregation; personal states persist separately. Validation
+selects the stopping checkpoint, so realized optimization steps differ even
+under a common exposure cap. In the primary condition, learning rates are
+0.01 for local MLP, FedAvg and Ditto, and 0.005 for pooled MLP. The selected
+Ditto penalty is 0.01.
+
+Primary LightGBM uses the median quantile objective, 500 trees, learning rate
+0.05 and column-sampling fraction 0.8. Local and pooled versions use 31 and
+63 leaves, respectively. Cell-specific settings and realized training budgets
+are retained in Supplementary Material. Full-history holdout models remain
+fitted on 2022--2023; they are not refitted after validation or the 2025
+evaluation.
+
+\subsection{Donor-excluded cold start and controls}
+Each target BA is excluded from all 19 donors. Target history is restricted
+to the preceding $k\in\{30,90,365\}$ local days available at onboarding under
+the publication constraint. Lag warmup means that $k$ history days need not
+provide $k$ complete days of usable fitting targets. Each onboarding scores
+56 days without refitting. There are four quarterly onboardings in 2024 and
+2025 and three in 2026, with seeds 0--2. Donor fitting ends at the onboarding
+cutoff, and ordered input identities bind cache reuse.
+
+The compared methods include local LightGBM/MLP, donor-pooled and FedAvg
+models with zero-shot prediction or fixed fine-tuning, proximal fine-tuning
+around frozen FedAvg weights, five-round Ditto joining, and a fixed average
+of local LightGBM and fine-tuned FedAvg predictions. Zero-shot denotes no
+target weight updates; its scaling still uses labeled target history.
+
+Cold-start donor settings are nine pooled epochs at learning rate 0.005 and
+nine FedAvg rounds of three local epochs at 0.01. Fine-tuning uses three
+epochs at 0.01, with proximal strength 0.01 where applicable. Local MLP uses
+ten epochs at 0.01. Local LightGBM uses 31 leaves and minimum child size 20.
+These donor budgets are different, so the comparison does not identify a
+causal computational cost of federation.
+
+Validation freezes local LightGBM as the local reference and the equal-weight
+local-LightGBM/FedAvg-fine-tuned hybrid as the selected federated arm at all
+three history lengths. The selected personalized arm is proximal fine-tuning
+at 30/90 days and Ditto joining at 365 days. A fixed 50/50 local/pooled
+fine-tuned hybrid is a secondary descriptive control. It tests whether
+sharing and averaging can explain a similar benefit without a distinct
+federated accuracy advantage.
+
+\subsection{Execution and local freeze}
+Experiments use CPU execution on an AMD Ryzen 9 3950X, 16 cores/32 threads,
+47.9 GiB physical RAM and Windows build 26200. The recorded environment uses
+Python 3.11.9, PyTorch 2.6.0+cu124 and LightGBM 4.6.0. Independent fits use up
+to 24 workers with one numerical thread per worker. The CUDA-enabled library
+build does not imply GPU training.
+
+The exact plan and author approval precede 2025 target access. The selected-arm
+cold-start criterion was approved as primary, while the earlier fixed
+FedAvg-fine-tuned criterion remains secondary. The 2026 targets stayed guarded
+until overall 2025 verification completed. The plan hash is
+\texttt{87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23}.
+This is an author-approved local workflow freeze, not an externally
+timestamped public preregistration. Public historical data and local access
+receipts cannot establish an independent seal against every prior exposure.
+
+\section{Metrics and statistical analysis}
+For BA $b$, arm $a$ and scoring index $I_b$, normalized mean absolute error is
+\begin{equation}
+ e_{b,a}=\frac{\sum_{t\in I_b}|y_{b,t}-\widehat y_{b,a,t}|}
+ {|I_b|\,\overline y_{b,\mathrm{fit}}}.
+ \label{eq:nmae}
+\end{equation}
+The denominator is the fitting-cohort mean load. Cold-start normalization
+uses the raw, legally available $k$-day target history. Seasonal mean absolute
+scaled error~\cite{hyndman2006} uses a training/history-only 168-hour error scale; undefined
+scales remain missing. Daily-peak MAE compares daily maxima over the eligible
+hours. Peak timing is the absolute elapsed-hour difference between the first
+actual and predicted maxima. A day missing eligible hours is not a complete-day
+peak evaluation.
+
+We first average seed metrics within BA and onboarding date. The cold-start
+gain for a BA is then
+\begin{equation}
+ R_{b,k}=\frac{1}{|D_b|}\sum_{d\in D_b}
+ \frac{\overline e_{b,\mathrm{local},k,d}}
+ {\overline e_{b,\mathrm{selected},k,d}},
+ \label{eq:gain}
+\end{equation}
+where $D_b$ contains its onboarding dates. The reported point estimate is
+the median of $R_{b,k}$ across BAs. Ratios greater than one favor the selected
+arm. A ratio of medians, a reciprocal of an already averaged error ratio or
+a percentage conversion of that reciprocal is not a substitute for this
+aggregation.
+
+Paired quantities also include local/pooled-fine-tuned transfer gain;
+FedAvg-fine-tuned/pooled-fine-tuned error ratio; and
+FedAvg-fine-tuned/frozen-personalized-arm error ratio. No general decomposition
+identity is asserted for separately aggregated ratios or for a hybrid-selected
+arm. These are established comparisons expressed under the specified protocol.
+
+Uncertainty uses 10,000 paired BA-bootstrap resamples with seed 2026. The
+unit of resampling is the BA, not individual hours. Regional dependence among
+BAs remains a limitation. Harm definitions are tied to the comparison: the
+full-history tables report any error increase over local LightGBM, while the
+primary cold-start criterion counts $R_{b,k}<0.98$. The latter threshold is
+not identical to defining harm as any increase.
+
+Four registered comparisons form each year's Holm-adjusted family at
+$\alpha=0.05$. Full-history Ditto requires a median error ratio to the frozen
+local reference of at most 0.98, upper 95\% interval below one, and at most
+four BAs with any increase. At 30 and 90 days, selected-arm cold start requires
+median gain at least 1.05, lower interval above one, and at most four BAs
+below the 0.98 gain threshold. The federation-cost comparison requires median
+FedAvg/pooled error ratio at most 1.03 and upper interval below 1.05.
+
+One-sided paired Wilcoxon tests use log error ratios below zero for full
+history, log gains above zero for cold start, and $\log(FC/1.05)$ below zero
+for noninferiority. A registered pass requires adjusted significance and all
+practical criteria. The original fixed FedAvg-fine-tuned/local-LightGBM
+secondary rule requires a median error ratio at most 0.95, upper interval
+below one and no more than four BAs with any increase. Validation findings
+after selection are descriptive.
+
+\section{Results}
+\subsection{Information timing changes the comparison}
+The input-timing ladder in Fig.~\ref{fig:ladder} shows that favorable errors
+under an operator-forecast input or realized weather should not be attributed
+to the learning method alone. For the fixed local LightGBM reference with
+forecast weather, including rather than excluding the operator forecast gives
+a paired error ratio of \DFHone\ in 2025 and \DFHtwo\ in 2026
+(Table~\ref{tab:effects}). This is a diagnostic comparison involving an input
+with potentially later information than the primary midnight cutoff.
+
+\input{tables/effects.tex}
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{Figures/Figure_1.pdf}
+\caption{Input-timing ladder for local LightGBM. Points show BA median nMAE
+and bars show 95\% BA-bootstrap intervals. DF denotes the EIA operator demand
+forecast. Asterisks identify diagnostic information conditions; realized
+target-hour weather is an oracle. Validation (val) is descriptive after
+selection; H1 denotes 2025 and H2 denotes January--October 2026.}
+\label{fig:ladder}
+\end{figure}
+
+Without the operator forecast, forecast-weather/no-weather paired error
+ratios are \WeatherHone\ and \WeatherHtwo\ in the two holdouts.
+Observed/forecast-weather ratios in this same DF-out condition are
+\OracleHone\ and \OracleHtwo. Thus issued weather provides useful
+information relative to the no-weather condition, while realized weather
+retains an additional oracle advantage. Grid-point forecast weather and
+station observations also differ in representativeness, limiting a causal
+interpretation as forecast error alone.
+
+The legacy-rowshift/DF-in-observed ratios are \LagHone\ and \LagHtwo.
+These aggregate differences are small in this cohort, but do not validate
+unrestricted positional lags: the diagnostic changes several row-handling
+operations together. Fig.~\ref{fig:timing} presents all paired contrasts.
+Hyperparameters are selected separately by condition, so these are
+comparisons of specified pipelines rather than randomized causal effects.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{Figures/Figure_2.pdf}
+\caption{Paired input-timing contrasts for local LightGBM. Ratios are formed
+within BA before aggregation; values below one favor the numerator condition.
+The exact numerator and denominator for each contrast are supplied in
+Supplementary Material. H1 denotes 2025; H2 denotes January--October 2026.}
+\label{fig:timing}
+\end{figure}
+
+\subsection{Strong local controls constrain full-history claims}
+In the primary DF-out/forecast-weather condition, local LightGBM has median
+nMAE \LgbHone\ in 2025 and \LgbHtwo\ in 2026
+(Table~\ref{tab:fullhistory}). FedAvg and Ditto do not establish a
+full-history advantage over this reference. The paired Ditto/local error
+ratios are \DittoHone\ and \DittoHtwo, with 18 of 20 BAs having higher
+Ditto error in each year. Its registered criterion fails in both evaluations.
+
+\input{tables/full_history.tex}
+The EIA forecast is reported alongside the models but is not a
+matched-information benchmark. Fig.~\ref{fig:eia} shows substantial
+authority-level variation and the diagnostic effect of the training-calibrated
+quality screen. Neither a favorable aggregate ratio nor a screened comparison
+demonstrates that a research model beats an operator using the same information.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{Figures/Figure_3.pdf}
+\caption{Local LightGBM error relative to the later-information EIA forecast,
+with all eligible observations and the diagnostic quality screen. Values below
+one favor LightGBM. The comparison is not matched in information availability.
+H1 denotes 2025; H2 denotes January--October 2026.}
+\label{fig:eia}
+\end{figure}
+
+\subsection{Thirty-day hybrid gains do not extend uniformly to longer histories}
+The frozen selected hybrid meets the registered 30-day criteria in both
+held-out evaluations. The local/hybrid gain is \GainThirtyHone\ in 2025
+(95\% interval \GainThirtyCiHone), with four harmed BAs, and
+\GainThirtyHtwo\ in 2026 (\GainThirtyCiHtwo), with one harmed BA.
+Holm-adjusted $p$-values are \PThirtyHone\ and \PThirtyHtwo,
+respectively. Table~\ref{tab:cold} and Fig.~\ref{fig:cold} show the
+history-length dependence rather than only this favorable setting.
+
+\input{tables/cold_start.tex}
+At 90 days, the median gain is \GainNinetyHone\ in 2025 and
+\GainNinetyHtwo\ in 2026, with intervals including one. Six and ten BAs,
+respectively, fall below the registered harm threshold. The registered
+90-day criterion fails in both years. At 365 days, the median gains are
+positive but below the 1.05 practical gain threshold; the 365-day setting is
+reported descriptively rather than added to the registered test family.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{Figures/Figure_4.pdf}
+\caption{Selected cold-start hybrid gain and harm across target-history
+lengths. Gain is local-LightGBM error divided by selected-hybrid error under
+Eq.~\ref{eq:gain}. Harm uses the exact registered threshold, BA gain ratio
+below 0.98. Dashed lines identify the gain and harm-share criteria. Validation
+is descriptive; 2026 covers January--October.}
+\label{fig:cold}
+\end{figure}
+
+The original fixed FedAvg-fine-tuned comparison also remains visible. Its
+30-day error ratio to local LightGBM is \OriginalThirtyHone\ in 2025,
+with 12 harmed BAs, and \OriginalThirtyHtwo\ in 2026, with four harmed
+BAs. Only the latter meets its original practical rule. Its 90-day criterion
+fails in both years. Reporting these secondary outcomes prevents the
+selected-hybrid result from being mistaken for uniform success of the
+original fixed transfer arm. Complete tests and secondary tables accompany
+Supplementary Material.
+
+\subsection{Pooled-hybrid and authority-level controls}
+At 30 days, the federated-hybrid/pooled-hybrid error ratio is
+\HybridThirtyHone\ in 2025 and \HybridThirtyHtwo\ in 2026.
+Both paired intervals include one (Table~\ref{tab:hybrid}). These data do
+not establish a federation-specific accuracy benefit; intervals including
+one also do not establish statistical equivalence. The comparison is a
+secondary descriptive control with fixed averaging weights.
+
+\input{tables/hybrid.tex}
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{Figures/Figure_5.pdf}
+\caption{Fixed 50/50 hybrid control. Values below one favor the
+local-LightGBM/FedAvg-fine-tuned hybrid over the local-LightGBM/pooled-fine-tuned
+hybrid. The analysis is secondary and descriptive. H1 denotes 2025; H2 denotes
+January--October 2026.}
+\label{fig:hybrid}
+\end{figure}
+
+Figure~\ref{fig:ba} shows why median performance must be accompanied by harm
+reporting. Authorities respond differently to full-history personalization
+and short-history transfer. A gain for the median BA does not provide a
+safe selection rule for every BA, and we do not derive a post-hoc deployment
+policy from the exposed holdouts.
+
+The registered federation-cost comparison meets its practical thresholds in
+both years, but adjusted significance is reached only in 2026
+($p=\PCostHtwo$; 2025 $p=\PCostHone$). Distinct realized donor budgets
+and the pooled-hybrid results constrain interpretation. This result is not
+a general cost or superiority guarantee for decentralized learning.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{Figures/Figure_6.pdf}
+\caption{Paired authority outcomes. Left: full-history Ditto/local-LightGBM
+error ratio, where values below one favor Ditto. Right: 30-day local/selected
+hybrid gain, where values above one favor the hybrid. H1 denotes 2025; H2
+denotes January--October 2026.}
+\label{fig:ba}
+\end{figure}
+
+\subsection{Reproduction and supplementary evidence}
+The standalone scorer reproduces 225 registered baseline entries and 28
+analysis tables from the preserved data and predictions. All 1,485 summary
+metrics agree at six decimal places; detailed checks use relative and absolute
+tolerance $10^{-12}$. The isolated scorer environment excludes the research
+training package, PyTorch, LightGBM and Flower. This verifies the reported
+numerical calculations, not independent model retraining or source-data
+perfection.
+
+The isolated software suite passes 171 tests, with two existing NumPy
+warnings. Original results, plan bytes and saved predictions are preserved.
+Supplementary Material provides full input-condition summaries, paired
+effects, per-BA results, coverage, training budgets, registered tests and the
+original fixed-arm secondary results. Validation tables are identified as
+selection evidence and must not be read as additional confirmatory tests.
+
+\section{Discussion}
+\subsection{Implications for forecasting comparisons}
+The joint evaluation shows why a forecasting claim must specify its
+information condition. Using an operator forecast can change the effective
+prediction problem, and realized weather adds a source of unavailable future
+information. Researchers comparing model families should therefore document
+the forecast origin, publication assumptions, source vintages and the
+availability of every covariate. A low error under a diagnostic condition
+does not by itself justify an operational accuracy claim.
+
+The archive checks improve the auditability of forecast weather without
+reconstructing a complete historical operational system. Similarly,
+timestamp lags address a clear implementation requirement, although the
+small aggregate legacy contrast in this cohort does not establish a large
+standalone daylight-saving effect. The operational implication is to make
+availability rules reproducible, rather than assume that each correction
+must produce a favorable headline effect.
+
+\subsection{Implications for short-history transfer}
+The selected hybrid's favorable 30-day result supports studying shared
+models as one component of a short-history forecasting workflow. The failed
+90-day criterion and heterogeneous BA responses show that the effect cannot
+be generalized to every history length or authority. A fixed pooled hybrid
+achieves similar accuracy, so the present evidence supports a benefit of
+the selected transfer-and-averaging workflow without establishing a distinct
+federated advantage.
+
+A practical evaluation should compare local trees and pooled transfer before
+attributing improvement to personalization or federation. Accuracy is only
+one consideration in a real multi-utility arrangement. Privacy, governance
+and communication constraints would require separate measurement and a
+specified threat model; they cannot be inferred from this public-data
+simulation. The findings do not establish economic savings, secure
+aggregation, differential privacy or deployment readiness.
+
+\subsection{Limits on generalization and inference}
+The study uses a fixed cohort, model set and time period. Single airport
+anchors and nearest-grid-point weather may poorly represent large BA
+footprints. The shared Phoenix anchor and common regional demand patterns
+limit independence among authorities. BA bootstrap accounts for repeated
+hours within each authority but does not remove spatial or economic
+dependence across authorities.
+
+The 2026 evaluation has only January--October coverage and three onboarding
+dates, whereas 2025 covers a full year and four dates. Differences therefore
+mix seasonal coverage with calendar-year effects. Model and source revisions,
+the lack of reconstructed raw-demand vintages, and the use of archive
+timestamps also limit operational interpretation. Expanded-primary and
+quality-screened analyses address specific coverage concerns but do not
+eliminate every selection or measurement issue.
+
+The donor training budgets are not identical, zero-shot scaling uses labeled
+target history, and the common scoring cohort depends on information
+availability across all conditions. These qualifications are part of the
+reported protocol rather than reasons to silently redefine a comparison.
+Additional model families, multi-station weather or a prospective deployment
+could test generalization in future work, but the exposed holdouts must not
+be reused to select new settings and then presented as untouched tests.
+
+\section{Conclusions}
+Safe-Grid supplies a specified operator-scale evaluation of input timing and
+limited-history onboarding. Operator-forecast inclusion and weather
+availability materially change comparisons in this cohort. The frozen
+30-day local/federated hybrid meets the approved criteria in both evaluated
+years, while the 90-day and full-history Ditto criteria fail. A pooled-hybrid
+control has similar accuracy and leaves a federation-specific advantage
+unestablished. Preserved predictions, coverage indexes and standalone scoring
+support reproduction of these mixed findings. The contribution is the joint
+protocol and evidence, with conclusions restricted to the information
+conditions and model families actually evaluated.
+
+\section*{Data and code availability}
+\DataAvailability
+
+\section*{Funding}
+This research was self-funded.
+
+\section*{Author contributions}
+\CreditStatement
+
+\section*{Declaration of competing interests}
+\CompetingInterests
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+OpenAI Codex (ChatGPT) assisted software development, research organization,
+source review, drafting and language editing. The explanatory graphical
+abstract and data figures are produced by reproducible code; no generative
+image model creates or alters experimental observations. \AiAuthorReview
+
+\input{references.tex}
+
+\end{document}

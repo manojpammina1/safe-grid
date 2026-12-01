@@ -1,0 +1,619 @@
+[
+  {
+    "doi": "10.1109/TPWRS.2009.2038704",
+    "status": 200,
+    "title": [
+      "On the Influence of Weather Forecast Errors in Short-Term Load Forecasting Models"
+    ],
+    "container-title": [
+      "IEEE Transactions on Power Systems"
+    ],
+    "volume": "25",
+    "issue": "3",
+    "page": "1751-1758",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2010,
+          8
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2010,
+          8
+        ]
+      ]
+    },
+    "published-online": null,
+    "author": [
+      {
+        "given": "Damien",
+        "family": "Fay",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "John V.",
+        "family": "Ringwood",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "doi": "10.1016/j.egyai.2023.100253",
+    "status": 429
+  },
+  {
+    "doi": "10.1016/j.egyai.2026.100815",
+    "status": 200,
+    "title": [
+      "Federated Transfer Learning for cold-start building energy prediction under data scarcity and privacy constraints"
+    ],
+    "container-title": [
+      "Energy and AI"
+    ],
+    "volume": "25",
+    "issue": null,
+    "page": "100815",
+    "article-number": "100815",
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          9
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          9
+        ]
+      ]
+    },
+    "published-online": null,
+    "author": [
+      {
+        "given": "Tamara",
+        "family": "Ristovska",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4398-0243",
+        "authenticated-orcid": false,
+        "given": "Aurora",
+        "family": "Gonz\u00e1lez-Vidal",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Antonio F.",
+        "family": "Skarmeta",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Eugenia",
+        "family": "Kovatcheva",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lyubomir",
+        "family": "Gotsev",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "doi": "10.1109/ICC40277.2020.9148937",
+    "status": 200,
+    "title": [
+      "Electrical Load Forecasting Using Edge Computing and Federated Learning"
+    ],
+    "container-title": [
+      "ICC 2020 - 2020 IEEE International Conference on Communications (ICC)"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "1-6",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          6
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          6
+        ]
+      ]
+    },
+    "published-online": null,
+    "author": [
+      {
+        "given": "Afaf",
+        "family": "Taik",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Soumaya",
+        "family": "Cherkaoui",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "doi": "10.1109/OAJPE.2022.3206220",
+    "status": 200,
+    "title": [
+      "Federated Learning for Short-Term Residential Load Forecasting"
+    ],
+    "container-title": [
+      "IEEE Open Access Journal of Power and Energy"
+    ],
+    "volume": "9",
+    "issue": null,
+    "page": "573-583",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "published-online": null,
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-2069-3484",
+        "authenticated-orcid": false,
+        "given": "Christopher",
+        "family": "Briggs",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Computing and Mathematics, Keele University, Staffordshire, Keele, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5575-1536",
+        "authenticated-orcid": false,
+        "given": "Zhong",
+        "family": "Fan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Computing and Mathematics, Keele University, Staffordshire, Keele, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Peter",
+        "family": "Andras",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Computing and Mathematics, Keele University, Staffordshire, Keele, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "doi": "10.1109/TIA.2024.3462668",
+    "status": 200,
+    "title": [
+      "Personalized Federated Learning With Cost-Oriented Load Forecasting for Home Energy Management Systems"
+    ],
+    "container-title": [
+      "IEEE Transactions on Industry Applications"
+    ],
+    "volume": "61",
+    "issue": "1",
+    "page": "1410-1419",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          1
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          1
+        ]
+      ]
+    },
+    "published-online": null,
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-4126-8858",
+        "authenticated-orcid": false,
+        "given": "Sara",
+        "family": "Barja-Martinez",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Universitat Polit&#x00E9;cnica de Catalunya, Electrical Engineering, Barcelona, Spain"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6828-0294",
+        "authenticated-orcid": false,
+        "given": "Fei",
+        "family": "Teng",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Imperial College London, London, U.K."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8500-9906",
+        "authenticated-orcid": false,
+        "given": "Adri\u00e0",
+        "family": "Junyent-Ferr\u00e9",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Imperial College London Department of Electrical and Electronic Engineering, London, U.K."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1509-376X",
+        "authenticated-orcid": false,
+        "given": "M\u00f2nica",
+        "family": "Arag\u00fc\u00e9s-Pe\u00f1alba",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Universitat Polit&#x00E9;cnica de Catalunya, Barcelona, Spain"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "doi": "10.3390/en13040886",
+    "status": 200,
+    "title": [
+      "Solving the Cold-Start Problem in Short-Term Load Forecasting Using Tree-Based Methods"
+    ],
+    "container-title": [
+      "Energies"
+    ],
+    "volume": "13",
+    "issue": "4",
+    "page": "886",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          2,
+          17
+        ]
+      ]
+    },
+    "published-print": null,
+    "published-online": {
+      "date-parts": [
+        [
+          2020,
+          2,
+          17
+        ]
+      ]
+    },
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-9524-5729",
+        "authenticated-orcid": false,
+        "given": "Jihoon",
+        "family": "Moon",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Electrical Engineering, Korea University, 145 Anam-ro, Seongbuk-gu, Seoul 02841, Korea"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Junhong",
+        "family": "Kim",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Industrial Management Engineering, Korea University, 145 Anam-ro, Seongbuk-gu, Seoul 02841, Korea"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Pilsung",
+        "family": "Kang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Industrial Management Engineering, Korea University, 145 Anam-ro, Seongbuk-gu, Seoul 02841, Korea"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0418-4092",
+        "authenticated-orcid": false,
+        "given": "Eenjun",
+        "family": "Hwang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Electrical Engineering, Korea University, 145 Anam-ro, Seongbuk-gu, Seoul 02841, Korea"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "doi": "10.3390/math12010019",
+    "status": 429
+  },
+  {
+    "doi": "10.1109/IJCNN69854.2026.11728686",
+    "status": 200,
+    "title": [
+      "Assessing Covariate-Informed Grid Load Forecasting with a Time-Series Foundation Model"
+    ],
+    "container-title": [
+      "2026 International Joint Conference on Neural Networks (IJCNN)"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "1-6",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          6
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          6
+        ]
+      ]
+    },
+    "published-online": null,
+    "author": [
+      {
+        "given": "Varsha",
+        "family": "Pendyala",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "GE Vernova Advanced Research Center",
+            "place": [
+              "Niskayuna, NY, USA"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yiwei",
+        "family": "Fu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "GE Vernova Advanced Research Center",
+            "place": [
+              "Niskayuna, NY, USA"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Weizhong",
+        "family": "Yan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "GE Vernova Advanced Research Center",
+            "place": [
+              "Niskayuna, NY, USA"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nurali",
+        "family": "Virani",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "GE Vernova Advanced Research Center",
+            "place": [
+              "Niskayuna, NY, USA"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "repository": "sai-kalyani-22/SAFE-GRID-benchmark",
+  "release": "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0",
+  "public_release": true,
+  "author_approval_date": "2026-11-30",
+  "author_approval_source": "Author selected: Publish the existing benchmark publicly on GitHub",
+  "archive": "SAFE-GRID-DA20-private-candidate-v1.zip",
+  "sha256": "a2cafa63843913b6db0421d6e0d9ee588093edcbad1fe98b02161c16454c8964",
+  "bytes": 887819059,
+  "authors": [
+    "Sai Kalyani Rachapalli",
+    "Siddhartha Patnala",
+    "Manoj Pammina"
+  ],
+  "historical_archive_bytes_unchanged": true,
+  "source_repository_visibility_changed": false,
+  "journal_acceptance_or_submission_claimed": false,
+  "benchmark_doi": null,
+  "release_id": 464087448,
+  "release_url": "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0",
+  "assets": [
+    {
+      "name": "SAFE-GRID-DA20-private-candidate-v1.zip",
+      "size": 887819059,
+      "digest": "sha256:a2cafa63843913b6db0421d6e0d9ee588093edcbad1fe98b02161c16454c8964",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/download/v1.0.0/SAFE-GRID-DA20-private-candidate-v1.zip"
+    },
+    {
+      "name": "SAFE-GRID-DA20-private-candidate-v1.zip.sha256",
+      "size": 106,
+      "digest": "sha256:a9b7fd746500610ff26921eae7ca36eab8cf8def957a3e8adac45cb4951ddd69",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/download/v1.0.0/SAFE-GRID-DA20-private-candidate-v1.zip.sha256"
+    }
+  ],
+  "unauthenticated_access_verified": true,
+  "public_asset_downloads_verified": true,
+  "source_repository_still_private": true,
+  "published_at": "2026-12-01T00:05:15Z"
+}
