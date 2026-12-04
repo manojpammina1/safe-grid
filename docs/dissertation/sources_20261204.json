@@ -1,0 +1,82 @@
+{
+  "checked_date": "2026-12-04",
+  "purpose": "Advisor alignment and preliminary cybersecurity dissertation scoping",
+  "systematic_novelty_review_complete": false,
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Weichao Wang - official UNC Charlotte faculty directory",
+      "url": "https://cci.charlotte.edu/directory/weichao-wang/",
+      "inspection": "Official profile and declared research-interest list read"
+    },
+    {
+      "id": "S2",
+      "title": "Weichao Wang - personal faculty home page",
+      "url": "https://webpages.charlotte.edu/wwang22/",
+      "inspection": "Home page including research scope and graduate-student list read",
+      "page_updated": "July 2026"
+    },
+    {
+      "id": "S3",
+      "title": "Weichao Wang - publications",
+      "url": "https://webpages.charlotte.edu/wwang22/Research/publications.html",
+      "inspection": "Publication list read; listing does not imply full texts reviewed",
+      "page_updated": "July 2026"
+    },
+    {
+      "id": "S4",
+      "title": "A comprehensive survey on data provenance: State-of-the-art approaches and their deployments for IoT security enforcement",
+      "authors": "Md Morshed Alam; Weichao Wang",
+      "year": 2021,
+      "doi": "10.3233/JCS-200108",
+      "url": "https://journals.sagepub.com/doi/10.3233/JCS-200108",
+      "inspection": "Publisher metadata and abstract read; full text restricted"
+    },
+    {
+      "id": "S5",
+      "title": "IoTWarden: A Deep Reinforcement Learning Based Real-time Defense System to Mitigate Trigger-action IoT Attacks",
+      "authors": "Md Morshed Alam; Israt Jahan; Weichao Wang",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2401.08141",
+      "inspection": "Author abstract and metadata read; detailed full-text comparison pending"
+    },
+    {
+      "id": "S6",
+      "title": "Researchers exploring a more secure, reliable power grid with UNC System support",
+      "url": "https://cesar.charlotte.edu/2024/04/29/researchers-exploring-a-more-secure-reliable-power-grid-with-unc-system-support/",
+      "inspection": "Official center announcement read; access or current funding not inferred",
+      "posted": "2024-04-29",
+      "original_announcement_date_in_body": "2023-10-06"
+    },
+    {
+      "id": "S7",
+      "title": "CESAR research",
+      "url": "https://cesar.charlotte.edu/research-focus/",
+      "inspection": "Official center descriptions of simulation and HIL work read"
+    },
+    {
+      "id": "S8",
+      "title": "Towards secure federated learning for energy forecasting under adversarial attacks",
+      "year": 2026,
+      "doi": "10.1016/j.egyai.2026.100680",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2666546826000066",
+      "inspection": "Publisher search-extracted abstract and article sections read; direct open failed; full-text acquisition/comparison pending"
+    },
+    {
+      "id": "S9",
+      "title": "A Resilient Cyber-Physical Demand Forecasting System for Critical Infrastructures against Stealthy False Data Injection Attacks",
+      "authors": "Iffat Gheyas; Gregory Epiphaniou; Carsten Maple; Subhash Lakshminarayana",
+      "year": 2022,
+      "doi": "10.3390/app121910093",
+      "url": "https://www.mdpi.com/2076-3417/12/19/10093",
+      "inspection": "Publisher abstract, introduction, definitions, defense overview and conclusion passages read; full-method comparison pending"
+    },
+    {
+      "id": "S10",
+      "title": "Online Testbed for Evaluating Vulnerability of Deep Learning Based Power Grid Load Forecasters",
+      "authors": "Himanshu Neema; Peter Volgyesi; Xenofon Koutsoukos; Thomas Roth; Cuong Nguyen",
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=930212",
+      "inspection": "NIST-hosted six-page PDF read for abstract, architecture/motivation and provenance passages; detailed full-method comparison pending"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+SAFE-GRID CYBERSECURITY DISSERTATION - SCOPING AND HANDOFF
+Prepared 4 December 2026. Options for discussion, not an approved dissertation proposal.
+
+1. PRESERVED PROJECT AND WORKING LOCATION
+
+Canonical checkout: C:\Users\manoj\Desktop\Freevidya\SAFE-GRID
+Completed-paper branch: feature/phase-2-review
+Completed-paper commit: 0f6b6acc4e0c12cc68389406eeea6d510101d50b
+Archive branch: archive/safe-grid-submission-20261204
+Archive commit: 27b427c95e685fc3318492b55eb491dd024b00ae
+New planning branch: feature/cybersecurity-dissertation
+
+The archive adds all 18 previously untracked review documents and document-build
+logs. The checkpoint ZIP preserves their original bytes, including original
+line endings, and checkpoint.json records their SHA-256 values.
+Checkpoint: docs/archives/safe-grid-submission-20261204/checkpoint.json
+Exact-byte ZIP: docs/archives/safe-grid-submission-20261204/Pending_Files_Exact_Bytes.zip
+No files were deleted; all 34 protected results and the preregistration hash
+were verified unchanged. Large ignored data, outputs, environments and caches
+remain in the canonical checkout and are outside the Git checkpoint. Secrets
+remain excluded. This is a Git/review-material checkpoint, not a full-disk backup.
+
+Existing submission: reports/submission_20261130/
+Journal: Applied Energy, subscription route, prepared on 30 November 2026.
+Subsequent author journal-submission status is UNKNOWN.
+Public benchmark: https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0
+Benchmark SHA-256: a2cafa63843913b6db0421d6e0d9ee588093edcbad1fe98b02161c16454c8964
+The benchmark contains derived data, indexes, saved predictions and a standalone
+scorer. The complete training implementation remains in the private research repo.
+
+2. WHAT THE EXISTING WORK ESTABLISHES
+
+The existing study evaluates input timing and donor-excluded onboarding for
+20 U.S. balancing authorities. The frozen 30-day selected hybrid meets its
+criteria in both 2025 and January-October 2026. The 90-day and full-history
+Ditto criteria fail. A pooled hybrid has similar accuracy, so there is no
+established federation-specific accuracy advantage. The public scorer checks
+calculations from preserved predictions, not independent model retraining.
+
+This is a defensible experimental foundation for further work. It does not
+already establish attack detection, cryptographic security, differential
+privacy, SCADA intrusion detection or physical grid protection. The hourly
+aggregate BA series are not packet traces, PMU measurements or household data,
+and they contain no verified cyberattack ground truth.
+
+3. VERIFIED ADVISOR ALIGNMENT
+
+Professor Weichao Wang's official faculty directory describes work on secure
+pervasive/wireless systems, privacy, intrusion detection, key management and
+security-data/attack visualization [S1]. His personal page broadens that scope
+to cloud computing and critical infrastructure and includes security education
+[S2]. It publicly lists Manoj Pammina under AR systems; this is context, not
+confirmation that a new dissertation direction has been approved.
+
+His publication list includes a 2021 data-provenance survey, IoT attack defenses
+and visualization/education work [S3]. The provenance survey's publisher
+abstract and IoTWarden's author abstract were inspected [S4-S5]. They support
+the thematic alignment; this scoping exercise does not claim a completed
+full-text review of his research group.
+
+A UNC Charlotte/CESAR announcement specifically names Wang among collaborators
+on grid cybersecurity testbeds [S6]. CESAR describes grid/IoT simulation and
+hardware-in-the-loop facilities [S7]. Access, availability, supervision and
+permission to use these facilities are UNKNOWN and require discussion with him.
+The old personal projects page is dated August 2013; its project listings are
+historical context, not evidence of active 2026 grants or open student positions.
+
+4. RECOMMENDED RESEARCH SPINE
+
+Working title:
+Safe-Grid: Verifiable Data Integrity and Attack-Resilient Forecasting for
+Cyber-Physical Energy Systems
+
+Central question:
+Under explicit trust and timing assumptions, can a defender use source
+provenance, data-arrival evidence and temporal consistency to detect or bound
+harmful manipulation of forecasting inputs, while avoiding excessive alarms
+on legitimate faults and preserving useful operational decisions?
+
+The potential contribution must be a new mechanism, analysis or convincing
+new empirical finding. Adding existing anomaly detection, federation,
+cryptographic hashes, SHAP or a dashboard to the current pipeline is not by
+itself a demonstrated doctoral contribution. All novelty remains provisional
+until the closest full texts and methods are compared.
+
+Important limits to formalize:
+- Identical observable traces can arise from benign faults and attacks; a
+  detector cannot universally infer malicious intent from those traces alone.
+- A signature/hash can establish integrity or provenance relative to a trust
+  anchor; it cannot establish that a compromised source reports a true value.
+- Freshness needs explicit clocks, receipt evidence and delay assumptions.
+  Archived LastModified timestamps alone are not trusted historical telemetry.
+- A BA forecasting benchmark cannot alone validate control-network defenses.
+
+5. FOUR OPTIONS
+
+A. Temporal integrity and provenance-aware detection - recommended starting point
+
+Reuse the current origin rules, timestamp lags, weather provenance and replayable
+data. Add explicit source/ingestion evidence and a defined trust boundary.
+Study malicious delays, stale-data replay, timestamp changes and input-value
+tampering alongside ordinary clock drift, missingness, seasonal shifts and
+legitimate source revisions. Experiments are controlled simulations, not claims
+about actual intrusions in the source data.
+
+Candidate novelty to investigate: an availability-aware provenance mechanism
+with stated detection conditions or bounds, including compromised-source and
+missing-evidence cases, that improves the attack-impact/false-alarm tradeoff
+over temporal rules, signatures alone and residual-only anomaly detectors.
+
+Required comparisons: clean operation; benign faults only; attacks only; mixed
+faults and attacks; metadata trusted versus corrupted/unavailable; adaptive
+adversaries aware of the defense; entirely unseen attack families; cold start;
+time/cross-site transfer. Keep attacker knowledge and perturbation budgets fixed
+when comparing defenses.
+
+Measures: precision-recall, missed attacks at a declared false-alarm budget,
+detection delay, forecast degradation, authority-level harm, clean-data cost,
+runtime and sensitivity to trust assumptions. Thresholds must be selected on
+development/validation data, not on final security evaluations.
+
+B. Robust and privacy-aware federated forecasting - alternative branch of research
+
+Reuse the corrected federation/personalization code and local/pooled controls.
+Study malicious client updates, targeted backdoors, limited-history clients and
+the cost of defenses. Define why distributed learning is needed when pooling
+is unavailable. Include strong local and pooled references; the current study
+does not justify assuming federation is more accurate.
+
+This is already a populated area [S8-S9]. A credible distinct question could
+involve temporal evidence under client heterogeneity or defenses that operate
+under a genuinely specified secure-aggregation constraint. Secure aggregation
+can hide individual updates needed by an outlier detector; privacy and attack
+resilience must be analyzed together. A generic robust aggregator applied to
+load data is insufficient as a novelty claim.
+
+Additional residential/AMI data may be needed for meaningful household-privacy
+claims. Public aggregate BA inputs are not evidence of household privacy.
+If differential privacy is used, specify adjacency, budget, composition and
+utility; federation alone is not a formal privacy guarantee.
+
+C. Cyber-physical resilience and incident response - recommended second stage
+
+Connect the forecasting/data defense to an authorized offline grid/DER
+simulation or suitable lab testbed. Measure how corrupted inputs influence a
+specific scheduling or control decision and whether isolation, trusted fallback
+or robust scheduling reduces the damage. Begin with a simple transparent
+decision model before a hardware-in-the-loop integration.
+
+Measures depend on the selected model: dispatch regret/cost, reserve shortfall,
+constraint violations, recovery time and, where physically modeled, unserved
+energy. Report simulated outcomes with model assumptions; do not turn them
+into claims of measured U.S. customer savings or outage prevention.
+
+This route aligns with critical-infrastructure work and CESAR, but additional
+system modeling and telemetry are required. Prior work such as TeSER already
+connects load forecasters, adversarial testing and grid simulation [S10]. The
+contribution must go beyond building another combined testbed.
+
+D. Security visualization, AR and analyst decision support - optional complement
+
+Use provenance/temporal evidence to explain why an input is suspect and show
+the expected effect of a mitigation. Compare an evidence-oriented interface
+with ordinary dashboards/alerts for analyst accuracy, time to triage and
+confidence calibration. This connects to Wang's documented visualization and
+education interests and the AR direction shown on his public group page.
+
+An attractive interface alone is not a security research result. A human study
+needs a research question, credible comparator, participant plan, appropriate
+institutional review and a demonstrated analyst benefit. Keep this optional
+unless the advisor wants human-centered security as the dissertation focus.
+
+6. COHERENT PAPER/CHAPTER SEQUENCE
+
+Foundation: existing SAFE-GRID timing and cold-start study; describe it as
+coauthored prior work with the original authorship and mixed findings intact.
+
+New core contribution 1: a carefully bounded provenance/temporal integrity
+mechanism and an independent, attack-aware evaluation (Option A).
+
+New core contribution 2: a distinct resilient-decision/response method and
+end-to-end operational evaluation (Option C). Reuse the infrastructure while
+stating precisely which methods/results are new in each paper.
+
+Options B and D are alternatives or supporting investigations, not mandatory
+extra layers. Do not combine all four directions into one oversized proposal.
+The committee must determine the final dissertation scope and sufficiency.
+
+7. FIRST RESEARCH GATES, BEFORE LARGE COMPUTE RUNS
+
+Gate 0 - advisor and authorship agreement:
+Discuss the central question, dissertation program requirements, individual
+doctoral contribution, available testbeds and data. The current paper names
+Sai Kalyani Rachapalli as lead/owner, Siddhartha Patnala for analysis and Manoj
+Pammina for software. Agree with the advisor and coauthors on attribution and
+permitted reuse; do not reclassify the full coauthored study as Manoj's sole work.
+Do not add the advisor as an author without a contribution and agreement.
+
+Gate 1 - full-text gap matrix:
+Compare provenance-based demand defenses, benign drift versus attack detection,
+forecasting testbeds, temporal/replay integrity and robust FL. Include S4, S5
+and S8-S10. Separate verified full text, abstract-only records and inaccessible
+sources. Record protocol overlap, trust assumptions, attack adaptivity, benign
+fault controls, decision impacts and code/data availability. Narrow or change
+the hypothesis if the claimed mechanism already exists.
+
+Gate 2 - threat model and data feasibility:
+Specify adversary access, which sources/clients can be compromised, clocks,
+trusted evidence, budgets, objectives, non-goals and the defense's information.
+Choose one initial system boundary. Establish what source-vintage and arrival
+evidence exists and what must be generated prospectively or in simulation.
+
+Gate 3 - small feasibility experiment:
+Use copied inputs and separate output directories. Compare simple rules,
+residual detectors and the candidate evidence-aware method on clean data,
+benign faults and controlled attacks. Check false-alarm burden and real effect
+size before scaling to the full BA cohort. No new experiment was run as part
+of this planning request.
+
+Gate 4 - freeze an independent security evaluation:
+The 2025 and 2026 load outcomes have already been examined. They cannot become
+fresh untouched data merely because the topic changes. If reused, label them
+as previously exposed benchmark data. Plan new sealed sites/periods and/or
+properly separated unseen attack families, windows and seeds; explain which
+generalization each holdout tests. A held-out attack seed on an exposed time
+period is not a fresh temporal validation. Freeze defense settings before the
+final evaluation and report adaptive attacks and negative results.
+
+Gate 5 - operational validation:
+Choose a defensible decision model and testbed with the advisor. Add the
+physical/network detail required for the claim and compare existing defense
+and fallback methods. No live-grid or third-party-network testing is authorized.
+
+Funding remains self-funded unless an actual grant or contract is confirmed.
+The advisor's or center's publicly listed funding is not funding for SAFE-GRID.
+
+8. SOURCE REGISTER - PRELIMINARY SCOPING ONLY
+
+Checked 4 December 2026. Source URLs are in sources_20261204.json. A faculty
+listing or abstract is used only for claims it supports; it is not labeled a
+completed full-text methodological review. Searches were exploratory and their
+returned records are not an exhaustive novelty screen or a counted systematic
+review. No promise of novelty, advisor acceptance or funding is made.
+
+S1 Official faculty directory: declared cybersecurity interests.
+S2 Personal faculty home page, dated July 2026: broader interests/group listing.
+S3 Personal publication list, dated July 2026: titles and publication metadata.
+S4 Alam and Wang (2021), provenance survey: publisher metadata/abstract inspected;
+   full text restricted.
+S5 IoTWarden (2024): author abstract and metadata inspected; full methodological
+   comparison pending.
+S6 CESAR team announcement posted April 2024, referring to an October 2023
+   announcement: Wang named in the grid-testbed collaboration. Historical
+   funding/access is not assumed to be available to this dissertation.
+S7 CESAR research page: descriptions of simulation and HIL work inspected.
+S8 Towards secure federated learning for energy forecasting under adversarial
+   attacks (2026), DOI 10.1016/j.egyai.2026.100680: publisher search-extracted
+   abstract and substantial article sections inspected; direct opening failed.
+   Full-text acquisition and comparison remain pending. Poisoning/backdoor
+   defense in federated energy forecasting is an established competing topic.
+S9 Gheyas et al. (2022), PRDFS, DOI 10.3390/app121910093: publisher abstract,
+   introduction, definitions, defense overview and conclusion passages inspected.
+   It already addresses malicious versus natural demand change and provenance-
+   based trust. A detailed full-method comparison is still required.
+S10 Neema et al., TeSER: NIST-hosted six-page PDF inspected for abstract,
+    architecture/motivation and provenance passages. It establishes precedent
+    for load-forecasting adversarial testbeds with grid simulation.
+
+9. SUGGESTED NEW-CHAT STARTER
+
+Continue SAFE-GRID cybersecurity dissertation planning in the canonical checkout
+C:\Users\manoj\Desktop\Freevidya\SAFE-GRID on feature/cybersecurity-dissertation.
+Read docs/dissertation/SAFE_GRID_CYBERSECURITY_HANDOFF_20261204.txt and
+docs/dissertation/sources_20261204.json first. The completed forecasting study
+is preserved on archive/safe-grid-submission-20261204 at commit
+27b427c95e685fc3318492b55eb491dd024b00ae. Keep its manuscript, approved plan,
+results and benchmark unchanged. Professor Weichao Wang is the proposed
+research-alignment reference; his approval of this new scope is not confirmed.
+Start by producing a full-text gap matrix and a two-page advisor discussion
+proposal for temporal/provenance integrity with operational resilience as a
+possible second contribution. Distinguish earlier coauthored work from my new
+doctoral contribution. Do not call the already-examined 2025/2026 outcomes
+untouched tests, invent results or run a large experiment before the question,
+threat model and evaluation protocol are specified. Report any missing data,
+permissions or testbed access rather than assuming them.
