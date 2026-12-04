@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-04",
+  "purpose": "Shelve the completed forecasting study before cybersecurity dissertation planning",
+  "archive_branch": "archive/safe-grid-submission-20261204",
+  "source_branch": "feature/phase-2-review",
+  "scientific_and_submission_commit": "0f6b6acc4e0c12cc68389406eeea6d510101d50b",
+  "git_tree": "5bb8c8cbaf9b354d0df293033532b0be86aa08da",
+  "pending_files": {
+    "reports/submission_20261130/Cover_Letter.log": {
+      "bytes": 12518,
+      "sha256": "f161877130eebac52f73a1bd74a0aea303cc954a611cc52de8bd673b722cb6bd"
+    },
+    "reports/submission_20261130/Highlights.log": {
+      "bytes": 12661,
+      "sha256": "be4bdcea6a561a702b55bd8285bac57ca64ea439d5c3880df2ca6aff1a046b4e"
+    },
+    "reports/submission_20261130/Manuscript.log": {
+      "bytes": 15648,
+      "sha256": "32d9cd4cc3c6004db353566012a9227c9bf7952573a44b11740d15003645b80f"
+    },
+    "reports/submission_20261130/Supplementary_Material.log": {
+      "bytes": 12804,
+      "sha256": "d0995091bf8de518e2db5282c3c038c4674d0a7c8d161489a22c5ab151ed506d"
+    },
+    "review-docs/01 SAFE-GRID Revised Clean Manuscript.docx": {
+      "bytes": 3918756,
+      "sha256": "4bb63884e21d0d2f72a3af3b39ea5ff0c7e7218b2974444e86d1aa6f86ecec2c"
+    },
+    "review-docs/02 SAFE-GRID Tracked Revision.docx": {
+      "bytes": 4326288,
+      "sha256": "4164be42d60fce13818a85401810b45008bce2055d91205867961867350a9608"
+    },
+    "review-docs/03 SAFE-GRID Revision Summary.docx": {
+      "bytes": 39609,
+      "sha256": "d70c8310940527728f7ab644079b59a83ab638a89fe5cddee5259d5bd25cb350"
+    },
+    "review-docs/04 SAFE-GRID Outstanding Author Queries.docx": {
+      "bytes": 38371,
+      "sha256": "3a5a71934666bca349e5a8363252600946b46fcc29fe1b04fbfc958c890c0064"
+    },
+    "review-docs/SAFE-GRID Codebase Review and Plan v3.md": {
+      "bytes": 22956,
+      "sha256": "d09e2e06da1fe60f7a8b848e66af243ede5e9ddd24a1637884731e88cdd12ddd"
+    },
+    "review-docs/SAFE-GRID Completed Validation and Preregistration Report.md": {
+      "bytes": 51343,
+      "sha256": "3c0ecb553b926f848cc00571e5d4f873d8961522a3eb9cc98247fe4bb6feaad2"
+    },
+    "review-docs/SAFE-GRID Dev and Experiment Plan v2.md": {
+      "bytes": 19318,
+      "sha256": "092efeda6138a562d7fc0dd69d0805666f5ec9cea52097e613ac9969f9598786"
+    },
+    "review-docs/SAFE-GRID EIA-930 per-BA analysis.csv": {
+      "bytes": 2938,
+      "sha256": "72808b8d91b9dfc78a068e5a422911f8f1be2e046cd5cf9112361a3fbb20aaeb"
+    },
+    "review-docs/SAFE-GRID Experimental Verification Report.md": {
+      "bytes": 16683,
+      "sha256": "182cbf1702e5b6217c0363367ac81a652ffb7e0d504472b256d70774e79c9e0e"
+    },
+    "review-docs/SAFE-GRID Final Plan v4.md": {
+      "bytes": 16446,
+      "sha256": "b7b2bdfa478ba3bc8a76784e31926fa396d37ca51e9f133e349ff82cf3fa40c1"
+    },
+    "review-docs/SAFE-GRID Novelty Workstreams Spec v1.md": {
+      "bytes": 24826,
+      "sha256": "1135673990d7e279a84424266c37b768845711b02a20de1a732dd834c0a311a7"
+    },
+    "review-docs/SAFE-GRID Resubmission Review and Revision Plan.md": {
+      "bytes": 12461,
+      "sha256": "20aa3a0e7a81fa4001afae2ccc5570696a1795606865367c940c8c4589bbca8d"
+    },
+    "review-docs/SAFE-GRID Verification of 27e8e81 and Plan v5.md": {
+      "bytes": 9417,
+      "sha256": "6bede432c79e6440e95a6bc0af6ce4d0eefdc50c6e77a9f5b870609fc1c830b8"
+    },
+    "review-docs/SAFE-GRID v5 Development and Validation Report.md": {
+      "bytes": 11532,
+      "sha256": "ed707bb5800489e4903a46e0353de0a3a47947cad3bd9f23b4a8081068a09a80"
+    }
+  },
+  "pending_exact_bytes_archive": "Pending_Files_Exact_Bytes.zip",
+  "pending_archive_sha256": "7623386c48da284f18744761cb9d582ea282ac05678041bb425537a98c831f1f",
+  "protected_results_verified": 34,
+  "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "submission_package": {
+    "path": "reports/submission_20261130/Safe-Grid_Applied_Energy_Submission.zip",
+    "sha256": "4dfe61dec08c6ed01208a6383ef39951886955cda95d3696b6d182f83a896b64"
+  },
+  "manuscript_pdf_sha256": "79ea5f114d5b44b4fef4750d57c8d00300f734e8a6b92ede251419a4e1251fdf",
+  "public_benchmark": "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0",
+  "ignored_data_and_outputs": "Retained unchanged in this checkout; not added to Git or copied into this checkpoint ZIP",
+  "secrets_and_environment": "Excluded under existing ignore rules; no secrets read or archived",
+  "models_refit_or_scored": false,
+  "files_deleted": false,
+  "original_pending_files_preserved_on_disk": true,
+  "journal_submission_status": "Package prepared on 2026-11-30; subsequent author submission status UNKNOWN"
+}
