@@ -1,0 +1,192 @@
+SAFE-GRID - PROFESSOR DISCUSSION SPEAKING GUIDE
+Presenter: Manoj Pammina
+4 December 2026
+
+Use slides 1-15 for the main discussion. Slides 16-18 are reference material.
+Completed findings and proposed experiments are labeled separately.
+
+1. Safe-Grid
+
+Opening: I have a completed forecasting study and would like your guidance on turning its data-integrity questions into a focused cybersecurity dissertation. I will distinguish findings already supported by experiments from ideas that still need a literature review and validation.
+Plan roughly 15 minutes for the main discussion. Slides 16-18 provide reference material if questions arise. This is a discussion proposal, not an approved dissertation scope or a claim that the security research is complete.
+
+Sources:
+- Current manuscript: C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/submission_20261204_author_revision/Manuscript.tex
+- Research handoff: C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/docs/dissertation/SAFE_GRID_CYBERSECURITY_HANDOFF_20261204.txt
+
+
+2. Can data evidence improve forecasting security?
+
+Explain the bridge: an ordinary forecasting pipeline already makes decisions about which records to trust and when to use them. A cybersecurity study must add an explicit adversary and a measurable defense objective.
+The present study does not contain verified intrusion labels. I am proposing a new security investigation rather than relabeling the forecasting results as attack-detection results. Ask whether this boundary is a good starting point for the dissertation.
+
+Sources:
+- Current manuscript, Introduction and Discussion
+- C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/docs/dissertation/SAFE_GRID_CYBERSECURITY_HANDOFF_20261204.txt, sections 2 and 4
+
+
+3. SAFE-GRID defines a reproducible forecasting task
+
+A balancing authority manages the balance between electricity supply and demand over an operating area. These series represent aggregate demand, not individual homes or real-time control-network packets.
+Training starts on 8 January 2022 after lag warmup. Model selection uses 2024. The two later evaluation periods have already been examined. The scorer checks calculations from preserved predictions and does not independently retrain the models.
+
+Sources:
+- Current manuscript, sections 3-4 and Reproduction
+- Public benchmark: https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0
+
+
+4. Data engineering enforces the information cutoff
+
+Use a simple example: tomorrow's measured temperature may help a historical model score well, but it is unavailable at midnight today. A fair comparison must specify whether the model receives a weather forecast or tomorrow's actual observation.
+The protocol assumes demand becomes usable one hour after the interval ends. It does not reconstruct historical as-published demand vintages. The HRRR archive timestamps provide availability evidence, not a cryptographic guarantee of historical ingestion. These limits motivate a more explicit security trust model.
+
+Sources:
+- Current manuscript, sections 3.2-3.4
+- Timing conditions: C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/submission_20261204_author_revision/tables/conditions.tex
+
+
+5. Input timing changes the model comparison
+
+Explain the ratio direction before discussing values. For example, 0.6817 compares error with the operator forecast against error without it, under forecast weather. The operator forecast may have access to information beyond the research model's midnight cutoff.
+The other two rows compare weather conditions with the operator forecast excluded. The values are medians of paired BA ratios. Do not convert a reciprocal of an aggregated ratio into a claimed percentage saving or imply that including later information creates a better learning algorithm. Confidence intervals appear in the manuscript table.
+
+Sources:
+- C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/submission_20261204_author_revision/tables/effects.tex
+- Underlying frozen effects: reports/holdout_b/H1/leakage/tables/effects.csv and reports/holdout_b/H2/leakage/tables/effects.csv
+
+
+6. The 30-day hybrid passes both evaluations
+
+The selected hybrid averages local LightGBM and fine-tuned FedAvg predictions equally. Each target BA is excluded from the 19 donor authorities. The amount of labeled target history is 30, 90 or 365 days.
+The 30-day setting passes in both periods under the approved selected-arm criterion. At 90 days, both intervals include one and the criterion fails. The 365-day setting is descriptive and its gain is below the 1.05 practical threshold. This is a mixed result, not uniform success of transfer. The original fixed FedAvg-fine-tuned secondary comparison remains in the manuscript.
+
+Sources:
+- C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/submission_20261204_author_revision/tables/cold_start.tex
+- Aggregation and criteria: current manuscript, Metrics and statistical analysis
+
+
+7. Pooled controls limit the federation claim
+
+A stronger control asks whether federation itself accounts for the favorable short-history result. Replacing the federated component with pooled fine-tuning produces similar accuracy for the 30-day hybrid.
+Do not pitch the dissertation as proof that federation is best. If federation becomes part of the cybersecurity topic, justify the collaboration setting and data-sharing restrictions, then evaluate security and cost against strong local and pooled controls. Full-history Ditto also fails its registered criterion in both evaluations.
+
+Sources:
+- C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/submission_20261204_author_revision/tables/hybrid.tex
+- Current manuscript, Full-history and pooled-hybrid results
+
+
+8. Professor Wangâ€™s work connects to this direction
+
+Explain that this alignment comes from published interests, not a claim that Professor Wang has accepted the topic. His faculty profile includes security mechanisms, privacy, intrusion detection and visualization. His personal page also identifies critical infrastructure as an interest.
+The grid-testbed announcement is historical and names several collaborators. Ask what facilities, datasets and supervision are actually available now. His group's listed funding does not mean this privately funded project has a grant. The provenance survey and IoTWarden still require detailed methodological comparison.
+
+Sources:
+- https://cci.charlotte.edu/directory/weichao-wang/
+- https://webpages.charlotte.edu/wwang22/
+- https://journals.sagepub.com/doi/10.3233/JCS-200108
+- https://arxiv.org/abs/2401.08141
+- https://cesar.charlotte.edu/2024/04/29/researchers-exploring-a-more-secure-reliable-power-grid-with-unc-system-support/
+
+
+9. Existing defenses set a demanding baseline
+
+Be candid: the general ideas of resilient forecasting, provenance and federation under attack already exist. PRDFS is especially important because its stated goal includes separating natural demand changes from malicious manipulation.
+The scoping review inspected abstracts and selected article sections. It is not a completed systematic review. For the Energy and AI paper, direct opening failed, although the publisher search response supplied substantial text. Before claiming a gap, obtain the full texts and compare the exact threat models, trust anchors, adaptation and evaluation controls.
+
+Sources:
+- PRDFS: https://doi.org/10.3390/app121910093
+- Towards secure federated learning for energy forecasting under adversarial attacks: https://doi.org/10.1016/j.egyai.2026.100680
+- TeSER: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=930212
+- Inspection status: C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/docs/dissertation/sources_20261204.json
+
+
+10. Two contributions can form one research spine
+
+State these as candidate contributions. The first asks what trustworthy evidence is necessary to identify or bound manipulation. The second asks what a defender should do with that evidence to preserve a useful operational decision.
+An important possible theoretical component is an identifiability or impossibility analysis. Identical observable traces can come from a fault or an attack. A detector cannot infer intent universally without additional assumptions or evidence. That limitation should shape the method rather than appear only after the experiments.
+
+Sources:
+- C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/docs/dissertation/SAFE_GRID_CYBERSECURITY_HANDOFF_20261204.txt, sections 4-6
+
+
+11. Start the threat model at the data boundary
+
+Describe one attack boundary at a time. A source may be honest while an intermediary replays an old record. In another case, the source itself may be compromised and sign a false value. Those are different security problems.
+The defender must have stated information: trusted clock or receipt evidence, source identity, historical context and perhaps independent observations. Specify what the attacker knows and can change. Archived weather object timestamps alone do not supply a trusted historical receipt log. These cases motivate controlled or prospective data collection.
+
+Sources:
+- Proposed threat model in the dissertation handoff, sections 4-5
+- Existing availability assumptions: current SAFE-GRID manuscript, Weather provenance and availability
+
+
+12. Test ordinary faults alongside adaptive attacks
+
+An anomaly detector that alarms on every unusual hour can look effective against attacks but be unusable in practice. The clean and benign-fault conditions are essential controls. Include adaptive attacks to avoid testing only an easy adversary.
+Use independent sites or periods where feasible and separately hold out attack families and windows. The 2025 and 2026 forecasting outcomes have already been inspected. Reusing them is acceptable as exposed benchmark data, but changing attack seeds does not create a fresh temporal holdout. No detection-rate or robustness value has been measured for this proposal.
+
+Sources:
+- Dissertation handoff, evaluation gates and measures
+- Exposure status: current manuscript, Execution and local freeze
+
+
+13. Measure consequences in an offline testbed
+
+The purpose is to explain why a detection improvement matters to a decision. A policy that rejects suspect inputs may reduce attack harm while increasing cost during ordinary faults. Evaluate both sides under the chosen model.
+Hourly aggregate BA demand does not validate a SCADA network defense by itself. Select appropriate finer-resolution telemetry or a suitable simulator if the claim concerns control behavior. Report any cost or unserved-energy figures as simulated outcomes with explicit assumptions. This work has not measured reduced outages, customer bills or emissions.
+
+Sources:
+- CESAR research: https://cesar.charlotte.edu/research-focus/
+- TeSER: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=930212
+- Proposed Option C in the dissertation handoff
+
+
+14. Choose the primary route before scaling
+
+My preference is A followed by C because this uses the strongest parts of the existing study and gives the dissertation a coherent security question. This is a recommendation to discuss, not an assumption about what the professor will approve.
+B is plausible only with a compelling collaboration or privacy setting and a distinct security contribution. D could connect to the AR direction on Professor Wang's public group page, but it needs a measured analyst benefit and the appropriate institutional review for participants.
+
+Sources:
+- https://cci.charlotte.edu/directory/weichao-wang/
+- https://webpages.charlotte.edu/wwang22/
+- Dissertation handoff, Four options
+
+
+15. Agree the first research gates with the advisor
+
+Close by asking for guidance on these decisions. The immediate deliverable should be a two-page proposal and a full-text gap matrix, followed by a small pilot with simple baselines. Large CPU runs should come after the question and protocol are specified.
+Discuss authorship and permitted reuse before incorporating the earlier paper into a dissertation. The current manuscript records my corrected sole-author declaration. Historical versions and the public dataset citation remain separate records. No professor approval, testbed permission or government funding has been confirmed for this proposed dissertation.
+
+Sources:
+- Dissertation handoff, First research gates
+- Current author declaration: C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/paper/submission_applied_energy/author_confirmation.json
+
+
+16. The public release is a research artifact
+
+If asked what was released, explain it as a package another researcher can download to inspect inputs and recalculate the reported results. It is not a deployed utility product or a journal acceptance.
+The acceptance check reproduced 225 baseline entries and 28 analysis tables, with 1,485 summary metrics agreeing at six decimal places. This checks numerical calculations from saved predictions. The previously published dataset citation retains its existing authorship even though the current manuscript author declaration has changed.
+
+Sources:
+- https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0
+- Current manuscript, Data and code availability and Reproduction
+
+
+17. Each chapter needs a distinct contribution
+
+This sequence is a planning device, not a guarantee that a particular number of papers satisfies the doctorate. The novelty and individual contribution of each chapter must be clear to the advisor and committee.
+Discuss the current author declaration and any required documentation for reuse. Preserve the earlier archives and published dataset credits. Government EIA and NOAA data are research inputs, not evidence that the project received a government grant. Any national economic or environmental benefit remains a potential downstream application until operational studies measure it.
+
+Sources:
+- Dissertation handoff, Coherent paper/chapter sequence
+- Funding and authorship: paper/authors.yaml and current author_confirmation.json
+
+
+18. Terms for the discussion
+
+Use these definitions if terminology becomes a barrier in the meeting. Provenance is evidence about how data reached the system. It is not a proof that every measurement is physically true. Freshness requires explicit assumptions about clocks and delays.
+For the experimental gain, seed metrics are averaged within BA and onboarding date, paired ratios are aggregated within BA, and the final reported point is a BA median. A ratio of aggregate medians is not a substitute. State the direction of every ratio when presenting it.
+
+Sources:
+- Current manuscript, Metrics and statistical analysis
+- Dissertation handoff, trust assumptions and threat-model gates
+- Provenance survey abstract: https://journals.sagepub.com/doi/10.3233/JCS-200108

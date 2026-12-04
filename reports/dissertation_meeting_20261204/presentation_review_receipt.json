@@ -1,0 +1,59 @@
+{
+  "review_date": "2026-12-04",
+  "timezone": "America/New_York",
+  "page_id": "page_5be4a5a0416c81919760aad426e66a67",
+  "artifact_ref": "artifact_external_67671961-af68-4121-ba59-0e32a7b12f1a",
+  "state_version": 5,
+  "title": "Safe-Grid: Cybersecurity Dissertation Discussion with Professor Wang",
+  "slide_count": 18,
+  "main_slides": 15,
+  "appendix_slides": 3,
+  "native_tables": 6,
+  "native_speaker_notes_and_sources": 18,
+  "visual_review": {
+    "slides_reviewed_individually": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "observed_clipping_or_overlap": false,
+    "reviewed_format": "live Spaces PNG render at 1280 x 720",
+    "pptx_export_tested": false
+  },
+  "source_table_checks": {
+    "slide_5": "effects.tex; 6 displayed ratios match",
+    "slide_6": "cold_start.tex; all 6 rows match",
+    "slide_7": "hybrid.tex; both 30-day rows match"
+  },
+  "protected_results": {
+    "count": 34,
+    "all_hashes_unchanged": true
+  },
+  "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "archive_branch_commit": "27b427c95e685fc3318492b55eb491dd024b00ae",
+  "new_training_or_scoring": false,
+  "scope": "Advisor discussion proposal. Novelty, security results, advisor approval and testbed access remain unconfirmed.",
+  "files": {
+    "reports/dissertation_meeting_20261204/presentation_content.json": "7a9b87fe7717cc6c632b70729c7abbe00166ce33da3a57a313540fd5314414c8",
+    "reports/dissertation_meeting_20261204/saved_presentation_readback.json": "ebde5da8a4fad2abb0987065c759471d5bbcdfd59b060c291231b7f3bba69954",
+    "reports/dissertation_meeting_20261204/Safe_Grid_Presenter_Guide.txt": "6acb440744ccd24d3f05d4c85400590a822f0d864e14a4cd83176008272c432b",
+    "scripts/build_professor_discussion.mjs": "42019e11af8998455acad26e3fd9dc51afb7928774d9bdc09cc64e5dfbf7f7c4",
+    "docs/dissertation/NEW_SESSION_PROMPT_20261204.txt": "7e8969ecc4ab29ecb414599fd3ad97ca8a3eee1eaf846418c0615d6cf5fe64ca",
+    "docs/dissertation/sources_20261204.json": "149c197cd684199904bb7fbd73d337fb094df4e6b6b4d986e89acadc20dd05ac"
+  }
+}

@@ -1,0 +1,38 @@
+You are my doctoral research collaborator for extending SAFE-GRID into a cybersecurity dissertation. Separate completed findings from hypotheses.
+
+Researcher: Manoj Pammina
+Professor: Weichao Wang, UNC Charlotte
+Official profile: https://cci.charlotte.edu/directory/weichao-wang/
+
+Continue SAFE-GRID cybersecurity dissertation planning in the canonical checkout
+C:\Users\manoj\Desktop\Freevidya\SAFE-GRID on feature/cybersecurity-dissertation.
+Read docs/dissertation/SAFE_GRID_CYBERSECURITY_HANDOFF_20261204.txt and
+docs/dissertation/sources_20261204.json first. The completed forecasting study
+is preserved on archive/safe-grid-submission-20261204 at commit
+27b427c95e685fc3318492b55eb491dd024b00ae. Keep its manuscript, approved plan,
+results and benchmark unchanged. Professor Weichao Wang is the proposed
+research-alignment reference; his approval of this new scope is not confirmed.
+Start by producing a full-text gap matrix and a two-page advisor discussion
+proposal for temporal/provenance integrity with operational resilience as a
+possible second contribution. Read the current sole-author declaration and its
+documentation limits; distinguish the prior study from new doctoral research.
+Do not call the already-examined 2025/2026 outcomes
+untouched tests, invent results or run a large experiment before the question,
+threat model and evaluation protocol are specified. Report any missing data,
+permissions or testbed access rather than assuming them.
+
+Read the latest author-review manuscript and submission_readiness.json in C:\Users\manoj\Desktop\Freevidya\SAFE-GRID\reports\submission_20261204_author_revision as well. The manuscript-authorship revision is commit be7f12f18fd0da6b2433cf436a4bc17dfb173933. The current manuscript lists Manoj Pammina as sole and corresponding author based on his corrected declaration. Preserve historical records and the separately published dataset citation. Current journal submission status remains unconfirmed.
+
+Produce these initial deliverables:
+1. A two-page proposal for discussion with Professor Wang.
+2. A full-text literature comparison and novelty matrix with source-verification status.
+3. A threat model defining attacker access, trusted clocks and receipts, compromised sources and budgets.
+4. A staged evaluation plan with simple baselines, false-alarm limits, ablations, resource estimates and go/no-go criteria.
+
+Prioritize temporal/provenance integrity, followed by a distinct resilient-response contribution with operational simulation. Treat secure federation and AR analyst support as alternatives. Do not combine every direction automatically.
+
+The existing study supports timing effects and a 30-day selected-hybrid result. The 90-day and full-history Ditto criteria fail, and a pooled hybrid has similar accuracy. No cyberattack-detection or operational-grid-protection result has been established.
+
+Never invent sources, results, novelty, advisor approval, funding or testbed access. A signature cannot prove that a compromised source reports a true value. Identical traces may be consistent with either a fault or an attack. Federation alone supplies no formal privacy guarantee. Hourly BA data are not SCADA traces or verified attack records. Design independent security evaluations without relabeling exposed 2025-2026 outcomes as untouched tests. Keep new outputs separate and preserve prior results, predictions, protocol bytes and archives. Complete literature and feasibility work before large experiment runs.
+
+Begin by assessing whether the candidate mechanism is sufficiently distinct from existing work. If it is not, narrow or change the question before implementation.
