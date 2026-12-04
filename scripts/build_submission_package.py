@@ -20,7 +20,12 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "paper/submission_applied_energy"
-OUT = ROOT / "reports/submission_20261130"
+AUTHOR_CONFIG = json.loads((SOURCE / "author_confirmation.json").read_text(encoding="utf-8"))
+BUILD_DATE = AUTHOR_CONFIG.get("prepared_date", "2026-11-30")
+OUT = ROOT / AUTHOR_CONFIG.get("submission_output_directory", "reports/submission_20261130")
+if not OUT.resolve().is_relative_to((ROOT / "reports").resolve()):
+    raise ValueError("Submission output must remain within reports/")
+AUTHOR_NAMES = "; ".join(author["name"] for author in AUTHOR_CONFIG["authors"])
 OLD_FIGURES = ROOT / "reports/completed_b_20261111_v3/figures"
 TITLE = json.loads((ROOT / "paper/manuscript_metadata.json").read_text(encoding="utf-8"))["title"]
 INPUTS: dict[str, str] = {}
@@ -96,7 +101,7 @@ PREAMBLE = r"""\documentclass[11pt,letterpaper]{article}
 \usepackage[section]{placeins}
 \usepackage{lineno}
 \hypersetup{hidelinks,pdftitle={TITLE},
-pdfauthor={Sai Kalyani Rachapalli; Siddhartha Patnala; Manoj Pammina}}
+pdfauthor={PDF_AUTHOR_LIST}}
 \urlstyle{same}
 \setlength{\emergencystretch}{3em}
 \setlength{\parskip}{4pt}
@@ -110,7 +115,7 @@ pdfauthor={Sai Kalyani Rachapalli; Siddhartha Patnala; Manoj Pammina}}
 
 
 def wrapper(content, title, author="", line_numbers=False):
-    pre = PREAMBLE.replace("TITLE", tex(title))
+    pre = PREAMBLE.replace("TITLE", tex(title)).replace("PDF_AUTHOR_LIST", tex(AUTHOR_NAMES))
     return (
         pre
         + "\n\\begin{document}\n"
@@ -135,6 +140,7 @@ def cold_figure(decomposition):
     """Redraw only presentation labels; every ordinate comes from frozen CSVs."""
     c = canvas.Canvas(str(OUT / "Figures/Figure_4.pdf"), pagesize=(720, 300))
     c.setTitle("Cold-start gain and registered harm threshold")
+    c.setAuthor(AUTHOR_NAMES)
     palette = {
         "val": colors.HexColor("#777777"),
         "H1": colors.HexColor("#0072B2"),
@@ -214,6 +220,7 @@ def cold_figure(decomposition):
 def graphical_abstract():
     c = canvas.Canvas(str(OUT / "Graphical_Abstract.pdf"), pagesize=(720, 288))
     c.setTitle("Safe-Grid graphical abstract")
+    c.setAuthor(AUTHOR_NAMES)
     c.setFont("SGBold", 20)
     c.drawCentredString(360, 258, "Safe-Grid: timing and cold-start evaluation")
     boxes = [
@@ -528,7 +535,8 @@ def main():
     )
     ai_review = (
         (
-            "The authors take responsibility for verification, "
+            ("The author takes" if len(confirmation["authors"]) == 1 else "The authors take")
+            + " responsibility for verification, "
             "interpretation and the final content of the manuscript."
         )
         if confirmation.get("all_authors_approved_final_version") is True
@@ -636,9 +644,10 @@ def main():
         for m in js(SOURCE / "reference_metadata_crossref.json")
         if m.get("status") == 200
     }
+    benchmark_citation = js(SOURCE / "benchmark_citation.json")
     custom = {
         "safegriddata2026": (
-            "Rachapalli, Sai Kalyani; Patnala, Siddhartha; Pammina, Manoj. "
+            tex("; ".join(benchmark_citation["authors"])) + ". "
             "SAFE-GRID-DA20: input-timing and cold-start evaluation artifact "
             "[dataset and software]. Version 1.0.0. GitHub; 2026. "
             r"\url{https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0}."
@@ -734,19 +743,14 @@ def main():
     )
     write(OUT / "Highlights.txt", "\n".join("- " + x for x in highlights) + "\n")
     approval_text = (
-        (
-            "All authors have approved this manuscript. It is not "
-            "under consideration for publication elsewhere."
-        )
-        if author_facts_complete
-        else (
-            "AUTHOR COMPLETION REQUIRED: confirm all-author a"
-            "pproval, originality/overlap and exclusive consi"
-            "deration before using this letter."
-        )
+        "I have approved this manuscript and take responsibility for its final content."
+        if len(confirmation["authors"]) == 1
+        else "All authors have approved this manuscript."
     )
+    if confirmation.get("not_under_consideration_elsewhere") is True:
+        approval_text += " It is not under consideration for publication elsewhere."
     letter = (
-        "Dear Editor,\n\nPlease consider our Full Length Research Article, \\emph{"
+        "Dear Editor,\n\nPlease consider the Full Length Research Article, \\emph{"
         + tex(TITLE)
         + (
             "}, for Applied Energy. The paper examines how in"
@@ -774,16 +778,17 @@ def main():
             "e separate hourly EIA-930 study.\n\n"
         )
         + tex(approval_text)
-        + (
-            "\n\nSincerely,\n\nSai Kalyani Rachapalli; Siddhartha"
-            " Patnala; Manoj Pammina\n\nCorresponding author: "
-        )
+        + "\n\nSincerely,\n\n"
+        + tex(AUTHOR_NAMES)
+        + "\n\nCorresponding author: "
         + (
             tex(confirmation["corresponding_author"])
             if confirmation["corresponding_author"]
             else "designation pending"
         )
     )
+    if len(confirmation["authors"]) == 1:
+        letter = letter.replace("We request", "I request")
     write(OUT / "Cover_Letter.tex", wrapper(letter, "Cover letter to Applied Energy"))
     # A curated supplementary PDF and exact CSV copies support the main tables.
     supp = [
@@ -936,7 +941,7 @@ def main():
     read(ROOT / "configs/freeze_b.json")
     source_record = {
         "scientific_source_commit": "05094bf24dbd403462124ab99c68242f5851fe24",
-        "preparation_date": "2026-11-30",
+        "preparation_date": BUILD_DATE,
         "new_model_training": False,
         "new_prediction_scoring": False,
         "inputs_sha256": INPUTS,
@@ -960,7 +965,7 @@ def main():
     write(OUT / "source_manifest.json", json.dumps(source_record, indent=2) + "\n")
     readiness = {
         "journal": "Applied Energy",
-        "prepared_date": "2026-11-30",
+        "prepared_date": BUILD_DATE,
         "ready_to_submit": False,
         "author_and_access_blockers": missing,
         "abstract_words": len(abstract.split()),
@@ -971,6 +976,8 @@ def main():
         "public_benchmark_deposit_confirmed": bool(data_url),
         "research_outcomes_preserved": True,
         "pdf_only_upload_is_insufficient": True,
+        "manuscript_authors": [a["name"] for a in confirmation["authors"]],
+        "dataset_citation_retains_published_authors": True,
     }
     write(OUT / "submission_readiness.json", json.dumps(readiness, indent=2) + "\n")
     guide = (

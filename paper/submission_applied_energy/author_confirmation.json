@@ -1,8 +1,8 @@
 {
   "authors": [
     {
-      "name": "Sai Kalyani Rachapalli",
-      "email": "rsaikalyani@ieee.org",
+      "name": "Manoj Pammina",
+      "email": "manoj.pammina.jobs@gmail.com",
       "affiliation": "Independent Researcher, Belmont, NC 28012, United States",
       "credit_roles": [
         "Conceptualization",
@@ -16,33 +16,31 @@
         "Writing - original draft",
         "Writing - review and editing"
       ]
-    },
-    {
-      "name": "Siddhartha Patnala",
-      "email": "sid.patnala@ieee.org",
-      "affiliation": "Independent Researcher, Oak Point, TX 75068, United States",
-      "credit_roles": [
-        "Formal analysis"
-      ]
-    },
-    {
-      "name": "Manoj Pammina",
-      "email": "manoj.pammina.jobs@gmail.com",
-      "affiliation": "Independent Researcher, Belmont, NC 28012, United States",
-      "credit_roles": [
-        "Software"
-      ]
     }
   ],
-  "corresponding_author": "Sai Kalyani Rachapalli, rsaikalyani@ieee.org",
-  "correspondence_basis": "Assigned to the requester-designated main author responsible for the overall paper; the designation was stated to the requester during preparation.",
-  "competing_interests_statement": "All authors declare that they have no competing financial interests or personal relationships related to this work.",
+  "corresponding_author": "Manoj Pammina, manoj.pammina.jobs@gmail.com",
+  "correspondence_basis": "Requester explicitly designated himself the sole author and accepted full responsibility on 2026-12-04.",
+  "competing_interests_statement": "The author declares no competing financial interests or personal relationships related to this work.",
   "all_authors_approved_final_version": true,
-  "not_under_consideration_elsewhere": true,
-  "prior_publication_or_preprint_overlap": "The requester confirms that the current hourly manuscript has not been submitted elsewhere. The earlier TKDE framework is a separate three-dataset study; research/review materials have also been shared on GitHub.",
+  "not_under_consideration_elsewhere": null,
+  "prior_publication_or_preprint_overlap": "Earlier overlap disclosure is retained in the archived version. The present hourly study is distinct from the earlier three-dataset TKDE framework; current journal status must be reconfirmed before submission.",
   "public_benchmark_release_approved": true,
   "public_benchmark_repository_url": "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0",
   "funding_statement": "This research was self-funded.",
   "target_journal_confirmed": null,
-  "status": "Requester confirmed private research, author order and locations, all-author approval, no concurrent submission, no competing interests, and each author's contribution on 2026-11-30. CRediT roles translate those descriptions; corresponding responsibility is assigned to the main author as stated during preparation."
+  "status": "Sole-author revision based on the requester correction of prior contribution statements. Prepared for author review; current journal submission status remains unconfirmed.",
+  "submission_status_last_confirmed_date": "2026-11-30",
+  "submission_status_since_last_confirmation": "Not reconfirmed; the requester did not answer whether the manuscript has since been submitted.",
+  "prepared_date": "2026-12-04",
+  "submission_output_directory": "reports/submission_20261204_author_revision",
+  "authorship_correction": {
+    "date": "2026-12-04",
+    "requester": "Manoj Pammina",
+    "statement": "The requester states that the previous listed individuals are no longer part of this paper and that he alone researched and developed the complete paper and takes full responsibility.",
+    "basis": "Requester-reported correction, not independent verification of contributions.",
+    "independent_written_confirmations_from_previously_listed_authors": null,
+    "journal_editor_approval_if_already_submitted": null,
+    "historical_records_preserved": true,
+    "dataset_authorship_changed": false
+  }
 }

@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{All fixed local-LightGBM timing contrasts. Numerator and denominator are the archived input-condition identifiers.}
+\begin{tabular}{lllll}
+\toprule
+Effect & Numerator & Denominator & Ratio & 95\% interval \\
+\midrule
+DF\_wobs & dfin\_wobs & dfout\_wobs & 0.6895 & [0.5797, 0.8367] \\
+DF\_wfcst & dfin\_wfcst & dfout\_wfcst & 0.6817 & [0.5977, 0.8638] \\
+DF\_wnone & dfin\_wnone & dfout\_wnone & 0.5466 & [0.4450, 0.7530] \\
+weather\_oracle\_dfin & dfin\_wobs & dfin\_wfcst & 0.9546 & [0.9313, 1.0032] \\
+weather\_oracle\_dfout & dfout\_wobs & dfout\_wfcst & 0.9589 & [0.9099, 0.9828] \\
+weather\_value\_dfin & dfin\_wfcst & dfin\_wnone & 1.0058 & [0.9701, 1.0423] \\
+weather\_value\_dfout & dfout\_wfcst & dfout\_wnone & 0.8526 & [0.7593, 0.9781] \\
+lag & legacy\_rowshift & dfin\_wobs & 0.9958 & [0.9922, 0.9998] \\
+\bottomrule
+\end{tabular}
+\end{table}

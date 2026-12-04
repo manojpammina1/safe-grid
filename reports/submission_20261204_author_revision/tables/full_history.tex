@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Full-history primary condition. nMAE uses mean fitting load as its denominator. Harm is any BA error increase over local LightGBM. The EIA reference may use later information.}
+\label{tab:fullhistory}
+\begin{tabular}{lllll}
+\toprule
+Evaluation & Arm & Median nMAE & 95\% interval & Harmed BAs \\
+\midrule
+2025 & Weekly naive & 0.098450 & [0.091208, 0.118105] & 20/20 \\
+2025 & Local LightGBM & 0.044153 & [0.040628, 0.048785] & 0/20 \\
+2025 & Pooled LightGBM & 0.045966 & [0.042552, 0.049394] & 13/20 \\
+2025 & Local MLP & 0.046483 & [0.041306, 0.053212] & 15/20 \\
+2025 & Pooled MLP & 0.049510 & [0.043179, 0.055235] & 16/20 \\
+2025 & FedAvg & 0.060236 & [0.053575, 0.069789] & 20/20 \\
+2025 & Ditto & 0.046308 & [0.041909, 0.052584] & 18/20 \\
+2025 & EIA reference & 0.039722 & [0.027074, 0.080516] & 8/20 \\
+2026 Jan-Oct & Weekly naive & 0.110745 & [0.096365, 0.141913] & 20/20 \\
+2026 Jan-Oct & Local LightGBM & 0.053182 & [0.048190, 0.061959] & 0/20 \\
+2026 Jan-Oct & Pooled LightGBM & 0.050269 & [0.047508, 0.060499] & 8/20 \\
+2026 Jan-Oct & Local MLP & 0.056619 & [0.047249, 0.064791] & 15/20 \\
+2026 Jan-Oct & Pooled MLP & 0.058084 & [0.048763, 0.067231] & 15/20 \\
+2026 Jan-Oct & FedAvg & 0.069729 & [0.059480, 0.083838] & 19/20 \\
+2026 Jan-Oct & Ditto & 0.056783 & [0.049561, 0.067431] & 18/20 \\
+2026 Jan-Oct & EIA reference & 0.061576 & [0.032000, 0.110189] & 9/20 \\
+\bottomrule
+\end{tabular}
+\end{table}

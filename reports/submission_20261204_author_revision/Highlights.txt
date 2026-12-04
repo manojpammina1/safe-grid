@@ -1,0 +1,5 @@
+- Input timing alters load-forecasting comparisons across 20 US authorities.
+- Archived weather forecasts support an explicit forecast-origin audit.
+- A 30-day local/federated hybrid meets criteria in both evaluation years.
+- A pooled hybrid has similar accuracy; federation-specific gains remain unproven.
+- Predictions and a standalone scorer support numerical reproduction.

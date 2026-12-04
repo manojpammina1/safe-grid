@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Paired local-LightGBM timing contrasts on the common eligible cohort. Ratios below one favor the numerator pipeline. Intervals are 95\% BA-bootstrap intervals.}
+\label{tab:effects}
+\begin{tabular}{llll}
+\toprule
+Evaluation & Numerator / denominator & Median & 95\% interval \\
+\midrule
+2025 & DF-in / DF-out, forecast weather & 0.6817 & [0.5977, 0.8638] \\
+2025 & Forecast / no weather, DF-out & 0.8526 & [0.7593, 0.9781] \\
+2025 & Observed / forecast weather, DF-out & 0.9589 & [0.9099, 0.9828] \\
+2025 & Legacy / DF-in observed & 0.9958 & [0.9922, 0.9998] \\
+2026 Jan-Oct & DF-in / DF-out, forecast weather & 0.7773 & [0.5645, 0.9705] \\
+2026 Jan-Oct & Forecast / no weather, DF-out & 0.8826 & [0.7922, 0.9613] \\
+2026 Jan-Oct & Observed / forecast weather, DF-out & 0.9650 & [0.9240, 0.9908] \\
+2026 Jan-Oct & Legacy / DF-in observed & 0.9965 & [0.9916, 1.0003] \\
+\bottomrule
+\end{tabular}
+\end{table}

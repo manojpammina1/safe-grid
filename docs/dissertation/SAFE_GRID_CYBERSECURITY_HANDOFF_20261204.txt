@@ -20,7 +20,14 @@ were verified unchanged. Large ignored data, outputs, environments and caches
 remain in the canonical checkout and are outside the Git checkpoint. Secrets
 remain excluded. This is a Git/review-material checkpoint, not a full-disk backup.
 
-Existing submission: reports/submission_20261130/
+Archived submission: reports/submission_20261130/
+Current author-review revision: reports/submission_20261204_author_revision/
+Current manuscript author: Manoj Pammina, sole and corresponding author.
+This reflects his 4 December 2026 correction that he alone researched and
+developed the complete paper. It is a requester statement; independently
+documented agreement from previously listed individuals has not been supplied.
+The archive retains the earlier declaration and the public dataset citation
+retains its published authorship. Journal submission status remains unconfirmed.
 Journal: Applied Energy, subscription route, prepared on 30 November 2026.
 Subsequent author journal-submission status is UNKNOWN.
 Public benchmark: https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0
@@ -172,8 +179,9 @@ unless the advisor wants human-centered security as the dissertation focus.
 
 6. COHERENT PAPER/CHAPTER SEQUENCE
 
-Foundation: existing SAFE-GRID timing and cold-start study; describe it as
-coauthored prior work with the original authorship and mixed findings intact.
+Foundation: existing SAFE-GRID timing and cold-start study under the current
+requester-reported sole-author correction. Preserve the historical record and
+mixed findings, and verify authorship documentation before formal university use.
 
 New core contribution 1: a carefully bounded provenance/temporal integrity
 mechanism and an independent, attack-aware evaluation (Option A).
@@ -190,11 +198,13 @@ The committee must determine the final dissertation scope and sufficiency.
 
 Gate 0 - advisor and authorship agreement:
 Discuss the central question, dissertation program requirements, individual
-doctoral contribution, available testbeds and data. The current paper names
-Sai Kalyani Rachapalli as lead/owner, Siddhartha Patnala for analysis and Manoj
-Pammina for software. Agree with the advisor and coauthors on attribution and
-permitted reuse; do not reclassify the full coauthored study as Manoj's sole work.
-Do not add the advisor as an author without a contribution and agreement.
+doctoral contribution, available testbeds and data. Manoj has corrected the
+earlier contribution declaration and now reports sole research/development of
+the complete paper. Distinguish this requester declaration from independently
+verified contributions or any formal authorship agreement. Resolve attribution
+and permitted reuse with the advisor and affected contributors before formal
+dissertation use. Do not add the advisor as an author without a contribution
+and agreement.
 
 Gate 1 - full-text gap matrix:
 Compare provenance-based demand defenses, benign drift versus attack detection,
@@ -278,8 +288,9 @@ results and benchmark unchanged. Professor Weichao Wang is the proposed
 research-alignment reference; his approval of this new scope is not confirmed.
 Start by producing a full-text gap matrix and a two-page advisor discussion
 proposal for temporal/provenance integrity with operational resilience as a
-possible second contribution. Distinguish earlier coauthored work from my new
-doctoral contribution. Do not call the already-examined 2025/2026 outcomes
+possible second contribution. Read the current sole-author declaration and its
+documentation limits; distinguish the prior study from new doctoral research.
+Do not call the already-examined 2025/2026 outcomes
 untouched tests, invent results or run a large experiment before the question,
 threat model and evaluation protocol are specified. Report any missing data,
 permissions or testbed access rather than assuming them.

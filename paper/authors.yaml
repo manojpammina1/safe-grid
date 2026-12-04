@@ -1,13 +1,9 @@
-recorded_date: '2026-11-30'
+recorded_date: '2026-12-04'
 source: Author details supplied by Manoj Pammina in this research chat
 authors:
-- name: Sai Kalyani Rachapalli
-  given_names: Sai Kalyani
-  family_name: Rachapalli
-  role: First and lead author
-  email: rsaikalyani@ieee.org
+- name: Manoj Pammina
+  email: manoj.pammina.jobs@gmail.com
   affiliation: Independent Researcher, Belmont, NC 28012, United States
-  orcid: 'UNKNOWN: not supplied'
   credit_roles:
   - Conceptualization
   - Methodology
@@ -19,31 +15,20 @@ authors:
   - Visualization
   - Writing - original draft
   - Writing - review and editing
-- name: Siddhartha Patnala
-  given_names: Siddhartha
-  family_name: Patnala
-  role: Coauthor
-  email: sid.patnala@ieee.org
-  affiliation: Independent Researcher, Oak Point, TX 75068, United States
-  orcid: 'UNKNOWN: not supplied'
-  credit_roles:
-  - Formal analysis
-- name: Manoj Pammina
   given_names: Manoj
   family_name: Pammina
-  role: Coauthor
-  email: manoj.pammina.jobs@gmail.com
-  affiliation: Independent Researcher, Belmont, NC 28012, United States
+  role: Sole and corresponding author
   orcid: 'UNKNOWN: not supplied'
-  credit_roles:
-  - Software
-corresponding_author: Sai Kalyani Rachapalli, rsaikalyani@ieee.org
+corresponding_author: Manoj Pammina, manoj.pammina.jobs@gmail.com
 funding_statement: This research was self-funded.
-conflicts_of_interest: All authors declare that they have no competing financial interests
-  or personal relationships related to this work.
-credit_contributions: Roles recorded per author from requester-confirmed contributions
-  on 2026-11-30.
-ownership_reported_by_requester: The full research is owned by Sai Kalyani Rachapalli.
+conflicts_of_interest: The author declares no competing financial interests or personal
+  relationships related to this work.
+credit_contributions: Roles reflect the requester statement that he alone researched
+  and developed the complete paper; previous attribution is superseded for this manuscript
+  revision.
+ownership_reported_by_requester: Manoj Pammina reports sole research and development
+  of the current paper and full responsibility; this supersedes the previous requester
+  attribution for this revision.
 ownership_limit: This records the supplied ownership statement and does not amend
   existing source licences or third-party rights.
 github_review_upload_authorized: true
@@ -51,7 +36,18 @@ public_release_consent: 'Explicitly approved: Publish the existing benchmark pub
   on GitHub.'
 target_journal: Applied Energy; subscription route; prepared as the working submission
   target.
-correspondence_basis: Assigned to the requester-designated main author responsible
-  for the overall paper; the designation was stated to the requester during preparation.
+correspondence_basis: Requester explicitly designated himself the sole author and
+  accepted full responsibility on 2026-12-04.
 all_authors_approved: true
-not_under_consideration_elsewhere: true
+not_under_consideration_elsewhere: null
+authorship_correction:
+  date: '2026-12-04'
+  requester: Manoj Pammina
+  statement: The requester states that the previous listed individuals are no longer
+    part of this paper and that he alone researched and developed the complete paper
+    and takes full responsibility.
+  basis: Requester-reported correction, not independent verification of contributions.
+  independent_written_confirmations_from_previously_listed_authors: null
+  journal_editor_approval_if_already_submitted: null
+  historical_records_preserved: true
+  dataset_authorship_changed: false

@@ -1,0 +1,34 @@
+{
+  "Safe-Grid_Applied_Energy_Submission.zip": {
+    "sha256": "690a0bf8ad2296c5748134ab202b60240a1cef76990f4c330d11e012fa3b420b",
+    "bytes": 4028718
+  },
+  "Manuscript_Source.zip": {
+    "sha256": "52fce816e50db90948b19267e4b855a3ca576d169584d27e2ea6198d089084c2",
+    "bytes": 191958
+  },
+  "Supplementary_Tables.zip": {
+    "sha256": "1a07a857fd0ff67b9a8ede98171509c1aac20beed0a7087c3ea3aaa5ea6485a3",
+    "bytes": 3217885
+  },
+  "Manuscript.pdf": {
+    "sha256": "77d6889acc2cb97206aee1610ecc23f943f92bd728571160f16978a6136c8abe",
+    "bytes": 252157
+  },
+  "Highlights.pdf": {
+    "sha256": "71a45ceb9c3dd6e3bba71f0633afa7ffeaf2346f07ef4aff3a6df5c6f1bfcc00",
+    "bytes": 7262
+  },
+  "Cover_Letter.pdf": {
+    "sha256": "48c30341e9d001211d1ad756f3196761d8984177757e37e34e4c0652d0e62960",
+    "bytes": 13737
+  },
+  "Supplementary_Material.pdf": {
+    "sha256": "edb2df74bfc386cbb3dacb61726a4aab5db67809f9199631797aa5538c16adc1",
+    "bytes": 18691
+  },
+  "Graphical_Abstract.pdf": {
+    "sha256": "8e4f4c1f0136c70bc057c8ed988898afa97e2bd34add7bc58e7188839d957650",
+    "bytes": 91220
+  }
+}

@@ -40,6 +40,9 @@ manuscript_v5_final.docx.tmp
 ~$manuscript_v4.docx
 ~$manuscript_v5_final.docx
 
+# Regenerable TeX logs for manuscript submission builds.
+reports/submission_*/*.log
+
 # Editor / IDE
 .vscode/
 .idea/

@@ -1,0 +1,13 @@
+{
+  "title": "SAFE-GRID-DA20: input-timing and cold-start evaluation artifact",
+  "type": "dataset and software",
+  "version": "1.0.0",
+  "year": 2026,
+  "authors": [
+    "Sai Kalyani Rachapalli",
+    "Siddhartha Patnala",
+    "Manoj Pammina"
+  ],
+  "url": "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0",
+  "scope": "The previously released dataset retains its existing public citation. Revising the manuscript byline does not rewrite the authorship of the cited dataset."
+}

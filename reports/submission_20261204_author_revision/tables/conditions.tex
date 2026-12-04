@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Information conditions. Only DF-out with issued forecast weather is the primary weather condition. Other conditions audit specific information assumptions.}
+\label{tab:conditions}
+\begin{tabular}{llll}
+\toprule
+Condition & Operator DF & Weather & Lag mode \\
+\midrule
+DF-in / observed & Included & Realized oracle & Timestamp \\
+DF-in / forecast & Included & Issued HRRR & Timestamp \\
+DF-in / none & Included & None & Timestamp \\
+DF-out / observed & Excluded & Realized oracle & Timestamp \\
+DF-out / forecast & Excluded & Issued HRRR & Timestamp \\
+DF-out / none & Excluded & None & Timestamp \\
+Legacy row shift & Included & Realized oracle & Row shift \\
+\bottomrule
+\end{tabular}
+\end{table}

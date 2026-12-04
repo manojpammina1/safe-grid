@@ -17,11 +17,16 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "reports/submission_20261130"
-QA = ROOT / "outputs/submission_20261130_work/qa"
+CONFIRMATION = json.loads(
+    (ROOT / "paper/submission_applied_energy/author_confirmation.json").read_text(encoding="utf-8")
+)
+OUT = ROOT / CONFIRMATION.get("submission_output_directory", "reports/submission_20261130")
+if not OUT.resolve().is_relative_to((ROOT / "reports").resolve()):
+    raise ValueError("Submission output must remain within reports/")
+QA = ROOT / "outputs" / (OUT.name + "_work") / "qa"
 DEPS = Path(
     "C:/Program Files/WindowsApps/"
-    "OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt/dependencies"
+    "OpenAI.CodexPrimaryRuntime.v26-1204-27-0_26.1204.27.0_x64__3k8sg7r9htsxt/dependencies"
 )
 PDFS = [
     "Manuscript",
@@ -110,7 +115,8 @@ def verify_zip(path, entries):
 
 def finalize():
     readiness = json.loads((OUT / "submission_readiness.json").read_text())
-    if readiness["author_and_access_blockers"]:
+    blockers = readiness["author_and_access_blockers"]
+    if set(blockers) - {"not_under_consideration_elsewhere"}:
         raise RuntimeError("Author or data-access fields remain incomplete")
     deposit = json.loads((OUT / "public_benchmark_release.json").read_text())
     if not (
@@ -155,9 +161,21 @@ def finalize():
             if action:
                 urls.add(str(action.get_object().get("/URI", "")))
     assert expected_url in urls
+    author_names = "; ".join(a["name"] for a in CONFIRMATION["authors"])
+    for stem in PDFS:
+        assert str(PdfReader(OUT / (stem + ".pdf")).metadata.author) == author_names
+    expected_author_source = r"\author{"
     main_source = (OUT / "Manuscript.tex").read_text(encoding="utf-8")
     references = (OUT / "references.tex").read_text(encoding="utf-8")
     declarations = (OUT / "declarations.tex").read_text(encoding="utf-8")
+    assert expected_author_source in main_source
+    if len(CONFIRMATION["authors"]) == 1:
+        assert r"\and" not in main_source
+        assert CONFIRMATION["authors"][0]["name"] in declarations
+        for old_name in ["Sai Kalyani Rachapalli", "Siddhartha Patnala"]:
+            assert old_name not in main_source
+            assert old_name not in declarations
+            assert old_name not in texts["Cover_Letter"]
     citations = []
     for match in re.findall(r"\\cite\{([^}]+)\}", main_source + declarations):
         citations.extend(match.split(","))
@@ -195,21 +213,25 @@ def finalize():
     )
     readiness.update(
         {
-            "ready_to_submit": True,
+            "ready_to_submit": not blockers,
+            "ready_for_author_review": True,
             "rendering_qa_complete": True,
             "public_benchmark_deposit_confirmed": True,
         }
     )
     save(OUT / "submission_readiness.json", readiness)
-    interests = (
-        "All authors declare that they have no competing financial interests "
-        "or personal relationships related to this work.\n"
-    )
+    interests = CONFIRMATION["competing_interests_statement"] + "\n"
     (OUT / "Declaration_of_Interests.txt").write_text(interests, encoding="utf-8", newline="\n")
+    status_line = (
+        "READY FOR SUBMISSION" if not blockers
+        else "AUTHOR REVIEW - current journal submission status must be confirmed"
+    )
     instructions = f"""SAFE-GRID - APPLIED ENERGY SUBMISSION PACKAGE
 
 Prepared for Full Length Research Article, subscription route.
-All supplied author facts, public data access, layout and integrity checks pass.
+Current manuscript author: {author_names}
+The author declaration, public data access, layout and integrity checks pass.
+Status: {status_line}.
 
 1. Manuscript: upload the editable Manuscript_Source.zip and Manuscript.pdf.
    The ZIP contains portable LaTeX, editable tables and every referenced figure.
@@ -226,7 +248,7 @@ All supplied author facts, public data access, layout and integrity checks pass.
    declare, and upload the .doc/.docx it generates. Declaration_of_Interests.txt
    provides the exact statement; it does not replace the publisher-generated file.
 8. Enter author order and correspondence exactly as on the manuscript title page.
-   Sai Kalyani Rachapalli is the prepared corresponding author at rsaikalyani@ieee.org.
+   Corresponding author: {CONFIRMATION["corresponding_author"]}.
 
 Select the subscription route. Do not select paid gold open access, Data in Brief
 or MethodsX co-submission. No paid publishing service has been authorized.
@@ -237,7 +259,14 @@ SHA-256: {deposit["sha256"]}
 This deposit does not include the private research training implementation.
 The benchmark archive is hosted online and is not duplicated in this paper ZIP.
 
-This package is prepared for submission; nothing has been submitted to a journal.
+This revision records the requester's 4 December 2026 correction of manuscript
+authorship. It does not independently verify past contributions or consent from
+previously listed individuals. Current journal submission status has not been
+reconfirmed. If the manuscript has already been submitted, follow the journal's
+authorship-change process, including required written confirmations and editor
+approval, before using the revised author list in the journal system.
+The previously released dataset retains its published citation and credits;
+changing the manuscript author does not change that separate dataset record.
 The historical three-dataset TKDE framework and the present hourly study have
 different scopes; no claim of acceptance or editorial endorsement is made.
 

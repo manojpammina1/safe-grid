@@ -2,6 +2,11 @@
   "title": "Safe-Grid: Input Timing and Cold-Start Transfer in Day-Ahead Load Forecasting",
   "series_name": "Safe-Grid",
   "internal_study_id": "paper_b",
-  "status": "Unpublished manuscript for private author review",
-  "title_confirmed_date": "2026-11-16"
+  "status": "Sole-author revision for author review; current journal submission status unconfirmed",
+  "title_confirmed_date": "2026-11-16",
+  "current_submission_directory": "reports/submission_20261204_author_revision",
+  "manuscript_authors": [
+    "Manoj Pammina"
+  ],
+  "authorship_updated_date": "2026-12-04"
 }

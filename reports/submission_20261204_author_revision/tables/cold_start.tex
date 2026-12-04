@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Selected-hybrid cold-start gain. Gain is local-LightGBM error / hybrid error, aggregated as specified in Eq.~\ref{eq:gain}. Harm is BA gain below 0.98. Pass requires all registered practical and adjusted-test criteria.}
+\label{tab:cold}
+\begin{tabular}{llllll}
+\toprule
+Evaluation & Days & Median gain & 95\% interval & Harmed BAs & Criterion \\
+\midrule
+2025 & 30 & 1.1208 & [1.0058, 1.1507] & 4/20 & Pass \\
+2025 & 90 & 1.0270 & [0.9736, 1.0629] & 6/20 & Fail \\
+2025 & 365 & 1.0153 & [1.0115, 1.0221] & 2/20 & Descriptive \\
+2026 Jan-Oct & 30 & 1.1409 & [1.0897, 1.1592] & 1/20 & Pass \\
+2026 Jan-Oct & 90 & 0.9873 & [0.9436, 1.0375] & 10/20 & Fail \\
+2026 Jan-Oct & 365 & 1.0342 & [1.0200, 1.0494] & 1/20 & Descriptive \\
+\bottomrule
+\end{tabular}
+\end{table}

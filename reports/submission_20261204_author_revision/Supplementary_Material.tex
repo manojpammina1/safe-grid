@@ -1,0 +1,58 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgtermes}
+\usepackage{amsmath,booktabs,graphicx,longtable,hyperref}
+\usepackage[section]{placeins}
+\usepackage{lineno}
+\hypersetup{hidelinks,pdftitle={Safe-Grid supplementary material},
+pdfauthor={Manoj Pammina}}
+\urlstyle{same}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{12pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\linespread{1.08}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\begin{document}
+\title{Safe-Grid supplementary material}
+\author{}
+\date{}
+\maketitle
+\renewcommand{\thetable}{S\arabic{table}}
+
+\section{Scope and interpretation}
+
+This supplement preserves frozen validation and held-out comparisons. H1 means 2025 and H2 means January--October 2026. Validation is selection evidence and is descriptive. No models are fitted, no predictions are changed and no hypotheses are reselected for manuscript preparation.
+
+\section{2025 primary evaluation}
+
+\input{tables/supp_hypotheses_H1.tex}
+
+\input{tables/supp_original_H1.tex}
+
+\input{tables/supp_effects_H1.tex}
+
+\section{2026 robustness evaluation}
+
+\input{tables/supp_hypotheses_H2.tex}
+
+\input{tables/supp_original_H2.tex}
+
+\input{tables/supp_effects_H2.tex}
+
+\section{Full numerical tables and provenance}
+
+Supplementary\_Tables.zip contains exact, unchanged CSV and JSON evidence for validation and both holdouts, including per-authority and per-seed metrics, donor budgets, coverage and quality screens. The archived field names are retained; centralized means pooled MLP and local means local MLP. The standalone benchmark archive additionally supplies the data, exact indexes, predictions and scorer needed for numerical reproduction.
+
+\section{Reproduction boundary}
+
+The standalone scorer reproduced 225 baseline entries and 28 analysis tables, with 1,485 summary metrics agreeing at six decimal places. It validates calculations from saved predictions; it does not independently rerun model training or reconstruct historical source vintages. Model-byte counts are computed payload accounting, not measured network traffic. Reported task durations under concurrent execution are not wall-clock runtime or isolated latency.
+
+\section{Literature screening boundary}
+
+The bounded literature assessment inspected 38 reports in 37 study families. Of 744 title-screened records, 704 were not selected for full-text inclusion. These are not full-text exclusions or evidence that competing features are absent. The source identified by \url{https://doi.org/10.1016/j.apenergy.2023.120860} remained inaccessible; its detailed protocol is unknown and does not support a priority claim here. The targeted literature extension followed holdout scoring and changed no models, hypotheses or results.
+\end{document}
