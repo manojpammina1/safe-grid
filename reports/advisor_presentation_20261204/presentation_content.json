@@ -1,0 +1,661 @@
+{
+  "title": "Safe-Grid: Forecasting Results and Cybersecurity Research Roadmap",
+  "presenter": "Manoj Pammina",
+  "date": "2026-12-04",
+  "scope": "18 advisor-facing research slides; completed findings and proposed work labeled separately",
+  "slides": [
+    {
+      "title": "Safe-Grid",
+      "notes": [
+        "SAFE-GRID examines how the timing and availability of input data affect day-ahead electricity-demand forecasting across 20 U.S. balancing authorities.",
+        "The presentation first summarizes the completed empirical study, then outlines a proposed cybersecurity extension focused on input integrity and resilient decisions. The proposed security work has not yet produced experimental results."
+      ],
+      "sources": [
+        "Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex",
+        "Proposed cybersecurity research plan, docs/dissertation/SAFE_GRID_CYBERSECURITY_HANDOFF_20261204.txt"
+      ]
+    },
+    {
+      "section": "SAFE-GRID study",
+      "title": "Forecasting accuracy depends on available information",
+      "subtitle": "Day-ahead electricity forecasts must be evaluated at a stated issuance time",
+      "kind": "columns",
+      "panels": [
+        {
+          "heading": "Practical problem",
+          "body": "Utilities forecast demand to support scheduling and reserve planning. Different input pipelines can expose a model to different information.",
+          "detail": "An accuracy comparison can mix learning performance with information availability.",
+          "size": 19
+        },
+        {
+          "heading": "Research problem",
+          "body": "Retrospective weather, later operator forecasts and incorrect lags can distort a day-ahead comparison.",
+          "detail": "SAFE-GRID makes the cutoff, timestamps and comparisons explicit.",
+          "size": 19
+        }
+      ],
+      "sourceLine": "Source: SAFE-GRID manuscript",
+      "notes": [
+        "The same forecasting algorithm can obtain different historical scores when its inputs change. Tomorrow's measured weather is a useful diagnostic but cannot be treated as a forecast available today.",
+        "The study evaluates which information is legally available at the declared origin, how strong local and pooled controls behave, and when transfer helps an authority with limited target history."
+      ],
+      "sources": [
+        "Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex"
+      ]
+    },
+    {
+      "section": "SAFE-GRID study",
+      "title": "SAFE-GRID studies timing, transfer and reproducibility",
+      "subtitle": "A protocol-specific empirical evaluation with explicit authority-level harm",
+      "kind": "columns",
+      "panels": [
+        {
+          "heading": "Information timing",
+          "body": "Compare operator-forecast inclusion, forecast versus observed weather, and lag construction under matched scoring indexes.",
+          "detail": "Seven input conditions expose the effect of pipeline choices.",
+          "size": 19
+        },
+        {
+          "heading": "Limited-history transfer",
+          "body": "Compare local, pooled and federated methods when a target authority has 30, 90 or 365 days of labeled history.",
+          "detail": "Negative results, harm counts and a standalone scorer make the comparison auditable.",
+          "size": 19
+        }
+      ],
+      "sourceLine": "Source: SAFE-GRID manuscript",
+      "notes": [
+        "The contribution is an auditable evaluation of a specific forecasting protocol. FedAvg, Ditto, LightGBM and MLPs are established methods used as comparators.",
+        "The cold-start task excludes each target authority from the donor set. It tests whether transferred information improves prediction when target data are scarce."
+      ],
+      "sources": [
+        "Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex"
+      ]
+    },
+    {
+      "section": "SAFE-GRID study",
+      "title": "The benchmark spans 20 U.S. balancing authorities",
+      "subtitle": "Hourly aggregate demand and weather with a common evaluation protocol",
+      "kind": "diagram",
+      "nodes": [
+        "Load and\nweather",
+        "UTC alignment\nand legal lags",
+        "Model fitting\nand selection",
+        "Saved forecasts\nand scoring"
+      ],
+      "diagram": {
+        "top": 232,
+        "height": 112,
+        "labels": [
+          "Public EIA and NOAA sources",
+          "Preserve reporting clocks and actual local-day hours",
+          "Local, pooled and federated comparisons",
+          "Exact evaluation indexes and a standalone scorer"
+        ]
+      },
+      "takeaway": "Train: 2022-2023     Validation: 2024\nPrimary evaluation: 2025     Robustness: January-October 2026",
+      "sourceLine": "Source: SAFE-GRID manuscript, data and experimental design",
+      "notes": [
+        "Demand comes from PUDL Raw EIA Form 930, version 99.0.0, Zenodo record 23856424. Weather uses NOAA forecasts and station observations. Demand is hourly mean power in megawatts.",
+        "Training starts on 8 January 2022 after lag warmup, validation uses 2024, primary evaluation uses 2025 and robustness covers January-October 2026. All 20 authorities remain in both later evaluation periods."
+      ],
+      "sources": [
+        "Current manuscript, sections 3-4 and Reproduction",
+        "Public benchmark: https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0"
+      ]
+    },
+    {
+      "section": "SAFE-GRID study",
+      "title": "Data engineering enforces the forecast cutoff",
+      "subtitle": "A retrospective observation can be unavailable when a forecast must be issued",
+      "kind": "columns",
+      "panels": [
+        {
+          "heading": "Rules already implemented",
+          "body": "Align timestamps and daylight-saving hours.\n\nBuild historical lags by elapsed time.\n\nCheck weather issue and archive timing.",
+          "size": 19
+        },
+        {
+          "heading": "Why the rules matter",
+          "body": "Use a declared forecast origin.\n\nKeep later operator forecasts separate.\n\nLabel realized future weather as an oracle diagnostic.",
+          "size": 19
+        }
+      ],
+      "sourceLine": "Source: SAFE-GRID manuscript, forecast origin and weather availability",
+      "notes": [
+        "The origin is midnight at the start of each target local day under the authority's verified reporting clock. UTC alignment preserves actual daylight-saving days and fixed-standard-time exceptions.",
+        "Demand is modeled as usable one hour after its interval ends. HRRR issue and archive timestamps must precede the origin. Historical as-published demand vintages are not reconstructed, and archive timestamps are evidence of availability rather than a historical receipt guarantee."
+      ],
+      "sources": [
+        "Current manuscript, sections 3.2-3.4",
+        "Timing conditions: C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/submission_20261204_author_revision/tables/conditions.tex"
+      ]
+    },
+    {
+      "section": "SAFE-GRID study",
+      "title": "Strong controls separate model and transfer effects",
+      "subtitle": "Full-history comparisons and donor-excluded onboarding answer different questions",
+      "kind": "columns",
+      "panels": [
+        {
+          "heading": "Full-history models",
+          "body": "Local and pooled LightGBM; local and pooled MLP; FedAvg and Ditto. Seasonal naive and EIA forecasts provide references.",
+          "detail": "Neural arms use matched maximum exposure and validation-based selection.",
+          "size": 19
+        },
+        {
+          "heading": "Cold-start evaluation",
+          "body": "Exclude the target from 19 donor authorities. Adapt using 30, 90 or 365 local days; evaluate 56 days without refitting.",
+          "detail": "The selected hybrid equally averages local LightGBM and fine-tuned FedAvg.",
+          "size": 19
+        }
+      ],
+      "sourceLine": "Source: SAFE-GRID manuscript",
+      "notes": [
+        "Full-history neural models use five seeds; trees and comparators use seed zero. Maximum exposure is 30 epochs per BA, with validation-based selection and early stopping as specified in the manuscript.",
+        "Cold-start evaluation uses seeds zero to two, four quarterly onboardings in 2025 and three in 2026. Seed metrics are averaged within authority and onboarding, paired ratios are aggregated within authority, and the reported point is the authority median."
+      ],
+      "sources": [
+        "Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex"
+      ]
+    },
+    {
+      "section": "SAFE-GRID findings",
+      "title": "Input timing changes the model comparison",
+      "subtitle": "Paired local-LightGBM error ratios on the common evaluation cohort",
+      "kind": "table",
+      "table": {
+        "top": 225,
+        "height": 272,
+        "size": 18,
+        "widths": [
+          626,
+          255,
+          255
+        ],
+        "numeric": [
+          1,
+          2
+        ],
+        "rows": [
+          [
+            "Numerator / denominator",
+            "2025",
+            "2026 Jan-Oct"
+          ],
+          [
+            "Operator forecast included / excluded",
+            "0.6817",
+            "0.7773"
+          ],
+          [
+            "Forecast weather / no weather",
+            "0.8526",
+            "0.8826"
+          ],
+          [
+            "Observed weather / forecast weather",
+            "0.9589",
+            "0.9650"
+          ]
+        ]
+      },
+      "takeaway": "Below 1 favors the numerator. Operator-forecast inputs may carry later information. These are pipeline contrasts, not causal effects.",
+      "sourceLine": "Source: SAFE-GRID paired timing contrasts. Weather rows exclude the operator forecast",
+      "notes": [
+        "Each value is a median of paired local-LightGBM error ratios on the common eligible cohort. Values below one favor the numerator input pipeline. Weather comparisons exclude the operator forecast.",
+        "Including the operator forecast produces ratios of 0.6817 and 0.7773, but that input may contain information after the research model's midnight cutoff. These contrasts describe pipeline effects and do not isolate a causal algorithmic improvement."
+      ],
+      "sources": [
+        "C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/submission_20261204_author_revision/tables/effects.tex",
+        "Underlying frozen effects: reports/holdout_b/H1/leakage/tables/effects.csv and reports/holdout_b/H2/leakage/tables/effects.csv"
+      ]
+    },
+    {
+      "section": "SAFE-GRID findings",
+      "title": "The 30-day hybrid passes both evaluations",
+      "subtitle": "Longer target-history settings do not show the same result",
+      "kind": "table",
+      "table": {
+        "top": 203,
+        "height": 346,
+        "size": 17,
+        "widths": [
+          174,
+          86,
+          147,
+          251,
+          157,
+          321
+        ],
+        "numeric": [
+          1,
+          2,
+          4
+        ],
+        "rows": [
+          [
+            "Evaluation",
+            "Days",
+            "Gain",
+            "95% interval",
+            "Harmed BAs",
+            "Criterion"
+          ],
+          [
+            "2025",
+            "30",
+            "1.1208",
+            "[1.0058, 1.1507]",
+            "4/20",
+            "Pass"
+          ],
+          [
+            "2025",
+            "90",
+            "1.0270",
+            "[0.9736, 1.0629]",
+            "6/20",
+            "Fail"
+          ],
+          [
+            "2025",
+            "365",
+            "1.0153",
+            "[1.0115, 1.0221]",
+            "2/20",
+            "Descriptive"
+          ],
+          [
+            "2026 Jan-Oct",
+            "30",
+            "1.1409",
+            "[1.0897, 1.1592]",
+            "1/20",
+            "Pass"
+          ],
+          [
+            "2026 Jan-Oct",
+            "90",
+            "0.9873",
+            "[0.9436, 1.0375]",
+            "10/20",
+            "Fail"
+          ],
+          [
+            "2026 Jan-Oct",
+            "365",
+            "1.0342",
+            "[1.0200, 1.0494]",
+            "1/20",
+            "Descriptive"
+          ]
+        ]
+      },
+      "takeaway": "Gain = local-LightGBM error / selected-hybrid error. Harm counts authorities with gain below 0.98. Pass also requires the adjusted test.",
+      "sourceLine": "Source: SAFE-GRID cold-start comparisons. Intervals use BA bootstrap resampling",
+      "notes": [
+        "Gain is local-LightGBM error divided by selected-hybrid error under the manuscript's paired aggregation. The hybrid equally averages local LightGBM and fine-tuned FedAvg. Harm is authority-level gain below 0.98.",
+        "The 30-day criterion passes in both periods, with median gains 1.1208 and 1.1409. Both 90-day criteria fail. The 365-day results are descriptive and below the 1.05 practical-gain threshold. Passing also requires the registered adjusted statistical test."
+      ],
+      "sources": [
+        "C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/submission_20261204_author_revision/tables/cold_start.tex",
+        "Aggregation and criteria: current manuscript, Metrics and statistical analysis"
+      ]
+    },
+    {
+      "section": "SAFE-GRID findings",
+      "title": "Pooled controls limit the federation claim",
+      "subtitle": "A fixed local/pooled hybrid achieves similar 30-day accuracy",
+      "kind": "table",
+      "table": {
+        "top": 226,
+        "height": 210,
+        "size": 20,
+        "widths": [
+          290,
+          423,
+          423
+        ],
+        "numeric": [
+          1,
+          2
+        ],
+        "rows": [
+          [
+            "Evaluation",
+            "Federated / pooled error",
+            "95% interval"
+          ],
+          [
+            "2025",
+            "1.0038",
+            "[0.9690, 1.0326]"
+          ],
+          [
+            "2026 Jan-Oct",
+            "1.0055",
+            "[0.9736, 1.0270]"
+          ]
+        ]
+      },
+      "takeaway": "Both intervals include 1. Federation-specific superiority remains unestablished. These intervals also do not establish equivalence.",
+      "sourceLine": "Source: SAFE-GRID secondary hybrid control. Below 1 favors the federated hybrid",
+      "notes": [
+        "A fixed local-LightGBM/pooled-fine-tuned hybrid is a stronger control for identifying whether federation explains the short-history benefit. At 30 days its accuracy is similar to the federated hybrid.",
+        "Both uncertainty intervals include one. These results do not establish a distinct federation advantage or statistical equivalence. They support evaluating strong pooled and local alternatives alongside federation."
+      ],
+      "sources": [
+        "C:/Users/manoj/Desktop/Freevidya/SAFE-GRID/reports/submission_20261204_author_revision/tables/hybrid.tex",
+        "Current manuscript, Full-history and pooled-hybrid results"
+      ]
+    },
+    {
+      "section": "SAFE-GRID findings",
+      "title": "The evidence supports conditional transfer benefits",
+      "subtitle": "Timing controls and strong baselines change the interpretation of performance",
+      "kind": "columns",
+      "panels": [
+        {
+          "heading": "Supported findings",
+          "body": "Input timing materially changes comparisons. The selected 30-day hybrid meets the registered criterion in both periods.",
+          "detail": "Authority-level harm remains visible even when the median improves.",
+          "size": 19
+        },
+        {
+          "heading": "Limits of the evidence",
+          "body": "The 90-day and full-history Ditto criteria fail. Pooled transfer has similar short-history accuracy.",
+          "detail": "Aggregate hourly data contain no verified cyberattack labels or measured grid-protection benefit.",
+          "size": 19
+        }
+      ],
+      "sourceLine": "Source: SAFE-GRID manuscript, full-history and cold-start results",
+      "notes": [
+        "In the primary full-history condition, Ditto has higher error than local LightGBM for 18 of 20 authorities in each evaluated year. Its criterion fails in both periods.",
+        "Other limits include retrospective source revisions, single-station weather anchors and incomplete 2026 calendar coverage. The study establishes forecasting findings; attack detection and operational protection require separate research."
+      ],
+      "sources": [
+        "Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex"
+      ]
+    },
+    {
+      "section": "Research artifacts",
+      "title": "The public benchmark supports numerical reproduction",
+      "subtitle": "Processed inputs, saved predictions and an independent scorer are released",
+      "kind": "columns",
+      "panels": [
+        {
+          "heading": "Released contents",
+          "body": "Hourly load and weather, forecast origins, scoring indexes, saved predictions, provenance and analysis tables.",
+          "detail": "GitHub: sai-kalyani-22/SAFE-GRID-benchmark\nRelease: v1.0.0",
+          "size": 19
+        },
+        {
+          "heading": "Verification scope",
+          "body": "The scorer reproduces reported calculations from saved predictions. Full model training remains in the private implementation.",
+          "detail": "225 baseline entries and 28 analysis tables; 1,485 summary metrics match at six decimals.",
+          "size": 19
+        }
+      ],
+      "sourceLine": "Sources: SAFE-GRID public benchmark v1.0.0 and standalone reproduction checks",
+      "notes": [
+        "The public artifact lets another researcher inspect the prepared inputs and recalculate the reported results. This is numerical reproduction from saved predictions rather than an independent retraining run.",
+        "Public release: https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0. Upstream demand archive: https://zenodo.org/records/23856424."
+      ],
+      "sources": [
+        "Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex",
+        "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0",
+        "https://zenodo.org/records/23856424"
+      ]
+    },
+    {
+      "section": "Proposed cybersecurity extension",
+      "title": "Extend information timing to data-integrity assurance",
+      "subtitle": "Research question: temporal and provenance evidence under an explicit attacker",
+      "kind": "question",
+      "question": "Can trustworthy timing and provenance evidence detect or bound harmful input manipulation and preserve useful operational decisions?",
+      "panels": [
+        {
+          "heading": "Input-integrity mechanism",
+          "body": "Model trusted evidence and identify detectable manipulation, uncertainty and false-alarm limits.",
+          "size": 20
+        },
+        {
+          "heading": "Resilient-response method",
+          "body": "Use that evidence to select a fallback and measure avoided harm in a decision model.",
+          "size": 20
+        }
+      ],
+      "sourceLine": "Proposed research. Closest-method comparison and security validation remain to be completed",
+      "notes": [
+        "The new question extends the existing information-availability controls into an adversarial setting. The first candidate contribution concerns what can be inferred from trusted source and receipt evidence.",
+        "A second candidate contribution concerns the response to uncertain or suspect inputs. Existing resilient forecasting and provenance work already overlaps this area, so a full-text comparison must establish the precise methodological gap."
+      ],
+      "sources": [
+        "Proposed cybersecurity research plan, docs/dissertation/SAFE_GRID_CYBERSECURITY_HANDOFF_20261204.txt",
+        "https://doi.org/10.3390/app121910093",
+        "https://doi.org/10.1016/j.egyai.2026.100680",
+        "https://journals.sagepub.com/doi/10.3233/JCS-200108"
+      ]
+    },
+    {
+      "section": "Proposed cybersecurity extension",
+      "title": "Define the attacker and trusted evidence explicitly",
+      "subtitle": "Separate compromised measurements from corrupted evidence about those measurements",
+      "kind": "diagram",
+      "nodes": [
+        "Data source",
+        "Receipt and\ntiming evidence",
+        "Features and\nforecaster",
+        "Scheduling\ndecision"
+      ],
+      "diagram": {
+        "top": 231,
+        "height": 110,
+        "labels": [
+          "Possible false values or a compromised source",
+          "Replay, delays or timestamp changes",
+          "Attacker knowledge and perturbation budget",
+          "A defined consequence and a permitted fallback"
+        ]
+      },
+      "takeaway": "A valid signature authenticates a source under its trust assumptions. It does not prove that a compromised source reports a true value.",
+      "sourceLine": "Proposed system boundary and trust assumptions",
+      "notes": [
+        "A replay by an intermediary and a false measurement from a compromised source are distinct attack cases. The model must specify which values, timestamps and evidence the attacker can change, along with knowledge and perturbation budgets.",
+        "Trusted receipts, clocks and independent observations may support a defense, but they must be available or collected. A signature authenticates a source under stated assumptions and cannot prove that a compromised source reports a physically true measurement."
+      ],
+      "sources": [
+        "Proposed threat model in the dissertation handoff, sections 4-5",
+        "Existing availability assumptions: current SAFE-GRID manuscript, Weather provenance and availability"
+      ]
+    },
+    {
+      "section": "Proposed security experiments",
+      "title": "Evaluate attacks against clean and faulty operation",
+      "subtitle": "Use fixed attacker budgets and select defense thresholds on development data",
+      "kind": "table",
+      "table": {
+        "top": 211,
+        "height": 332,
+        "size": 18,
+        "widths": [
+          324,
+          448,
+          364
+        ],
+        "rows": [
+          [
+            "Condition",
+            "Example",
+            "Question"
+          ],
+          [
+            "Clean operation",
+            "Valid data and expected timing",
+            "Does the defense add cost?"
+          ],
+          [
+            "Benign fault",
+            "Clock drift, missing hours or revisions",
+            "How often does it raise an alarm?"
+          ],
+          [
+            "Controlled attack",
+            "Replay, delays or input tampering",
+            "Does it detect or limit harm?"
+          ],
+          [
+            "Adaptive / mixed case",
+            "Attacker knows the defense, with ordinary faults",
+            "Does the benefit generalize?"
+          ]
+        ]
+      },
+      "takeaway": "Compare temporal rules, signatures alone and residual detectors. Report missed attacks, alarm burden, detection delay and forecast harm.",
+      "sourceLine": "Proposed experiment design. No cybersecurity performance results exist yet",
+      "notes": [
+        "The comparison includes ordinary clock drift, missingness and source revisions as well as controlled replay, delay and tampering. Adaptive attackers know the defense and test whether an apparent benefit survives that knowledge.",
+        "Report missed attacks, false alarms, detection delay, forecast degradation and overhead. Use independent sites or periods where feasible and held-out attack families. Previously inspected 2025-2026 forecasting outcomes remain exposed benchmark data rather than a fresh temporal test."
+      ],
+      "sources": [
+        "Dissertation handoff, evaluation gates and measures",
+        "Exposure status: current manuscript, Execution and local freeze"
+      ]
+    },
+    {
+      "section": "Proposed operational experiments",
+      "title": "Measure how the response changes operational harm",
+      "subtitle": "Start with one transparent scheduling model before testbed integration",
+      "kind": "diagram",
+      "nodes": [
+        "Forecast under\ncontrolled input",
+        "Isolation or\ntrusted fallback",
+        "Decision model\nor grid simulation",
+        "Operational\nconsequences"
+      ],
+      "diagram": {
+        "top": 231,
+        "height": 112,
+        "labels": [
+          "Keep the attack budget and information fixed",
+          "Compare a specific response policy",
+          "Start with a simple model, then assess lab integration",
+          "Dispatch regret, reserve shortfall or recovery time"
+        ]
+      },
+      "takeaway": "Compare avoided attack harm with the cost of unnecessary fallbacks during ordinary faults.",
+      "sourceLine": "Proposed validation. CESAR and TeSER establish relevant testbed precedents",
+      "notes": [
+        "A detector is useful when its decisions improve an operational outcome at an acceptable false-alarm cost. The response experiment compares input rejection or trusted fallback against the same forecast attacks and uncertainty.",
+        "Initial results would be simulator-specific, such as dispatch regret, reserve shortfall or recovery time. Hardware-in-the-loop access and suitable telemetry are dependencies to confirm. Hourly BA demand alone does not validate a SCADA network defense."
+      ],
+      "sources": [
+        "CESAR research: https://cesar.charlotte.edu/research-focus/",
+        "TeSER: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=930212",
+        "Proposed Option C in the dissertation handoff"
+      ]
+    },
+    {
+      "section": "Next steps",
+      "title": "Build the extension through four research milestones",
+      "subtitle": "Resolve the mechanism and evidence before scaling experiments",
+      "kind": "gates",
+      "gates": [
+        {
+          "heading": "Establish the precise gap",
+          "body": "Full-text comparison of provenance, resilient forecasting and adversarial energy methods."
+        },
+        {
+          "heading": "Validate evidence and feasibility",
+          "body": "Specify trust assumptions; obtain receipt logs or define a controlled collection setup."
+        },
+        {
+          "heading": "Freeze and run the security pilot",
+          "body": "Implement baselines, benign faults and adaptive attacks; fix metrics and test partitions."
+        },
+        {
+          "heading": "Evaluate a resilient response",
+          "body": "Compare operational consequences, fallback cost, ablations and resource overhead."
+        }
+      ],
+      "sourceLine": "Proposed sequence. Milestones produce a gap matrix, threat model, pilot and operational study",
+      "notes": [
+        "The first milestone is a focused full-text comparison and a method specification, followed by evidence-feasibility checks. A small pilot should establish whether the assumed signals distinguish useful cases at an acceptable false-alarm rate.",
+        "Only after the protocol is fixed should larger experiments run. The operational phase needs a defined scheduling objective, clear simulator assumptions and comparison of attack harm against unnecessary interventions."
+      ],
+      "sources": [
+        "Proposed cybersecurity research plan, docs/dissertation/SAFE_GRID_CYBERSECURITY_HANDOFF_20261204.txt"
+      ]
+    },
+    {
+      "section": "Research direction",
+      "title": "SAFE-GRID provides a base for input-integrity research",
+      "subtitle": "Reproducible forecasting evidence leads to a testable cybersecurity question",
+      "kind": "columns",
+      "panels": [
+        {
+          "heading": "Completed foundation",
+          "body": "Information-aware data engineering, strong model controls, donor-excluded onboarding and public numerical reproduction.",
+          "detail": "Evidence supports a 30-day hybrid benefit with explicit limits on generalization.",
+          "size": 19
+        },
+        {
+          "heading": "Proposed extension",
+          "body": "Develop and evaluate an input-integrity mechanism, followed by a distinct resilient-response method.",
+          "detail": "Success requires measurable security benefit at a stated false-alarm and operational cost.",
+          "size": 19
+        }
+      ],
+      "sourceLine": "Proposed research extension",
+      "notes": [
+        "The completed study provides a reproducible forecasting task and shows why information timing matters. It also supplies negative results that prevent assuming federation is inherently the best forecasting method.",
+        "The proposed extension focuses on a narrower security question: what trusted evidence makes manipulation detectable or bounded, and how that evidence should change a downstream decision. Security gains and novelty remain hypotheses to evaluate."
+      ],
+      "sources": [
+        "Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex",
+        "Proposed cybersecurity research plan, docs/dissertation/SAFE_GRID_CYBERSECURITY_HANDOFF_20261204.txt"
+      ]
+    },
+    {
+      "section": "Selected references",
+      "title": "Sources and closely related research",
+      "subtitle": "Dataset and benchmark links; security references for the proposed extension",
+      "kind": "references",
+      "references": [
+        [
+          "SAFE-GRID public benchmark, v1.0.0",
+          "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0"
+        ],
+        [
+          "PUDL Raw EIA Form 930, Zenodo record 23856424",
+          "https://zenodo.org/records/23856424"
+        ],
+        [
+          "PRDFS: resilient demand forecasting, 2022",
+          "https://doi.org/10.3390/app121910093"
+        ],
+        [
+          "Secure federated energy forecasting under attacks, 2026",
+          "https://doi.org/10.1016/j.egyai.2026.100680"
+        ],
+        [
+          "Alam and Wang: data-provenance survey, 2021",
+          "https://doi.org/10.3233/JCS-200108"
+        ],
+        [
+          "TeSER: adversarial forecasting and grid simulation",
+          "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=930212"
+        ]
+      ],
+      "sourceLine": "Related-work scoping is preliminary; detailed full-text methodological comparison is a next step",
+      "notes": [
+        "The benchmark release and upstream demand record support the completed forecasting study. The related security works establish overlap in resilient forecasting, poisoning defenses, provenance and operational simulation.",
+        "The listed references motivate comparisons for the proposed extension. The scoping review has not completed an exhaustive full-text novelty assessment."
+      ],
+      "sources": [
+        "Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex",
+        "docs/dissertation/sources_20261204.json"
+      ]
+    }
+  ]
+}

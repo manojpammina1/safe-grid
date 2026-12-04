@@ -1,0 +1,194 @@
+{
+  "artifactRef": "artifact_external_67671961-af68-4121-ba59-0e32a7b12f1a",
+  "status": "succeeded",
+  "artifactType": "presentation",
+  "stateVersion": 11,
+  "changed": false,
+  "title": "Safe-Grid: Cybersecurity Dissertation Discussion with Professor Wang",
+  "outputDirectory": "C:\\Users\\manoj\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\LocalCache\\Roaming\\Codex\\web\\Codex\\artifact-sessions\\exports\\latest\\1e14ceaea816136e8d669c26dbabf6aa6d4e49d7a28868af93aee71364fed857",
+  "files": [],
+  "result": {
+    "slides": [
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 1,
+        "title": "Safe-Grid"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 2,
+        "title": "Forecasting accuracy depends on available information"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 3,
+        "title": "SAFE-GRID studies timing, transfer and reproducibility"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 4,
+        "title": "The benchmark spans 20 U.S. balancing authorities"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 5,
+        "title": "Data engineering enforces the forecast cutoff"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 6,
+        "title": "Strong controls separate model and transfer effects"
+      },
+      {
+        "nativeTables": 1,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 7,
+        "title": "Input timing changes the model comparison"
+      },
+      {
+        "nativeTables": 1,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 8,
+        "title": "The 30-day hybrid passes both evaluations"
+      },
+      {
+        "nativeTables": 1,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 9,
+        "title": "Pooled controls limit the federation claim"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 10,
+        "title": "The evidence supports conditional transfer benefits"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 11,
+        "title": "The public benchmark supports numerical reproduction"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 12,
+        "title": "Extend information timing to data-integrity assurance"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 13,
+        "title": "Define the attacker and trusted evidence explicitly"
+      },
+      {
+        "nativeTables": 1,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 14,
+        "title": "Evaluate attacks against clean and faulty operation"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 15,
+        "title": "Measure how the response changes operational harm"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 16,
+        "title": "Build the extension through four research milestones"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 17,
+        "title": "SAFE-GRID provides a base for input-integrity research"
+      },
+      {
+        "nativeTables": 0,
+        "notesAndSourcesMatch": true,
+        "size": {
+          "height": 720,
+          "width": 1280
+        },
+        "slide": 18,
+        "title": "Sources and closely related research"
+      }
+    ]
+  }
+}

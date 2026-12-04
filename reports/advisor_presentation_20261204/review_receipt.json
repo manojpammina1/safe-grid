@@ -1,0 +1,47 @@
+{
+  "review_date": "2026-12-04",
+  "page_id": "page_5be4a5a0416c81919760aad426e66a67",
+  "artifact_ref": "artifact_external_67671961-af68-4121-ba59-0e32a7b12f1a",
+  "state_version": 11,
+  "slide_count": 18,
+  "native_tables": 4,
+  "notes_and_sources_verified": 18,
+  "table_values_unchanged": true,
+  "visually_reviewed_slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "repairs_reviewed": [
+    3,
+    10,
+    11,
+    16
+  ],
+  "protected_results_unchanged": 34,
+  "prereg_sha256_unchanged": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "new_training_or_scoring": false,
+  "audience": "Advisor-facing research overview and proposed cybersecurity extension",
+  "files": {
+    "reports/advisor_presentation_20261204/presentation_content.json": "4566fdf4a061d400c938be493515440344c929adc5be20cf9d6d2fa708e16857",
+    "reports/advisor_presentation_20261204/saved_deck_verification.json": "f7c96064ee1c8cdfc980ef878d215b902f31f0e08c7cc5c0cfed87d960622b9c",
+    "reports/advisor_presentation_20261204/Safe_Grid_Slide_Explanations.txt": "0ca3e20a0bda0e0e11e6955a92841896ff30e3946f78b631a055cdd99daf5dcd",
+    "reports/advisor_presentation_20261204/READ_ME.txt": "d70043b1c01818b508d2f9e83e239e272c62c1e03ac23677c354a985c57460f8",
+    "scripts/revise_advisor_presentation.mjs": "fa0b2c6915da0822866ddc1ec9e3eead1d813e0f155f11e868edc51bfa04392b"
+  }
+}
