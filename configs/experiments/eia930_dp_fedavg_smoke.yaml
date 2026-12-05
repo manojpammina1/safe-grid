@@ -1,0 +1,34 @@
+# DP-FedAvg smoke: 2 BAs, sample_1mo, epsilon sweep (fast).
+defaults:
+  - eia930_fl_mlp_smoke
+  - _self_
+
+logging:
+  run_name: eia930_dp_fedavg_smoke
+
+experiment:
+  name: eia930_dp_fedavg_smoke
+  seed: 0
+
+output_dir: outputs/eia930_dp_fedavg_smoke
+
+fl:
+  strategy: fedavg
+  num_rounds: 3
+  local_epochs: 1
+  regimes: null
+
+privacy:
+  enabled: true
+  clip_norm: 1.0
+  target_delta: 1.0e-5
+  noise_multiplier: 0.0
+  target_epsilon: 1.0
+  run_sweep: true
+  epsilon_sweep:
+    - null
+    - 2.0
+    - 1.0
+  run_mia: true
+  mia_max_samples_per_ba: 200
+  run_dp_sgd: false

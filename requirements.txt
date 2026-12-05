@@ -1,0 +1,5 @@
+# Safe-Grid v2 — core dependencies (Phase 0)
+# Install: pip install -e ".[dev,tracking]"
+# Full ML stack: pip install -e ".[all]"
+
+-e ".[dev,tracking]"

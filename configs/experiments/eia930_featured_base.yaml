@@ -1,0 +1,25 @@
+# Shared defaults for experiments on full eia930_featured.parquet (Phase 2).
+defaults:
+  - _self_
+
+logging:
+  level: INFO
+  to_file: true
+  dir: logs
+
+data:
+  output_path: data/processed/eia930_featured.parquet
+  featured: true
+
+splits:
+  train_end: "2023-06-30"
+  val_end: "2023-12-31"
+
+tracking:
+  project: safegrid-research
+  enabled: false
+
+experiment:
+  seed: 0
+  seeds: null
+  quantiles: [0.05, 0.5, 0.95]

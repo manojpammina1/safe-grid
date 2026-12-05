@@ -1,0 +1,13 @@
+# EIA day-ahead forecast, 5 seeds (deterministic).
+defaults:
+  - eia930_day_ahead
+  - _self_
+
+logging:
+  run_name: eia930_day_ahead_multiseed
+
+experiment:
+  name: eia930_day_ahead_multiseed
+  seeds: [0, 1, 2, 3, 4]
+
+output_dir: outputs/eia930_day_ahead_multiseed

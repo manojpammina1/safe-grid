@@ -1,0 +1,13 @@
+# Seasonal naive (168h) on full EIA-930 featured data, single seed.
+defaults:
+  - eia930_featured_base
+  - _self_
+
+logging:
+  run_name: eia930_naive
+
+experiment:
+  name: eia930_naive
+  model: seasonal_naive_168
+
+output_dir: outputs/eia930_naive

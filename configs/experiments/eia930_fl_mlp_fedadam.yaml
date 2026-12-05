@@ -1,0 +1,17 @@
+defaults:
+  - eia930_fl_mlp_fedavg
+  - _self_
+
+logging:
+  run_name: eia930_fl_mlp_fedadam
+
+experiment:
+  name: eia930_fl_mlp_fedadam
+
+output_dir: outputs/eia930_fl_mlp_fedadam
+
+fl:
+  strategy: fedadam
+  num_rounds: 10
+  regimes:
+    - federated

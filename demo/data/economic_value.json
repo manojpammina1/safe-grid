@@ -1,0 +1,637 @@
+{
+  "pooled": {
+    "n_observations": 159031,
+    "eval_hours": 159031.0,
+    "calendar_hours": 8039.0,
+    "annualization_factor": 1.089687772110959,
+    "baseline_mae_mwh": 764.9247127918456,
+    "challenger_mae_mwh": 571.452378622215,
+    "mae_improvement_mwh": 193.4723341696307,
+    "pct_mae_improvement": 25.292990399472053,
+    "mwh_error_reduction_total": 30768098.77533053,
+    "mwh_error_reduction_annualized": 33527621.00657985,
+    "price_per_mwh_default": 45.0,
+    "usd_value_eval_period": 1384564444.8898737,
+    "usd_value_annualized": 1508742945.2960932,
+    "price_sensitivity_usd": {
+      "35.0": {
+        "usd_eval_period": 1076883457.1365685,
+        "usd_annualized": 1173466735.2302947
+      },
+      "45.0": {
+        "usd_eval_period": 1384564444.8898737,
+        "usd_annualized": 1508742945.2960932
+      },
+      "55.0": {
+        "usd_eval_period": 1692245432.6431792,
+        "usd_annualized": 1844019155.3618917
+      }
+    },
+    "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy.",
+    "challenger": "lightgbm",
+    "baseline": "day_ahead",
+    "n_balancing_authorities": 20
+  },
+  "per_ba": {
+    "AZPS": {
+      "n_observations": 8039,
+      "eval_hours": 8039.0,
+      "calendar_hours": 8039.0,
+      "annualization_factor": 1.089687772110959,
+      "baseline_mae_mwh": 162.35004353775346,
+      "challenger_mae_mwh": 144.52191332643588,
+      "mae_improvement_mwh": 17.828130211317585,
+      "pct_mae_improvement": 10.981290686978946,
+      "mwh_error_reduction_total": 143320.33876878186,
+      "mwh_error_reduction_annualized": 156174.42065114182,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 6449415.244595184,
+      "usd_value_annualized": 7027848.929301382,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 5016211.856907365,
+          "usd_annualized": 5466104.722789964
+        },
+        "45.0": {
+          "usd_eval_period": 6449415.244595184,
+          "usd_annualized": 7027848.929301382
+        },
+        "55.0": {
+          "usd_eval_period": 7882618.632283002,
+          "usd_annualized": 8589593.1358128
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "BPAT": {
+      "n_observations": 8037,
+      "eval_hours": 8037.0,
+      "calendar_hours": 8037.0,
+      "annualization_factor": 1.0899589399029488,
+      "baseline_mae_mwh": 133.6883165360209,
+      "challenger_mae_mwh": 144.41546238858078,
+      "mae_improvement_mwh": -10.727145852559886,
+      "pct_mae_improvement": -8.023996509574994,
+      "mwh_error_reduction_total": -86214.07121702348,
+      "mwh_error_reduction_annualized": -93969.79766842423,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": -3879633.2047660565,
+      "usd_value_annualized": -4228640.89507909,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": -3017492.4925958216,
+          "usd_annualized": -3288942.9183948482
+        },
+        "45.0": {
+          "usd_eval_period": -3879633.2047660565,
+          "usd_annualized": -4228640.89507909
+        },
+        "55.0": {
+          "usd_eval_period": -4741773.916936291,
+          "usd_annualized": -5168338.871763333
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "CISO": {
+      "n_observations": 7606,
+      "eval_hours": 7606.0,
+      "calendar_hours": 7606.0,
+      "annualization_factor": 1.1517223244806731,
+      "baseline_mae_mwh": 1733.7453326321324,
+      "challenger_mae_mwh": 1135.61260669925,
+      "mae_improvement_mwh": 598.1327259328825,
+      "pct_mae_improvement": 34.499457023760876,
+      "mwh_error_reduction_total": 4549397.513445506,
+      "mwh_error_reduction_annualized": 5239642.679172052,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 204722888.10504776,
+      "usd_value_annualized": 235783920.56274235,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 159228912.9705927,
+          "usd_annualized": 183387493.7710218
+        },
+        "45.0": {
+          "usd_eval_period": 204722888.10504776,
+          "usd_annualized": 235783920.56274235
+        },
+        "55.0": {
+          "usd_eval_period": 250216863.23950282,
+          "usd_annualized": 288180347.35446286
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "CPLE": {
+      "n_observations": 7942,
+      "eval_hours": 7942.0,
+      "calendar_hours": 7942.0,
+      "annualization_factor": 1.1029967262654243,
+      "baseline_mae_mwh": 266.8777386048854,
+      "challenger_mae_mwh": 307.56624971611797,
+      "mae_improvement_mwh": -40.68851111123257,
+      "pct_mae_improvement": -15.246124058129944,
+      "mwh_error_reduction_total": -323148.1552454089,
+      "mwh_error_reduction_annualized": -356431.3573343971,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": -14541666.9860434,
+      "usd_value_annualized": -16039411.08004787,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": -11310185.433589311,
+          "usd_annualized": -12475097.506703898
+        },
+        "45.0": {
+          "usd_eval_period": -14541666.9860434,
+          "usd_annualized": -16039411.08004787
+        },
+        "55.0": {
+          "usd_eval_period": -17773148.53849749,
+          "usd_annualized": -19603724.65339184
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "DUK": {
+      "n_observations": 7942,
+      "eval_hours": 7942.0,
+      "calendar_hours": 7942.0,
+      "annualization_factor": 1.1029967262654243,
+      "baseline_mae_mwh": 361.5287081339713,
+      "challenger_mae_mwh": 376.2002995219787,
+      "mae_improvement_mwh": -14.671591388007414,
+      "pct_mae_improvement": -4.058209225965696,
+      "mwh_error_reduction_total": -116521.77880355461,
+      "mwh_error_reduction_annualized": -128523.14055894465,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": -5243480.046159958,
+      "usd_value_annualized": -5783541.325152509,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": -4078262.2581244116,
+          "usd_annualized": -4498309.9195630625
+        },
+        "45.0": {
+          "usd_eval_period": -5243480.046159958,
+          "usd_annualized": -5783541.325152509
+        },
+        "55.0": {
+          "usd_eval_period": -6408697.834195504,
+          "usd_annualized": -7068772.730741956
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "ERCO": {
+      "n_observations": 8037,
+      "eval_hours": 8037.0,
+      "calendar_hours": 8037.0,
+      "annualization_factor": 1.0899589399029488,
+      "baseline_mae_mwh": 1168.808012940152,
+      "challenger_mae_mwh": 1222.3578563376245,
+      "mae_improvement_mwh": -53.549843397472614,
+      "pct_mae_improvement": -4.581577368105758,
+      "mwh_error_reduction_total": -430380.0913854876,
+      "mwh_error_reduction_annualized": -469096.6281618603,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": -19367104.11234694,
+      "usd_value_annualized": -21109348.26728371,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": -15063303.198492065,
+          "usd_annualized": -16418381.985665109
+        },
+        "45.0": {
+          "usd_eval_period": -19367104.11234694,
+          "usd_annualized": -21109348.26728371
+        },
+        "55.0": {
+          "usd_eval_period": -23670905.02620182,
+          "usd_annualized": -25800314.548902314
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "FPC": {
+      "n_observations": 7942,
+      "eval_hours": 7942.0,
+      "calendar_hours": 7942.0,
+      "annualization_factor": 1.1029967262654243,
+      "baseline_mae_mwh": 1560.3966255351297,
+      "challenger_mae_mwh": 315.4346601978019,
+      "mae_improvement_mwh": 1244.961965337328,
+      "pct_mae_improvement": 79.78496908825183,
+      "mwh_error_reduction_total": 9887487.928709058,
+      "mwh_error_reduction_annualized": 10905866.816354992,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 444936956.7919076,
+      "usd_value_annualized": 490764006.7359746,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 346062077.504817,
+          "usd_annualized": 381705338.5724247
+        },
+        "45.0": {
+          "usd_eval_period": 444936956.7919076,
+          "usd_annualized": 490764006.7359746
+        },
+        "55.0": {
+          "usd_eval_period": 543811836.0789982,
+          "usd_annualized": 599822674.8995246
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "FPL": {
+      "n_observations": 7716,
+      "eval_hours": 7716.0,
+      "calendar_hours": 7716.0,
+      "annualization_factor": 1.135303265940902,
+      "baseline_mae_mwh": 579.5373250388802,
+      "challenger_mae_mwh": 486.6323939573308,
+      "mae_improvement_mwh": 92.90493108154942,
+      "pct_mae_improvement": 16.030879646158525,
+      "mwh_error_reduction_total": 716854.4482252357,
+      "mwh_error_reduction_annualized": 813847.1962743732,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 32258450.170135606,
+      "usd_value_annualized": 36623123.8323468,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 25089905.68788325,
+          "usd_annualized": 28484651.869603064
+        },
+        "45.0": {
+          "usd_eval_period": 32258450.170135606,
+          "usd_annualized": 36623123.8323468
+        },
+        "55.0": {
+          "usd_eval_period": 39426994.65238796,
+          "usd_annualized": 44761595.79509053
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "ISNE": {
+      "n_observations": 8023,
+      "eval_hours": 8023.0,
+      "calendar_hours": 8023.0,
+      "annualization_factor": 1.0918608999127508,
+      "baseline_mae_mwh": 345.9574971955628,
+      "challenger_mae_mwh": 300.449796920709,
+      "mae_improvement_mwh": 45.50770027485379,
+      "pct_mae_improvement": 13.15413038993319,
+      "mwh_error_reduction_total": 365108.27930515166,
+      "mwh_error_reduction_annualized": 398647.45440771885,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 16429872.568731826,
+      "usd_value_annualized": 17939135.44834735,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 12778789.775680307,
+          "usd_annualized": 13952660.90427016
+        },
+        "45.0": {
+          "usd_eval_period": 16429872.568731826,
+          "usd_annualized": 17939135.44834735
+        },
+        "55.0": {
+          "usd_eval_period": 20080955.36178334,
+          "usd_annualized": 21925609.992424536
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "LGEE": {
+      "n_observations": 8039,
+      "eval_hours": 8039.0,
+      "calendar_hours": 8039.0,
+      "annualization_factor": 1.089687772110959,
+      "baseline_mae_mwh": 336.8181365841523,
+      "challenger_mae_mwh": 208.34232606394747,
+      "mae_improvement_mwh": 128.47581052020482,
+      "pct_mae_improvement": 38.14397045929437,
+      "mwh_error_reduction_total": 1032817.0407719263,
+      "mwh_error_reduction_annualized": 1125448.1001569938,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 46476766.83473668,
+      "usd_value_annualized": 50645164.50706472,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 36148596.42701742,
+          "usd_annualized": 39390683.50549478
+        },
+        "45.0": {
+          "usd_eval_period": 46476766.83473668,
+          "usd_annualized": 50645164.50706472
+        },
+        "55.0": {
+          "usd_eval_period": 56804937.242455944,
+          "usd_annualized": 61899645.508634664
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "MISO": {
+      "n_observations": 7916,
+      "eval_hours": 7916.0,
+      "calendar_hours": 7916.0,
+      "annualization_factor": 1.1066195048004042,
+      "baseline_mae_mwh": 2077.876705406771,
+      "challenger_mae_mwh": 1419.4107032846189,
+      "mae_improvement_mwh": 658.4660021221523,
+      "pct_mae_improvement": 31.689368306058807,
+      "mwh_error_reduction_total": 5212416.872798957,
+      "mwh_error_reduction_annualized": 5768162.178590053,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 234558759.27595305,
+      "usd_value_annualized": 259567298.03655237,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 182434590.5479635,
+          "usd_annualized": 201885676.25065184
+        },
+        "45.0": {
+          "usd_eval_period": 234558759.27595305,
+          "usd_annualized": 259567298.03655237
+        },
+        "55.0": {
+          "usd_eval_period": 286682928.0039426,
+          "usd_annualized": 317248919.8224529
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "NEVP": {
+      "n_observations": 8038,
+      "eval_hours": 8038.0,
+      "calendar_hours": 8038.0,
+      "annualization_factor": 1.0898233391390892,
+      "baseline_mae_mwh": 341.7880069669072,
+      "challenger_mae_mwh": 199.18344003182176,
+      "mae_improvement_mwh": 142.60456693508542,
+      "pct_mae_improvement": 41.72310438876598,
+      "mwh_error_reduction_total": 1146255.5090242168,
+      "mwh_error_reduction_annualized": 1249216.0063513485,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 51581497.90608975,
+      "usd_value_annualized": 56214720.28581068,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 40118942.81584759,
+          "usd_annualized": 43722560.2222972
+        },
+        "45.0": {
+          "usd_eval_period": 51581497.90608975,
+          "usd_annualized": 56214720.28581068
+        },
+        "55.0": {
+          "usd_eval_period": 63044052.99633192,
+          "usd_annualized": 68706880.34932417
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "NYIS": {
+      "n_observations": 8038,
+      "eval_hours": 8038.0,
+      "calendar_hours": 8038.0,
+      "annualization_factor": 1.0898233391390892,
+      "baseline_mae_mwh": 562.259019656631,
+      "challenger_mae_mwh": 394.53371599076013,
+      "mae_improvement_mwh": 167.7253036658709,
+      "pct_mae_improvement": 29.830611480150196,
+      "mwh_error_reduction_total": 1348175.9908662695,
+      "mwh_error_reduction_annualized": 1469273.660113028,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 60667919.58898213,
+      "usd_value_annualized": 66117314.70508626,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 47186159.68031943,
+          "usd_annualized": 51424578.103955984
+        },
+        "45.0": {
+          "usd_eval_period": 60667919.58898213,
+          "usd_annualized": 66117314.70508626
+        },
+        "55.0": {
+          "usd_eval_period": 74149679.49764483,
+          "usd_annualized": 80810051.30621654
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "PACE": {
+      "n_observations": 8038,
+      "eval_hours": 8038.0,
+      "calendar_hours": 8038.0,
+      "annualization_factor": 1.0898233391390892,
+      "baseline_mae_mwh": 252.31662105001243,
+      "challenger_mae_mwh": 184.34236820830893,
+      "mae_improvement_mwh": 67.9742528417035,
+      "pct_mae_improvement": 26.940061482604477,
+      "mwh_error_reduction_total": 546377.0443416127,
+      "mwh_error_reduction_annualized": 595454.4548933227,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 24586966.99537257,
+      "usd_value_annualized": 26795450.470199518,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 19123196.551956445,
+          "usd_annualized": 20840905.921266295
+        },
+        "45.0": {
+          "usd_eval_period": 24586966.99537257,
+          "usd_annualized": 26795450.470199518
+        },
+        "55.0": {
+          "usd_eval_period": 30050737.4387887,
+          "usd_annualized": 32749995.01913275
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "PJM": {
+      "n_observations": 7852,
+      "eval_hours": 7852.0,
+      "calendar_hours": 7852.0,
+      "annualization_factor": 1.1156393275598573,
+      "baseline_mae_mwh": 3318.8811767702496,
+      "challenger_mae_mwh": 2328.3437061615236,
+      "mae_improvement_mwh": 990.5374706087259,
+      "pct_mae_improvement": 29.845523772943924,
+      "mwh_error_reduction_total": 7777700.219219718,
+      "mwh_error_reduction_annualized": 8677108.242532441,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 349996509.8648873,
+      "usd_value_annualized": 390469870.91395986,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 272219507.67269015,
+          "usd_annualized": 303698788.4886354
+        },
+        "45.0": {
+          "usd_eval_period": 349996509.8648873,
+          "usd_annualized": 390469870.91395986
+        },
+        "55.0": {
+          "usd_eval_period": 427773512.0570845,
+          "usd_annualized": 477240953.3392843
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "PSCO": {
+      "n_observations": 8038,
+      "eval_hours": 8038.0,
+      "calendar_hours": 8038.0,
+      "annualization_factor": 1.0898233391390892,
+      "baseline_mae_mwh": 319.47511818860414,
+      "challenger_mae_mwh": 258.3766549583869,
+      "mae_improvement_mwh": 61.09846323021725,
+      "pct_mae_improvement": 19.124639056913153,
+      "mwh_error_reduction_total": 491109.4474444863,
+      "mwh_error_reduction_annualized": 535222.5378967031,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 22099925.135001883,
+      "usd_value_annualized": 24085014.20535164,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 17188830.66055702,
+          "usd_annualized": 18732788.826384608
+        },
+        "45.0": {
+          "usd_eval_period": 22099925.135001883,
+          "usd_annualized": 24085014.20535164
+        },
+        "55.0": {
+          "usd_eval_period": 27011019.60944675,
+          "usd_annualized": 29437239.58431867
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "SOCO": {
+      "n_observations": 8037,
+      "eval_hours": 8037.0,
+      "calendar_hours": 8037.0,
+      "annualization_factor": 1.0899589399029488,
+      "baseline_mae_mwh": 526.5579196217494,
+      "challenger_mae_mwh": 480.2776049003537,
+      "mae_improvement_mwh": 46.28031472139571,
+      "pct_mae_improvement": 8.78921634198209,
+      "mwh_error_reduction_total": 371954.88941585727,
+      "mwh_error_reduction_annualized": 405415.5569594263,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": 16737970.023713578,
+      "usd_value_annualized": 18243700.063174184,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": 13018421.129555004,
+          "usd_annualized": 14189544.49357992
+        },
+        "45.0": {
+          "usd_eval_period": 16737970.023713578,
+          "usd_annualized": 18243700.063174184
+        },
+        "55.0": {
+          "usd_eval_period": 20457518.91787215,
+          "usd_annualized": 22297855.63276845
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "SRP": {
+      "n_observations": 7847,
+      "eval_hours": 7847.0,
+      "calendar_hours": 7847.0,
+      "annualization_factor": 1.1163501975277177,
+      "baseline_mae_mwh": 135.2397094430993,
+      "challenger_mae_mwh": 140.28776411351936,
+      "mae_improvement_mwh": -5.048054670420072,
+      "pct_mae_improvement": -3.732671928390965,
+      "mwh_error_reduction_total": -39612.08499878642,
+      "mwh_error_reduction_annualized": -44220.95891287996,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": -1782543.8249453888,
+      "usd_value_annualized": -1989943.1510795983,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": -1386422.9749575248,
+          "usd_annualized": -1547733.5619507986
+        },
+        "45.0": {
+          "usd_eval_period": -1782543.8249453888,
+          "usd_annualized": -1989943.1510795983
+        },
+        "55.0": {
+          "usd_eval_period": -2178664.6749332533,
+          "usd_annualized": -2432152.740208398
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "SWPP": {
+      "n_observations": 7867,
+      "eval_hours": 7867.0,
+      "calendar_hours": 7867.0,
+      "annualization_factor": 1.1135121393161307,
+      "baseline_mae_mwh": 811.9528409813144,
+      "challenger_mae_mwh": 1008.9746947806638,
+      "mae_improvement_mwh": -197.0218537993494,
+      "pct_mae_improvement": -24.265184362337063,
+      "mwh_error_reduction_total": -1549970.9238394815,
+      "mwh_error_reduction_annualized": -1725911.4392823006,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": -69748691.57277668,
+      "usd_value_annualized": -77666014.76770353,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": -54248982.334381856,
+          "usd_annualized": -60406900.37488052
+        },
+        "45.0": {
+          "usd_eval_period": -69748691.57277668,
+          "usd_annualized": -77666014.76770353
+        },
+        "55.0": {
+          "usd_eval_period": -85248400.81117149,
+          "usd_annualized": -94925129.16052653
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    },
+    "TVA": {
+      "n_observations": 8037,
+      "eval_hours": 8037.0,
+      "calendar_hours": 8037.0,
+      "annualization_factor": 1.0899589399029488,
+      "baseline_mae_mwh": 410.12492223466467,
+      "challenger_mae_mwh": 444.34535790923275,
+      "mae_improvement_mwh": -34.22043567456808,
+      "pct_mae_improvement": -8.343905434497804,
+      "mwh_error_reduction_total": -275029.6415165033,
+      "mwh_error_reduction_annualized": -299771.016509216,
+      "price_per_mwh_default": 45.0,
+      "usd_value_eval_period": -12376333.868242647,
+      "usd_value_annualized": -13489695.74291472,
+      "price_sensitivity_usd": {
+        "35.0": {
+          "usd_eval_period": -9626037.453077616,
+          "usd_annualized": -10491985.57782256
+        },
+        "45.0": {
+          "usd_eval_period": -12376333.868242647,
+          "usd_annualized": -13489695.74291472
+        },
+        "55.0": {
+          "usd_eval_period": -15126630.28340768,
+          "usd_annualized": -16487405.908006879
+        }
+      },
+      "method_note": "Sum of (|error_baseline| - |error_challenger|) over test rows. Annualized by scaling calendar span to 8760 h (multi-BA: use unique timestamps, not row count). Price is a configurable $/MWh proxy."
+    }
+  }
+}

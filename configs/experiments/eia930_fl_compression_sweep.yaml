@@ -1,0 +1,34 @@
+# 20-BA communication compression sweep (Phase 5).
+defaults:
+  - eia930_featured_base
+  - eia930_fl_mlp_fedavg
+  - _self_
+
+logging:
+  level: INFO
+  to_file: false
+  dir: logs
+  run_name: eia930_fl_compression_sweep
+
+experiment:
+  name: eia930_fl_compression_sweep
+  seed: 0
+
+output_dir: outputs/eia930_fl_compression_sweep
+
+fl:
+  strategy: fedavg
+  num_rounds: 10
+  regimes: null
+
+compression:
+  enabled: false
+  method: none
+  run_sweep: true
+  methods_sweep:
+    - none
+    - magnitude:0.1
+    - magnitude:0.5
+    - topk:0.1
+    - topk:0.25
+    - quantize:8

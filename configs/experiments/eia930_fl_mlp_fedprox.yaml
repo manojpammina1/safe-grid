@@ -1,0 +1,17 @@
+defaults:
+  - eia930_fl_mlp_fedavg
+  - _self_
+
+logging:
+  run_name: eia930_fl_mlp_fedprox
+
+experiment:
+  name: eia930_fl_mlp_fedprox
+
+output_dir: outputs/eia930_fl_mlp_fedprox
+
+fl:
+  strategy: fedprox
+  proximal_mu: 0.1
+  regimes:
+    - federated

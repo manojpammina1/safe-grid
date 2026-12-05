@@ -1,0 +1,25 @@
+# Single DP-FedAvg run at target epsilon=1.0 (20 BAs).
+defaults:
+  - eia930_fl_mlp_fedavg
+  - _self_
+
+logging:
+  run_name: eia930_dp_fedavg
+
+experiment:
+  name: eia930_dp_fedavg
+  seed: 0
+
+output_dir: outputs/eia930_dp_fedavg
+
+fl:
+  regimes: null
+
+privacy:
+  enabled: true
+  clip_norm: 1.0
+  target_epsilon: 1.0
+  target_delta: 1.0e-5
+  run_sweep: false
+  run_mia: true
+  run_dp_sgd: false

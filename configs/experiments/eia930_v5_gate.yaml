@@ -1,0 +1,14 @@
+# One-seed T0 gate. Both Ditto passes count toward the common epoch cap.
+data_config: configs/data/eia930_v5.yaml
+seed: 0
+neural:
+  max_rounds: 10
+  epochs_per_round: 3
+  batch_size: 256
+  lr: 0.01
+  patience: 3
+  ditto_lambda: 0.1
+  ditto_personal_epochs: 1
+  hidden: [64, 32]
+  device: cpu
+gate_margin: 0.03

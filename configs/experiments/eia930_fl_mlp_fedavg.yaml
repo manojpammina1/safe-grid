@@ -1,0 +1,27 @@
+# 20-BA FedAvg on full featured EIA-930 (primary Phase 3 run).
+defaults:
+  - eia930_featured_base
+  - eia930_fl_mlp_tuned
+  - _self_
+
+logging:
+  run_name: eia930_fl_mlp_fedavg
+
+experiment:
+  name: eia930_fl_mlp_fedavg
+  seed: 0
+
+output_dir: outputs/eia930_fl_mlp_fedavg
+
+model:
+  hidden: [64, 32]
+  device: cpu
+  feature_cols: null
+  include_nowcast: false
+
+fl:
+  strategy: fedavg
+  regimes:
+    - local
+    - centralized
+    - federated

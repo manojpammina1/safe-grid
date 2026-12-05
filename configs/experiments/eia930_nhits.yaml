@@ -1,0 +1,20 @@
+# N-HiTS full run (20 BAs, 500 steps). Requires: pip install -e ".[ml]"
+defaults:
+  - eia930_featured_base
+  - _self_
+
+logging:
+  run_name: eia930_nhits
+
+experiment:
+  name: eia930_nhits
+  model: nhits
+  seed: 0
+  nhits:
+    max_steps: 500
+    input_size: 168
+    h: 24
+    rolling_refit: true
+    rolling_max_steps: 25
+
+output_dir: outputs/eia930_nhits

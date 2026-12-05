@@ -1,0 +1,19 @@
+# 5-seed FedAvg (federated only; local/centralized from eia930_fl_mlp_fedavg).
+defaults:
+  - eia930_fl_mlp_fedavg
+  - _self_
+
+logging:
+  run_name: eia930_fl_mlp_fedavg_multiseed
+
+experiment:
+  name: eia930_fl_mlp_fedavg_multiseed
+  seed: 0
+  seeds: [0, 1, 2, 3, 4]
+
+output_dir: outputs/eia930_fl_mlp_fedavg_multiseed
+
+fl:
+  strategy: fedavg
+  regimes:
+    - federated

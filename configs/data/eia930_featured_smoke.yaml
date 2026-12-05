@@ -1,0 +1,23 @@
+# Quick weather+feature smoke: 2 BAs, 1 month (low CPU / API usage)
+dataset: eia930_featured
+
+logging:
+  level: INFO
+  run_name: eia930_featured_smoke
+
+input_path: data/processed/eia930_smoke.parquet
+output_path: data/processed/eia930_featured_smoke.parquet
+meta_path: data/processed/eia930_featured_smoke_meta.json
+
+join_weather: true
+noaa_request_delay_sec: 0.5
+noaa_chunk_months: true
+noaa_allow_proxy: false
+noaa_enable_proposed_stations: true
+
+source: bulk_csv
+cache_dir: data/raw/eia930
+start: "2024-01-01"
+end: "2024-01-31"
+bas: [PJM, ERCO]
+top_n_bas: 2

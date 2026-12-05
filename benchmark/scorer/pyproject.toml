@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safegrid-bench"
+version = "0.1.2"
+description = "Standalone evaluator for the SAFE-GRID research benchmark"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<2.4", "pandas>=2.1,<2.4", "pyarrow>=14,<19", "PyYAML>=6", "scipy>=1.11"]
+
+[project.scripts]
+safegrid-bench = "safegrid_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["safegrid_bench*"]

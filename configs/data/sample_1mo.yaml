@@ -1,0 +1,10 @@
+defaults:
+  - _self_
+
+logging:
+  level: INFO
+  run_name: sample_build
+
+output_path: data/processed/sample_1mo.parquet
+n_days: 31
+seed: 0

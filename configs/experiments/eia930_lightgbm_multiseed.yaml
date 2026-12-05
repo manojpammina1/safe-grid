@@ -1,0 +1,13 @@
+# LightGBM quantile, 5 seeds (stochastic — expect non-zero std).
+defaults:
+  - eia930_lightgbm
+  - _self_
+
+logging:
+  run_name: eia930_lightgbm_multiseed
+
+experiment:
+  name: eia930_lightgbm_multiseed
+  seeds: [0, 1, 2, 3, 4]
+
+output_dir: outputs/eia930_lightgbm_multiseed

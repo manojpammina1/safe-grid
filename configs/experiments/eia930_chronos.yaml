@@ -1,0 +1,19 @@
+# Chronos zero-shot (amazon/chronos-t5-small). Requires: pip install -e ".[ml]"
+defaults:
+  - eia930_featured_base
+  - _self_
+
+logging:
+  run_name: eia930_chronos
+
+experiment:
+  name: eia930_chronos
+  model: chronos_zero_shot
+  seed: 0
+  chronos:
+    model_id: amazon/chronos-t5-small
+    context_length: 512
+    num_samples: 10
+    max_pred_chunk: 256
+
+output_dir: outputs/eia930_chronos

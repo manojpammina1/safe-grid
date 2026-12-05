@@ -1,0 +1,12 @@
+defaults:
+  - eia930_featured_base
+  - _self_
+
+logging:
+  run_name: eia930_same_hour_yesterday
+
+experiment:
+  name: eia930_same_hour_yesterday
+  model: same_hour_yesterday
+
+output_dir: outputs/eia930_same_hour_yesterday

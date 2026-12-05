@@ -1,0 +1,28 @@
+# EIA-930 featured dataset — raw pull + weather join + locked features
+dataset: eia930_featured
+
+logging:
+  level: INFO
+  run_name: eia930_featured
+
+input_path: data/processed/eia930_v1.parquet
+output_path: data/processed/eia930_featured.parquet
+meta_path: data/processed/eia930_featured_meta.json
+
+join_weather: true
+noaa_request_delay_sec: 1.0
+noaa_chunk_months: true
+noaa_allow_proxy: false
+noaa_enable_proposed_stations: true
+
+# Used only if v1 parquet must be built first
+source: bulk_csv
+cache_dir: data/raw/eia930
+verify_checksum: true
+start: "2022-01-01"
+end: "2024-11-30"
+top_n_bas: 20
+ranking_year: 2023
+bas: null
+frequency: local-hourly
+validation_tolerance_pct: 1.0

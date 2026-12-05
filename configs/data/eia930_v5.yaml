@@ -1,0 +1,32 @@
+# Paper B protocol. H1/H2 are scanned for timestamps and BA IDs only.
+dataset: eia930_v5
+tier: T0
+start: "2022-01-01"
+end: "2026-10-31"
+cache_dir: data/raw/eia930/zenodo-23856424
+output_path: data/processed/eia930_v5_t0_development.parquet
+coverage_path: data/processed/eia930_v5_t0_coverage.json
+archive_record: 23856424
+archive_version: "99.0.0"
+archive_md5:
+  2022half1: a8dbd4c9aebf0d1790bc933eca10e24a
+  2022half2: 85a8f92bcfa2c3e8ac41f009cf3b06da
+  2023half1: 1b4acef4e1ec596cf92e7658f9be64c7
+  2023half2: 1de4e47693426671123bb08ec0d33995
+  2024half1: 2a33ced450649e0126a5dd40f48d1081
+  2024half2: 97a78ba1c3c5401b1f3881c0616bf295
+  2025half1: 44e8f0a994c413571e2c18bb23771455
+  2025half2: 48cf49085d90c80c60d9fd38a65caa49
+  2026half1: 8492870c863e2c2203c2f1a96fead5af
+  2026half2: fb29a12d00cf994b85c3604751f8cc27
+
+bas: [AZPS, BPAT, CISO, CPLE, DUK, ERCO, FPC, FPL, ISNE, LGEE, MISO, NEVP, NYIS, PACE, PJM, PSCO, SOCO, SRP, SWPP, TVA]
+splits:
+  train: ["2022-01-08", "2023-12-31"]
+  val: ["2024-01-01", "2024-12-31"]
+  H1: ["2025-01-01", "2025-12-31"]
+  H2: ["2026-01-01", "2026-10-31"]
+max_missing_hour_pct: 5.0
+demand_publication_lag_hours: 1
+noaa_allow_proxy: false
+noaa_enable_proposed_stations: true

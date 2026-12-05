@@ -1,0 +1,19 @@
+{
+  "generated_from": "scripts/export_demo_data.py",
+  "timeseries_window": {
+    "start": "2024-01-08",
+    "end": "2024-01-14"
+  },
+  "test_holdout": "2024-01-01 to 2024-11-30 (fair day-ahead h=24)",
+  "n_balancing_authorities": 20,
+  "data_source": "public EIA-930 bulk + NOAA LCD",
+  "weather_note": "realized LCD temperatures (weather/proxy features)",
+  "mode": "shadow-mode forecasting demo — not production pilot infrastructure",
+  "sources": [
+    "fl_comparison.json",
+    "economic_value.json",
+    "dp_frontier.json",
+    "shap_summary.json",
+    "baseline_comparison.json"
+  ]
+}

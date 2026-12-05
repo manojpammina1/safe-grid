@@ -1,0 +1,39 @@
+# Full 20-BA DP epsilon sweep (privacy–utility frontier).
+defaults:
+  - eia930_featured_base
+  - eia930_fl_mlp_fedavg
+  - _self_
+
+logging:
+  level: INFO
+  to_file: false
+  dir: logs
+  run_name: eia930_dp_fedavg_sweep
+
+experiment:
+  name: eia930_dp_fedavg_sweep
+  seed: 0
+
+output_dir: outputs/eia930_dp_fedavg_sweep
+
+fl:
+  strategy: fedavg
+  num_rounds: 10
+  regimes: null
+
+privacy:
+  enabled: true
+  clip_norm: 2.0
+  target_delta: 1.0e-5
+  noise_multiplier: 0.0
+  run_sweep: true
+  epsilon_sweep:
+    - null
+    - 8.0
+    - 4.0
+    - 2.0
+    - 1.0
+    - 0.5
+  run_mia: false
+  mia_max_samples_per_ba: 400
+  run_dp_sgd: false

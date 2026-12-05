@@ -1,0 +1,38 @@
+# Locked day-ahead forecasting task (all models must comply).
+# Predict the hourly intervals of the next local day at the prior local midnight.
+
+name: day_ahead_24h
+horizon_hours: 24
+
+allowed_lags: [24, 48, 168]
+
+banned_features:
+  - demand_lag_1
+  - demand_roll_mean_24
+  - demand_roll_max_24
+  - temp_lag_1
+  - demand_forecast
+
+exog_features:
+  - hour_sin
+  - hour_cos
+  - dow_sin
+  - dow_cos
+  - month_sin
+  - month_cos
+  - is_weekend
+  - is_holiday
+  - demand_lag_24
+  - demand_lag_48
+  - demand_lag_168
+
+base_forecast: demand_lag_168
+
+# Columns never used as model inputs (ids / target).
+meta_columns:
+  - demand
+  - demand_forecast
+  - timestamp
+  - ba_id
+  - net_generation
+  - total_interchange

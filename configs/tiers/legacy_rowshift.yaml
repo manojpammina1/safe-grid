@@ -1,0 +1,20 @@
+name: legacy_rowshift
+weather: observed
+residual_base: demand_forecast
+lag_mode: rowshift
+allowed_columns:
+  - hour_sin
+  - hour_cos
+  - dow_sin
+  - dow_cos
+  - month_sin
+  - month_cos
+  - is_weekend
+  - is_holiday
+  - demand_lag_24
+  - demand_lag_48
+  - demand_lag_168
+  - demand_forecast
+  - temp_f
+  - hdh
+  - cdh

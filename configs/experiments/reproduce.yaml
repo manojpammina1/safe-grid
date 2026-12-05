@@ -1,0 +1,3 @@
+# Alias for Phase 0 smoke (prefer --config-name phase0_sample_1mo_reproduce).
+defaults:
+  - phase0_sample_1mo_reproduce

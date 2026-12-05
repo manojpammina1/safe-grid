@@ -1,0 +1,15 @@
+{
+  "approved": true,
+  "prereg_sha256": "87cab68c5f8c804ee10f1538beb16a3909f8b948cb8cdafc2eeb0c1f053c7d23",
+  "prereg_path": "configs/prereg_b.yaml",
+  "approval_source": "Author message in this chat: approved, in reply to the exact draft/hash and explicit CS.4 criterion-amendment request",
+  "recorded_at_utc": "2026-11-11T18:43:52.052092+00:00",
+  "prereg_commit": "99f237029f5ef576beb024efc5597b1928e94b91",
+  "amendment_approved": "Latest CS.4 selected-arm NFB criterion is primary; original fixed FedAvg fine-tuned/local-LightGBM v4 criterion remains secondary",
+  "authorized_order": [
+    "H1 2025 single scoring pass",
+    "H2 2026-01 through 2026-10 single scoring pass after matching H1 completion receipt"
+  ],
+  "selection_remains_frozen": true,
+  "push_or_public_release_approved": false
+}

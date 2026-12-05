@@ -1,0 +1,47 @@
+# 2-BA FL smoke: FedAvg, 2 rounds, local + centralized + federated comparison.
+defaults:
+  - eia930_featured_base
+  - _self_
+
+logging:
+  run_name: eia930_fl_mlp_smoke
+
+experiment:
+  name: eia930_fl_mlp_smoke
+  seed: 0
+
+data:
+  output_path: data/processed/sample_1mo.parquet
+
+splits:
+  train_end: "2024-01-20"
+  val_end: "2024-01-27"
+
+output_dir: outputs/eia930_fl_mlp_smoke
+
+model:
+  hidden: [32, 16]
+  device: cpu
+  feature_cols: null
+  include_nowcast: false
+
+fl:
+  strategy: fedavg
+  num_rounds: 2
+  local_epochs: 1
+  batch_size: 128
+  lr: 0.01
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  min_fit_clients: 2
+  min_evaluate_clients: 2
+  min_available_clients: 2
+  proximal_mu: 0.01
+  max_train_rows: 800
+  max_eval_rows: 400
+  bas: null
+  max_clients: 2
+  regimes:
+    - local
+    - centralized
+    - federated
