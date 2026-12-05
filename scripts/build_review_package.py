@@ -105,7 +105,7 @@ def main():
     metadata = json.loads((ROOT / "paper/manuscript_metadata.json").read_text(encoding="utf-8"))
     _, remainder = manuscript.split("\n", 1)
     title = "# " + metadata["title"]
-    byline = "\n\nSai Kalyani Rachapalli; Siddhartha Patnala; Manoj Pammina\n\n"
+    byline = "\n\nManoj Pammina\n\n"
     byline += "Affiliations and corresponding author: UNKNOWN pending author confirmation.\n"
     manuscript = title + byline + remainder
     a = manuscript.index("## Related work")
@@ -115,14 +115,12 @@ def main():
     manuscript = manuscript.replace(
         "Public DOI, final author/affiliation metadata, contributions, funding/conflicts,\n"
         "target venue and maintenance contact are UNKNOWN pending author confirmation.",
-        "The authors are Sai Kalyani Rachapalli (first and lead author), Siddhartha Patnala\n"
-        "and Manoj Pammina. This research was self-funded. Affiliations, corresponding\n"
+        "The author is Manoj Pammina. This research was self-funded. Affiliations, corresponding\n"
         "author, contributions, conflicts, final venue and maintenance contact remain\n"
         "UNKNOWN pending confirmation. A public benchmark DOI is not yet reserved.",
     )
     manuscript += (
-        "\nAuthor contacts: rsaikalyani@ieee.org; sid.patnala@ieee.org; "
-        "manoj.pammina.jobs@gmail.com.\n"
+        "\nAuthor contact: manoj.pammina.jobs@gmail.com.\n"
     )
     manuscript += (
         "\nAI tools assisted software development, research organization, source review "

@@ -34,9 +34,7 @@ Some historical scripts refer to local runtime tools, files, models or research 
 
 ## Data and evidence
 
-The released processed benchmark, saved predictions and numerical-reproduction instructions are available at:
-
-https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0
+Processed benchmark data, saved predictions and numerical evidence are not hosted in this code repository. A verified download location for a dataset release associated with this repository is not configured. The code repository URL must not be represented as a dataset download.
 
 Upstream demand archive identified by the study:
 
@@ -52,7 +50,7 @@ Raw downloads, processed datasets, model checkpoints, credentials and temporary 
 
 Source commit: 82faa44f2ae74d575a1616100adfb665b11065c6
 
-All tracked source files from that revision are included. Source bytes and software attribution are preserved. Manuscript drafts, reviewer correspondence, author forms, research archives and private Git history are outside this public source snapshot. `SOURCE_SNAPSHOT.json` records the file inventory and SHA-256 hashes.
+All tracked source paths from that revision are included. Current repository metadata and helper scripts have been updated; `SOURCE_SNAPSHOT.json` records the maintained file hashes. Existing software license notices and upstream institutional data attribution are retained. Manuscript drafts, reviewer correspondence, author forms, research archives and private Git history are outside this public source snapshot. `SOURCE_SNAPSHOT.json` records the file inventory and SHA-256 hashes.
 
 ## License
 

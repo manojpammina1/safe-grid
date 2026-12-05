@@ -650,7 +650,7 @@ def main():
             tex("; ".join(benchmark_citation["authors"])) + ". "
             "SAFE-GRID-DA20: input-timing and cold-start evaluation artifact "
             "[dataset and software]. Version 1.0.0. GitHub; 2026. "
-            r"\url{https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0}."
+            r"\url{" + tex(benchmark_citation["url"]) + "}."
         ),
         "pudl2026": (
             "Catalyst Cooperative. PUDL Raw EIA Form 930 -- H"

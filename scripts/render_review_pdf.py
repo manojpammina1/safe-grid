@@ -182,7 +182,7 @@ def main():
         topMargin=0.6 * inch,
         bottomMargin=0.6 * inch,
         title=lines[0].removeprefix("# "),
-        author="Sai Kalyani Rachapalli; Siddhartha Patnala; Manoj Pammina",
+        author="Manoj Pammina",
     ).build(story, onFirstPage=footer, onLaterPages=footer)
     print(output)
 
