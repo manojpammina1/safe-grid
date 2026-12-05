@@ -44,6 +44,7 @@ ml = [
 ]
 explain = ["shap>=0.44"]
 weather = ["eccodes>=2.50", "requests>=2.31"]
+dissertation = ["pyomo>=6.11", "highspy>=1.16", "cryptography>=42", "reportlab>=4", "pypdf>=6"]
 literature = ["pypdf>=6"]
 fl = ["flwr>=1.8"]
 privacy = ["opacus>=1.4"]
@@ -73,6 +74,7 @@ addopts = "-q --tb=short"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+extend-exclude = ["benchmark/pglib_uc_reference"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]
@@ -80,3 +82,16 @@ select = ["E", "F", "I", "W"]
 [tool.ruff.lint.per-file-ignores]
 "demo/app.py" = ["E501"]
 "scripts/build_commercialization_demo.py" = ["E501"]
+# Long report paragraphs are kept as readable prose. CLI bootstrap sets numerical
+# thread limits and the repository import path before importing scientific tools.
+"safegrid/pilot/dissertation_report.py" = ["E501"]
+"scripts/dissertation_pre_meeting.py" = ["E402"]
+"scripts/dissertation_calibration_controls.py" = ["E402"]
+"scripts/dissertation_ood_controls.py" = ["E402"]
+"scripts/dissertation_selector_stability.py" = ["E402"]
+"scripts/dissertation_direct_quantiles.py" = ["E402"]
+"scripts/dissertation_newer_run_control.py" = ["E402"]
+"scripts/dissertation_gpu_controls.py" = ["E402"]
+"scripts/dissertation_input_quality.py" = ["E402"]
+"scripts/audit_dissertation_controls.py" = ["E402"]
+"scripts/refine_dissertation_scheduling.py" = ["E402"]

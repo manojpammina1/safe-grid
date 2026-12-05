@@ -1,0 +1,34 @@
+{
+  "mode": "synthetic replay with real Ed25519 checks",
+  "historical_receipt_status": "UNKNOWN",
+  "tests": [
+    {
+      "case": "clean",
+      "result": "OK"
+    },
+    {
+      "case": "tampered_bytes",
+      "result": "payload_hash"
+    },
+    {
+      "case": "compromised_source_signed_false_value",
+      "result": "OK"
+    },
+    {
+      "case": "forged_receiver",
+      "result": "invalid_signature_or_record"
+    },
+    {
+      "case": "rollback_current",
+      "result": "rollback_current_role"
+    },
+    {
+      "case": "declared_cached_fallback",
+      "result": "OK"
+    },
+    {
+      "case": "late",
+      "result": "late_receipt"
+    }
+  ]
+}

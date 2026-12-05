@@ -1,0 +1,17 @@
+{
+  "status": "post-initial-inspection exploratory shape controls; no retuning",
+  "max_bias_celsius": 2,
+  "scenarios": [
+    "fresh_ramp_neg2",
+    "fresh_triangle_neg2",
+    "fresh_daylong_neg2",
+    "persistent_ramp_neg2",
+    "gfs_only_bias_pos2",
+    "gfs_only_bias_neg2"
+  ],
+  "shape_notes": "ramp/triangle have9 peak hours and smaller L1 magnitude than constant peak bias; daylong has24 active hours and larger L1 budget; GFS-only faults test the reference channel",
+  "frozen_settings": {
+    "threshold_f": 1.8,
+    "sensitivity": 0.001
+  }
+}

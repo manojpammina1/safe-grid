@@ -1,0 +1,20 @@
+{
+  "status": "DRAFT_NOT_APPROVED_NOT_STARTED",
+  "researcher": "Manoj Pammina",
+  "title": "Safe-Grid: Trust-Bounded Forecast Input Defense for Cyber-Physical Decisions",
+  "cannot_claim_yet": "The initial coupled gate has not demonstrated an advantage over matched-information baselines",
+  "scope": "fixed local midnight day-ahead input decision; aggregate BA forecasting, not a live SCADA defense",
+  "temporal_holdout": "UNKNOWN: future dates must be agreed before prospective collection; 2025/2026 are already exposed",
+  "trusted_witness": "UNKNOWN: genuinely independent uncompromised evidence source not yet established; GFS and HRRR share NOAA production",
+  "receiver_clock_and_timestamp_anchor": "UNKNOWN: agree trusted clock, receiver key custody, independent timestamp anchor and durable version state",
+  "receipt_semantics": ["source identity", "byte/version identity", "receiver possession before deadline", "transformation chain", "explicit cached-fallback role"],
+  "input_quality_policy": "UNKNOWN: raw-versus-adjusted target/predictor semantics, suspect-value rejection and as-of correction availability must be defined; 18 extreme train/validation source records are traced in the current audit",
+  "privacy": "public aggregate demand only; no personal privacy guarantee claimed",
+  "primary_endpoint": "UNKNOWN: advisor and power-systems co-advisor must approve cost/regret model and benign harm budget",
+  "baseline_requirements": ["always current", "always cached", "weather-independent", "same-receipt fixed fallback", "same-information generic selector", "calibrated robust and published adaptive-robust alternatives"],
+  "adversary_requirements": ["valid signing-key compromise", "persistent compromise of current and cached versions", "withholding observationally matched to benign loss", "rollback/current-role substitution", "defense-aware constrained attacks", "reference-channel compromise", "attack shapes excluded from development"],
+  "numerical_precision": "UNKNOWN: decide solver-gap criterion and solver-repeat controls before confirmatory analysis",
+  "sealing": "No prospective scoring until protocol, code, source identities, action set and settings are hashed and approved",
+  "funding": "self-funded; no government funding claimed",
+  "supervision": "unconfirmed"
+}

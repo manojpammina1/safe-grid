@@ -1,0 +1,158 @@
+{
+  "scope": "three fields per product; archive identity, not historical receipt proof",
+  "checks": [
+    {
+      "product": "hrrr06",
+      "key": "hrrr.20240109/conus/hrrr.t06z.wrfsfcf22.grib2",
+      "header": {
+        "dataDate": 20240109,
+        "dataTime": 600,
+        "validityDate": 20240110,
+        "validityTime": 400,
+        "forecastTime": 22,
+        "stepUnits": 1,
+        "shortName": "2t",
+        "level": 2
+      },
+      "field_sha256_matches": true,
+      "issue_and_valid_match": true,
+      "point_max_abs_difference_f": 0.0
+    },
+    {
+      "product": "hrrr06",
+      "key": "hrrr.20240709/conus/hrrr.t06z.wrfsfcf22.grib2",
+      "header": {
+        "dataDate": 20240709,
+        "dataTime": 600,
+        "validityDate": 20240710,
+        "validityTime": 400,
+        "forecastTime": 22,
+        "stepUnits": 1,
+        "shortName": "2t",
+        "level": 2
+      },
+      "field_sha256_matches": true,
+      "issue_and_valid_match": true,
+      "point_max_abs_difference_f": 0.0
+    },
+    {
+      "product": "hrrr06",
+      "key": "hrrr.20241018/conus/hrrr.t06z.wrfsfcf48.grib2",
+      "header": {
+        "dataDate": 20241018,
+        "dataTime": 600,
+        "validityDate": 20241020,
+        "validityTime": 600,
+        "forecastTime": 48,
+        "stepUnits": 1,
+        "shortName": "2t",
+        "level": 2
+      },
+      "field_sha256_matches": true,
+      "issue_and_valid_match": true,
+      "point_max_abs_difference_f": 0.0
+    },
+    {
+      "product": "gfs12",
+      "key": "gfs.20240109/12/atmos/gfs.t12z.pgrb2.0p25.f015",
+      "header": {
+        "dataDate": 20240109,
+        "dataTime": 1200,
+        "validityDate": 20240110,
+        "validityTime": 300,
+        "forecastTime": 15,
+        "stepUnits": 1,
+        "shortName": "2t",
+        "level": 2
+      },
+      "field_sha256_matches": true,
+      "issue_and_valid_match": true,
+      "point_max_abs_difference_f": 0.0
+    },
+    {
+      "product": "gfs12",
+      "key": "gfs.20250409/12/atmos/gfs.t12z.pgrb2.0p25.f015",
+      "header": {
+        "dataDate": 20250409,
+        "dataTime": 1200,
+        "validityDate": 20250410,
+        "validityTime": 300,
+        "forecastTime": 15,
+        "stepUnits": 1,
+        "shortName": "2t",
+        "level": 2
+      },
+      "field_sha256_matches": true,
+      "issue_and_valid_match": true,
+      "point_max_abs_difference_f": 0.0
+    },
+    {
+      "product": "gfs12",
+      "key": "gfs.20260718/12/atmos/gfs.t12z.pgrb2.0p25.f045",
+      "header": {
+        "dataDate": 20260718,
+        "dataTime": 1200,
+        "validityDate": 20260720,
+        "validityTime": 900,
+        "forecastTime": 45,
+        "stepUnits": 1,
+        "shortName": "2t",
+        "level": 2
+      },
+      "field_sha256_matches": true,
+      "issue_and_valid_match": true,
+      "point_max_abs_difference_f": 0.0
+    },
+    {
+      "product": "hrrr00target",
+      "key": "hrrr.20240110/conus/hrrr.t00z.wrfsfcf04.grib2",
+      "header": {
+        "dataDate": 20240110,
+        "dataTime": 0,
+        "validityDate": 20240110,
+        "validityTime": 400,
+        "forecastTime": 4,
+        "stepUnits": 1,
+        "shortName": "2t",
+        "level": 2
+      },
+      "field_sha256_matches": true,
+      "issue_and_valid_match": true,
+      "point_max_abs_difference_f": 0.0
+    },
+    {
+      "product": "hrrr00target",
+      "key": "hrrr.20250410/conus/hrrr.t00z.wrfsfcf04.grib2",
+      "header": {
+        "dataDate": 20250410,
+        "dataTime": 0,
+        "validityDate": 20250410,
+        "validityTime": 400,
+        "forecastTime": 4,
+        "stepUnits": 1,
+        "shortName": "2t",
+        "level": 2
+      },
+      "field_sha256_matches": true,
+      "issue_and_valid_match": true,
+      "point_max_abs_difference_f": 0.0
+    },
+    {
+      "product": "hrrr00target",
+      "key": "hrrr.20260719/conus/hrrr.t00z.wrfsfcf31.grib2",
+      "header": {
+        "dataDate": 20260719,
+        "dataTime": 0,
+        "validityDate": 20260720,
+        "validityTime": 700,
+        "forecastTime": 31,
+        "stepUnits": 1,
+        "shortName": "2t",
+        "level": 2
+      },
+      "field_sha256_matches": true,
+      "issue_and_valid_match": true,
+      "point_max_abs_difference_f": 0.0
+    }
+  ]
+}

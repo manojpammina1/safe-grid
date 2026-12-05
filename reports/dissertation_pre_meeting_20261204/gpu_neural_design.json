@@ -1,0 +1,22 @@
+{
+  "status": "additional exploratory architecture control after primary inspection",
+  "trigger": "user requested use of the available GPU",
+  "models": [
+    "frozen local residual MLP seed0",
+    "frozen centralized residual MLP seed0"
+  ],
+  "training": "unchanged registered 2022/23 fits; saved 2024-selected checkpoints",
+  "calibration": "unaltered source-specific forecasts from the same 40 development dates in 2024; tau=5/6",
+  "evaluation": "same closed original 1194 BA-days; no new dates",
+  "arms": [
+    "nominal12",
+    "newer00",
+    "newer00_neg2",
+    "newer00_pos2",
+    "none"
+  ],
+  "policy_status": "no security gate retuned or evaluated on these neural action banks",
+  "cpu_cuda_prediction_tolerance_mw": 0.1,
+  "large_input_roundoff_guard": "0.1 MW plus 8 float32 ULPs at max(abs(weekly baseline), abs(residual)); numerical diagnostic, not a formal error bound. Original absolute-only check failed at a 9,971,121 MW saved validation lag; data remain unchanged.",
+  "comparison_limits": "MSE residual models plus 2024 offset; not direct quantile neural training or matched-capacity/budget comparison to LightGBM"
+}

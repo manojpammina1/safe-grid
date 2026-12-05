@@ -1,0 +1,26 @@
+{
+  "frozen_leaf": 30,
+  "seed_selection": "all five consecutive seeds reported, none selected on evaluation targets",
+  "timing": [
+    {
+      "seed": 20261204,
+      "seconds": 0.504265546798706
+    },
+    {
+      "seed": 20261205,
+      "seconds": 0.5866105556488037
+    },
+    {
+      "seed": 20261206,
+      "seconds": 0.5685553550720215
+    },
+    {
+      "seed": 20261207,
+      "seconds": 0.48450207710266113
+    },
+    {
+      "seed": 20261208,
+      "seconds": 0.5616974830627441
+    }
+  ]
+}

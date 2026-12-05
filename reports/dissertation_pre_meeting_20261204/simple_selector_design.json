@@ -1,0 +1,6 @@
+{
+  "status": "additional exploratory no-fit baseline",
+  "parameters": 0,
+  "rule": "choose current or cached HRRR trajectory with smaller mean absolute discrepancy to bias-adjusted GFS; default current when GFS absent; respect identical availability conditions",
+  "limitation": "GFS is a diverse product, not independent ground truth"
+}

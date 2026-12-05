@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "2e7b47fc807442c2b38e1be07f7ef2e5d2dd86a3bed4773b16af4916a5d21ea8",
+  "archive_crc_passed": true,
+  "manifest_member_hashes_verified": 10753,
+  "replay_files_relocated": 111,
+  "offline_score_replay": {
+    "forecast_records_verified": 163296,
+    "max_abs_forecast_loss_pct_difference": 0.0,
+    "synthetic_receipt_records_verified": 7,
+    "scheduling_input_keys_verified": 3811,
+    "scheduling_file": "uc_daily_refined.parquet",
+    "scheduling_limit": "Checks input identities, not independent re-optimization or dispatch certificates"
+  },
+  "limits": "No original pilot folder used for replay. No independent model retraining, UC re-optimization, historical receipt certification or prospective scoring.",
+  "verification_timing": "Post-archive verification; this receipt is stored beside, not inside, the ZIP."
+}

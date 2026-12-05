@@ -1,0 +1,20 @@
+{
+  "status": "additional exploratory control specified after initial inspection; no test-based selection",
+  "train": "2022-01-08 through 2023-12-31 registered train rows",
+  "validation": "2024 only, optional per-BA residual recalibration",
+  "taus": [
+    0.5,
+    0.6666666666666666,
+    0.8333333333333334,
+    0.9090909090909091
+  ],
+  "costs": [
+    2,
+    5,
+    10
+  ],
+  "features_and_hyperparameters": "same as original frozen seed0 models; 500 trees, 31 leaves; only alpha changes",
+  "workers": 4,
+  "median_recovery_tolerance_mw": 1e-06,
+  "no_defense_retraining": true
+}

@@ -1,0 +1,559 @@
+{
+  "title": "Safe-Grid: Trust-Bounded Forecast Input Defense for Cyber-Physical Decisions",
+  "author": "Manoj Pammina",
+  "recommendation": "NARROW; no gate superiority and no statistically confirmed general harm from the strongest weather-bias control",
+  "status": "expanded exploratory controls complete; source-quality remediation and doctoral confirmation remain incomplete",
+  "research_gates": [
+    "Input-quality gate: define versioned raw/adjusted target and predictor semantics, source-flag/rejection rules and as-of availability; rebuild and rerun affected training, calibration and comparisons without overwriting the original benchmark. Archived adjusted values cannot be assumed available at past deadlines.",
+    "Advisor scope decision: agree on a specific security contribution and a power-systems co-advisor. No supervision, funding, lab or utility access is confirmed; this work is self-funded public-data research.",
+    "Trust-anchor feasibility: establish at least one genuinely independent uncompromised evidence channel or state a bounded compromise assumption. HRRR and GFS share NOAA production/observations; product diversity alone is insufficient. If no defensible anchor exists, pivot to provenance audit/assurance rather than guaranteed poison detection.",
+    "Method gate: replace the inactive forecast-sensitivity threshold with a principled decision policy only if it beats the same-information selector and calibrated robust alternatives at a predeclared benign-cost budget. Include published robust/adversarial baselines and attacker families held out from development. Do not tune to these exposed dates.",
+    "Scheduling gate: agree on topology, emergency prices, renewable uncertainty, recourse information, reserve definition and a numerical precision criterion. Require schedule-based sensitivity and cost-based training before claiming an operationally optimized gate.",
+    "Prospective gate: freeze protocol/source/settings hashes; collect receiver-side, version-bound, independently anchored receipts before deadlines; preserve missed and late deliveries. Only future untouched dates can be a dissertation temporal holdout. Do not retroactively sign an archive and call it prospective evidence.",
+    "Confirmatory gate: after the agreed holdout completes, evaluate a prespecified paired cost/regret endpoint, benign harm limit, persistent/adaptive compromise and common-mode failure, with calendar dependence and solver precision accounted for. Negative results remain reportable."
+  ],
+  "prospective_status": "NOT_STARTED_requires_future_receiver_collection_and_advisor_approved_protocol",
+  "policy_freeze": {
+    "trained_on": "2024 Jan/Apr/Jul windows",
+    "tuned_on": "2024 October window",
+    "feature_allow_list": [
+      "fresh_gfs_f",
+      "cached_gfs_f",
+      "fresh_cached_f",
+      "signed_gfs_f",
+      "signed_cached_f",
+      "decision_sensitivity",
+      "none_sensitivity",
+      "fresh_available",
+      "cached_available",
+      "gfs_available",
+      "fresh_level_f",
+      "cached_level_f",
+      "month_sin",
+      "month_cos",
+      "is_weekend",
+      "lag_level"
+    ],
+    "selected_gate": {
+      "threshold_f": 1.8,
+      "sensitivity": 0.001
+    },
+    "selected_selector_min_leaf": 30,
+    "gate_candidates": [
+      {
+        "threshold_f": 0.9,
+        "sensitivity": 0.001,
+        "tune_loss_pct": 6.356777447292285
+      },
+      {
+        "threshold_f": 0.9,
+        "sensitivity": 0.005,
+        "tune_loss_pct": 6.357106450203538
+      },
+      {
+        "threshold_f": 1.8,
+        "sensitivity": 0.001,
+        "tune_loss_pct": 6.294704837007908
+      },
+      {
+        "threshold_f": 1.8,
+        "sensitivity": 0.005,
+        "tune_loss_pct": 6.294860698183439
+      },
+      {
+        "threshold_f": 3.6,
+        "sensitivity": 0.001,
+        "tune_loss_pct": 6.4647807011500715
+      },
+      {
+        "threshold_f": 3.6,
+        "sensitivity": 0.005,
+        "tune_loss_pct": 6.464666242445706
+      }
+    ],
+    "selector_candidates": [
+      {
+        "min_leaf": 10,
+        "tune_loss_pct": 6.3394381232451815,
+        "train_seconds": 0.3321232795715332
+      },
+      {
+        "min_leaf": 30,
+        "tune_loss_pct": 6.278378230243561,
+        "train_seconds": 0.2690885066986084
+      }
+    ],
+    "policy_seconds": 81.29436922073364,
+    "training_examples": 7910,
+    "tuning_examples": 2674,
+    "scenario_prior": "uniform synthetic cells for development only; not measured real attack probability",
+    "adaptive_attacker": "nine coherent peak-hour biases within +/-2C, full frozen-defense knowledge, minimize defended predicted mean load without actual demand",
+    "c2_c10_sensitivity": "frozen c5 forecasts and actions; alternative penalties only; NOT separately recalibrated"
+  },
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "184",
+    "time": "13.921",
+    "timestamp": "2026-12-05T09:41:43.721112-05:00",
+    "hostname": "DESKTOP-N4B8H8N"
+  },
+  "lint": {
+    "new_control_findings": 0,
+    "repository_wide_findings": 161,
+    "repository_wide_affected_files": 43,
+    "all_finding_files_unchanged_from_starting_HEAD": true,
+    "starting_HEAD": "6c578f317b3ce04f83669dac429d6df66df3ce77"
+  },
+  "datasets": [
+    [
+      "EIA-930 source archive used by existing SAFE-GRID freeze",
+      "https://zenodo.org/records/23856424",
+      "Version99.0.0 and all ten2022-2026 archive checksums independently checked against public deposit metadata"
+    ],
+    [
+      "HRRR archived forecasts",
+      "https://registry.opendata.aws/noaa-hrrr-pds/",
+      "Original 12Z and 06Z/00Z forecast points; no realized target-day weather used"
+    ],
+    [
+      "GFS archived forecasts",
+      "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+      "12Z, 0.25-degree, forecast-only interpolation across 3h lead points"
+    ],
+    [
+      "Pinned IEEE PES PGLIB-UC RTS-GMLC",
+      "https://github.com/power-grid-lib/pglib-uc/tree/39a7f38cf4703de92f0291f0c873c2e98c789301",
+      "First24h of 2020-01-27 case; 73 thermal units and 81 renewable profiles"
+    ],
+    [
+      "Public SAFE-GRID source code",
+      "https://github.com/manojpammina1/safe-grid",
+      "This new experiment dossier has not been uploaded in this task"
+    ]
+  ],
+  "scheduling_quality": {
+    "unique_jobs": 3811,
+    "policy_cells": 27200,
+    "ba_days": 340,
+    "max_constraint_violation": 6.857590051367879e-10,
+    "plan_gap_median": 0.008697396855804621,
+    "plan_gap_max": 0.027831385619627745,
+    "plan_above_2pct_gap": 1,
+    "forecast_policy_unique_jobs": 3471,
+    "forecast_policy_above_2pct_gap": 0,
+    "foresight_comparator_unique_jobs": 340,
+    "foresight_comparator_above_2pct_gap": 1,
+    "realized_gap_max": 5.849109257517515e-15,
+    "selected_record_solver_hours": 31.914349760479396,
+    "refinement": {
+      "status": "numerical precision refinement; security policies and forecasts unchanged",
+      "unique_jobs": 3811,
+      "screening_above_target": 1118,
+      "final_above_target": 1,
+      "median_final_gap": 0.008697396855804621,
+      "maximum_final_gap": 0.027831385619627745,
+      "selection": "smallest first-stage planning objective; never smallest realized evaluation cost",
+      "settings": {
+        "status": "numerical_quality_control_after_screening_not_security_policy_tuning",
+        "target_relative_gap": 0.02,
+        "warm_start_scales": [
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7
+        ],
+        "warm_start_selection": "nearest mean forecast load; no realized demand in policy initialization",
+        "bank_limit_seconds": 120,
+        "refinement_limits_seconds": [
+          120,
+          360
+        ],
+        "workers": 24,
+        "incumbent_selection": "smallest first-stage planning objective; never smallest realized evaluation cost",
+        "bound_combination": "maximum valid lower bound for the identical input problem"
+      }
+    },
+    "plan_status_counts": {
+      "optimal": 2691,
+      "maxTimeLimit": 1120
+    },
+    "max_binary_rounding_error": 1.1283078134749037e-11,
+    "warning": "Finite-budget commitment policies; objective gaps are reported. This is not a claim of exact global commitment optimality.",
+    "all_recorded_attempt_solver_hours": 44.830148910217815,
+    "compute_scope": "Includes retained cold screening, warm screening, refinement and warm-bank solves; worker/solver time is not wall-clock time. Reference warm-start preparation and test smoke solves are not included."
+  },
+  "strongest_weather_bias_control": {
+    "model": "direct_quantile_5over6",
+    "calibration": "own_source_matched_2024_windows",
+    "arm": "newer00_neg2",
+    "reference": "newer00",
+    "mean": 0.7868167999299847,
+    "lo": -0.1540343657752088,
+    "hi": 1.7439235321750381,
+    "blocks": 6
+  },
+  "gpu_controls": {
+    "device": "NVIDIA GeForce RTX 2080 SUPER",
+    "vram_bytes": 8589606912,
+    "torch": "2.6.0+cu124",
+    "cuda_build": "12.4",
+    "primary_gpu_replay": {
+      "records_verified": 163296,
+      "maximum_loss_difference": 4.263256414560601e-14,
+      "cuda_seconds": 0.07154569244384766
+    },
+    "peak_cuda_allocated_bytes": 179789824,
+    "peak_cuda_reserved_bytes": 394264576,
+    "wall_seconds": 4.4820850000251085,
+    "neural_model_receipts": {
+      "dfout_wfcst/local": {
+        "sha256": "17b2eb9a44a9a6a7e6edfedb172ffcfd9fcc76b29a4aae20402a36b95e634f86",
+        "budget": {
+          "epoch_cap_per_ba": 30,
+          "batch_size": 256,
+          "selected_epochs": {
+            "AZPS": 3,
+            "BPAT": 8,
+            "CISO": 4,
+            "CPLE": 4,
+            "DUK": 5,
+            "ERCO": 5,
+            "FPC": 10,
+            "FPL": 3,
+            "ISNE": 1,
+            "LGEE": 7,
+            "MISO": 3,
+            "NEVP": 3,
+            "NYIS": 3,
+            "PACE": 2,
+            "PJM": 7,
+            "PSCO": 3,
+            "SOCO": 2,
+            "SRP": 1,
+            "SWPP": 2,
+            "TVA": 5
+          },
+          "executed_epochs": {
+            "AZPS": 6,
+            "BPAT": 11,
+            "CISO": 7,
+            "CPLE": 7,
+            "DUK": 8,
+            "ERCO": 8,
+            "FPC": 13,
+            "FPL": 6,
+            "ISNE": 4,
+            "LGEE": 10,
+            "MISO": 6,
+            "NEVP": 6,
+            "NYIS": 6,
+            "PACE": 5,
+            "PJM": 10,
+            "PSCO": 6,
+            "SOCO": 5,
+            "SRP": 4,
+            "SWPP": 5,
+            "TVA": 8
+          },
+          "gradient_steps": 9496
+        }
+      },
+      "dfout_wnone/local": {
+        "sha256": "63b32bc00bbaab574bbcbd3db0288426689e8035f443181d279ad704bc92315c",
+        "budget": {
+          "epoch_cap_per_ba": 30,
+          "batch_size": 256,
+          "selected_epochs": {
+            "AZPS": 11,
+            "BPAT": 6,
+            "CISO": 8,
+            "CPLE": 7,
+            "DUK": 12,
+            "ERCO": 5,
+            "FPC": 7,
+            "FPL": 7,
+            "ISNE": 6,
+            "LGEE": 8,
+            "MISO": 13,
+            "NEVP": 6,
+            "NYIS": 4,
+            "PACE": 4,
+            "PJM": 7,
+            "PSCO": 8,
+            "SOCO": 10,
+            "SRP": 14,
+            "SWPP": 16,
+            "TVA": 10
+          },
+          "executed_epochs": {
+            "AZPS": 14,
+            "BPAT": 9,
+            "CISO": 11,
+            "CPLE": 10,
+            "DUK": 15,
+            "ERCO": 8,
+            "FPC": 10,
+            "FPL": 10,
+            "ISNE": 9,
+            "LGEE": 11,
+            "MISO": 16,
+            "NEVP": 9,
+            "NYIS": 7,
+            "PACE": 7,
+            "PJM": 10,
+            "PSCO": 11,
+            "SOCO": 13,
+            "SRP": 17,
+            "SWPP": 19,
+            "TVA": 13
+          },
+          "gradient_steps": 15243
+        }
+      },
+      "dfout_wfcst/centralized": {
+        "sha256": "9da99703ba7e5cffaf63cd6941b1baa3e7c13329a97ca7694243d667b5b6e37f",
+        "budget": {
+          "epoch_cap_per_ba": 30,
+          "batch_size": 256,
+          "selected_epochs": 9,
+          "executed_epochs": 12,
+          "gradient_steps": 15936
+        }
+      },
+      "dfout_wnone/centralized": {
+        "sha256": "367fd6c85fad53824160b9624dd3395a83b17902430f9ee3cae014fa225b6594",
+        "budget": {
+          "epoch_cap_per_ba": 30,
+          "batch_size": 256,
+          "selected_epochs": 6,
+          "executed_epochs": 9,
+          "gradient_steps": 11952
+        }
+      }
+    },
+    "timings": [
+      {
+        "rows": 174403,
+        "bas": 20,
+        "padded_rows_per_ba": 8784,
+        "wall_seconds": 0.13878319994546473,
+        "cuda_kernel_seconds": 0.039717121124267576,
+        "model": "local",
+        "family": "weather",
+        "phase": "full_2024_agreement",
+        "maximum_cpu_gpu_difference_mw": 2.0,
+        "rows_above_original_absolute_tolerance": 1,
+        "maximum_scale_aware_tolerance_mw": 8.100000381469727
+      },
+      {
+        "rows": 190080,
+        "bas": 20,
+        "padded_rows_per_ba": 9600,
+        "wall_seconds": 0.16203389992006123,
+        "cuda_kernel_seconds": 0.0055623679161071774,
+        "model": "local",
+        "family": "weather",
+        "phase": "all_source_and_bias_arms",
+        "maximum_cpu_gpu_difference_mw": 0.015625
+      },
+      {
+        "rows": 174403,
+        "bas": 20,
+        "padded_rows_per_ba": 8784,
+        "wall_seconds": 0.0834447001107037,
+        "cuda_kernel_seconds": 0.0012267520427703858,
+        "model": "local",
+        "family": "none",
+        "phase": "full_2024_agreement",
+        "maximum_cpu_gpu_difference_mw": 0.015625,
+        "rows_above_original_absolute_tolerance": 0,
+        "maximum_scale_aware_tolerance_mw": 8.100000381469727
+      },
+      {
+        "rows": 47520,
+        "bas": 20,
+        "padded_rows_per_ba": 2400,
+        "wall_seconds": 0.037931500002741814,
+        "cuda_kernel_seconds": 0.0004828479886054993,
+        "model": "local",
+        "family": "none",
+        "phase": "all_source_and_bias_arms",
+        "maximum_cpu_gpu_difference_mw": 0.015625
+      },
+      {
+        "rows": 174403,
+        "bas": 20,
+        "padded_rows_per_ba": 8784,
+        "wall_seconds": 0.08655769983306527,
+        "cuda_kernel_seconds": 0.0019406399726867676,
+        "model": "centralized",
+        "family": "weather",
+        "phase": "full_2024_agreement",
+        "maximum_cpu_gpu_difference_mw": 0.03125,
+        "rows_above_original_absolute_tolerance": 0,
+        "maximum_scale_aware_tolerance_mw": 8.100000381469727
+      },
+      {
+        "rows": 190080,
+        "bas": 20,
+        "padded_rows_per_ba": 9600,
+        "wall_seconds": 0.14479399984702468,
+        "cuda_kernel_seconds": 0.0013032640218734741,
+        "model": "centralized",
+        "family": "weather",
+        "phase": "all_source_and_bias_arms",
+        "maximum_cpu_gpu_difference_mw": 0.03125
+      },
+      {
+        "rows": 174403,
+        "bas": 20,
+        "padded_rows_per_ba": 8784,
+        "wall_seconds": 0.08589509990997612,
+        "cuda_kernel_seconds": 0.0012144639492034912,
+        "model": "centralized",
+        "family": "none",
+        "phase": "full_2024_agreement",
+        "maximum_cpu_gpu_difference_mw": 0.015625,
+        "rows_above_original_absolute_tolerance": 0,
+        "maximum_scale_aware_tolerance_mw": 8.100000381469727
+      },
+      {
+        "rows": 47520,
+        "bas": 20,
+        "padded_rows_per_ba": 2400,
+        "wall_seconds": 0.03877660003490746,
+        "cuda_kernel_seconds": 0.0005904319882392883,
+        "model": "centralized",
+        "family": "none",
+        "phase": "all_source_and_bias_arms",
+        "maximum_cpu_gpu_difference_mw": 0.015625
+      }
+    ],
+    "neural_daily_records": 11940,
+    "limits": "MSE residual models plus 2024 offset; not direct quantile neural training or matched-capacity/budget comparison to LightGBM"
+  },
+  "input_quality_audit": {
+    "status": "post-hoc diagnostic; no data edits, replacement labels or retraining",
+    "screen": "demand above 3 x BA train-only Q99.5; heuristic audit candidates, not proven invalidity",
+    "candidate_target_rows": 18,
+    "by_split": {
+      "train": 16,
+      "val": 2
+    },
+    "raw_source_matches": 18,
+    "raw_values_matching_frozen_cohort": 18,
+    "source_time_convention": "EIA UTC end-of-hour minus one hour = cohort interval start",
+    "source_archives_2022_2024": [
+      {
+        "path": "data/raw/eia930/zenodo-23856424/eia930-2022half1.zip",
+        "sha256": "963b817bbb376e6d9ecf7db35b754b307c72e2fa0e38e750c0c11e23aefb0804"
+      },
+      {
+        "path": "data/raw/eia930/zenodo-23856424/eia930-2022half2.zip",
+        "sha256": "531fb1bfb394bed80e0325153d15f950585b9ff3338f43ab7333055c05b35e35"
+      },
+      {
+        "path": "data/raw/eia930/zenodo-23856424/eia930-2023half1.zip",
+        "sha256": "a257dfe3a1780969d5126985fc4bf40473cd99bf3c1a8b65d2268cac913acc74"
+      },
+      {
+        "path": "data/raw/eia930/zenodo-23856424/eia930-2023half2.zip",
+        "sha256": "c080c3446f6ba682ffe891ef15ce4a72bb245fadfe64e1c326f9894be7330102"
+      },
+      {
+        "path": "data/raw/eia930/zenodo-23856424/eia930-2024half1.zip",
+        "sha256": "9601de1cb6c9d2645d63ec8cd54b71f18a781a91fd8fda990198ccbe0370f403"
+      },
+      {
+        "path": "data/raw/eia930/zenodo-23856424/eia930-2024half2.zip",
+        "sha256": "1c883e39e9008f660836c1a63e59ec15a6a2e43fed2c060214537ad6ca6c91b7"
+      }
+    ],
+    "selected_date_flags": [
+      {
+        "file": "prepared.parquet",
+        "split": "development",
+        "rows": 18864,
+        "rows_with_any_screen_flag": 0
+      },
+      {
+        "file": "prepared.parquet",
+        "split": "exposed_exploratory",
+        "rows": 28656,
+        "rows_with_any_screen_flag": 0
+      },
+      {
+        "file": "matched_hourly_inputs.parquet",
+        "split": "development",
+        "rows": 18144,
+        "rows_with_any_screen_flag": 0
+      },
+      {
+        "file": "matched_hourly_inputs.parquet",
+        "split": "exposed_exploratory",
+        "rows": 27216,
+        "rows_with_any_screen_flag": 0
+      }
+    ],
+    "consequence": "Frozen predictors inherit source-data anomalies. Clean-data generalization and publication readiness require a versioned quality policy and reruns; this audit does not clear those claims."
+  },
+  "candidate_dissertation_studies": [
+    {
+      "study": "Evidence semantics and limits",
+      "question": "Which authenticated version/receipt facts distinguish decision-relevant worlds, and which benign/adversarial worlds remain observationally identical?",
+      "required_result": "A precise threat/evidence model, explicit trusted roots and defensible limits; novelty against existing provenance and runtime assurance must be established."
+    },
+    {
+      "study": "Evidence-conditioned decision rule",
+      "question": "Under a stated compromise budget, can an evidence-conditioned action rule reduce excess decision loss at a fixed benign-harm budget?",
+      "required_result": "A new method or justified bound plus superiority to equally informed cost-sensitive and published robust methods. The current threshold gate does not satisfy this gate."
+    },
+    {
+      "study": "Prospective falsification and transfer",
+      "question": "Does the frozen rule remain useful with genuinely received versions, natural delivery failures, unseen attack families and realistic scheduling uncertainty?",
+      "required_result": "An untouched future temporal holdout with receipt/version preservation, a validated operating model, numerical checks and reported negative/common-mode outcomes."
+    }
+  ],
+  "trust_model": {
+    "trusted_in_synthetic_fixture": [
+      "receiver key",
+      "receiver clock",
+      "pinned version state"
+    ],
+    "compromised_capabilities_tested": [
+      "valid-key false content",
+      "withholding",
+      "current-role rollback",
+      "late delivery",
+      "persistent current-and-cache bias",
+      "common-producer product bias",
+      "bounded defense-aware search"
+    ],
+    "not_established": [
+      "independent honest weather witness",
+      "historical receiver possession",
+      "NOAA producer signatures",
+      "end-to-end signed ingestion",
+      "real attack attribution"
+    ],
+    "indistinguishability": "Identical observed absence cannot identify benign outage versus deliberate withholding; signatures on a digest cannot establish meteorological truth."
+  },
+  "candidate_method": "UNKNOWN: the tested gate failed the incremental-value criterion; advisor-approved method development remains necessary",
+  "abandoned_claims": [
+    "federation-specific advantage",
+    "new cryptographic timestamp protocol",
+    "first weather-input poisoning attack",
+    "first auditable or provenance-aware forecaster",
+    "validated operational protection"
+  ]
+}

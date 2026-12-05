@@ -1,0 +1,77 @@
+{
+  "trained_on": "2024 Jan/Apr/Jul windows",
+  "tuned_on": "2024 October window",
+  "feature_allow_list": [
+    "fresh_gfs_f",
+    "cached_gfs_f",
+    "fresh_cached_f",
+    "signed_gfs_f",
+    "signed_cached_f",
+    "decision_sensitivity",
+    "none_sensitivity",
+    "fresh_available",
+    "cached_available",
+    "gfs_available",
+    "fresh_level_f",
+    "cached_level_f",
+    "month_sin",
+    "month_cos",
+    "is_weekend",
+    "lag_level"
+  ],
+  "selected_gate": {
+    "threshold_f": 1.8,
+    "sensitivity": 0.001
+  },
+  "selected_selector_min_leaf": 30,
+  "gate_candidates": [
+    {
+      "threshold_f": 0.9,
+      "sensitivity": 0.001,
+      "tune_loss_pct": 6.356777447292285
+    },
+    {
+      "threshold_f": 0.9,
+      "sensitivity": 0.005,
+      "tune_loss_pct": 6.357106450203538
+    },
+    {
+      "threshold_f": 1.8,
+      "sensitivity": 0.001,
+      "tune_loss_pct": 6.294704837007908
+    },
+    {
+      "threshold_f": 1.8,
+      "sensitivity": 0.005,
+      "tune_loss_pct": 6.294860698183439
+    },
+    {
+      "threshold_f": 3.6,
+      "sensitivity": 0.001,
+      "tune_loss_pct": 6.4647807011500715
+    },
+    {
+      "threshold_f": 3.6,
+      "sensitivity": 0.005,
+      "tune_loss_pct": 6.464666242445706
+    }
+  ],
+  "selector_candidates": [
+    {
+      "min_leaf": 10,
+      "tune_loss_pct": 6.3394381232451815,
+      "train_seconds": 0.3321232795715332
+    },
+    {
+      "min_leaf": 30,
+      "tune_loss_pct": 6.278378230243561,
+      "train_seconds": 0.2690885066986084
+    }
+  ],
+  "policy_seconds": 81.29436922073364,
+  "training_examples": 7910,
+  "tuning_examples": 2674,
+  "scenario_prior": "uniform synthetic cells for development only; not measured real attack probability",
+  "adaptive_attacker": "nine coherent peak-hour biases within +/-2C, full frozen-defense knowledge, minimize defended predicted mean load without actual demand",
+  "c2_c10_sensitivity": "frozen c5 forecasts and actions; alternative penalties only; NOT separately recalibrated"
+}

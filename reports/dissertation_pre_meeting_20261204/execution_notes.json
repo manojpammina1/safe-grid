@@ -1,0 +1,18 @@
+{
+  "actual_run_start_utc": "2026-12-05T04:07:11.538901+00:00",
+  "config_metadata_correction": "created_utc was a local date label; renamed initiated_local_date. Experimental settings unchanged. Original bytes preserved as config_at_run_start.json.",
+  "original_config_sha256": "95e55cbcc1a77279a4f59cfc990c7bf8e3629027b25916712c435e2ed173e08c",
+  "current_config_sha256": "6f82805951f3a0838e817156bbfdf9ae988ec2514f89cbcde2b200f93d09dba3",
+  "runtime": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.7.2",
+    "lightgbm": "4.6.0",
+    "pyomo": "6.11.0",
+    "highspy": "1.16.1",
+    "cryptography": "46.0.7",
+    "eccodes": "2.50.0"
+  },
+  "uc_initialization": "Fixed commitment warm start from the pinned reference-case demand; all policies use the same initialization, never actual evaluation demand. Cold attempts preserved in uc_jobs; primary warm-start run in uc_jobs_warmstart_v2."
+}

@@ -1,0 +1,12 @@
+{
+  "pdf_sha256": "9664581f8532c748fbe36410fc390fb77be5c6d97e8d8bf3777472dcd0d6479d",
+  "pages": 5,
+  "all_pages_rendered_and_visually_inspected": true,
+  "checks": [
+    "no clipping or overlap",
+    "readable tables and plots",
+    "source and uncertainty limits",
+    "GPU results and raw/adjusted records",
+    "five-page advisor brief and pitch"
+  ]
+}

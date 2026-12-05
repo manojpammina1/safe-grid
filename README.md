@@ -136,6 +136,12 @@ python legacy/v1_code/_post_run_patch.py
 
 ## Timeline
 
+The current cybersecurity dissertation controls are documented in
+[CONTROL_EXPERIMENTS_README.txt](docs/dissertation/CONTROL_EXPERIMENTS_README.txt).
+They use separate outputs and preserve the frozen forecasting study. The reused
+2025–2026 dates are exploratory; the prospective protocol remains a draft. These
+controls do not establish novelty or superiority for the proposed coupled gate.
+
 20-week plan targeting **IEEE Transactions on Smart Grid**. Current phase: **1–2 (data + baselines)**.
 
 **Professor review:** curated experiment metrics → [docs/RESULTS_FOR_REVIEW.md](docs/RESULTS_FOR_REVIEW.md) · [results/REVIEW_SUMMARY.md](results/REVIEW_SUMMARY.md)

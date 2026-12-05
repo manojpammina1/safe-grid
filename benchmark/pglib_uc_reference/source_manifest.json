@@ -1,0 +1,22 @@
+{
+  "repository_commit": "39a7f38cf4703de92f0291f0c873c2e98c789301",
+  "selection": "First RTS-GMLC case in lexical order, selected before scheduling results",
+  "files": {
+    "rts_gmlc/2020-01-27.json": {
+      "url": "https://raw.githubusercontent.com/power-grid-lib/pglib-uc/39a7f38cf4703de92f0291f0c873c2e98c789301/rts_gmlc/2020-01-27.json",
+      "sha256": "c6d81435e84898b71d0253aed0fb87449b957129f441d45b776d041e3eba9058"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/power-grid-lib/pglib-uc/39a7f38cf4703de92f0291f0c873c2e98c789301/LICENSE",
+      "sha256": "b5ececfa64eb67fd5b0e5c135624f0f9004b938d399150e644f9641b659e628c"
+    },
+    "MODEL.tex": {
+      "url": "https://raw.githubusercontent.com/power-grid-lib/pglib-uc/39a7f38cf4703de92f0291f0c873c2e98c789301/MODEL.tex",
+      "sha256": "e612d71922cf5b19a2f8e7903c8ac6b25a0953e5065c368c94571752f360b6aa"
+    },
+    "uc_model.py": {
+      "url": "https://raw.githubusercontent.com/power-grid-lib/pglib-uc/39a7f38cf4703de92f0291f0c873c2e98c789301/uc_model.py",
+      "sha256": "ca340c71fe78627c3fab2a2f356b4b2ec3a650c8e9883d6ef645aa2ea1b534ea"
+    }
+  }
+}

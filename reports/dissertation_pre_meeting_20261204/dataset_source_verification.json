@@ -1,0 +1,80 @@
+{
+  "record_url": "https://zenodo.org/records/23856424",
+  "verified_utc": "2026-12-05T05:28:02.972223+00:00",
+  "title": "PUDL Raw EIA Form 930 -- Hourly and Daily Balancing Authority Operations Report",
+  "version": "99.0.0",
+  "doi": "10.5281/zenodo.23856424",
+  "checks": [
+    {
+      "file": "eia930-2022half1.zip",
+      "provider_md5": "a8dbd4c9aebf0d1790bc933eca10e24a",
+      "sha256": "963b817bbb376e6d9ecf7db35b754b307c72e2fa0e38e750c0c11e23aefb0804",
+      "bytes": 19719191,
+      "matches_public_deposit": true
+    },
+    {
+      "file": "eia930-2022half2.zip",
+      "provider_md5": "85a8f92bcfa2c3e8ac41f009cf3b06da",
+      "sha256": "531fb1bfb394bed80e0325153d15f950585b9ff3338f43ab7333055c05b35e35",
+      "bytes": 19932476,
+      "matches_public_deposit": true
+    },
+    {
+      "file": "eia930-2023half1.zip",
+      "provider_md5": "1b4acef4e1ec596cf92e7658f9be64c7",
+      "sha256": "a257dfe3a1780969d5126985fc4bf40473cd99bf3c1a8b65d2268cac913acc74",
+      "bytes": 19477400,
+      "matches_public_deposit": true
+    },
+    {
+      "file": "eia930-2023half2.zip",
+      "provider_md5": "1de4e47693426671123bb08ec0d33995",
+      "sha256": "c080c3446f6ba682ffe891ef15ce4a72bb245fadfe64e1c326f9894be7330102",
+      "bytes": 19839548,
+      "matches_public_deposit": true
+    },
+    {
+      "file": "eia930-2024half1.zip",
+      "provider_md5": "2a33ced450649e0126a5dd40f48d1081",
+      "sha256": "9601de1cb6c9d2645d63ec8cd54b71f18a781a91fd8fda990198ccbe0370f403",
+      "bytes": 19545529,
+      "matches_public_deposit": true
+    },
+    {
+      "file": "eia930-2024half2.zip",
+      "provider_md5": "97a78ba1c3c5401b1f3881c0616bf295",
+      "sha256": "1c883e39e9008f660836c1a63e59ec15a6a2e43fed2c060214537ad6ca6c91b7",
+      "bytes": 20126709,
+      "matches_public_deposit": true
+    },
+    {
+      "file": "eia930-2025half1.zip",
+      "provider_md5": "44e8f0a994c413571e2c18bb23771455",
+      "sha256": "505cb070a2c7f9896fce8ba3000b9f05f067f813988fd7c8a7555175db53b5c7",
+      "bytes": 19915956,
+      "matches_public_deposit": true
+    },
+    {
+      "file": "eia930-2025half2.zip",
+      "provider_md5": "48cf49085d90c80c60d9fd38a65caa49",
+      "sha256": "27e36dc8399344a34826b28bb51af27585736491b9b00ea5c1214dd6353d9931",
+      "bytes": 20377510,
+      "matches_public_deposit": true
+    },
+    {
+      "file": "eia930-2026half1.zip",
+      "provider_md5": "8492870c863e2c2203c2f1a96fead5af",
+      "sha256": "8938b34c4e22ec5b0ee1858045c8841d3998f9cfee1c6ab8540c808f17a624c4",
+      "bytes": 20006980,
+      "matches_public_deposit": true
+    },
+    {
+      "file": "eia930-2026half2.zip",
+      "provider_md5": "fb29a12d00cf994b85c3604751f8cc27",
+      "sha256": "e863edfa17a0963c4aeeea73f5d01155bbe55cbeb7c554bf12155f2fed8c3117",
+      "bytes": 13754271,
+      "matches_public_deposit": true
+    }
+  ],
+  "scope": "byte identity of frozen archives, not first-publication vintage or historical ingestion"
+}

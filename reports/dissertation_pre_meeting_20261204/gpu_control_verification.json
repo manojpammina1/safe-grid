@@ -1,0 +1,240 @@
+{
+  "device": "NVIDIA GeForce RTX 2080 SUPER",
+  "vram_bytes": 8589606912,
+  "torch": "2.6.0+cu124",
+  "cuda_build": "12.4",
+  "primary_gpu_replay": {
+    "records_verified": 163296,
+    "maximum_loss_difference": 4.263256414560601e-14,
+    "cuda_seconds": 0.07154569244384766
+  },
+  "peak_cuda_allocated_bytes": 179789824,
+  "peak_cuda_reserved_bytes": 394264576,
+  "wall_seconds": 4.4820850000251085,
+  "neural_model_receipts": {
+    "dfout_wfcst/local": {
+      "sha256": "17b2eb9a44a9a6a7e6edfedb172ffcfd9fcc76b29a4aae20402a36b95e634f86",
+      "budget": {
+        "epoch_cap_per_ba": 30,
+        "batch_size": 256,
+        "selected_epochs": {
+          "AZPS": 3,
+          "BPAT": 8,
+          "CISO": 4,
+          "CPLE": 4,
+          "DUK": 5,
+          "ERCO": 5,
+          "FPC": 10,
+          "FPL": 3,
+          "ISNE": 1,
+          "LGEE": 7,
+          "MISO": 3,
+          "NEVP": 3,
+          "NYIS": 3,
+          "PACE": 2,
+          "PJM": 7,
+          "PSCO": 3,
+          "SOCO": 2,
+          "SRP": 1,
+          "SWPP": 2,
+          "TVA": 5
+        },
+        "executed_epochs": {
+          "AZPS": 6,
+          "BPAT": 11,
+          "CISO": 7,
+          "CPLE": 7,
+          "DUK": 8,
+          "ERCO": 8,
+          "FPC": 13,
+          "FPL": 6,
+          "ISNE": 4,
+          "LGEE": 10,
+          "MISO": 6,
+          "NEVP": 6,
+          "NYIS": 6,
+          "PACE": 5,
+          "PJM": 10,
+          "PSCO": 6,
+          "SOCO": 5,
+          "SRP": 4,
+          "SWPP": 5,
+          "TVA": 8
+        },
+        "gradient_steps": 9496
+      }
+    },
+    "dfout_wnone/local": {
+      "sha256": "63b32bc00bbaab574bbcbd3db0288426689e8035f443181d279ad704bc92315c",
+      "budget": {
+        "epoch_cap_per_ba": 30,
+        "batch_size": 256,
+        "selected_epochs": {
+          "AZPS": 11,
+          "BPAT": 6,
+          "CISO": 8,
+          "CPLE": 7,
+          "DUK": 12,
+          "ERCO": 5,
+          "FPC": 7,
+          "FPL": 7,
+          "ISNE": 6,
+          "LGEE": 8,
+          "MISO": 13,
+          "NEVP": 6,
+          "NYIS": 4,
+          "PACE": 4,
+          "PJM": 7,
+          "PSCO": 8,
+          "SOCO": 10,
+          "SRP": 14,
+          "SWPP": 16,
+          "TVA": 10
+        },
+        "executed_epochs": {
+          "AZPS": 14,
+          "BPAT": 9,
+          "CISO": 11,
+          "CPLE": 10,
+          "DUK": 15,
+          "ERCO": 8,
+          "FPC": 10,
+          "FPL": 10,
+          "ISNE": 9,
+          "LGEE": 11,
+          "MISO": 16,
+          "NEVP": 9,
+          "NYIS": 7,
+          "PACE": 7,
+          "PJM": 10,
+          "PSCO": 11,
+          "SOCO": 13,
+          "SRP": 17,
+          "SWPP": 19,
+          "TVA": 13
+        },
+        "gradient_steps": 15243
+      }
+    },
+    "dfout_wfcst/centralized": {
+      "sha256": "9da99703ba7e5cffaf63cd6941b1baa3e7c13329a97ca7694243d667b5b6e37f",
+      "budget": {
+        "epoch_cap_per_ba": 30,
+        "batch_size": 256,
+        "selected_epochs": 9,
+        "executed_epochs": 12,
+        "gradient_steps": 15936
+      }
+    },
+    "dfout_wnone/centralized": {
+      "sha256": "367fd6c85fad53824160b9624dd3395a83b17902430f9ee3cae014fa225b6594",
+      "budget": {
+        "epoch_cap_per_ba": 30,
+        "batch_size": 256,
+        "selected_epochs": 6,
+        "executed_epochs": 9,
+        "gradient_steps": 11952
+      }
+    }
+  },
+  "timings": [
+    {
+      "rows": 174403,
+      "bas": 20,
+      "padded_rows_per_ba": 8784,
+      "wall_seconds": 0.13878319994546473,
+      "cuda_kernel_seconds": 0.039717121124267576,
+      "model": "local",
+      "family": "weather",
+      "phase": "full_2024_agreement",
+      "maximum_cpu_gpu_difference_mw": 2.0,
+      "rows_above_original_absolute_tolerance": 1,
+      "maximum_scale_aware_tolerance_mw": 8.100000381469727
+    },
+    {
+      "rows": 190080,
+      "bas": 20,
+      "padded_rows_per_ba": 9600,
+      "wall_seconds": 0.16203389992006123,
+      "cuda_kernel_seconds": 0.0055623679161071774,
+      "model": "local",
+      "family": "weather",
+      "phase": "all_source_and_bias_arms",
+      "maximum_cpu_gpu_difference_mw": 0.015625
+    },
+    {
+      "rows": 174403,
+      "bas": 20,
+      "padded_rows_per_ba": 8784,
+      "wall_seconds": 0.0834447001107037,
+      "cuda_kernel_seconds": 0.0012267520427703858,
+      "model": "local",
+      "family": "none",
+      "phase": "full_2024_agreement",
+      "maximum_cpu_gpu_difference_mw": 0.015625,
+      "rows_above_original_absolute_tolerance": 0,
+      "maximum_scale_aware_tolerance_mw": 8.100000381469727
+    },
+    {
+      "rows": 47520,
+      "bas": 20,
+      "padded_rows_per_ba": 2400,
+      "wall_seconds": 0.037931500002741814,
+      "cuda_kernel_seconds": 0.0004828479886054993,
+      "model": "local",
+      "family": "none",
+      "phase": "all_source_and_bias_arms",
+      "maximum_cpu_gpu_difference_mw": 0.015625
+    },
+    {
+      "rows": 174403,
+      "bas": 20,
+      "padded_rows_per_ba": 8784,
+      "wall_seconds": 0.08655769983306527,
+      "cuda_kernel_seconds": 0.0019406399726867676,
+      "model": "centralized",
+      "family": "weather",
+      "phase": "full_2024_agreement",
+      "maximum_cpu_gpu_difference_mw": 0.03125,
+      "rows_above_original_absolute_tolerance": 0,
+      "maximum_scale_aware_tolerance_mw": 8.100000381469727
+    },
+    {
+      "rows": 190080,
+      "bas": 20,
+      "padded_rows_per_ba": 9600,
+      "wall_seconds": 0.14479399984702468,
+      "cuda_kernel_seconds": 0.0013032640218734741,
+      "model": "centralized",
+      "family": "weather",
+      "phase": "all_source_and_bias_arms",
+      "maximum_cpu_gpu_difference_mw": 0.03125
+    },
+    {
+      "rows": 174403,
+      "bas": 20,
+      "padded_rows_per_ba": 8784,
+      "wall_seconds": 0.08589509990997612,
+      "cuda_kernel_seconds": 0.0012144639492034912,
+      "model": "centralized",
+      "family": "none",
+      "phase": "full_2024_agreement",
+      "maximum_cpu_gpu_difference_mw": 0.015625,
+      "rows_above_original_absolute_tolerance": 0,
+      "maximum_scale_aware_tolerance_mw": 8.100000381469727
+    },
+    {
+      "rows": 47520,
+      "bas": 20,
+      "padded_rows_per_ba": 2400,
+      "wall_seconds": 0.03877660003490746,
+      "cuda_kernel_seconds": 0.0005904319882392883,
+      "model": "centralized",
+      "family": "none",
+      "phase": "all_source_and_bias_arms",
+      "maximum_cpu_gpu_difference_mw": 0.015625
+    }
+  ],
+  "neural_daily_records": 11940,
+  "limits": "MSE residual models plus 2024 offset; not direct quantile neural training or matched-capacity/budget comparison to LightGBM"
+}

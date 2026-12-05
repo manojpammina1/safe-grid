@@ -1,0 +1,10 @@
+policy,mean_loss_pct
+always_cached,11.26392715020499
+always_fresh,11.977934221486278
+always_no_weather,13.282770033545678
+coupled_gate,11.657522218966957
+equal_information_selector,10.54857080432883
+evidence_only_gate,11.657522218966957
+provenance_blind_robust,10.320729409291012
+receipt_fixed_fallback,11.977934221486278
+sensitivity_only_gate,11.267097549946811

@@ -1,0 +1,7 @@
+{
+  "new_control_findings": 0,
+  "repository_wide_findings": 161,
+  "repository_wide_affected_files": 43,
+  "all_finding_files_unchanged_from_starting_HEAD": true,
+  "starting_HEAD": "6c578f317b3ce04f83669dac429d6df66df3ce77"
+}

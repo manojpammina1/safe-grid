@@ -1,0 +1,65 @@
+{
+  "status": "post-hoc diagnostic; no data edits, replacement labels or retraining",
+  "screen": "demand above 3 x BA train-only Q99.5; heuristic audit candidates, not proven invalidity",
+  "candidate_target_rows": 18,
+  "by_split": {
+    "train": 16,
+    "val": 2
+  },
+  "raw_source_matches": 18,
+  "raw_values_matching_frozen_cohort": 18,
+  "source_time_convention": "EIA UTC end-of-hour minus one hour = cohort interval start",
+  "source_archives_2022_2024": [
+    {
+      "path": "data/raw/eia930/zenodo-23856424/eia930-2022half1.zip",
+      "sha256": "963b817bbb376e6d9ecf7db35b754b307c72e2fa0e38e750c0c11e23aefb0804"
+    },
+    {
+      "path": "data/raw/eia930/zenodo-23856424/eia930-2022half2.zip",
+      "sha256": "531fb1bfb394bed80e0325153d15f950585b9ff3338f43ab7333055c05b35e35"
+    },
+    {
+      "path": "data/raw/eia930/zenodo-23856424/eia930-2023half1.zip",
+      "sha256": "a257dfe3a1780969d5126985fc4bf40473cd99bf3c1a8b65d2268cac913acc74"
+    },
+    {
+      "path": "data/raw/eia930/zenodo-23856424/eia930-2023half2.zip",
+      "sha256": "c080c3446f6ba682ffe891ef15ce4a72bb245fadfe64e1c326f9894be7330102"
+    },
+    {
+      "path": "data/raw/eia930/zenodo-23856424/eia930-2024half1.zip",
+      "sha256": "9601de1cb6c9d2645d63ec8cd54b71f18a781a91fd8fda990198ccbe0370f403"
+    },
+    {
+      "path": "data/raw/eia930/zenodo-23856424/eia930-2024half2.zip",
+      "sha256": "1c883e39e9008f660836c1a63e59ec15a6a2e43fed2c060214537ad6ca6c91b7"
+    }
+  ],
+  "selected_date_flags": [
+    {
+      "file": "prepared.parquet",
+      "split": "development",
+      "rows": 18864,
+      "rows_with_any_screen_flag": 0
+    },
+    {
+      "file": "prepared.parquet",
+      "split": "exposed_exploratory",
+      "rows": 28656,
+      "rows_with_any_screen_flag": 0
+    },
+    {
+      "file": "matched_hourly_inputs.parquet",
+      "split": "development",
+      "rows": 18144,
+      "rows_with_any_screen_flag": 0
+    },
+    {
+      "file": "matched_hourly_inputs.parquet",
+      "split": "exposed_exploratory",
+      "rows": 27216,
+      "rows_with_any_screen_flag": 0
+    }
+  ],
+  "consequence": "Frozen predictors inherit source-data anomalies. Clean-data generalization and publication readiness require a versioned quality policy and reruns; this audit does not clear those claims."
+}

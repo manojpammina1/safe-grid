@@ -1,0 +1,172 @@
+{
+  "mode": "synthetic replay; no claim of historical NOAA delivery or signatures",
+  "producer_public_key_hex": "f544e65f673b3e7cc97e5d6bad934107ea40caefd12492478f37655406f505e8",
+  "receiver_public_key_hex": "e07a9620c02a4793681f4538100ea82fcc2db8512b968a41cb7868c99b27198b",
+  "deadline": "2026-12-05T00:00:00Z",
+  "minimum_current_version": 2,
+  "records": [
+    {
+      "case": "clean",
+      "payload_base64": "eyJ0ZW1wZXJhdHVyZV9jIjoxMH0=",
+      "record": {
+        "metadata": {
+          "sha256": "41726f6a7512ed340fbaac9f4f9f73ac55ba5ad49b41c337ecf14f38c826e7c1",
+          "version": 2,
+          "issued_utc": "2026-12-04T12:00:00Z",
+          "stream": "weather"
+        },
+        "producer_signature": "74596a996ce8ed7ba1a1840f32e0188fc5cca61d2e853f6b4725ce851d7645d4e5e270307a8ec206a8397c7f490516d4e21540f9b58c86a66b87eb7d167b6204",
+        "receipt": {
+          "envelope_sha256": "d59946b104c5acac3cafcb052512fc44573904c2809bc49d10522dfc3d12af22",
+          "received_utc": "2026-12-04T23:00:00Z"
+        },
+        "receiver_signature": "7795b0936ab12e658a6fa1b2e57b73648b08fb827f99ae9d10e423f3ba40405a392fdf137905df38a16efdc76a7a2eede53bfa2289e23532bb7b89e8f34d3508"
+      },
+      "declared_cached_fallback": false
+    },
+    {
+      "case": "tampered_bytes",
+      "payload_base64": "eyJ0ZW1wZXJhdHVyZV9jIjo4fQ==",
+      "record": {
+        "metadata": {
+          "sha256": "41726f6a7512ed340fbaac9f4f9f73ac55ba5ad49b41c337ecf14f38c826e7c1",
+          "version": 2,
+          "issued_utc": "2026-12-04T12:00:00Z",
+          "stream": "weather"
+        },
+        "producer_signature": "74596a996ce8ed7ba1a1840f32e0188fc5cca61d2e853f6b4725ce851d7645d4e5e270307a8ec206a8397c7f490516d4e21540f9b58c86a66b87eb7d167b6204",
+        "receipt": {
+          "envelope_sha256": "d59946b104c5acac3cafcb052512fc44573904c2809bc49d10522dfc3d12af22",
+          "received_utc": "2026-12-04T23:00:00Z"
+        },
+        "receiver_signature": "7795b0936ab12e658a6fa1b2e57b73648b08fb827f99ae9d10e423f3ba40405a392fdf137905df38a16efdc76a7a2eede53bfa2289e23532bb7b89e8f34d3508"
+      },
+      "declared_cached_fallback": false
+    },
+    {
+      "case": "compromised_source_signed_false_value",
+      "payload_base64": "eyJ0ZW1wZXJhdHVyZV9jIjo4fQ==",
+      "record": {
+        "metadata": {
+          "sha256": "44016ff1519f06198d6476f6ce96a76b3aa5a0b32595353a75d8e6513993016c",
+          "version": 2,
+          "issued_utc": "2026-12-04T12:00:00Z",
+          "stream": "weather"
+        },
+        "producer_signature": "8f4959f0018f9f979988dbc5e3a25884d874356b4e56048b7bf469372524de13f48ec8134b19ac2149f0c7e089661a2841794350c3ea482db0367cc42563ad06",
+        "receipt": {
+          "envelope_sha256": "3284bda237d712798a174a068230c4caca41394c077d8b0db1ef842aab7d4957",
+          "received_utc": "2026-12-04T23:00:00Z"
+        },
+        "receiver_signature": "64e1f28aa963c9f524f915076a255b6a942b12c082aaf910d825530e50da62cc299d77b5cc621ea9974cc6e0142d8672c0cf59ca8e3c51615cc2ee3bb7bee809"
+      },
+      "declared_cached_fallback": false
+    },
+    {
+      "case": "forged_receiver",
+      "payload_base64": "eyJ0ZW1wZXJhdHVyZV9jIjoxMH0=",
+      "record": {
+        "metadata": {
+          "sha256": "41726f6a7512ed340fbaac9f4f9f73ac55ba5ad49b41c337ecf14f38c826e7c1",
+          "version": 2,
+          "issued_utc": "2026-12-04T12:00:00Z",
+          "stream": "weather"
+        },
+        "producer_signature": "74596a996ce8ed7ba1a1840f32e0188fc5cca61d2e853f6b4725ce851d7645d4e5e270307a8ec206a8397c7f490516d4e21540f9b58c86a66b87eb7d167b6204",
+        "receipt": {
+          "envelope_sha256": "d59946b104c5acac3cafcb052512fc44573904c2809bc49d10522dfc3d12af22",
+          "received_utc": "2026-12-04T23:00:00Z"
+        },
+        "receiver_signature": "ea29f12abbb6c6f28e7fbc6c23aea0943539ec3415e501afb1db077a26c5e2d8ba1e7c97d0e12dea1ce777753afbd7e1918af7d4054d195416c960abb339e501"
+      },
+      "declared_cached_fallback": false
+    },
+    {
+      "case": "rollback_current",
+      "payload_base64": "eyJ0ZW1wZXJhdHVyZV9jIjoxMH0=",
+      "record": {
+        "metadata": {
+          "sha256": "41726f6a7512ed340fbaac9f4f9f73ac55ba5ad49b41c337ecf14f38c826e7c1",
+          "version": 1,
+          "issued_utc": "2026-12-04T12:00:00Z",
+          "stream": "weather"
+        },
+        "producer_signature": "7a0d25a234b82c5c85ff3fa81c350cb8d814e3bb39d41a0712dc968f80cea87deaa39de009ecad1f4589c2b24ce1fcfdedd438e700b9295fb8c1d21fa56ceb0b",
+        "receipt": {
+          "envelope_sha256": "423a8c4f5948693c6b41d8d162d14d628d5615cc7f02190bdd657151a29ecb81",
+          "received_utc": "2026-12-04T23:00:00Z"
+        },
+        "receiver_signature": "ff1f1f774c9d78d09818d2d8278ecf75c29fb584378efb3a3b56fc3ae20108b6ed17ea5819aac7d988002918635559e1898c4e2f53a65a0e9cf10f174192ab0a"
+      },
+      "declared_cached_fallback": false
+    },
+    {
+      "case": "declared_cached_fallback",
+      "payload_base64": "eyJ0ZW1wZXJhdHVyZV9jIjoxMH0=",
+      "record": {
+        "metadata": {
+          "sha256": "41726f6a7512ed340fbaac9f4f9f73ac55ba5ad49b41c337ecf14f38c826e7c1",
+          "version": 1,
+          "issued_utc": "2026-12-04T12:00:00Z",
+          "stream": "weather"
+        },
+        "producer_signature": "7a0d25a234b82c5c85ff3fa81c350cb8d814e3bb39d41a0712dc968f80cea87deaa39de009ecad1f4589c2b24ce1fcfdedd438e700b9295fb8c1d21fa56ceb0b",
+        "receipt": {
+          "envelope_sha256": "423a8c4f5948693c6b41d8d162d14d628d5615cc7f02190bdd657151a29ecb81",
+          "received_utc": "2026-12-04T23:00:00Z"
+        },
+        "receiver_signature": "ff1f1f774c9d78d09818d2d8278ecf75c29fb584378efb3a3b56fc3ae20108b6ed17ea5819aac7d988002918635559e1898c4e2f53a65a0e9cf10f174192ab0a"
+      },
+      "declared_cached_fallback": true
+    },
+    {
+      "case": "late",
+      "payload_base64": "eyJ0ZW1wZXJhdHVyZV9jIjoxMH0=",
+      "record": {
+        "metadata": {
+          "sha256": "41726f6a7512ed340fbaac9f4f9f73ac55ba5ad49b41c337ecf14f38c826e7c1",
+          "version": 2,
+          "issued_utc": "2026-12-04T12:00:00Z",
+          "stream": "weather"
+        },
+        "producer_signature": "74596a996ce8ed7ba1a1840f32e0188fc5cca61d2e853f6b4725ce851d7645d4e5e270307a8ec206a8397c7f490516d4e21540f9b58c86a66b87eb7d167b6204",
+        "receipt": {
+          "envelope_sha256": "d59946b104c5acac3cafcb052512fc44573904c2809bc49d10522dfc3d12af22",
+          "received_utc": "2026-12-05T00:01:00Z"
+        },
+        "receiver_signature": "88741b252c295dea0d579ed1addcc8ee8163d97e1e40a43bf837672b02211357571659c47d2c348e03069cf94a3ae7e96835318891f86655ab51f0ff75b4c105"
+      },
+      "declared_cached_fallback": false
+    }
+  ],
+  "results": [
+    {
+      "case": "clean",
+      "result": "OK"
+    },
+    {
+      "case": "tampered_bytes",
+      "result": "payload_hash"
+    },
+    {
+      "case": "compromised_source_signed_false_value",
+      "result": "OK"
+    },
+    {
+      "case": "forged_receiver",
+      "result": "invalid_signature_or_record"
+    },
+    {
+      "case": "rollback_current",
+      "result": "rollback_current_role"
+    },
+    {
+      "case": "declared_cached_fallback",
+      "result": "OK"
+    },
+    {
+      "case": "late",
+      "result": "late_receipt"
+    }
+  ]
+}
