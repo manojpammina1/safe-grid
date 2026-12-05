@@ -1,7 +1,8 @@
-# SAFE-GRID-DA20 — private release candidate
+# SAFE-GRID benchmark export templates
 
-Working name; final name, authors and publication metadata await author confirmation.
-This directory is a locally prepared research artifact, not a public deposit.
+These files support preparation of benchmark exports; this source repository does
+not host a dataset deposit. `CITATION.cff` identifies the software only. A new dataset
+export needs its own verified citation, version and distribution metadata.
 Check `RELEASE_STATUS.json` and `protocol.yaml`: a validation prototype contains
 2022–2024 only; a completed candidate also contains the authorized 2025/2026 runs.
 

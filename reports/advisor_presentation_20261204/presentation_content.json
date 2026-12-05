@@ -100,7 +100,7 @@
       ],
       "sources": [
         "Current manuscript, sections 3-4 and Reproduction",
-        "Public benchmark: https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0"
+        "Current source code: https://github.com/manojpammina1/safe-grid"
       ]
     },
     {
@@ -379,32 +379,32 @@
     },
     {
       "section": "Research artifacts",
-      "title": "The public benchmark supports numerical reproduction",
-      "subtitle": "Processed inputs, saved predictions and an independent scorer are released",
+      "title": "Public source code supports inspection and reuse",
+      "subtitle": "Forecasting, data preparation, evaluation and standalone scoring implementations",
       "kind": "columns",
       "panels": [
         {
-          "heading": "Released contents",
-          "body": "Hourly load and weather, forecast origins, scoring indexes, saved predictions, provenance and analysis tables.",
-          "detail": "GitHub: sai-kalyani-22/SAFE-GRID-benchmark\nRelease: v1.0.0",
+          "heading": "Released source code",
+          "body": "Forecasting models, data pipelines, experiment configurations, tests and a standalone scorer.",
+          "detail": "GitHub: manojpammina1/safe-grid\nSource-code repository",
           "size": 19
         },
         {
-          "heading": "Verification scope",
-          "body": "The scorer reproduces reported calculations from saved predictions. Full model training remains in the private implementation.",
-          "detail": "225 baseline entries and 28 analysis tables; 1,485 summary metrics match at six decimals.",
+          "heading": "Reproduction requirements",
+          "body": "Processed data, saved predictions and model checkpoints are separate inputs. They are not bundled in this repository.",
+          "detail": "The study verified 225 baseline entries and 28 tables from separately preserved predictions.",
           "size": 19
         }
       ],
-      "sourceLine": "Sources: SAFE-GRID public benchmark v1.0.0 and standalone reproduction checks",
+      "sourceLine": "Sources: current code repository and frozen numerical-verification records",
       "notes": [
-        "The public artifact lets another researcher inspect the prepared inputs and recalculate the reported results. This is numerical reproduction from saved predictions rather than an independent retraining run.",
-        "Public release: https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0. Upstream demand archive: https://zenodo.org/records/23856424."
+        "The public repository provides the source implementation for inspection and reuse. It contains training and evaluation code, configurations, tests and the standalone scorer. It does not contain the processed dataset, saved predictions or fitted model checkpoints.",
+        "The original numerical-verification work checked 225 baseline entries and 28 analysis tables, with 1,485 summary metrics agreeing at six decimals. Repeating those checks needs the separately preserved inputs; the code repository is not a dataset download."
       ],
       "sources": [
-        "Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex",
-        "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0",
-        "https://zenodo.org/records/23856424"
+        "https://github.com/manojpammina1/safe-grid",
+        "Current manuscript, Numerical reproduction and data availability",
+        "Upstream demand archive: https://zenodo.org/records/23856424"
       ]
     },
     {
@@ -619,12 +619,12 @@
     {
       "section": "Selected references",
       "title": "Sources and closely related research",
-      "subtitle": "Dataset and benchmark links; security references for the proposed extension",
+      "subtitle": "Current code and upstream data links; related work for the proposed extension",
       "kind": "references",
       "references": [
         [
-          "SAFE-GRID public benchmark, v1.0.0",
-          "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0"
+          "SAFE-GRID research source code",
+          "https://github.com/manojpammina1/safe-grid"
         ],
         [
           "PUDL Raw EIA Form 930, Zenodo record 23856424",
@@ -649,7 +649,7 @@
       ],
       "sourceLine": "Related-work scoping is preliminary; detailed full-text methodological comparison is a next step",
       "notes": [
-        "The benchmark release and upstream demand record support the completed forecasting study. The related security works establish overlap in resilient forecasting, poisoning defenses, provenance and operational simulation.",
+        "The current source repository and upstream demand archive support inspection of the implementation and input provenance. The related security works establish overlap in resilient forecasting, poisoning defenses, provenance and operational simulation.",
         "The listed references motivate comparisons for the proposed extension. The scoping review has not completed an exhaustive full-text novelty assessment."
       ],
       "sources": [

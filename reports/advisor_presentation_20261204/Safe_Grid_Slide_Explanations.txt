@@ -33,7 +33,7 @@ Training starts on 8 January 2022 after lag warmup, validation uses 2024, primar
 
 Sources:
 - Current manuscript, sections 3-4 and Reproduction
-- Public benchmark: https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0
+- Current source code: https://github.com/manojpammina1/safe-grid
 
 5. Data engineering enforces the forecast cutoff
 
@@ -87,15 +87,15 @@ Other limits include retrospective source revisions, single-station weather anch
 Sources:
 - Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex
 
-11. The public benchmark supports numerical reproduction
+11. Public source code supports inspection and reuse
 
-The public artifact lets another researcher inspect the prepared inputs and recalculate the reported results. This is numerical reproduction from saved predictions rather than an independent retraining run.
-Public release: https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0. Upstream demand archive: https://zenodo.org/records/23856424.
+The public repository provides the source implementation for inspection and reuse. It contains training and evaluation code, configurations, tests and the standalone scorer. It does not contain the processed dataset, saved predictions or fitted model checkpoints.
+The original numerical-verification work checked 225 baseline entries and 28 analysis tables, with 1,485 summary metrics agreeing at six decimals. Repeating those checks needs the separately preserved inputs; the code repository is not a dataset download.
 
 Sources:
-- Current SAFE-GRID manuscript, reports/submission_20261204_author_revision/Manuscript.tex
-- https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0
-- https://zenodo.org/records/23856424
+- https://github.com/manojpammina1/safe-grid
+- Current manuscript, Numerical reproduction and data availability
+- Upstream demand archive: https://zenodo.org/records/23856424
 
 12. Extend information timing to data-integrity assurance
 
@@ -155,7 +155,7 @@ Sources:
 
 18. Sources and closely related research
 
-The benchmark release and upstream demand record support the completed forecasting study. The related security works establish overlap in resilient forecasting, poisoning defenses, provenance and operational simulation.
+The current source repository and upstream demand archive support inspection of the implementation and input provenance. The related security works establish overlap in resilient forecasting, poisoning defenses, provenance and operational simulation.
 The listed references motivate comparisons for the proposed extension. The scoping review has not completed an exhaustive full-text novelty assessment.
 
 Sources:

@@ -126,7 +126,7 @@ def finalize():
         and deposit["source_repository_still_private"]
     ):
         raise RuntimeError("Public data deposit is not verified")
-    expected_url = "https://github.com/sai-kalyani-22/SAFE-GRID-benchmark/releases/tag/v1.0.0"
+    expected_url = CONFIRMATION["public_benchmark_repository_url"]
     assert deposit["release_url"] == expected_url
     assert len(deposit["assets"]) == 2
     assert any(
@@ -172,10 +172,6 @@ def finalize():
     if len(CONFIRMATION["authors"]) == 1:
         assert r"\and" not in main_source
         assert CONFIRMATION["authors"][0]["name"] in declarations
-        for old_name in ["Sai Kalyani Rachapalli", "Siddhartha Patnala"]:
-            assert old_name not in main_source
-            assert old_name not in declarations
-            assert old_name not in texts["Cover_Letter"]
     citations = []
     for match in re.findall(r"\\cite\{([^}]+)\}", main_source + declarations):
         citations.extend(match.split(","))

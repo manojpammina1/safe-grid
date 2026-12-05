@@ -1,0 +1,23 @@
+{
+  "artifactRef": "artifact_external_92ec1659-38dc-4c96-9830-f6a1f6e712c4",
+  "status": "succeeded",
+  "artifactType": "presentation",
+  "stateVersion": 12,
+  "changed": true,
+  "title": "Safe-Grid: Cybersecurity Dissertation Discussion with Professor Wang",
+  "outputDirectory": "C:\\Users\\manoj\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\LocalCache\\Roaming\\Codex\\web\\Codex\\artifact-sessions\\exports\\latest\\1e14ceaea816136e8d669c26dbabf6aa6d4e49d7a28868af93aee71364fed857",
+  "files": [
+    "C:\\Users\\manoj\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\LocalCache\\Roaming\\Codex\\web\\Codex\\artifact-sessions\\exports\\latest\\1e14ceaea816136e8d669c26dbabf6aa6d4e49d7a28868af93aee71364fed857\\slide-11.png",
+    "C:\\Users\\manoj\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\LocalCache\\Roaming\\Codex\\web\\Codex\\artifact-sessions\\exports\\latest\\1e14ceaea816136e8d669c26dbabf6aa6d4e49d7a28868af93aee71364fed857\\slide-11.layout.json",
+    "C:\\Users\\manoj\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\LocalCache\\Roaming\\Codex\\web\\Codex\\artifact-sessions\\exports\\latest\\1e14ceaea816136e8d669c26dbabf6aa6d4e49d7a28868af93aee71364fed857\\slide-18.png",
+    "C:\\Users\\manoj\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\LocalCache\\Roaming\\Codex\\web\\Codex\\artifact-sessions\\exports\\latest\\1e14ceaea816136e8d669c26dbabf6aa6d4e49d7a28868af93aee71364fed857\\slide-18.layout.json"
+  ],
+  "result": {
+    "changedSlides": [
+      4,
+      11,
+      18
+    ],
+    "remainingNameOrOwnerMatches": 0
+  }
+}

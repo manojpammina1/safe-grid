@@ -17,15 +17,13 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "outputs/review_upload_20261116"
-RECEIPT_URL = (
-    "https://github.com/sai-kalyani-22/SAFE-GRID/blob/"
-    "feature/phase-2-review/reports/review_20261116/github_upload.json"
-)
+
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--archive-name", default="SAFE-GRID-review-evidence-20261116.zip")
+    parser.add_argument("--receipt-url", help="Verified upload receipt URL, if available")
     args = parser.parse_args()
     if Path(args.archive_name).name != args.archive_name or not args.archive_name.endswith(".zip"):
         parser.error("--archive-name must be a ZIP filename without a directory")
@@ -72,19 +70,23 @@ def main():
             ] in {"github_upload.json", "review_package.json"}:
                 continue  # Current archive/upload receipts follow packaging and upload.
             data = tar.extractfile(member).read()
-            if member.name.startswith("reports/review_20261116/") and member.name.endswith(".md"):
-                data = data.replace(b"](github_upload.json)", ("](" + RECEIPT_URL + ")").encode())
+            if (
+                args.receipt_url
+                and member.name.startswith("reports/review_20261116/")
+                and member.name.endswith(".md")
+            ):
+                data = data.replace(b"](github_upload.json)", ("](" + args.receipt_url + ")").encode())
             contents[member.name] = data
     metadata = {
         "manuscript_title": json.loads(contents["paper/manuscript_metadata.json"])["title"],
         "source_commit": commit,
-        "repository": "https://github.com/sai-kalyani-22/SAFE-GRID",
+        "repository": "https://github.com/manojpammina1/safe-grid",
         "review_date": "2026-11-16",
         "experiment_archive": "SAFE-GRID-DA20-private-candidate-v1.zip",
         "experiment_archive_sha256": (
             "a2cafa63843913b6db0421d6e0d9ee588093edcbad1fe98b02161c16454c8964"
         ),
-        "receipt_url": RECEIPT_URL,
+        "receipt_url": args.receipt_url,
         "text_transform": (
             "Operational upload-receipt links resolve to final GitHub file; "
             "no numerical tables transformed"

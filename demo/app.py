@@ -610,7 +610,7 @@ def main() -> None:
         mime="text/markdown",
     )
     st.sidebar.caption("Shadow-mode forecasting demo · research prototype")
-    st.sidebar.markdown("[GitHub](https://github.com/sai-kalyani-22/SAFE-GRID)")
+    st.sidebar.markdown("[GitHub](https://github.com/manojpammina1/safe-grid)")
 
     pages = {
         "Overview": page_overview,

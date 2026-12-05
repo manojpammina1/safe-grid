@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from safegrid.config import env as env_module
 from safegrid.config.env import get_env, load_dotenv, wandb_settings
 
 
@@ -28,11 +29,12 @@ def test_load_dotenv_from_temp_file():
         assert os.environ.get("EIA_API_KEY") == "test-key-123"
 
 
-def test_wandb_settings_defaults():
-    load_dotenv(Path(__file__).resolve().parents[1] / ".env.example")
+def test_wandb_settings_defaults(monkeypatch):
+    example = Path(__file__).resolve().parents[1] / ".env.example"
+    monkeypatch.setattr(env_module, "load_dotenv", lambda path=None: load_dotenv(example))
     settings = wandb_settings()
     assert settings["project"] == "safegrid-research"
-    assert settings["entity"] == "rsaikalyani-everbank"
+    assert settings["entity"] == ""
 
 
 def test_get_env_required_raises():

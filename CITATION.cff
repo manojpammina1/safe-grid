@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: 'Please cite this software repository. This record does not describe a dataset deposit.'
+title: 'Safe-Grid research software'
+type: software
+repository-code: 'https://github.com/manojpammina1/safe-grid'
+url: 'https://github.com/manojpammina1/safe-grid'
+license: Apache-2.0
+authors:
+  - family-names: Pammina
+    given-names: Manoj

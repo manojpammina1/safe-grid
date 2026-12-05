@@ -16,7 +16,7 @@ from urllib.parse import quote, urlsplit
 
 import requests
 
-REPO = "sai-kalyani-22/SAFE-GRID"
+REPO = "manojpammina1/safe-grid"
 API = "https://api.github.com"
 
 
@@ -24,7 +24,7 @@ def session():
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="Never")
     credential = subprocess.run(
         ["git", "credential", "fill"],
-        input="protocol=https\nhost=github.com\n\n",
+        input=f"protocol=https\nhost=github.com\nusername={REPO.split('/')[0]}\n\n",
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
