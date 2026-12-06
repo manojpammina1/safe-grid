@@ -116,6 +116,9 @@ def load_bundle(state):
 
 
 def train_release(state):
+    from safegrid.research_policy import require_monitoring_authorization
+
+    require_monitoring_authorization()
     from lightgbm import LGBMRegressor, early_stopping
     from sklearn.ensemble import ExtraTreesRegressor
 

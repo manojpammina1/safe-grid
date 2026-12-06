@@ -180,6 +180,9 @@ def input_proofs(state, receipts, deadline):
 
 
 def run_forecast(state, ba, target, preview=True, clock=now):
+    from safegrid.research_policy import require_monitoring_authorization
+
+    require_monitoring_authorization()
     started = clock()
     meta = metadata()[ba]
     zone = meta["timezone"]
@@ -322,6 +325,9 @@ def run_forecast(state, ba, target, preview=True, clock=now):
 
 
 def dispatch(state):
+    from safegrid.research_policy import require_monitoring_authorization
+
+    require_monitoring_authorization()
     completed, failed = [], []
     for ba, meta in metadata().items():
         local = now().astimezone(ZoneInfo(meta["timezone"]))
@@ -365,6 +371,9 @@ def dispatch(state):
 
 
 def score(state, run_id, maturity=72, at=None):
+    from safegrid.research_policy import require_monitoring_authorization
+
+    require_monitoring_authorization()
     at = at or now()
     run = db.query(state, "SELECT * FROM forecast_runs WHERE id=?", (run_id,))[0]
     # Only V2 live engineering records are accepted, never historical research targets.

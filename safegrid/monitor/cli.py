@@ -63,6 +63,10 @@ def main():
     parser.add_argument("--sources", default="eia930,hrrr,ecmwf,metar")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.command in {"collect", "train", "preview", "dispatch", "score"}:
+        from safegrid.research_policy import require_monitoring_authorization
+
+        require_monitoring_authorization()
     from . import db
 
     db.init(args.state)

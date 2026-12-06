@@ -2,6 +2,8 @@
   "version": "2.0.0",
   "purpose": "ENGINEERING_DEVELOPMENT_NOT_CONFIRMATORY_HOLDOUT",
   "operating_mode": "PASSIVE_ONLY",
+  "monitoring_enabled": false,
+  "monitoring_status": "STOPPED_BY_USER_PENDING_PROFESSOR_DISCUSSION",
   "attack_simulations_enabled": false,
   "professor_simulation_approval": "NOT_GRANTED",
   "user_authorized_simulations": false,

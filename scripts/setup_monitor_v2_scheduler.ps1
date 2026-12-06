@@ -1,6 +1,10 @@
 param([switch]$Install)
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
+$monitorPolicy = Get-Content -LiteralPath (Join-Path $repo 'configs/monitor_v2.json') -Raw | ConvertFrom-Json
+if ($Install -and -not $monitorPolicy.monitoring_enabled) {
+    throw 'Monitoring is stopped by the user; do not install or enable schedules until explicit authorization to resume.'
+}
 $python = Join-Path $repo '.venv/Scripts/python.exe'
 $definitions = @(
     @{Name='SAFEGRID_V2_Collector'; Command='collect'; Minutes=60},

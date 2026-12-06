@@ -443,6 +443,9 @@ def collect_metar(state, run, meta):
 
 
 def run_once(state, sources=("eia930", "hrrr", "ecmwf", "metar")):
+    from safegrid.research_policy import require_monitoring_authorization
+
+    require_monitoring_authorization()
     db.init(state)
     run = uuid.uuid4().hex
     meta = metadata()

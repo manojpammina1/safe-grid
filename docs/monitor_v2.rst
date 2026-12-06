@@ -7,6 +7,12 @@ This is a measurement and demonstration system, not a proven defense or grid con
 Current authorization: PASSIVE ONLY
 -----------------------------------
 
+UPDATE: all monitoring is now STOPPED at the user's request pending discussion
+with Professor Wang. The two Windows tasks are disabled and the dashboard server
+is stopped. No further collection, forecasting, scoring or training is authorized
+until Manoj explicitly asks to resume. Existing captures/results are preserved.
+The previous operating instructions below are historical until that authorization.
+
 At the user's request, all attack/fault simulations are disabled pending their
 professor's approval AND subsequent explicit user authorization. No simulation
 is scheduled. The dashboard has no simulation controls or historical attack

@@ -38,6 +38,12 @@ def times(data, columns):
 
 def main():
     st.set_page_config(page_title="SAFE-GRID | Input integrity", page_icon="🛡️", layout="wide")
+    if not settings().get("monitoring_enabled", False):
+        st.title("SAFE-GRID · Monitoring stopped")
+        st.info(
+            "Collection, forecasting and dashboard activity are stopped pending your professor discussion. Existing data is preserved. Explicit user authorization is required to resume."
+        )
+        return
     st.title("SAFE-GRID · Shadow Monitor V2")
     st.caption("Manoj Pammina · PASSIVE ONLY · Public data collection and ordinary forecasting")
     st.info(

@@ -81,7 +81,11 @@ def test_dashboard_has_no_simulation_or_replay_controls(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "STATE", tmp_path)
     app = AppTest.from_file(str(ROOT / "safegrid/monitor/app.py")).run(timeout=30)
     assert not app.exception
-    assert "5 · Passive-only policy" in [t.label for t in app.tabs]
+    if settings().get("monitoring_enabled", False):
+        assert "5 · Passive-only policy" in [t.label for t in app.tabs]
+    else:
+        assert not app.tabs
+        assert any("stopped" in info.value for info in app.info)
     assert not app.button
     assert not app.checkbox
     assert "Simulated fault" not in [s.label for s in app.selectbox]
