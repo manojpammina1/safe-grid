@@ -155,6 +155,8 @@ def export_public(state, destination):
         from .config import PROTOCOL, ROOT
 
         archive.write(PROTOCOL, "code/configs/monitor_v2.json")
+        archive.write(ROOT / "safegrid/research_policy.py", "code/safegrid/research_policy.py")
+        archive.write(ROOT / "AGENTS.md", "code/AGENTS.md")
         for path in (ROOT / "safegrid/monitor").glob("*.py"):
             archive.write(path, "code/safegrid/monitor/" + path.name)
     return dict(

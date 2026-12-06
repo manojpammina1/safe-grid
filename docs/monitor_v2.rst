@@ -4,6 +4,21 @@ SAFE-GRID Shadow Monitor V2
 Engineering prototype for Manoj Pammina's cybersecurity PhD scoping meeting.
 This is a measurement and demonstration system, not a proven defense or grid controller.
 
+Current authorization: PASSIVE ONLY
+-----------------------------------
+
+At the user's request, all attack/fault simulations are disabled pending their
+professor's approval AND subsequent explicit user authorization. No simulation
+is scheduled. The dashboard has no simulation controls or historical attack
+replay controls. The temperature perturbation function and the canonical legacy
+experiment entry points fail closed before running. Historical code/results are
+preserved; their existence is not authorization to run them. Earlier guides and
+acceptance records describe the pre-restriction build and are historical.
+
+Public-data collection, ordinary forecasts using unaltered inputs, and comparison
+with observed demand continue. "dispatch" in the monitor CLI is only the job
+dispatcher for forecasts/scoring; it sends no commands to an electricity grid.
+
 Start
 -----
 

@@ -26,6 +26,9 @@ def write(path, value):
 
 
 def main():
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     out = ROOT / "outputs/dissertation_pre_meeting_v1"
     check_exploratory_calendar(out / "action_bank_index.parquet")
     settings = json.loads((ROOT / "configs/dissertation_uc_refinement.json").read_text())

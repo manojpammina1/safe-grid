@@ -6,6 +6,9 @@ import numpy as np
 
 
 def temperature_attack(values_f, local_hours, scenario, cached=False):
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     values = np.asarray(values_f, dtype=float).copy()
     peak = (np.asarray(local_hours) >= 12) & (np.asarray(local_hours) <= 20)
     if scenario == "persistent_neg2" or (scenario == "fresh_neg2" and not cached):

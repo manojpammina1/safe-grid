@@ -192,6 +192,9 @@ def schedule_job(job):
 
 
 def run_scheduling(root, out, cfg, workers):
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     with np.load(out / "action_bank.npz") as archive:
         data = {key: archive[key] for key in archive.files}
     meta = pd.read_parquet(out / "action_bank_index.parquet")

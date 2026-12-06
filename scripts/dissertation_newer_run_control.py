@@ -29,6 +29,9 @@ from scripts.dissertation_pre_meeting import OUT, fetch_one, save_json
 
 
 def main():
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     from safegrid.pilot.research_inputs import check_exploratory_calendar
 
     check_exploratory_calendar(OUT / "prepared.parquet")

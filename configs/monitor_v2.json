@@ -1,6 +1,10 @@
 {
   "version": "2.0.0",
   "purpose": "ENGINEERING_DEVELOPMENT_NOT_CONFIRMATORY_HOLDOUT",
+  "operating_mode": "PASSIVE_ONLY",
+  "attack_simulations_enabled": false,
+  "professor_simulation_approval": "NOT_GRANTED",
+  "user_authorized_simulations": false,
   "cutoff_local": "23:55",
   "dispatch_start_local": "23:40",
   "dispatch_end_local": "23:50",

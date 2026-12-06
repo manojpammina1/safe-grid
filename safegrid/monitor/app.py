@@ -12,11 +12,11 @@ import pandas as pd
 import streamlit as st
 
 from safegrid.monitor import db
-from safegrid.monitor.config import ROOT, STATE, metadata, settings
+from safegrid.monitor.config import STATE, metadata, settings
 from safegrid.monitor.core import calendar, cutoff, dt, now, us
 from safegrid.monitor.forecast import weather_inputs
-from safegrid.monitor.models import candidates, load_bundle, loss, predict
-from safegrid.monitor.replay import disagreement, temperature_attack
+from safegrid.monitor.models import load_bundle
+from safegrid.monitor.replay import disagreement
 
 
 def frame(sql, args=()):
@@ -39,7 +39,7 @@ def times(data, columns):
 def main():
     st.set_page_config(page_title="SAFE-GRID | Input integrity", page_icon="🛡️", layout="wide")
     st.title("SAFE-GRID · Shadow Monitor V2")
-    st.caption("Manoj Pammina · Cybersecurity PhD scoping prototype · Local observation only")
+    st.caption("Manoj Pammina · PASSIVE ONLY · Public data collection and ordinary forecasting")
     st.info(
         "Research question: can evidence about an input help us choose a safer forecast? "
         "This dashboard is the measurement platform. A better cybersecurity defense has not yet been demonstrated."
@@ -69,7 +69,7 @@ def main():
             "2 · Evidence",
             "3 · Data health",
             "4 · Forecasts",
-            "5 · Shadow lab",
+            "5 · Passive-only policy",
             "6 · Learn & explain",
         ]
     )
@@ -299,120 +299,19 @@ def main():
                 "Asymmetric Forecast-Loss Proxy (5:1) uses weighted forecast errors. It is not a dollar cost, reserve requirement or RTS-GMLC dispatch result. Label revisions remain visible."
             )
     with tabs[4]:
-        st.subheader("Isolated shadow experiments")
+        st.subheader("Passive-only operation")
+        st.success(
+            "Attack simulations are disabled pending professor approval and your explicit authorization."
+        )
         st.write(
-            "Attack controls below modify arrays in memory only. They never change captured evidence or saved forecasts."
+            "This system only reads public data, makes ordinary forecasts from unaltered inputs, and later compares them with observed demand."
         )
-        scenario = st.selectbox("Simulated fault", ["fresh_neg2", "persistent_neg2", "withheld"])
+        st.write(
+            "No poisoning, withholding, rollback, altered-temperature demonstration or historical attack replay can be launched from this dashboard."
+        )
         st.caption(
-            "−2°C is applied only at local hours 12–20 inclusive. Persistent affects both fresh and cached runs. A simulation is not a verified attack in public data."
+            "Earlier local-only demonstrations and historical results are preserved. No simulation is scheduled. No commands are sent to utility control systems."
         )
-        if st.button("Compare shadow forecast curves"):
-            try:
-                from safegrid.monitor.forecast import demand_inputs, temporal
-
-                artifact, _ = load_bundle(STATE)
-                base = temporal(cal, zone)
-                cols, _, _ = demand_inputs(STATE, ba, cal, us(asof), artifact["bas"][ba]["upper"])
-                for key, value in cols.items():
-                    base[key] = value
-                weather = weather_inputs(STATE, ba, cal, us(asof))
-                fresh = cached = None
-                hours = cal.tz_convert(zone).hour
-                if weather and scenario != "withheld":
-                    fresh = predict(
-                        artifact, ba, base, temperature_attack(weather[0][1], hours, scenario)
-                    )
-                if len(weather) > 1:
-                    cached = predict(
-                        artifact,
-                        ba,
-                        base,
-                        temperature_attack(weather[1][1], hours, scenario, cached=True),
-                    )
-                bank = candidates(fresh, cached, predict(artifact, ba, base))
-                st.line_chart(pd.DataFrame(bank, index=cal), y_label="Demand forecast (MW)")
-                st.info(
-                    "Tomorrow's actual load is not known. This chart shows forecast movement, not realized savings."
-                )
-            except (OSError, ValueError, sqlite3.Error) as exc:
-                st.warning(
-                    f"Shadow comparison unavailable: {type(exc).__name__}. Collect sufficient exact history first."
-                )
-        with st.expander("Historical approved exploratory replay — separate models and evidence"):
-            st.caption(
-                "Previously exposed development/pilot days only. These results are not the new V2 model release or a prospective holdout."
-            )
-            if st.checkbox("Load archived replay assets"):
-                try:
-                    directory = ROOT / "outputs/dissertation_pre_meeting_v1"
-                    idx = pd.read_parquet(directory / "action_bank_index.parquet")
-                    days = sorted(
-                        idx.loc[
-                            (idx.ba_id == ba) & (idx.scenario == scenario), "local_day"
-                        ].unique()
-                    )
-                    if not days:
-                        st.info("No archived replay for this selection.")
-                    else:
-                        day = st.selectbox("Archived target day", days)
-                        match = idx.index[
-                            (idx.ba_id == ba) & (idx.scenario == scenario) & (idx.local_day == day)
-                        ][0]
-                        with np.load(directory / "action_bank.npz") as bank:
-                            actual = bank["actuals"][match]
-                            curves, summaries = {"Actual": actual}, []
-                            for label, key in (
-                                ("Fresh", "policy_always_fresh"),
-                                ("Cached", "policy_always_cached"),
-                                ("ExtraTrees", "policy_equal_information_selector"),
-                                ("Coupled gate", "policy_coupled_gate"),
-                                ("Robust envelope", "policy_provenance_blind_robust"),
-                            ):
-                                curve = bank["banks"][match, int(bank[key][match])]
-                                curves[label] = curve
-                                summaries.append(
-                                    {
-                                        "policy": label,
-                                        "5:1 loss proxy (weighted MW-h)": float(
-                                            loss(actual, curve).sum()
-                                        ),
-                                    }
-                                )
-                        st.line_chart(pd.DataFrame(curves), y_label="Load (MW)")
-                        st.dataframe(pd.DataFrame(summaries), hide_index=True)
-                        uc = pd.read_parquet(
-                            directory / "uc_daily_refined.parquet",
-                            filters=[
-                                ("ba_id", "==", ba),
-                                ("local_day", "==", str(day)),
-                                ("scenario", "==", scenario),
-                            ],
-                        )
-                        st.write(
-                            "**RTS-GMLC Simulated Scheduling Cost — selected BA/day/scenario**"
-                        )
-                        if uc.empty:
-                            st.info("No unit-commitment benchmark for this exact selection.")
-                        else:
-                            st.dataframe(
-                                uc[
-                                    [
-                                        "policy",
-                                        "realized_objective",
-                                        "realized_gap_fraction",
-                                        "scale_factor",
-                                    ]
-                                ],
-                                hide_index=True,
-                            )
-                        st.caption(
-                            "Scaled 73-unit single-bus benchmark, not actual BA dispatch or observed outages. The full scheduling sample is 340 BA-days over 18 calendar dates."
-                        )
-                except (OSError, ValueError, KeyError, IndexError):
-                    st.warning(
-                        "Historical replay assets are unavailable. Live tabs and the teaching guide remain usable."
-                    )
     with tabs[5]:
         st.subheader("Explain it with a computer-science analogy")
         st.write(
@@ -485,7 +384,7 @@ def main():
         st.write(
             "**Advisor walkthrough (10 minutes):** 1) problem and honest scope; 2) one BA and cutoff; "
             "3) evidence and missing-proof status; 4) revisions versus QC; 5) six frozen comparisons; "
-            "6) shadow experiment; 7) ask whether a new defense can beat these simple baselines."
+            "6) explain that simulations are disabled pending approval; 7) discuss future research."
         )
         st.warning(
             "What remains research: a defense that reliably beats matched-information baselines, "

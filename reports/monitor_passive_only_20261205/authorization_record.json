@@ -1,0 +1,31 @@
+{
+  "date_local": "2026-12-05",
+  "requested_mode": "PASSIVE_ONLY",
+  "policy": {
+    "operating_mode": "PASSIVE_ONLY",
+    "attack_simulations_enabled": false,
+    "professor_simulation_approval": "NOT_GRANTED",
+    "user_authorized_simulations": false
+  },
+  "scheduled_actions": [
+    "public-data collect",
+    "ordinary forecast and scoring dispatcher"
+  ],
+  "other_related_scheduled_tasks_found": false,
+  "running_experiment_processes_found": 0,
+  "dashboard_simulation_controls_removed": true,
+  "historical_replay_controls_removed": true,
+  "canonical_experiment_entry_points_gated": true,
+  "historical_outputs_preserved": true,
+  "protected_files_changed": [],
+  "passive_tests": {
+    "tests": "8",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "new_attack_or_fault_simulations_run_this_turn": false,
+  "earlier_local_demo": "Executed before this restriction; only copied arrays were altered. No provider or utility system changed.",
+  "re_enable_requires": "professor approval reported by user AND explicit user authorization; no automatic re-enable",
+  "historical_guide_notice": "The earlier guide and review ZIP describe the pre-restriction build and are historical, not the active operational instructions."
+}

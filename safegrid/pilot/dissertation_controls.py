@@ -254,6 +254,9 @@ def bootstrap(values, days, block_days, n_boot=2000, seed=20261204):
 
 
 def policies(root, out, cfg):
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     if (out / "policy_daily.parquet").exists():
         print("Policy outputs exist; preserved", flush=True)
         return
@@ -592,6 +595,9 @@ def policies(root, out, cfg):
 
 
 def run_phase(phase, root, out, cfg, workers):
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     if phase == "policies":
         policies(root, out, cfg)
     elif phase == "uc":

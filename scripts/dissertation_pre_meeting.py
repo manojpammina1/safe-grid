@@ -46,6 +46,9 @@ def save_json(path, value):
 
 
 def pilot_modules(folder):
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     sys.path.insert(0, str(folder))
 
     def load(name):
@@ -307,6 +310,9 @@ def fetch_weather(workers):
 
 
 def main():
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "phase", choices=["prepare", "fetch", "policies", "warmstart", "uc", "report"]

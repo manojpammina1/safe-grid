@@ -36,6 +36,9 @@ def write(name, data):
 
 
 def replay_primary():
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     meta = pd.read_parquet(OUT / "action_bank_index.parquet")
     include = meta.study_split.eq("exposed_exploratory").to_numpy()
     recorded = pd.read_parquet(OUT / "policy_daily.parquet")
@@ -78,6 +81,9 @@ def replay_primary():
 
 
 def main():
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     start = time.perf_counter()
     if (OUT / "gpu_neural_daily.parquet").exists():
         print("Completed GPU controls exist; preserved")

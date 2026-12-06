@@ -33,6 +33,9 @@ OUT = ROOT / "outputs/dissertation_pre_meeting_v1"
 
 
 def fit_one(job):
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     cell, ba, tau, features, params, train, validation, evaluation, reference = job
     start = time.time()
     params = dict(params, alpha=tau, objective="quantile", n_jobs=1)
@@ -85,6 +88,9 @@ def fit_one(job):
 
 
 def main():
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     from safegrid.pilot.research_inputs import check_exploratory_calendar
 
     check_exploratory_calendar(OUT / "matched_hourly_inputs.parquet")

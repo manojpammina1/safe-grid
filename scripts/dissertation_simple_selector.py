@@ -8,6 +8,9 @@ import pandas as pd
 
 
 def main():
+    from safegrid.research_policy import require_simulation_authorization
+
+    require_simulation_authorization()
     import sys
 
     root = Path(__file__).resolve().parents[1]

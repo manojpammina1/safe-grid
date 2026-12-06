@@ -214,19 +214,11 @@ def test_loss_is_proxy_and_directional():
     assert loss(np.array([100, 100]), np.array([90, 110])).tolist() == [50, 10]
 
 
-def test_persistent_bias_only_peak_and_both_versions():
-    hours = np.arange(24)
-    expected = np.full(24, 70.0)
-    expected[12:21] -= 3.6
-    assert np.allclose(
-        temperature_attack(
-            np.full(24, 70), "persistent_neg2" if False else hours, "persistent_neg2"
-        ),
-        expected,
-    )
-    assert np.allclose(
-        temperature_attack(np.full(24, 70), hours, "persistent_neg2", cached=True), expected
-    )
+def test_temperature_simulation_is_blocked_before_array_access():
+    # Passing an object that cannot become an array proves the approval check
+    # runs first. No synthetic attack or perturbation is constructed.
+    with pytest.raises(PermissionError, match="disabled"):
+        temperature_attack(object(), object(), "persistent_neg2")
 
 
 def test_empty_overlap_unknown_not_green():
