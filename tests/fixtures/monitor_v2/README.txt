@@ -1,0 +1,1 @@
+Public FreeTSA token over a SHA-256 batch manifest. No source values or API credentials. Captured during the V2 engineering check on 2026-12-05. Signature verification requires the pinned configs/monitor_trust certificates. This fixture does not establish weather truth or signed clock accuracy.

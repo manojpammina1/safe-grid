@@ -1,0 +1,13 @@
+{
+  "sqlite_integrity": "ok",
+  "foreign_key_violations": 0,
+  "receipts_verified": 272,
+  "anchors": {
+    "Passed": 22,
+    "Failed": 0,
+    "Unknown": 0
+  },
+  "failures": [],
+  "status": "Passed",
+  "caveat": "Unknown timestamp transport/verifier availability is not a Passed timestamp"
+}

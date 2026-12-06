@@ -1,0 +1,82 @@
+[
+  {
+    "id": "F01",
+    "change": "Strict ASN.1 and OpenSSL signature/chain/EKU/digest/nonce validation; outages Unknown.",
+    "status": "Fixed; signed accuracy remains Unknown"
+  },
+  {
+    "id": "F02",
+    "change": "Immutable official-run uniqueness; values inside sealed manifest; actual finish after timestamp; late rejection.",
+    "status": "Fixed"
+  },
+  {
+    "id": "F03",
+    "change": "Exact EIA/METAR bytes and weather index/GRIB ranges retained; source/feature/output lineage. EIA bytes encrypted locally.",
+    "status": "Fixed under trusted collector"
+  },
+  {
+    "id": "F04",
+    "change": "Hourly collector plus five-minute BA-local dispatcher, registered and observed successful.",
+    "status": "Fixed; workstation must be awake/logged in"
+  },
+  {
+    "id": "F05",
+    "change": "Full UTC target calendar drives required leads; GRIB identity/range checks; no terminal fill; incomplete cycle rejected.",
+    "status": "Fixed"
+  },
+  {
+    "id": "F06",
+    "change": "Exact UTC lags and receipt cutoff; declared weekly fallback; QC-filtered separate models; no retrospective repair.",
+    "status": "Fixed; heuristic QC limits remain"
+  },
+  {
+    "id": "F07",
+    "change": "Eligibility is relative to selected BA/day/cutoff; exact METAR observation times; future-dated values quarantined.",
+    "status": "Fixed"
+  },
+  {
+    "id": "F08",
+    "change": "Append-only triggers, duplicate-key guards, FK, WAL; raw observation/value changes distinguish revisions from QC.",
+    "status": "Fixed; not file-owner-proof storage"
+  },
+  {
+    "id": "F09",
+    "change": "One complete eligible version per producer; unique matched hours; no overlap Unknown; readable coverage metrics.",
+    "status": "Fixed"
+  },
+  {
+    "id": "F10",
+    "change": "Persistent perturbation affects fresh and cached only at local 12-20; archived costs filtered to selected BA/day/scenario.",
+    "status": "Fixed"
+  },
+  {
+    "id": "F11",
+    "change": "Selected immutable forecast run and label observation IDs; as-of 24/72/168h vintages; partial days explicit.",
+    "status": "Implemented; future labels pending"
+  },
+  {
+    "id": "F12",
+    "change": "Loopback listener verified; credential-safe diagnostics; EIA raw private/encrypted; public export scanned.",
+    "status": "Fixed"
+  },
+  {
+    "id": "F13",
+    "change": "Read-only bounded UI queries; missing schema/assets safe; per-BA failures isolated; explicit insufficient weekly history.",
+    "status": "Fixed"
+  },
+  {
+    "id": "F14",
+    "change": "Run-start/end/status/coverage, storage warning, OS locks, backup and tested restore; no unsupported growth promise.",
+    "status": "Engineering fixed; multi-week evidence pending"
+  },
+  {
+    "id": "F15",
+    "change": "Unprovided issue times remain NULL; receipt and source issue times separated.",
+    "status": "Fixed"
+  },
+  {
+    "id": "F16",
+    "change": "Six matched-context live policies; separate 40-model V2 release; 2024-only generic selector.",
+    "status": "Implemented as development baselines, not a defense claim"
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "date_local": "2026-12-05",
+  "verdict": "Ready for local engineering advisor demo; research validation incomplete",
+  "tests": {
+    "tests": "249",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "monitor_tests": {
+    "tests": "65",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "integrity_audit": {
+    "sqlite_integrity": "ok",
+    "foreign_key_violations": 0,
+    "receipts_verified": 272,
+    "anchors": {
+      "Passed": 22,
+      "Failed": 0,
+      "Unknown": 0
+    },
+    "failures": [],
+    "status": "Passed",
+    "caveat": "Unknown timestamp transport/verifier availability is not a Passed timestamp"
+  },
+  "preservation": {
+    "protected_files": 35,
+    "changed": [],
+    "v1_evidence_changed": []
+  },
+  "preview_runs": 20,
+  "preview_regions": 20,
+  "preview_values": 2880,
+  "models": 40,
+  "public_export": {
+    "path": "C:\\Users\\manoj\\Desktop\\Freevidya\\SAFE-GRID\\outputs\\SAFE_GRID_Monitor_V2_Public_Review_20261205.zip",
+    "sha256": "bf501fe6dd7679124487a22815368c2236ec6ad495bea346b38d0438a0d7e536",
+    "bytes": 96216593,
+    "manifest_hash_failures": [],
+    "credentials_found": false,
+    "forbidden_files": [],
+    "published": false
+  },
+  "private_backup_restored": true,
+  "research_holdout_started": false,
+  "push_performed": false,
+  "known_limits": [
+    "FreeTSA signed accuracy absent: independent deadline precision UNKNOWN",
+    "Certificate revocation and hardware collector attestation not implemented",
+    "One weather station per BA",
+    "No demonstrated novel defense advantage",
+    "No multi-week reliability or forthcoming live-score evidence yet",
+    "73-unit historical benchmark is not actual BA dispatch"
+  ],
+  "new_features": [
+    "decision-scoped evidence and public export/replay audit",
+    "bounded operational health, revision tracking, scheduling and tested backup restore",
+    "six immutable forecast policies and vintage-aware scoring",
+    "six-tab learning walkthrough and 11-page plain-language guide"
+  ]
+}

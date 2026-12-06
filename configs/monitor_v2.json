@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "purpose": "ENGINEERING_DEVELOPMENT_NOT_CONFIRMATORY_HOLDOUT",
+  "cutoff_local": "23:55",
+  "dispatch_start_local": "23:40",
+  "dispatch_end_local": "23:50",
+  "collector_interval_minutes": 60,
+  "demand_publication_buffer_hours": 2,
+  "weather_models": ["HRRR CONUS extended", "ECMWF IFS 0p25 oper"],
+  "weather_terminal_fill": false,
+  "weather_spatial_representation": "one approved station per BA; not area representative",
+  "forecast_loss_under_over": 5,
+  "train_end": "2023-12-31",
+  "validation_end": "2024-12-31",
+  "label_maturity_hours": [24, 72, 168],
+  "independent_tsa": "https://freetsa.org/tsr",
+  "tsa_accuracy_absent_policy": "deadline_evidence_UNKNOWN",
+  "trust_assumptions": ["honest collector clock and capture software", "pinned FreeTSA root", "TLS certificate authorities"],
+  "quality_policy": "positive finite demand below 3 * training Q99.5; flagged rows excluded, not repaired",
+  "storage_warning_gib": 10,
+  "automatic_deletion": false,
+  "research_defense_status": "NOT_VALIDATED; baseline comparisons only"
+}

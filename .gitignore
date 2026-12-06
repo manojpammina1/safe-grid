@@ -54,6 +54,7 @@ reports/submission_*/*.log
 
 # Local page-render previews for the pre-meeting advisor brief.
 tmp/pdfs/dissertation_review/
+tmp/pdfs/monitor_v2/
 
 # Third-party literature full texts are retained locally for verification.
 lit_review/cache/

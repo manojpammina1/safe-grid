@@ -45,6 +45,7 @@ ml = [
 explain = ["shap>=0.44"]
 weather = ["eccodes>=2.50", "requests>=2.31"]
 dissertation = ["pyomo>=6.11", "highspy>=1.16", "cryptography>=42", "reportlab>=4", "pypdf>=6"]
+monitor = ["asn1crypto==1.5.1", "requests>=2.31", "cryptography>=42", "eccodes>=2.50", "streamlit>=1.45", "plotly>=5.18", "lightgbm>=4.3"]
 literature = ["pypdf>=6"]
 fl = ["flwr>=1.8"]
 privacy = ["opacus>=1.4"]
@@ -81,7 +82,9 @@ select = ["E", "F", "I", "W"]
 
 [tool.ruff.lint.per-file-ignores]
 "demo/app.py" = ["E501"]
+"safegrid/monitor/app.py" = ["E501"] # Readable UI copy and teaching text.
 "scripts/build_commercialization_demo.py" = ["E501"]
+"scripts/build_monitor_v2_guide.py" = ["E501", "E402"] # Typeset guide prose and runtime bootstrap.
 # Long report paragraphs are kept as readable prose. CLI bootstrap sets numerical
 # thread limits and the repository import path before importing scientific tools.
 "safegrid/pilot/dissertation_report.py" = ["E501"]
