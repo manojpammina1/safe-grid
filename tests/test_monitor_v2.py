@@ -602,3 +602,293 @@ def test_unknown_timestamp_is_visible_collection_failure(state, monkeypatch):
         db.query(state, "SELECT status FROM events ORDER BY id DESC LIMIT 1")[0]["status"]
         == "partial"
     )
+
+
+def test_partial_s3_upload_does_not_abort_ready_bas(state, monkeypatch):
+    import requests
+    import safegrid.monitor.collector as collector
+
+    # At 13:24 UTC on Jan 2, 12Z requires up to f40 for EAST and up to f43 for WEST.
+    monkeypatch.setattr(collector, "now", lambda: datetime(2024, 1, 2, 13, 24, tzinfo=UTC))
+
+    def partial_s3(s, r, source, issue, lead, meta):
+        if issue.hour == 12 and lead > 40:
+            resp = requests.Response()
+            resp.status_code = 404
+            raise requests.HTTPError(response=resp)
+        return ({ba: 68.0 for ba in meta}, [])
+
+    monkeypatch.setattr(collector, "fetch_weather_step", partial_s3)
+    result = collector.collect_weather(
+        state,
+        "r",
+        {"EAST": {"timezone": "America/New_York"}, "WEST": {"timezone": "America/Los_Angeles"}},
+        "hrrr",
+    )
+    # EAST gets both 12Z (<=f40) and 06Z (<=f46); WEST is beyond f48 on 06Z and 404 on 12Z f41..43.
+    assert result["complete_cycles_by_ba"]["EAST"] == 2
+    assert result["complete_cycles_by_ba"]["WEST"] == 0
+    assert result["missing_bas"] == ["WEST"]
+    assert result["horizon_limited_bas"] == ["WEST"]
+
+
+def test_multi_tsa_failover_and_non_https_rejected(state, monkeypatch):
+    import requests
+    import safegrid.monitor.rfc3161 as tsa_mod
+
+    sha, path = store(state, b"manifest-to-anchor")
+    bad = tsa_mod.anchor(state, sha, path, url="http://insecure.example/tsr")
+    assert bad["status"] == "Unknown" and "non-HTTPS" in bad["detail"]
+
+    calls = []
+    monkeypatch.setattr(tsa_mod.time, "sleep", lambda _: None)
+
+    def fake_post(url, data, headers, timeout):
+        calls.append((url, tsp.TimeStampReq.load(data)["nonce"].native))
+        resp = requests.Response()
+        if len(calls) == 1:
+            resp.status_code = 500
+            resp._content = b"<html>Error!</html>"
+            return resp
+        resp.status_code = 200
+        resp._content = b"DER"
+        return resp
+
+    monkeypatch.setattr(tsa_mod.requests, "post", fake_post)
+    monkeypatch.setattr(
+        tsa_mod,
+        "verify",
+        lambda req, raw, work=None: {
+            "status": "Passed",
+            "gen_us": 100,
+            "upper_us": 101,
+            "trust_sha": "ab" * 32,
+            "detail": "Passed on fallback",
+        },
+    )
+    ok = tsa_mod.anchor(state, sha, path)
+    assert ok["status"] == "Passed"
+    assert len(calls) == 2 and calls[0][1] != calls[1][1]
+
+
+def test_catchup_anchor_receipts_binds_unanchored_without_backdating(state, monkeypatch):
+    import safegrid.monitor.rfc3161 as tsa_mod
+    from safegrid.monitor.forecast import input_proofs
+
+    t1 = datetime(2024, 1, 8, 20, 0, tzinfo=UTC)
+    past_deadline = datetime(2024, 1, 8, 23, 55, tzinfo=UTC)
+    catchup_time = datetime(2024, 1, 9, 2, 0, tzinfo=UTC)
+    future_deadline = datetime(2024, 1, 9, 23, 55, tzinfo=UTC)
+
+    rid1 = receipt(state, "run1", "eia930", b"{}", {}, received=t1)
+    # Simulate run1 TSA failure (HTTP 500 -> Unknown)
+    monkeypatch.setattr(tsa_mod, "now", lambda: t1)
+    monkeypatch.setattr(
+        tsa_mod,
+        "anchor",
+        lambda s, sha, p: {
+            "id": "a1",
+            "manifest_sha": sha,
+            "manifest_path": p,
+            "status": "Unknown",
+            "gen_us": None,
+            "upper_us": None,
+            "completed_us": us(t1),
+            "request_path": None,
+            "response_path": None,
+            "trust_sha": None,
+            "detail": "HTTPError HTTP 500",
+        },
+    )
+    tsa_mod.anchor_receipts(state, "run1")
+
+    # Later run2 succeeds after past_deadline but before future_deadline
+    rid2 = receipt(state, "run2", "eia930", b"{}", {}, received=catchup_time)
+    monkeypatch.setattr(tsa_mod, "now", lambda: catchup_time)
+
+    def pass_anchor(s, sha, p):
+        return {
+            "id": "a2",
+            "manifest_sha": sha,
+            "manifest_path": p,
+            "status": "Passed",
+            "gen_us": us(catchup_time),
+            "upper_us": us(catchup_time) + 1_000_000,
+            "completed_us": us(catchup_time),
+            "request_path": None,
+            "response_path": None,
+            "trust_sha": "cd" * 32,
+            "detail": "Passed",
+        }
+
+    monkeypatch.setattr(tsa_mod, "anchor", pass_anchor)
+    monkeypatch.setattr(
+        "safegrid.monitor.evidence.verify_anchor",
+        lambda s, row, work=None: {
+            "status": "Passed",
+            "gen_us": us(catchup_time),
+            "upper_us": us(catchup_time) + 1_000_000,
+        },
+    )
+    tsa_mod.anchor_receipts(state, "run2")
+
+    # Past deadline CANNOT use the catch-up anchor (zero backdating)
+    past_proof = input_proofs(state, [rid1], us(past_deadline))[0]
+    assert past_proof["integrity"] == "Unknown"
+
+    # Upcoming deadline CAN verify both rid1 and rid2
+    future_proofs = input_proofs(state, [rid1, rid2], us(future_deadline))
+    assert all(p["integrity"] == "Passed" for p in future_proofs)
+    assert all(p["independent_deadline"] == "Passed" for p in future_proofs)
+
+
+def test_token_derived_deadline_and_bounded_preference(tmp_path, monkeypatch):
+    from safegrid.monitor import db as monitor_db
+    from safegrid.monitor import rfc3161 as tsa_mod
+    from safegrid.monitor.collector import receipt
+    from safegrid.monitor.core import canonical, store
+    from safegrid.monitor.forecast import input_proofs
+
+    state = tmp_path / "state_tok"
+    monitor_db.init(state)
+    t0 = datetime(2024, 1, 9, 1, 0, tzinfo=UTC)
+    deadline = datetime(2024, 1, 9, 2, 0, tzinfo=UTC)
+    rid = receipt(state, "r1", "eia930", b"{}", {}, received=t0)
+    rec = monitor_db.query(state, "SELECT manifest_sha FROM receipts WHERE id=?", (rid,))[0]
+    bsha, bpath = store(state, canonical({"type": "receipt_batch_v2", "members": [{"id": rid, "manifest_sha": rec["manifest_sha"]}]}))
+
+    # Anchor 1: unbounded (upper_us=None), early
+    tsa_mod.save_anchor(
+        state,
+        {
+            "id": "a_unbounded",
+            "manifest_sha": bsha,
+            "manifest_path": bpath,
+            "status": "Passed",
+            "gen_us": us(t0),
+            "upper_us": None,
+            "completed_us": us(t0),
+            "request_path": None,
+            "response_path": None,
+            "trust_sha": "ab" * 32,
+            "detail": "Passed",
+        },
+        [rid],
+    )
+    # Anchor 2: bounded in DB, spoofed to look <= deadline in SQLite, but token says late!
+    tsa_mod.save_anchor(
+        state,
+        {
+            "id": "a_spoofed",
+            "manifest_sha": bsha,
+            "manifest_path": bpath,
+            "status": "Passed",
+            "gen_us": us(t0),
+            "upper_us": us(t0) + 1_000_000,
+            "completed_us": us(t0),
+            "request_path": None,
+            "response_path": None,
+            "trust_sha": "ab" * 32,
+            "detail": "Passed",
+        },
+        [rid],
+    )
+
+    def fake_verify(s, row, work=None):
+        if row["id"] == "a_spoofed":
+            return {"status": "Passed", "gen_us": us(deadline) + 5_000_000, "upper_us": us(deadline) + 6_000_000}
+        return {"status": "Passed", "gen_us": us(t0), "upper_us": None}
+
+    monkeypatch.setattr("safegrid.monitor.evidence.verify_anchor", fake_verify)
+    res = input_proofs(state, [rid], us(deadline))[0]
+    assert res["anchor_id"] == "a_unbounded"
+    assert res["independent_deadline"] == "Unknown"
+
+    # Now add a genuinely bounded anchor and ensure it is preferred over unbounded
+    tsa_mod.save_anchor(
+        state,
+        {
+            "id": "a_bounded",
+            "manifest_sha": bsha,
+            "manifest_path": bpath,
+            "status": "Passed",
+            "gen_us": us(t0),
+            "upper_us": us(t0) + 1_000_000,
+            "completed_us": us(t0) + 2_000_000,
+            "request_path": None,
+            "response_path": None,
+            "trust_sha": "ab" * 32,
+            "detail": "Passed",
+        },
+        [rid],
+    )
+
+    def fake_verify2(s, row, work=None):
+        if row["id"] == "a_bounded":
+            return {"status": "Passed", "gen_us": us(t0), "upper_us": us(t0) + 1_000_000}
+        return fake_verify(s, row, work)
+
+    monkeypatch.setattr("safegrid.monitor.evidence.verify_anchor", fake_verify2)
+    res2 = input_proofs(state, [rid], us(deadline))[0]
+    assert res2["anchor_id"] == "a_bounded"
+    assert res2["independent_deadline"] == "Passed"
+
+
+def test_verify_anchor_writes_zero_files_to_state(tmp_path):
+    from safegrid.monitor import db as monitor_db
+    from safegrid.monitor.core import canonical, digest, store
+    from safegrid.monitor.evidence import verify_anchor
+    from safegrid.monitor.rfc3161 import build_timestamp_req
+
+    state = tmp_path / "state_ro"
+    monitor_db.init(state)
+    msha, mpath = store(state, canonical({"type": "test"}))
+    tsq = build_timestamp_req(digest(canonical({"type": "test"})))
+    (state / "req.tsq").write_bytes(tsq)
+    row = {
+        "id": "a1",
+        "manifest_sha": msha,
+        "manifest_path": mpath,
+        "request_path": "req.tsq",
+        "response_path": None,
+    }
+    res = verify_anchor(state, row)
+    assert res["status"] == "Unknown"
+    assert not (state / "verification_runs").exists()
+
+
+def test_collect_eia_commits_credential_free_normalized_extract(tmp_path, monkeypatch):
+    import json
+
+    from safegrid.monitor import db as monitor_db
+    from safegrid.monitor.collector import collect_eia
+
+    state = tmp_path / "state_eia"
+    monitor_db.init(state)
+    monkeypatch.setattr("safegrid.monitor.collector.api_key", lambda: "SUPER_SECRET_EIA_KEY_123456")
+
+    class FakeResp:
+        status_code = 200
+        headers = {"Content-Type": "application/json"}
+        content = json.dumps(
+            {
+                "response": {
+                    "data": [
+                        {"period": "2024-01-09T01", "respondent": "DUK", "type": "D", "value": 12345.0}
+                    ]
+                }
+            }
+        ).encode("utf-8")
+
+        def raise_for_status(self):
+            return None
+
+    monkeypatch.setattr("safegrid.monitor.collector.requests.get", lambda *a, **k: FakeResp())
+    out = collect_eia(state, "run_eia_test", {"DUK": {"timezone": "America/New_York"}})
+    assert out["coverage"]["DUK"]["rows"] == 1
+    rec = monitor_db.query(state, "SELECT * FROM receipts WHERE source='eia930'")[0]
+    meta = json.loads(rec["metadata"])
+    assert "normalized_extract_sha256" in meta
+    assert "normalized_extract_path" in meta
+    extract_bytes = (state / meta["normalized_extract_path"]).read_bytes()
+    assert b"SUPER_SECRET_EIA_KEY_123456" not in extract_bytes

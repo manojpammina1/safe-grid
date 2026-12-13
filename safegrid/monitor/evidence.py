@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import uuid
 import zipfile
 from pathlib import Path
@@ -13,7 +14,7 @@ from .core import canonical, digest, file_hash, read_object
 from .rfc3161 import verify
 
 
-def verify_anchor(state, row):
+def verify_anchor(state, row, work=None):
     raw = read_object(state, row["manifest_sha"], row["manifest_path"])
     request = (state / row["request_path"]).read_bytes()
     if not row["response_path"]:
@@ -24,7 +25,10 @@ def verify_anchor(state, row):
     req = tsp.TimeStampReq.load(request, strict=True)
     if req["message_imprint"]["hashed_message"].native.hex() != digest(raw):
         return {"status": "Failed", "detail": "Request does not bind the manifest"}
-    return verify(request, response, work=state / "verification_runs" / uuid.uuid4().hex)
+    if work is not None:
+        return verify(request, response, work=Path(work))
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        return verify(request, response, work=Path(tmp_dir))
 
 
 def verify_receipt(state, row):

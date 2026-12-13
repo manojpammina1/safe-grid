@@ -12,7 +12,7 @@ import pandas as pd
 from pandas.tseries.holiday import USFederalHolidayCalendar
 
 from . import db
-from .config import PROTOCOL, metadata
+from .config import PROTOCOL, ROOT, metadata
 from .core import calendar, canonical, cutoff, file_hash, now, read_object, store, us
 from .models import BASE, candidates, load_bundle, loss, predict, quality, selector_features
 from .rfc3161 import anchor, save_anchor
@@ -144,35 +144,45 @@ def input_proofs(state, receipts, deadline):
         rows = db.query(
             state,
             """SELECT a.* FROM anchors a JOIN anchor_members m ON m.anchor_id=a.id
-            WHERE m.receipt_id=? AND a.status='Passed' AND a.completed_us<=?
-            ORDER BY a.completed_us LIMIT 1""",
-            (rid, deadline),
+            WHERE m.receipt_id=? AND a.status='Passed'
+            ORDER BY (a.upper_us IS NULL), a.completed_us""",
+            (rid,),
         )
-        proof = rows[0] if rows else None
-        if proof and (
-            proof["gen_us"] > deadline
-            or (proof["upper_us"] is not None and proof["upper_us"] > deadline)
-        ):
-            proof = None
-        if proof:
-            if proof["id"] not in verified:
-                verified[proof["id"]] = verify_anchor(state, proof)
-            if verified[proof["id"]]["status"] != "Passed":
-                proof = None
-            else:
-                batch = json.loads(
-                    read_object(state, proof["manifest_sha"], proof["manifest_path"])
-                )
-                rec = db.query(state, "SELECT manifest_sha FROM receipts WHERE id=?", (rid,))[0]
-                if {"id": rid, "manifest_sha": rec["manifest_sha"]} not in batch.get("members", []):
-                    proof = None
+        rec_sha = db.query(state, "SELECT manifest_sha FROM receipts WHERE id=?", (rid,))[0][
+            "manifest_sha"
+        ]
+        chosen_row = None
+        chosen_ver = None
+        for candidate in rows:
+            if candidate["id"] not in verified:
+                verified[candidate["id"]] = verify_anchor(state, candidate)
+            ver = verified[candidate["id"]]
+            if ver.get("status") != "Passed":
+                continue
+            tok_gen = ver.get("gen_us")
+            tok_upper = ver.get("upper_us")
+            if tok_gen is None or tok_gen > deadline:
+                continue
+            if tok_upper is not None and tok_upper > deadline:
+                continue
+            batch = json.loads(
+                read_object(state, candidate["manifest_sha"], candidate["manifest_path"])
+            )
+            if {"id": rid, "manifest_sha": rec_sha} not in batch.get("members", []):
+                continue
+            if tok_upper is not None:
+                chosen_row, chosen_ver = candidate, ver
+                break
+            if chosen_row is None:
+                chosen_row, chosen_ver = candidate, ver
+        tok_upper = chosen_ver.get("upper_us") if chosen_ver else None
         proofs.append(
             dict(
                 receipt_id=rid,
-                anchor_id=proof["id"] if proof else None,
-                integrity="Passed" if proof else "Unknown",
+                anchor_id=chosen_row["id"] if chosen_row else None,
+                integrity="Passed" if chosen_row else "Unknown",
                 independent_deadline="Passed"
-                if proof and proof["upper_us"] is not None and proof["upper_us"] <= deadline
+                if chosen_row and tok_upper is not None and tok_upper <= deadline
                 else "Unknown",
             )
         )
@@ -251,6 +261,11 @@ def run_forecast(state, ba, target, preview=True, clock=now):
         fallback=fallback,
         selector_reason=selector_reason,
         protocol_sha=file_hash(PROTOCOL),
+        evaluation_protocol_sha256=(
+            file_hash(ROOT / "configs/evaluation_protocol_v1.json")
+            if (ROOT / "configs/evaluation_protocol_v1.json").is_file()
+            else None
+        ),
         bundle_sha=release["bundle_sha256"],
         code_sha=file_hash(__file__),
         deadline_caveat=(

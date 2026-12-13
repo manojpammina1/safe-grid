@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import json
 import math
+import sqlite3
 import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import timedelta
+from email.utils import parsedate_to_datetime
+from pathlib import Path
 
 import numpy as np
 import requests
@@ -71,6 +74,7 @@ def fetch(
     private=False,
     immutable_cache=False,
     expected_range=None,
+    extra_meta_fn=None,
 ):
     safe_params = {k: v for k, v in (params or {}).items() if k != "api_key"}
     key = canonical(dict(url=url, params=safe_params, range=expected_range)).decode()
@@ -104,6 +108,8 @@ def fetch(
         last_modified=response.headers.get("Last-Modified"),
         content_range=response.headers.get("Content-Range"),
     )
+    if extra_meta_fn and response.status_code in (200, 206):
+        meta.update(extra_meta_fn(response.content))
     rid = receipt(state, run, source, response.content, meta, started, received, private=private)
     response.raise_for_status()
     if expected_range:
@@ -129,6 +135,31 @@ def collect_eia(state, run, meta):
     coverage = {}
     for ba in meta:
         try:
+            parsed_cache = {}
+
+            def _extract_eia_public(raw_bytes, _ba=ba, _cache=parsed_cache):
+                data = json.loads(raw_bytes).get("response", {}).get("data", [])
+                if not data:
+                    raise ValueError("Empty EIA response")
+                norm_rows, bad = [], 0
+                for item in data:
+                    try:
+                        valid = eia_period(item["period"])
+                        if item["respondent"] != _ba or item["type"] != "D":
+                            raise ValueError("Unexpected EIA identity")
+                        norm_rows.append(
+                            dict(ba=_ba, valid_us=us(valid), value=finite(item.get("value")), provider_type="D")
+                        )
+                    except (ValueError, KeyError, TypeError):
+                        bad += 1
+                norm_sha, norm_path = store(state, canonical(norm_rows), private=False)
+                _cache["rows"] = norm_rows
+                _cache["invalid"] = bad
+                return {
+                    "normalized_extract_sha256": norm_sha,
+                    "normalized_extract_path": norm_path,
+                }
+
             raw, rid = fetch(
                 state,
                 run,
@@ -145,19 +176,13 @@ def collect_eia(state, run, meta):
                     "sort[0][column]": "period",
                     "sort[0][direction]": "desc",
                 },
+                extra_meta_fn=_extract_eia_public,
             )
-            data = json.loads(raw).get("response", {}).get("data", [])
-            if not data:
-                raise ValueError("Empty EIA response")
-            rows, invalid = [], 0
-            for item in data:
-                try:
-                    valid = eia_period(item["period"])
-                    if item["respondent"] != ba or item["type"] != "D":
-                        raise ValueError("Unexpected EIA identity")
-                    rows.append((rid, ba, us(valid), finite(item.get("value")), "D"))
-                except (ValueError, KeyError, TypeError):
-                    invalid += 1
+            if "rows" not in parsed_cache:
+                _extract_eia_public(raw)
+            norm_rows = parsed_cache.get("rows", [])
+            invalid = parsed_cache.get("invalid", 0)
+            rows = [(rid, r["ba"], r["valid_us"], r["value"], r["provider_type"]) for r in norm_rows]
             with db.connect(state) as conn:
                 conn.executemany(
                     "INSERT INTO eia_observations(receipt_id,ba,valid_us,value,provider_type) "
@@ -198,13 +223,13 @@ def target_hours(meta, at):
     return targets
 
 
-def required_leads(issue, hours, step=1):
+def required_leads(issue, hours, step=1, horizon=48):
     values = [
         (t.to_pydatetime() - issue).total_seconds() / 3600 for cal in hours.values() for t in cal
     ]
     low, high = min(values), max(values)
-    if low < 0 or high > 48:
-        raise ValueError("Target day exceeds this forecast run's 48-hour horizon")
+    if low < 0 or math.ceil(high / step) * step > horizon:
+        raise ValueError(f"Target day exceeds this forecast run's {horizon}-hour horizon")
     return list(range(math.floor(low / step) * step, math.ceil(high / step) * step + 1, step))
 
 
@@ -298,7 +323,7 @@ def collect_weather(state, run, meta, source):
     at = now()
     hours = target_hours(meta, at)
     latest = at.replace(
-        hour=at.hour // (6 if source == "hrrr" else 12) * (6 if source == "hrrr" else 12),
+        hour=at.hour // 6 * 6,
         minute=0,
         second=0,
         microsecond=0,
@@ -306,42 +331,78 @@ def collect_weather(state, run, meta, source):
     successes = []
     wanted = 2 if source == "hrrr" else 1
     counts = dict.fromkeys(meta, 0)
-    for offset in range(5 if source == "hrrr" else 3):
-        issue = latest - timedelta(hours=offset * (6 if source == "hrrr" else 12))
+    reachable_cycles = dict.fromkeys(meta, 0)
+    step, horizon = (1, 48) if source == "hrrr" else (3, 144)
+    for offset in range(5):
+        issue = latest - timedelta(hours=offset * 6)
         try:
             # Midnight happens at different UTC instants. One BA needing a day
-            # beyond f48 must not block another BA's still-upcoming decision.
-            covered = {}
+            # beyond f48 (or an S3 lead still uploading) must not block another BA.
+            covered, ba_leads = {}, {}
             for ba, cal in hours.items():
-                if counts[ba] >= wanted:
-                    continue
                 try:
-                    required_leads(issue, {ba: cal}, step=1 if source == "hrrr" else 3)
+                    lds = required_leads(issue, {ba: cal}, step, horizon)
                 except ValueError:
                     continue
+                reachable_cycles[ba] += 1
+                if counts[ba] >= wanted:
+                    continue
                 covered[ba] = cal
+                ba_leads[ba] = lds
             if not covered:
                 continue
-            leads = required_leads(issue, covered, step=1 if source == "hrrr" else 3)
+            leads = sorted({ld for lds in ba_leads.values() for ld in lds})
             subset = {ba: meta[ba] for ba in covered}
-            fields, refs = {}, []
+            fields, lead_refs, lead_errors = {}, {}, {}
+            remaining = leads
+            if source == "ecmwf":
+                # Probe the earliest-finishing BA's max lead to avoid a batch of 404s
+                # when a new cycle has not yet published any BA's full target horizon.
+                probe = min(lds[-1] for lds in ba_leads.values())
+                fields[probe], lead_refs[probe] = fetch_weather_step(
+                    state, run, source, issue, probe, subset
+                )
+                remaining = [ld for ld in leads if ld != probe]
             with ThreadPoolExecutor(max_workers=4) as pool:
                 jobs = {
                     pool.submit(fetch_weather_step, state, run, source, issue, ld, subset): ld
-                    for ld in leads
+                    for ld in remaining
                 }
                 for job in as_completed(jobs):
-                    values, ids = job.result()
-                    fields[jobs[job]] = values
-                    refs.extend(ids)
+                    ld = jobs[job]
+                    try:
+                        values, ids = job.result()
+                        fields[ld] = values
+                        lead_refs[ld] = ids
+                    except Exception as exc:
+                        lead_errors[ld] = clean_error(exc)
+            ready_bas = {
+                ba: covered[ba]
+                for ba, lds in ba_leads.items()
+                if all(ld in fields for ld in lds)
+            }
+            if not ready_bas:
+                first_err = next(iter(lead_errors.values()), "No complete BA horizon available")
+                db.event(
+                    state,
+                    run,
+                    source,
+                    "candidate_rejected",
+                    dict(issue=issue.isoformat(), error=first_err),
+                )
+                continue
             extracts = []
-            for ba, cal in covered.items():
+            for ba, cal in ready_bas.items():
+                lds = ba_leads[ba]
                 x = [(t.to_pydatetime() - issue).total_seconds() / 3600 for t in cal]
-                y = np.interp(x, leads, [fields[ld][ba] for ld in leads])
+                y = np.interp(x, lds, [fields[ld][ba] for ld in lds])
                 extracts.extend(
                     dict(ba=ba, valid_us=us(t.to_pydatetime()), temp_f=float(v))
                     for t, v in zip(cal, y)
                 )
+            refs = sorted(
+                {ref for ba in ready_bas for ld in ba_leads[ba] for ref in lead_refs[ld]}
+            )
             rid = receipt(
                 state,
                 run,
@@ -349,8 +410,8 @@ def collect_weather(state, run, meta, source):
                 canonical(extracts),
                 dict(
                     model=source,
-                    raw_receipts=sorted(set(refs)),
-                    expected={b: len(c) for b, c in covered.items()},
+                    raw_receipts=refs,
+                    expected={b: len(c) for b, c in ready_bas.items()},
                     interpolation="none"
                     if source == "hrrr"
                     else "linear between bracketing 3h forecasts",
@@ -363,9 +424,23 @@ def collect_weather(state, run, meta, source):
                     "VALUES(?,?,?,?,?)",
                     [(rid, e["ba"], e["valid_us"], e["temp_f"], "forecast") for e in extracts],
                 )
+            deferred_bas = sorted(set(covered) - set(ready_bas))
+            if deferred_bas:
+                db.event(
+                    state,
+                    run,
+                    source,
+                    "partial_cycle",
+                    dict(
+                        issue=issue.isoformat(),
+                        ready_bas=sorted(ready_bas),
+                        deferred_bas=deferred_bas,
+                        lead_errors=lead_errors,
+                    ),
+                )
             successes.append(dict(issue=issue.isoformat(), receipt_id=rid, hours=len(extracts)))
             # Two complete HRRR runs support a real cached baseline; one IFS reference is enough.
-            for ba in covered:
+            for ba in ready_bas:
                 counts[ba] += 1
             if all(c >= wanted for c in counts.values()):
                 break
@@ -379,28 +454,67 @@ def collect_weather(state, run, meta, source):
             )
     if not successes:
         raise RuntimeError("No complete verified weather cycle; terminal filling is forbidden")
+    missing_bas = [ba for ba, count in counts.items() if count < wanted]
+    horizon_limited_bas = [
+        ba for ba in missing_bas if reachable_cycles[ba] < wanted
+    ]
     return dict(
         cycles=successes,
         complete_cycles_by_ba=counts,
-        missing_bas=[ba for ba, count in counts.items() if count < wanted],
+        missing_bas=missing_bas,
+        horizon_limited_bas=horizon_limited_bas,
         cached_available=all(c >= 2 for c in counts.values()) if source == "hrrr" else None,
     )
+
+
+def metar_gate(state, *, cooldown=None):
+    # Operational state only. Historical evidence remains append-only.
+    with sqlite3.connect(Path(state) / "metar_rate.sqlite", timeout=15) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        conn.execute("CREATE TABLE IF NOT EXISTS gate(id INTEGER PRIMARY KEY, until REAL)")
+        row = conn.execute("SELECT until FROM gate WHERE id=1").fetchone()
+        at = time.time()
+        until = row[0] if row else 0
+        if cooldown is None and until > at:
+            return until - at
+        conn.execute("INSERT OR REPLACE INTO gate VALUES(1,?)",
+                     (max(until, at + (1.0 if cooldown is None else cooldown)),))
+        return 0
+
+
+def metar_backoff(value):
+    try:
+        delay = int(value)
+    except (ValueError, TypeError):
+        try:
+            delay = parsedate_to_datetime(value).timestamp() - time.time()
+        except (ValueError, TypeError, OverflowError, AttributeError):
+            delay = 60
+    return max(60, delay)
 
 
 def collect_metar(state, run, meta):
     # Two-hour requests in batches of five prevent the common 400-result truncation.
     stations = sorted({m["icao"] for m in meta.values() if len(m["icao"]) == 4})
     count = 0
+    seen = set()
     for start in range(0, len(stations), 5):
         batch = stations[start : start + 5]
-        raw, rid = fetch(
-            state,
-            run,
-            "metar",
-            METAR,
-            params={"ids": ",".join(batch), "format": "json", "hours": 2},
-        )
-        data = json.loads(raw)
+        while (delay := metar_gate(state)) > 0:
+            if delay > 5:
+                raise RuntimeError("METAR provider cooldown active; deferred to next collection")
+            time.sleep(delay)
+        try:
+            raw, rid = fetch(
+                state, run, "metar", METAR,
+                params={"ids": ",".join(batch), "format": "json", "hours": 2},
+                headers={"User-Agent": "SAFE-GRID-Shadow-Monitor/2.0"},
+            )
+        except requests.HTTPError as exc:
+            if exc.response is not None and exc.response.status_code == 429:
+                metar_gate(state, cooldown=metar_backoff(exc.response.headers.get("Retry-After")))
+            raise
+        data = json.loads(raw) if raw.strip() else []
         if not isinstance(data, list) or len(data) >= 400:
             raise ValueError("METAR response may be truncated")
         received = db.query(state, "SELECT received_us FROM receipts WHERE id=?", (rid,))[0][
@@ -415,29 +529,32 @@ def collect_metar(state, run, meta):
                 stamp is None
                 or temp is None
                 or not -90 <= temp <= 65
-                or stamp * 1_000_000 > received
+                or not received - 2 * 3600 * 1_000_000 <= stamp * 1_000_000 <= received
             ):
                 quarantined += 1
                 continue
             for ba, m in meta.items():
-                if m["icao"] == row.get("icaoId"):
+                if m["icao"] in batch and m["icao"] == row.get("icaoId"):
                     candidates[(ba, round(stamp * 1_000_000))] = temp * 1.8 + 32
         with db.connect(state) as conn:
             conn.executemany(
                 "INSERT INTO weather_points(receipt_id,ba,valid_us,temp_f,kind) VALUES(?,?,?,?,?)",
                 [(rid, ba, valid, v, "observation") for (ba, valid), v in candidates.items()],
             )
+        seen.update(ba for ba, _ in candidates)
+        missing = sorted(set(batch) - {meta[ba]["icao"] for ba, _ in candidates})
         db.event(
             state,
             run,
             "metar",
-            "ok" if not quarantined else "partial",
-            dict(stations=batch, observations=len(candidates), quarantined=quarantined),
+            "partial" if missing or quarantined else "ok",
+            dict(stations=batch, observations=len(candidates), quarantined=quarantined,
+                 missing_stations=missing),
         )
         count += len(candidates)
-        time.sleep(0.5)
     return {
         "observations": count,
+        "missing_bas": sorted(set(meta) - seen),
         "note": "past observations only; never tomorrow's forecast input",
     }
 

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "gate_zero_paper1_evaluation_protocol_v1",
+  "frozen_date_utc": "2026-12-13",
+  "scope": "20 U.S. balancing authorities (SAFE-GRID V2)",
+  "timestamps": {
+    "four_distinct_fields": [
+      "valid_interval_start_utc",
+      "valid_interval_end_utc",
+      "provider_issue_utc",
+      "collector_received_utc",
+      "auditor_evaluation_utc"
+    ],
+    "unknown_provider_issue_rule": "Preserve provider_issue_utc as null when omitted by EIA API v2; never manufacture from collector_received_utc."
+  },
+  "primary_contrast": {
+    "early_label": "first_captured_eia930_d_in_(valid_interval_end_utc, valid_interval_end_utc + 2h]",
+    "mature_label": "72h_post_target_day_latest_quality_passing_<=_target_day_end_utc + 72h",
+    "held_fixed_forecast": "ExtraTrees-selector (report explicit unavailability if missing)",
+    "primary_flip_criterion": "|prediction_mw - label_mw| / ba_train_mean_mw >= 0.05",
+    "sensitivity_thresholds": [0.03, 0.10],
+    "scale_reference": "ba_train_mean_mw (2022-2023 BA training mean load scale from release.json)"
+  },
+  "secondary_contrasts": {
+    "vintages": ["+24h_post_target_day", "+168h_post_target_day", "fixed_latest"],
+    "fixed_latest_requires_explicit_extraction_cutoff_utc": true,
+    "candidate_policies": [
+      "Fresh",
+      "Cached",
+      "No-weather",
+      "Hedge",
+      "Robust-envelope",
+      "ExtraTrees-selector"
+    ],
+    "loss_metrics": ["daily_mae", "asymmetric_loss_5_to_1"],
+    "near_tie_deadband_fraction_of_scale": 0.005,
+    "ranking_outcomes": ["NO_REVERSAL", "NEAR_TIE", "REVERSAL"]
+  },
+  "censoring_hygiene": {
+    "first_captured_missing_window": "(valid_interval_end_utc, valid_interval_end_utc + 2h]",
+    "mature_72h_missing_window": "(target_day_end_utc + 48h, target_day_end_utc + 72h]",
+    "censored_label_code": "UNKNOWN_CENSORED",
+    "never_count_censored_as_no_flip": true,
+    "coverage_reporting": "eligible / expected BA-hours per BA and week"
+  },
+  "authoritative_run_rule": {
+    "sealed": "Unique Sealed forecast_run for (ba, target, protocol_sha)",
+    "unsealed_pilot": "Earliest pre-cutoff completed non-preview attempt if all saved attempts agree on predictions, else AMBIGUOUS_ATTEMPTS"
+  }
+}
